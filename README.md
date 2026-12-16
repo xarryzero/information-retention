@@ -1,5 +1,7 @@
 # 哪些信息值得保留？
 
+[Zenodo · 10.5281/zenodo.25304877](https://doi.org/10.5281/zenodo.25304877) · [Kaizhe Zhang on ORCID](https://orcid.org/0009-0007-5676-122X) · [Mingkang Zhao on ORCID](https://orcid.org/0009-0003-4485-8092)
+
 张楷哲、赵明康　｜　数学与天体物理研究札记　｜　公开版
 
 一项观测足够回答眼前的问题，以后有人换个问法，原来的记录还够用吗？这组短文从三个角度讨论这一问题。每篇都有独立的假设、结论和证明。
