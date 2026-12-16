@@ -1,0 +1,544 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=23.5mm,right=23.5mm,top=22mm,bottom=23.5mm]{geometry}
+\ifdefined\XeTeXversion\else\usepackage[T1]{fontenc}\usepackage{lmodern}\fi
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\Normal}{\mathcal N}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\trans}{^{\mathsf T}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\toLaw}{\Rightarrow}
+\IfFileExists{mathtools.sty}{\usepackage{mathtools}}{}
+
+\definecolor{NoteInk}{RGB}{21,52,80}
+\definecolor{NoteLink}{RGB}{15,74,108}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NoteLink,citecolor=NoteLink,urlcolor=NoteLink,
+  pdfauthor={Kaizhe Zhang and Mingkang Zhao},pdftitle={Which Information Weights Survive Adaptive Reporting?},pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{2.7em}
+\setlength{\parindent}{1.35em}
+\setlength{\footskip}{26pt}
+\clubpenalty=7500
+\widowpenalty=7500
+\displaywidowpenalty=5000
+\raggedbottom
+\AddToHook{env/thebibliography/begin}{\small\raggedright}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.85ex \@plus -.7ex \@minus -.2ex}{1.25ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{NoteInk}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2.3ex \@plus -.55ex \@minus -.2ex}{.9ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries\color{NoteInk}}}
+\renewcommand{\@maketitle}{%
+  \newpage\begingroup\centering
+  {\fontsize{17.4}{21.4}\selectfont\bfseries\color{NoteInk}\@title\par}
+  \vspace{10pt}\@author\par
+  \vspace{6pt}{\color{NoteInk}\hrule height .5pt}\endgroup}
+\makeatother
+\renewenvironment{abstract}{\par\vspace{10pt}\begingroup\small\noindent
+  \textbf{\textcolor{NoteInk}{Abstract.}}\enspace\ignorespaces}%
+  {\par\endgroup\vspace{3pt}}
+\newcommand{\NoteAuthor}{%
+  {\large Kaizhe Zhang\textsuperscript{1,*}\quad and\quad
+   Mingkang Zhao\textsuperscript{2}\par}
+  \vspace{5pt}
+  {\fontsize{9}{11.3}\selectfont
+  \textsuperscript{1}School of Energy and Environment, City University of Hong Kong,\\
+  Tat Chee Avenue, Kowloon, Hong~Kong~SAR,~China\par
+  \vspace{2pt}
+  \textsuperscript{2}School of Physics and Astronomy, Sun Yat-sen University,\\
+  2 Daxue Road, Zhuhai 519082, Guangdong,~China\par
+  \vspace{4pt}
+  \textsuperscript{*}Correspondence \href{mailto:kaizzhang9-c@my.cityu.edu.hk}{kaizzhang9-c@my.cityu.edu.hk} (K.Z.)\qquad
+  \href{mailto:zhaomk5@mail3.sysu.edu.cn}{zhaomk5@mail3.sysu.edu.cn} (M.Z.)\par
+  K.Z. \href{https://orcid.org/0009-0007-5676-122X}{ORCID 0009-0007-5676-122X}\qquad
+  M.Z. \href{https://orcid.org/0009-0003-4485-8092}{ORCID 0009-0003-4485-8092}\par}}
+
+\title{Which Information Weights\\Survive Adaptive Reporting?}
+\author{\NoteAuthor}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A device can inspect a pilot sample before deciding how much more
+information to transmit. Can the frequencies of short and long runs in a
+calibration experiment serve as the weights of a Gaussian mixture for
+estimation errors? We give a four-output experiment in which the final
+information converges in law and stays uniformly positive, yet the score
+on short runs is bounded. We then construct a regular estimator whose
+error law admits no Gaussian convolution with the proposed calibration
+weights, even allowing arbitrary residual laws. A positive result holds
+for quadratic local likelihoods. Average the limiting experiment over a
+Gaussian prior on the local parameter and let its variance grow. Every
+limiting information distribution obtained this way supplies valid
+convolution weights, including for linear targets with singular information.
+\end{abstract}
+
+\section{The choice made by the pilot}
+
+Consider an instrument that reports the sign of a noisy contrast. The
+operator first reads a fifth of the sample. If the pilot contrast is
+small, a coin toss may switch the remaining reports to noise. The pilot
+data have two jobs. They measure the contrast and help decide how much
+information the whole record will contain. Conditioning on a low final
+information value therefore selects pilot data with a small contrast.
+
+This selection affects two different questions. Is the score Gaussian
+when we condition on the information? If that fails, could the error
+of every regular estimator still contain Gaussian components in the
+proportions seen at calibration? The first question concerns a joint
+limit. The second concerns only a marginal distribution and requires a
+separate argument.
+
+Our precise points of comparison are Definition~2 and Theorems~3.3
+and~3.5 in the 7 March 2024 preprint of Steinberger
+\cite[pp.~10--13]{Stein}. In its notation, the relevant information is
+the average of the one-step conditional Fisher informations. We examine
+the implications from weak convergence of this average and from
+regularity as stated in equation (3.1) of that version. All references to
+these statements are version-specific.
+
+The role of an ancillary information matrix is classical. In a quadratic
+limit experiment, ancillarity means that its distribution is the same
+at every local parameter. Jansson and Moreira \cite[p.~704]{JM}
+explain how this property characterizes mixed normality, citing
+Jeganathan's Proposition~6. We give a short proof for the setting used
+here. There is also an important distinction between marginal and
+joint regularity. The formulation in Roussas and Bhattacharya
+\cite[Theorem~9.5, equations (29)--(30)]{RB} involves the joint
+limit of the error and the information and gives a conditional
+convolution under mixed normality.
+
+We exhibit both failures within one sequential experiment satisfying a
+local privacy constraint. The main constructive step is to complete
+the estimator on the long runs so that its marginal error is regular.
+We then give a convolution argument that requires marginal regularity
+alone. Its Gaussian variable arises by conditioning the local parameter
+on the full limiting observation.
+
+\section{Four reports and a bounded conditional score}
+
+For $-1/2<\theta<1/2$, let the raw observations $A_i$ be independent
+signs of mean $2\theta$. Each report is a pair $(Y_i,B_i)$, with
+$B_i$ a fresh independent fair bit. An active channel reports the
+correct sign with probability $3/4$ and the opposite sign otherwise.
+An inactive channel reports a fair sign independent of the observation.
+Use fresh randomization at every step.
+
+For each fixed history, the ratio of the output probabilities under
+the two possible inputs lies between $1/3$ and $3$. Summing over
+any event gives the same upper bound of $3$. Thus these are
+sequentially interactive channels with local differential privacy
+budget $\log 3$ in the sense of \cite[equation (1.6)]{Stein}.
+The raw probabilities are positive and smooth. Their square roots
+are differentiable in the finite Euclidean space of functions on the
+two signs, which verifies differentiability in quadratic mean. The
+raw score at zero is $2A_i$ and its information is $4$.
+
+For sample size $n$ put $m=\lceil n/5\rceil$. Start with $m$ active
+reports. Define the pilot statistic and the event of stopping informative
+reporting by
+\[
+ X_n=\frac{\sqrt n}{m}\sum_{i=1}^m Y_i,\qquad
+ H_n=\{B_1=1,\ |X_n|\le4\}.
+\]
+On $H_n$ switch to inactive reports for all remaining times. Otherwise
+remain active. The policy uses only the reported history and the known
+sample size.
+
+Write $P_{n,h}$ for the report law at $\theta=h/\sqrt n$, with $h$
+fixed and $n$ large enough. For the analysis generate the potential
+active reports $Y_i^*$ at every time, independently of the fair bits,
+and put $U_n=n^{-1/2}\sum_{i=1}^nY_i^*$. This last statistic is
+observable on $H_n^c$. Each active sign has mean $\theta$. The
+independent pilot and later sums obey the triangular-array central
+limit theorem because the centered terms are bounded and the largest
+normalized coefficient tends to zero. Thus
+\begin{equation}\label{joint}
+ (X_n,U_n,B_1)\toLaw (X,U,B),\qquad
+ U\sim\Normal(h,1),\quad X=U+W,\quad W\sim\Normal(0,4).
+\end{equation}
+Here $U,W,B$ are independent and $B$ is a fair bit. Indeed both
+means are $h$, the limiting variances are $5$ and $1$, and the
+limiting covariance is $1$. We use the variance as the second argument
+of $\Normal$.
+
+At zero, an active report has score $Y_i$ and information $1$, while
+the inactive report contributes zero to both. The normalized score
+$\Delta_n$ and average conditional information $J_n$ therefore satisfy
+\begin{equation}\label{branches}
+  (\Delta_n,J_n)=
+  \begin{cases}
+    ((m/n)X_n,m/n), & H_n,\\
+    (U_n,1), & H_n^c .
+  \end{cases}
+\end{equation}
+No likelihood term for an extra choice of channel is needed. At each
+observed history the policy has already determined that choice.
+
+\begin{proposition}\label{notlamn}
+The likelihood is locally quadratic and $J_n\ge1/5$ converges in law
+under $P_{n,0}$. The limit is not locally asymptotically mixed normal
+at scale $n^{-1/2}$.
+\end{proposition}
+\begin{proof}
+The log likelihood ratio is the sum over active times of
+$\log(1+hY_i/\sqrt n)$. Taylor expansion gives
+\begin{equation}\label{ll}
+ \log\frac{\mathrm dP_{n,h}}{\mathrm dP_{n,0}}
+ =h\Delta_n-\tfrac12 h^2J_n+O_h(n^{-1/2})
+\end{equation}
+uniformly over paths for each fixed $h$. The joint limit follows
+from \eqref{joint} and \eqref{branches}, since $|X|=4$ has probability
+zero. Under a fixed local shift the low information value $J=1/5$ occurs with limiting probability
+\[
+ p(h)=\tfrac12\Prb\{|h+\sqrt5 Z|\le4\},\qquad Z\sim\Normal(0,1).
+\]
+On this event $|\Delta|\le4/5$. In particular, at $h=0$ the
+conditional score cannot have law $\Normal(0,1/5)$. Both branches
+have positive probability. Any other quadratic expansion at the
+same scale has the same score and information up to terms tending
+to zero in probability, as is seen by adding and subtracting the
+expansions at $h=1$ and $h=-1$.
+\end{proof}
+
+This example satisfies the finite-alphabet, smoothness and information
+hypotheses in Theorem~3.3 of \cite{Stein}. It also illustrates the
+distinction relevant to the use of contiguity on p.~36 of that version.
+Mutual contiguity carries events of vanishing probability between
+local laws. In this example it holds directly. Under either law the
+conditional second moment of each successive likelihood ratio for
+the other law is at most $1+C_h/n$ for large $n$. For an active step
+the two second moments are $1+h^2/n$ and $(1-h^2/n)^{-1}$, respectively.
+Iteration and Cauchy--Schwarz give the claim. Yet $p(h)$ strictly
+decreases for $h>0$, by differentiating the normal integral.
+Even the expectation of $J_n$ changes in the limit.
+
+\section{A regular estimator that excludes the calibration weights}
+
+Let $G_\sigma$ denote the centered normal law of \emph{standard
+deviation} $\sigma$ and $\phi_\sigma$ its density. The symbol $*$
+denotes convolution. Set $p=p(0)$. The two limiting information values from
+\eqref{branches} would give Gaussian variances $5$ and $1$, with
+weights $p$ and $1-p$ at calibration.
+
+\begin{theorem}\label{nocal}
+There are estimators $\widehat\theta_n$ that are functions of the
+reports and a fixed probability law $D$ such that
+\[
+ \sqrt n\,(\widehat\theta_n-h/\sqrt n)\toLaw D
+       \qquad\text{under }P_{n,h}\text{ for every fixed }h\in\R.
+\]
+Nevertheless no probability laws $\nu_0,\nu_1$ satisfy
+\begin{equation}\label{claimed}
+ D=p\,(G_{\sqrt5}*\nu_0)+(1-p)(G_1*\nu_1).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\emph{Complete the estimator on long runs.}
+Work first in \eqref{joint}. On $H=\{B=1,\ |X|\le4\}$ we use only
+the pilot and take $T=\rho X$ with $\rho=6/5$. We want $r=T-U$
+to have a law independent of $U$. Conditional on $U=u$, the short
+runs already contribute the subdensity
+\[
+ f_u(r)=\frac{1}{2\rho}\,
+   \phi_2\!\left(\frac{r-(\rho-1)u}{\rho}\right)
+   \ind_{\{|u+r|\le4\rho\}} .
+\]
+This follows from $X=u+W$ and the fair bit. Put $R=4(\rho-1)=4/5$.
+Since $r=(\rho-1)X+W$ on $H$, the absolute value of $W$ there is at
+least $(|r|-R)_+$. Hence, simultaneously for all $u$,
+\[
+ f_u(r)\le g(r)=\frac{1}{2\rho}\phi_2\big((|r|-R)_+\big),\qquad
+ m_g=\int_{\R}g(r)\dd r=\frac{1+2R\phi_2(0)}{2\rho}<1.
+\]
+The integral has a flat central part and two translated half-normal
+tails. Define $M(\dd r)=g(r)\dd r+(1-m_g)\delta_0(\dd r)$.
+On $H^c$ the full statistic $U$ is available. Given $U=u$ on that
+branch draw $r$ from
+\begin{equation}\label{kernel}
+ K_u(\dd r)=\frac{M(\dd r)-f_u(r)\dd r}{1-\int_{\R} f_u(v)\dd v}
+\end{equation}
+and use $T=U+r$. The numerator is nonnegative and its mass equals
+the denominator, which is at least $1/2$. The formulas are Borel
+measurable and involve no unknown parameter. The two branches together
+give $r\mid U=u\sim M$, as required. Thus
+\begin{equation}\label{D}
+ \Law(T-h)=D=G_1*M \quad\text{for all }h.
+\end{equation}
+
+\emph{Implement the completion with the finite reports.}
+Use $T_n=\rho X_n$ on $H_n$. On $H_n^c$ interpret $B_2,\ldots,B_n$
+as a uniform integer $L_n$ from $0$ through $2^{n-1}-1$. Apply the
+generalized quantile of $K_{U_n}$ to
+$(L_n+1/2)2^{1-n}$ to produce $r_n$ and put $T_n=U_n+r_n$.
+These bits are independent of the potential active signs and of $B_1$.
+The estimator $\widehat\theta_n=T_n/\sqrt n$ uses only actual reports.
+
+For $u_j\to u$, dominated convergence with envelope $g$ gives
+$\|f_{u_j}-f_u\|_1\to0$ since only two endpoints can cause
+discontinuities. Consequently $K_{u_j}\to K_u$ in total variation.
+The distribution function of a quantile sampled at the indicated
+grid midpoints differs from the desired one by at most $2^{1-n}$,
+including at atoms, by counting grid points. Along any sequence
+$u_n\to u$ the discretized kernels thus converge weakly to $K_u$.
+Couple the triples in \eqref{joint} to converge almost surely.
+The branch indicators then agree eventually almost surely. On long
+runs the conditional integrals of any bounded continuous function of
+$U_n+r_n$ converge by the kernel convergence just proved. On short
+runs use continuity of $\rho X_n$. Bounded convergence proves the
+asserted regularity with \eqref{D}.
+
+\emph{Rule out all residual laws.}
+If \eqref{claimed} held, the nonvanishing characteristic function of
+$G_1$ and $G_{\sqrt5}=G_1*G_2$ would give
+\[
+ M=p\,(G_2*\nu_0)+(1-p)\nu_1 .
+\]
+Comparison of the absolutely continuous parts gives
+$p(\phi_2*\nu_0)(r)\le g(r)$ almost everywhere and hence everywhere
+by continuity. In particular the extra atom at zero cannot help.
+If $\nu_0$ put positive mass to the right of $R$, some compact
+interval $[R+\epsilon,C]$ would have positive mass. As $r\to+\infty$,
+$\phi_2(r-x)/\phi_2(r-R)$ tends uniformly to infinity on that
+interval, contradicting the bound. Reflection gives the same restriction on the left. Thus $\nu_0$ is supported on $[-R,R]$. Evaluating at zero
+now forces
+\[
+ p\,\phi_2(R)\le g(0),\qquad
+ p\le\frac{5}{12}e^{2/25}<0.452 .
+\]
+But with $z=4/\sqrt5$, integrating $t\phi_1(t)/z$ over $t\ge z$
+bounds the omitted normal tail and gives
+\[
+ p\ge \frac12-\frac{\phi_1(z)}z >0.454 .
+\]
+For the strict numerical comparisons use
+$e^x\le1+x+x^2/(2(1-x))$ at $x=2/25$, the first six terms of the
+exponential series to get $e^{8/5}>4.9$, and
+$\sqrt5/(4\sqrt{2\pi})<9/40$. This contradiction proves the theorem.
+\end{proof}
+
+Here $J_n$ is positive for every $n$, and every subsequential limit
+under the base law has the same two positive values. The estimator
+satisfies the marginal regularity in \cite[equation (3.1)]{Stein}.
+Thus the example addresses the representation in Theorem~3.5 of
+that preprint directly. Its scope is the stipulated weights. In
+particular \eqref{D} still contains the full-information Gaussian factor.
+
+\section{Which weights are justified?}
+
+Consider a general local parameter $h\in\R^d$. For each fixed $h$ and
+all sufficiently large $n$ suppose $P_{n,h}\ll P_{n,0}$ and
+\begin{equation}\label{laq}
+ \log\frac{\mathrm dP_{n,h}}{\mathrm dP_{n,0}}
+ =h\trans\Delta_n-\tfrac12 h\trans J_nh+o_{P_{n,0}}(1).
+\end{equation}
+Assume $0\preceq J_n\preceq C I_d$ for a finite constant $C$,
+$\Delta_n$ is tight under $P_{n,0}$, and the likelihood ratios are
+uniformly integrable under $P_{n,0}$ for each fixed $h$.
+
+\subsection{When the calibration weights work}
+
+\begin{proposition}\label{anc}
+Suppose $J_n\toLaw J$ under $P_{n,0}$. Then
+\[
+ (\Delta_n,J_n)\toLaw(J^{1/2}Z,J)
+ \quad\text{under }P_{n,0},\qquad Z\sim\Normal(0,I_d),\quad Z\perp J
+\]
+if and only if $J_n$ has the same limiting law under $P_{n,h}$
+for every fixed $h$.
+\end{proposition}
+\begin{proof}
+Along any subsequence with joint base limit $(\Delta,J)$, changing
+measure in \eqref{laq} gives, for bounded continuous $v$,
+\[
+ \lim \E_{n,h} v(J_n)=
+ \E\!\left[v(J)\exp\{h\trans\Delta-h\trans Jh/2\}\right].
+\]
+Indeed one may first truncate the likelihood ratio, use joint weak
+convergence and then remove the truncation by uniform integrability.
+Conditional Gaussianity makes the right side $\E v(J)$. Conversely,
+equality to $\E v(J)$ for every such $v$ identifies the conditional
+exponential moments
+\[
+ \E\big[\exp(h\trans\Delta)\mid J\big]=\exp(h\trans Jh/2)
+\]
+simultaneously for all rational vectors $h$ on one event of
+probability one. For the conditional law on that event, the sum of
+the exponentials at the vertices of a box with rational endpoints
+dominates all the exponentials inside. Continuity extends the identity
+to all real $h$. Uniqueness of moment generating functions gives the
+claimed conditional law, including when $J$ is singular. Tightness and
+uniqueness of the subsequential limit finish the proof.
+\end{proof}
+
+\subsection{Averaging only after taking the local limit}
+
+Let $A$ be a fixed $k\times d$ matrix. Suppose $T_n\in\R^k$ is
+regular for $Ah$ in the sense that
+\begin{equation}\label{reg}
+ T_n-Ah\toLaw D \qquad (P_{n,h}),\quad h\in\R^d,
+\end{equation}
+with one common probability law $D$. Choose any joint base limit
+$(T,\Delta,J)$ along a subsequence, with law $R_0$. Such a subsequence
+exists by tightness, using \eqref{reg} at zero. Define
+\[
+ R_h(\dd y)=\exp\{h\trans\Delta-h\trans Jh/2\}\,R_0(\dd y),
+ \qquad y=(T,\Delta,J).
+\]
+The change of measure just used, applied also to $T_n$, shows that
+each $R_h$ is a probability and $\Law_{R_h}(T-Ah)=D$.
+
+For $t>0$ first draw $h\sim\Normal(0,tI_d)$, then draw $y$ from
+$R_h$. Write $\overline R_t$ for the marginal law of $y$ and
+$\pi_t$ for that of $J$ in this experiment. The mixture exists by
+joint measurability of the explicit likelihood. This order of limits
+uses \eqref{laq} only at fixed local parameters.
+
+\begin{theorem}\label{positive}
+For every weak accumulation point $\pi$ of $\pi_t$ as $t\to\infty$,
+\[
+ \ker J\subseteq\ker A\quad\text{for }\pi\text{-almost every }J,\qquad
+ D=\int \big(\Normal(0,AJ^\dagger A\trans)*\nu_J\big)\,\pi(\dd J)
+\]
+for a probability kernel $J\mapsto\nu_J$, which may depend on the
+chosen limit. Here $J^\dagger$ is the Moore--Penrose inverse. The
+measure $\pi$ is supported on the closed support of the base
+information law. Under the invariance in Proposition~\ref{anc},
+all $\pi_t$ equal that base law.
+\end{theorem}
+
+\begin{proof}
+The posterior of $h$ given $y$ is Gaussian. Multiplying the prior
+density by the likelihood and completing the square gives
+\[
+ K_t=(J+t^{-1}I_d)^{-1},\qquad
+ h\mid y\sim\Normal(K_t\Delta,K_t).
+\]
+Consequently, with $b_t=T-AK_t\Delta$ and $V_t=AK_t A\trans$,
+\begin{equation}\label{identity}
+ D=\int\Normal(b_t,V_t)\,\overline R_t(\dd y).
+\end{equation}
+The left side is exact because the error has the same law for
+every $h$. The score conditioned on $J$ need not be Gaussian.
+
+We prove tightness of $(J,b_t,V_t)$ under $\overline R_t$ without
+assuming any moment of $D$. Fix a coordinate $i$ and $a>0$. If
+$|b_{t,i}|>a$, the corresponding conditional error coordinate lies
+outside $[-a,a]$ with probability at least $1/2$. If
+$(V_t)_{ii}>16a^2$, the density bound gives probability at most
+$2/(4\sqrt{2\pi})<1/2$ inside the interval. By \eqref{identity}
+each of these two events in the observation space has probability
+at most $2D\{x:|x_i|>a\}$. The diagonal bounds control the other
+entries by positive semidefiniteness, and $J$ was bounded from the
+start.
+
+Along any sequence with $\pi_t\toLaw\pi$ and $t\to\infty$, take a
+further joint weak limit $(J,b,V)$. The $J$ marginal is still $\pi$.
+The characteristic function in \eqref{identity} has bounded
+continuous integrand
+$\exp(\mathrm i u\trans b_t-u\trans V_tu/2)$, so
+$D=\E[\Normal(b,V)]$ as a mixture of probability laws.
+For every $t$ the Schur complement gives
+\[
+ \begin{pmatrix}J+t^{-1}I_d&A\trans\\ A&V_t\end{pmatrix}
+ \succeq0 .
+\]
+Closedness gives the same inequality at the limit with upper block
+$J$ and lower block $V$. For $z\in\ker J$, insert $(cz,w)$ in
+the limiting quadratic form for arbitrary real $c$ and vector $w$.
+The term $2c w\trans Az$ must vanish. This gives $\ker J\subseteq
+\ker A$. Inserting $(-J^\dagger A\trans w,w)$ next yields
+$V\succeq AJ^\dagger A\trans$. This step avoids assuming continuity
+of the inverse near a loss of rank.
+
+Conditionally on $J$, mix the laws
+$\Normal(b,V-AJ^\dagger A\trans)$ over $(b,V)$ to obtain $\nu_J$.
+This is a measurable kernel since the pseudoinverse is Borel and
+the spaces are finite dimensional. For example, the pseudoinverse
+is the pointwise limit of $(J^2+\epsilon I_d)^{-1}J$ as
+$\epsilon\downarrow0$. Gaussian convolution now gives the formula.
+Each $R_h$ is absolutely continuous with respect to $R_0$, so each
+$\pi_t$ and every limit are carried by the indicated closed support.
+Under the invariance condition the change of measure leaves the law
+of $J$ unchanged for every $h$.
+\end{proof}
+
+\section{Consequences for planning a measurement}
+
+In the pilot experiment the low-information probability under the
+Gaussian prior is
+\[
+ \pi_t(\{1/5\})=\tfrac12\Prb\{|\sqrt{5+t}\,Z|\le4\}\longrightarrow0,
+ \qquad Z\sim\Normal(0,1).
+\]
+The convolution from Theorem~\ref{positive} therefore keeps the
+factor $G_1$, just as in the explicit construction. Weighting by
+calibration frequencies would instead require a component of variance
+five on more than $45.4\%$ of the mixture.
+
+More generally, for a scalar target $A=1$ with information bounded
+above by $J_{\max}>0$, every regular error law contains
+$\Normal(0,1/J_{\max})$ as a convolution factor. Indeed every
+contributing $J$ is positive and one can split this common variance
+off from $1/J$. Thus the error variance, when finite, is at least $1/J_{\max}$.
+For any $a>0$ the probability of error in $[-a,a]$ is at most that
+of the common Gaussian factor there, since translating a centered
+Gaussian can only decrease its mass on that interval.
+
+For a design whose possible information matrices lie in a closed set
+$\mathcal I$, every nonnegative Borel loss $\ell$ satisfies
+\[
+ \int\ell\dd D\ \ge\
+ \inf_{\substack{J\in\mathcal I,\ \ker J\subseteq\ker A\\ v\in\R^k}}
+  \E\,\ell(v+Z_J),\qquad
+  Z_J\sim\Normal(0,AJ^\dagger A\trans).
+\]
+This follows by averaging over $J$ and the residual shifts. For
+even convex loss one may set $v=0$ by symmetry and convexity.
+The bound requires no single information matrix to dominate the
+others. In a pilot study, a useful check before using calibration
+frequencies is to vary the local signal and examine whether the
+distribution of the final information changes. A change in the limiting law is enough
+to invalidate the conditional normal interpretation. An attainable
+information bound can still constrain the precision of regular
+estimators.
+
+\par\medskip\noindent\makebox[\linewidth]{\parbox{.81\linewidth}{\centering\small\hyphenpenalty=10000\relax AI disclosure. Codex assisted with lean 4 computation checks, literature searches and manuscript Paraphrasing.}}\par
+\begin{thebibliography}{9}
+
+\bibitem{Stein}
+L.~Steinberger.
+\emph{Efficiency in local differential privacy}.
+\href{https://arxiv.org/pdf/2301.10600v3}{arXiv:2301.10600v3},
+7 March 2024, pp.~5, 10--13 and 36.
+Journal record, \emph{Annals of Statistics} \textbf{52} (2024),
+2139--2166, \href{https://doi.org/10.1214/24-AOS2425}{doi:10.1214/24-AOS2425}.
+The theorem comparisons here concern the preprint version specified above.
+
+\bibitem{JM}
+M.~Jansson and M.~J.~Moreira.
+Optimal inference in regression models with nearly integrated regressors.
+\emph{Econometrica} \textbf{74} (2006), 681--714.
+\href{https://doi.org/10.1111/j.1468-0262.2006.00679.x}{doi:10.1111/j.1468-0262.2006.00679.x}.
+
+\bibitem{RB}
+G.~G.~Roussas and D.~Bhattacharya.
+Revisiting local asymptotic normality (LAN) and passing on to local
+asymptotic mixed normality (LAMN) and local asymptotic quadratic (LAQ)
+experiments. In \emph{Advances in Directional and Linear Statistics}
+(2010), 253--280.
+\href{https://doi.org/10.1007/978-3-7908-2628-9_17}{doi:10.1007/978-3-7908-2628-9\_17}.
+
+\end{thebibliography}
+\end{document}

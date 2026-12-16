@@ -1,0 +1,499 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=23.5mm,right=23.5mm,top=22mm,bottom=23.5mm]{geometry}
+\ifdefined\XeTeXversion\else\usepackage[T1]{fontenc}\usepackage{lmodern}\fi
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\arcosh}{arcosh}
+
+\definecolor{NoteInk}{RGB}{21,52,80}
+\definecolor{NoteLink}{RGB}{15,74,108}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NoteLink,citecolor=NoteLink,urlcolor=NoteLink,
+  pdfauthor={Kaizhe Zhang and Mingkang Zhao},pdftitle={The optimal sub-Gaussian bound for three equally spaced outcomes},pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{2.7em}
+\setlength{\parindent}{1.35em}
+\setlength{\footskip}{26pt}
+\clubpenalty=7500
+\widowpenalty=7500
+\displaywidowpenalty=5000
+\raggedbottom
+\AddToHook{env/thebibliography/begin}{\small\raggedright}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.85ex \@plus -.7ex \@minus -.2ex}{1.25ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{NoteInk}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2.3ex \@plus -.55ex \@minus -.2ex}{.9ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries\color{NoteInk}}}
+\renewcommand{\@maketitle}{%
+  \newpage\begingroup\centering
+  {\fontsize{17.4}{21.4}\selectfont\bfseries\color{NoteInk}\@title\par}
+  \vspace{10pt}\@author\par
+  \vspace{6pt}{\color{NoteInk}\hrule height .5pt}\endgroup}
+\makeatother
+\renewenvironment{abstract}{\par\vspace{10pt}\begingroup\small\noindent
+  \textbf{\textcolor{NoteInk}{Abstract.}}\enspace\ignorespaces}%
+  {\par\endgroup\vspace{3pt}}
+\newcommand{\NoteAuthor}{%
+  {\large Kaizhe Zhang\textsuperscript{1,*}\quad and\quad
+   Mingkang Zhao\textsuperscript{2}\par}
+  \vspace{5pt}
+  {\fontsize{9}{11.3}\selectfont
+  \textsuperscript{1}School of Energy and Environment, City University of Hong Kong,\\
+  Tat Chee Avenue, Kowloon, Hong~Kong~SAR,~China\par
+  \vspace{2pt}
+  \textsuperscript{2}School of Physics and Astronomy, Sun Yat-sen University,\\
+  2 Daxue Road, Zhuhai 519082, Guangdong,~China\par
+  \vspace{4pt}
+  \textsuperscript{*}Correspondence \href{mailto:kaizzhang9-c@my.cityu.edu.hk}{kaizzhang9-c@my.cityu.edu.hk} (K.Z.)\qquad
+  \href{mailto:zhaomk5@mail3.sysu.edu.cn}{zhaomk5@mail3.sysu.edu.cn} (M.Z.)\par
+  K.Z. \href{https://orcid.org/0009-0007-5676-122X}{ORCID 0009-0007-5676-122X}\qquad
+  M.Z. \href{https://orcid.org/0009-0003-4485-8092}{ORCID 0009-0003-4485-8092}\par}}
+
+\title{The optimal sub-Gaussian bound\\for three equally spaced outcomes}
+\author{\NoteAuthor}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A random variable takes the values $-1,0,1$ with three positive probabilities.
+We determine the smallest variance proxy in its two-sided exponential moment
+bound and locate every maximizing exponent. For unequal outer probabilities
+there is always a stationary point given by their log ratio. We give an
+exact test for its global optimality. The maximizing exponent can lie
+strictly between half that exponent and zero, even when the stationary
+value exceeds the variance. This accounts for a missing case in
+Theorem~3.5 of arXiv:2510.06132v1. A change of variable turns the global
+comparison into a tangent-line test. For asymmetric rational probabilities
+the maximizer, with zero included by continuity, is always unique.
+\end{abstract}
+
+\section{Which fluctuation sets the bound?}
+
+Suppose a reading records a decrease, no change, or an increase.
+Write its value as $Y$ and give the three outcomes $-1,0,1$
+probabilities $p_-,p_0,p_+>0$, respectively. Put $\mu=\E Y=p_+-p_-$.
+We seek the smallest $V$ such that
+\begin{equation}\label{mgf}
+  \E e^{\lambda(Y-\mu)}\le e^{V\lambda^2/2}
+                  \qquad(\lambda\in\R).
+\end{equation}
+For the mean of $n$ independent copies, each of the two tails at distance
+$x>0$ from $\mu$ is then bounded by $\exp(-nx^2/(2V))$.
+Indeed, apply Markov's inequality to the exponential of the centered sum
+at $\lambda=x/V$ for one tail and $\lambda=-x/V$ for the other.
+For a general equally spaced reading $u+hY$, with $h>0$,
+centering removes $u$ and replacing $\lambda$ by $h\lambda$ in
+\eqref{mgf} multiplies the optimal variance proxy by $h^2$.
+
+The quotient
+\[
+  b(\lambda)=\frac{2}{\lambda^2}\log\E e^{\lambda(Y-\mu)}
+  \quad(\lambda\ne0),\qquad b(0)=\Var Y
+\]
+is continuous by Taylor expansion and tends to zero at both infinities
+because $Y$ is bounded. Thus $V=\max_\lambda b(\lambda)\ge\Var Y$.
+Equality is called strict sub-Gaussianity. Arbel, Marchal and Nguyen
+\cite[Proposition~3.2 and Section~3.2]{amn} give necessary cumulant
+conditions and illustrate why symmetry alone does not decide equality.
+
+Reflecting $Y$ changes the sign of every maximizing exponent and preserves
+$V$. We take $p_+\ge p_-$. When $p_+>p_-$, exponential weighting at
+$\lambda=\log(p_-/p_+)$ swaps the outer masses. This gives a stationary
+value
+\begin{equation}\label{candidate}
+  V_{\mathrm{ref}}=\frac{2(p_+-p_-)}{\log(p_+/p_-)}.
+\end{equation}
+It is optimal when $p_0\le4\sqrt{p_-p_+}$, as proved by Atouani, Marchal
+and Arbel \cite[Theorem~3.2]{ama}. What happens for a heavier middle mass?
+
+Consider the probabilities $(1,10,5)/16$ in increasing order of outcome.
+Here $\Var Y=5/16$ while $V_{\mathrm{ref}}=1/(2\log 5)<5/16$.
+The first four terms in
+$\log 5=2\sum_{j\ge0}(2/3)^{2j+1}/(2j+1)$ already exceed $8/5$.
+We will see that $V=5/16$ and that $b$ has no positive stationary
+point. The second branch in \cite[Theorem~3.5]{ama} would give
+\eqref{candidate} in this case. A second example will show why even
+taking the larger of \eqref{candidate} and the variance can be insufficient.
+
+\section{A classification by the tilted variance}
+
+Set
+\begin{equation}\label{tilt}
+ a=\frac{\sqrt{p_-p_+}}{p_0},\qquad
+ s=\frac12\log\frac{p_+}{p_-},\qquad
+ K(u)=\log(1+2a\cosh u).
+\end{equation}
+The probabilities are proportional to $(ae^{-s},1,ae^s)$. Varying $s$
+with $a$ fixed changes the balance of the two outer masses. This
+operation is called exponential tilting.
+Writing $y=s+\lambda$ gives
+\[
+  \log \E e^{\lambda Y}=K(y)-K(s),\qquad
+  K'(s)=\mu,\qquad K''(s)=\Var Y.
+\]
+The variance changes with $s$. Its shape will tell us on which side
+of zero to look for the best exponent.
+
+For any real $s,y$ define
+\begin{align}
+ B_s(y)&=\frac{2[K(y)-K(s)-(y-s)K'(s)]}{(y-s)^2}
+                 \quad(y\ne s),\qquad B_s(s)=K''(s), \label{B}\\
+ R_s(y)&=(y-s)[K'(s)+K'(y)]-2[K(y)-K(s)]. \label{R}
+\end{align}
+Then $B_s(y)=b(y-s)$. For $y\ne s$ set
+$H(s,y)=(K'(y)-K'(s))/(y-s)$. Differentiation gives
+\begin{equation}\label{diff}
+ B_s'(y)=\frac{2R_s(y)}{(y-s)^3},\qquad
+ R_s'(y)=(y-s)K''(y)+K'(s)-K'(y),\qquad
+ R_s''(y)=(y-s)K'''(y).
+\end{equation}
+At a root $y\ne s$ of $R_s$, equation~\eqref{B} gives $B_s(y)=H(s,y)$.
+In particular $R_s(-s)=0$ by symmetry, and $H(s,-s)=K'(s)/s$
+for $s>0$, proving the stationary-value assertion above.
+
+\begin{theorem}\label{main}
+Take $s\ge0$ as in \eqref{tilt}. If $a\ge1/4$, the unique maximizer of $B_s$ is $-s$ and
+$V=K'(s)/s$, interpreted as $K''(0)$ when $s=0$.
+
+If $0<a<1/4$, put
+\begin{equation}\label{cr}
+ c=\arcosh\!\left(\frac{1-8a^2}{2a}\right),\qquad
+ rK'(r)=2[K(r)-K(0)],\quad r>0 .
+\end{equation}
+The positive solution $r$ exists, is unique, and satisfies $r>c>0$.
+The table lists all maximizing points $y$ and the corresponding optimal
+variance proxy. Each indicated root $y_*$ is the unique root of $R_s$
+in the indicated interval.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Tilt & Maximizing points & $V$\\
+\midrule
+$s=0$   & $-r,\ r$                  & $K'(r)/r$\\
+$0<s<c$ & $y_*\in(c,r)$             & $H(s,y_*)$\\
+$s=c$   & $c$                       & $K''(c)$\\
+$c<s<r$ & $y_*\in(0,c)$             & $H(s,y_*)$\\
+$s=r$   & $-r,\ 0$                  & $K'(r)/r$\\
+$s>r$   & $-s$                      & $K'(s)/s$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In every row the maximizing exponents are $\lambda=y-s$.
+\end{theorem}
+
+The two thresholds have different meanings. The variance $K''$ is largest
+at $c$ on the positive axis. At $r$ a quadratic upper bound tangent at
+both $-r$ and $r$ also touches $K$ at zero. For $a=e^{-\beta}<1/4$,
+$K(u)-K(0)$ is the function $c_\beta(u)$ in the mean-field model of
+Ellis, Otto and Touchette \cite[Section~3]{eot}. The curvature change and
+the three simultaneous contacts correspond to Theorems~3.5 and 3.8
+there. Our question specifies the point $s$ of tangency in advance.
+We must also locate the other contact when both points have the same sign.
+
+\section{Proof of Theorem~\ref{main}}
+
+\subsection{The two thresholds}
+
+Direct calculation yields
+\begin{align*}
+ K''(u)&=\frac{2a(\cosh u+2a)}{(1+2a\cosh u)^2},\\
+ K'''(u)&=\frac{2a\sinh u\,(1-8a^2-2a\cosh u)}
+                           {(1+2a\cosh u)^3}.
+\end{align*}
+If $a\ge1/4$, $K''$ is strictly decreasing on the positive axis.
+For $a<1/4$, it first increases strictly up to $c$ and then decreases
+strictly. By evenness, the only global variance maxima are $0$ in
+the first case and $\pm c$ in the second. Taylor's integral formula
+\begin{equation}\label{average}
+  B_s(y)=2\int_0^1(1-t)K''(s+t(y-s))\,dt
+\end{equation}
+shows that if $s$ is one of these maxima, then $y=s$ is the unique
+maximizer of $B_s$. Every nontrivial interval contains points of strictly
+smaller variance.
+
+For $u\ge0$ write
+\[
+ G(u)=R_0(u)=uK'(u)-2[K(u)-K(0)],\qquad
+ J(u)=G'(u)=uK''(u)-K'(u).
+\]
+Both functions vanish at zero, $J'(u)=uK'''(u)$ and
+$J(u)\to-1$ as $u\to\infty$, since $K'(u)\to1$ and $K''(u)=O(e^{-u})$.
+For $a<1/4$, $J$ therefore increases up to $c$ and decreases thereafter,
+with one positive zero $d>c$. Thus $G$ increases up to $d$ and then
+decreases to $-\infty$. It has one positive zero $r>d$. By \eqref{diff}
+and evenness, $B_0$ is maximized precisely at $\pm r$, with value
+$K'(r)/r$. For $a\ge1/4$, both $J$ and $G$ are strictly negative on
+the positive axis.
+
+\subsection{When the reflected point is optimal}
+
+Suppose $s>0$. The inequality $B_s(y)\le K'(s)/s$ for all $y$ is equivalent
+by continuity to
+\begin{equation}\label{quadratic}
+  K(y)\le K(s)+\frac{K'(s)}{2s}(y^2-s^2)
+                  \qquad(y\in\R).
+\end{equation}
+Put $h(v)=K(\sqrt v)$ for $v\ge0$. The right side of
+\eqref{quadratic} is its tangent line at $v=s^2$, evaluated at $v=y^2$.
+For $u>0$,
+\[
+  h'(u^2)=\frac{K'(u)}{2u},\qquad
+  h''(u^2)=\frac{J(u)}{4u^3}.
+\]
+If $a\ge1/4$, strict concavity proves \eqref{quadratic}, with equality
+only at $y=\pm s$. Also $J(s)<0$ implies $K''(s)<K'(s)/s$.
+This last check matters because $y=s$ always gives equality in
+\eqref{quadratic}, irrespective of the value of the quotient there.
+
+For $a<1/4$, $h$ is strictly convex up to $d^2$ and strictly concave
+thereafter. The difference between the tangent line and $h$ at zero is
+$-G(s)/2$. For $s\ge r$ this difference is nonnegative, and $s>d$.
+The tangent line dominates $h$ on $[d^2,\infty)$ by concavity.
+It dominates on $[0,d^2]$ as well, since the difference is concave
+there and nonnegative at both endpoints. Strictness leaves only
+$v=s^2$, and also $v=0$ if $s=r$, as points of contact. Again $J(s)<0$
+excludes $y=s$ as a maximizer of $B_s$.
+
+It remains to consider $a<1/4$ and $0<s<r$. Now $G(s)>0$,
+so \eqref{quadratic} fails at zero. In particular,
+\[
+ V_+=\max_{y\ge0}B_s(y)\ \ge B_s(0)>K'(s)/s.
+\]
+The quadratic $Q(y)=K(s)+(y-s)K'(s)+V_+(y-s)^2/2$ dominates $K$
+for $y\ge0$. For every $y>0$,
+\[
+  Q(-y)-Q(y)=2y\bigl(sV_+-K'(s)\bigr)>0 .
+\]
+Since $K(-y)=K(y)$, no negative $y$ maximizes $B_s$.
+This leaves a single half-line in $y$, which still includes
+\emph{negative} exponents $-s\le\lambda<0$.
+
+\subsection{Two contacts on the positive half-line}
+
+We first analyze a base point $b>c$ and motion to the left.
+For $0\le u\le b$ put $T_b(u)=R_b(b-u)$. Then
+\[
+ T_b(0)=T_b'(0)=0,\qquad
+ T_b''(u)=-uK'''(b-u),\qquad T_b(b)=-G(b).
+\]
+The function is strictly convex up to $b-c$ and strictly concave
+thereafter. It is positive on $(0,b-c]$. If $b\ge r$, its final value
+is nonnegative, hence $T_b$ is positive throughout $(0,b)$.
+If $c<b<r$, its final value is negative and it crosses zero exactly once
+in $(b-c,b)$. Indeed, after the first crossing the decreasing slope
+stays negative. As
+\[
+ \frac{d}{du}B_b(b-u)=\frac{2T_b(u)}{u^3}\qquad(0<u\le b),
+\]
+this crossing gives the unique maximum on $[0,b]$ in the $y$ coordinate.
+It strictly exceeds $K''(b)$, which is an upper bound for $B_b(y)$
+when $y>b$ by \eqref{average}. This proves the row $c<s<r$.
+
+Finally let $0<s<c$. On $[0,s)$ formula~\eqref{average} gives
+$B_s(y)<K''(s)$. To the right of $s$, $R_s$ starts with value and
+slope zero. By \eqref{diff} it is strictly convex up to $c$ and strictly
+concave thereafter. Its slope tends to $K'(s)-1<0$. Thus it has just
+one zero $y_*>s$, which lies beyond $c$, and $B_s$ first increases
+and then decreases. If $y_*\ge r$, the preceding result for $b=y_*$
+gives $R_{y_*}(s)>0$, contrary to $R_{y_*}(s)=-R_s(y_*)=0$.
+Consequently $y_*<r$, completing the proof. \hfill$\square$
+
+\section{A test for the reflected value and two examples}
+
+For $s>0$ the reflected value is optimal exactly when $G(s)\le0$.
+This follows for both ranges of $a$ from the signs just proved.
+Since $K'(s)=\mu$ and $K(s)-K(0)=-\log(p_0+2\sqrt{p_-p_+})$,
+the test has the equivalent form
+\begin{equation}\label{direct}
+  (p_+-p_-)\log(p_+/p_-)+4\log(p_0+2\sqrt{p_-p_+})\le0 .
+\end{equation}
+The left side is invariant under interchanging the outer probabilities.
+When $p_+=p_-$ the left side vanishes identically and the symmetric
+case of Theorem~\ref{main} applies.
+
+To relate this to the sum of two Bernoulli variables in
+Schlemm \cite[Corollary~1.4 and Problem~2]{schlemm}, take independent
+Bernoulli variables with parameters $z,w\in(0,1)$, $z+w\ne1$, and
+subtract one from their sum. Substituting
+$p_-=(1-z)(1-w)$, $p_+=zw$, $p_0=z+w-2zw$ into
+\eqref{candidate} gives twice the coefficient of $\lambda^2$ in
+\cite[Eq.~(1.6)]{schlemm}. Since this value is always attained by the
+quotient, \eqref{direct} tests exactly when that bound holds. It requires
+only a comparison of global values, without any assumption that the
+quotient is unimodal.
+
+\subsection{Which exponent is missed?}
+
+In the notation of Atouani, Marchal and Arbel \cite[pp.~9--10]{ama},
+$(p_1,p_3,p_2)=(p_-,p_0,p_+)$ and $u_0(\lambda)=\E e^{\lambda Y}$.
+Their equation~(10) has left side
+\[
+ F(\lambda)=\lambda u_0'(\lambda)-2u_0(\lambda)\log u_0(\lambda)
+             +\lambda\mu u_0(\lambda)
+           =u_0(\lambda)R_s(s+\lambda).
+\]
+In the range $a<1/4$, $s>0$, it has a positive root if and only if
+$s<c$. Indeed, for $s\ge c$, \eqref{diff} gives $R_s''(y)<0$ on
+$y>s$, so $R_s(y)<0$ there. For $s<c$ the positive root gives the
+global maximum by Theorem~\ref{main}.
+
+The second branch of \cite[Theorem~3.5]{ama} uses $V_{\mathrm{ref}}$
+when there is no positive root. Section~3.2.2 of that version
+uses the same bound for negative exponents as in the range
+$a\ge1/4$. The tangent comparison shows exactly where that step fails.
+For $c<s<r$, the best exponent lies in $(-s,0)$, while the reflected
+exponent is $-2s$. At $s=c$ the maximum is at zero by continuity.
+Thus for $a<1/4$ and $s>0$ the stated numerical rule underestimates
+$V$ precisely on $c\le s<r$. This comparison concerns the specified
+version and leaves the symmetric result and Theorem~3.2 intact.
+
+\subsection{When the variance suffices}
+
+\begin{corollary}\label{family}
+For $p_+>p_-$, $V=\Var Y$ holds exactly for the family
+\[
+ p_-=\frac{(1-m)(1-2m)}6,\qquad
+ p_0=\frac{2(1-m^2)}3,\qquad
+ p_+=\frac{(1+m)(1+2m)}6,\quad 0<m<\tfrac12 .
+\]
+Here $\mu=m$ and $V=(1-m^2)/3$. For $p_+=p_-=p$ the condition
+is $p\ge1/6$, as in \cite[Theorem~3.1]{ama}.
+\end{corollary}
+
+\begin{proof}
+In the asymmetric case the table and the $a\ge1/4$ case show that
+$y=s$ maximizes $B_s$ precisely when $a<1/4$ and $s=c$.
+By the sign formula for $K'''$, this is equivalent to $K'''(s)=0$
+for $s>0$. Differentiating $\log\E e^{\lambda Y}=K(s+\lambda)-K(s)$ three times
+at zero identifies this derivative with the third central moment of $Y$.
+Using $Y^3=Y$ and writing $m=\mu$, we obtain
+\[
+ K'''(s)=m[1-3(p_-+p_+)+2m^2].
+\]
+Solving together with $p_+-p_-=m$ gives the displayed family.
+Positivity and $0<m<1$ force $m<1/2$. Direct substitution gives
+the variance. For $s=0$ the criterion $a\ge1/4$ reduces to
+$p/(1-2p)\ge1/4$.
+\end{proof}
+
+The opening example takes $m=1/4$. As $m$ increases to $1/2$, the
+leftmost mass tends to zero, $V_{\mathrm{ref}}$ tends to zero, and
+the true proxy tends to $1/4$. Thus the ratio $V/V_{\mathrm{ref}}$
+has no finite upper bound even within this family.
+
+\subsection{Why checking the variance is insufficient}
+
+Take $(p_-,p_0,p_+)=(1,19,16)/36$. Then $a=4/19$, $s=\log 4$,
+$\mu=5/12$ and $\Var Y=43/144$. The third central moment is
+$-25/864<0$, so $s>c$. A single evaluation at $y=0$ gives
+\[
+ B_s(0)=\frac{2[(5/12)\log 4-\log(4/3)]}{(\log4)^2}
+       >\frac{5}{12\log4}>\frac{43}{144}.
+\]
+The first inequality is equivalent to $3^{24}>4^{19}$. For the second,
+the series for $\log 4$ gives
+\[
+  \log 4=4\sum_{j\ge0}\frac{(1/3)^{2j+1}}{2j+1}
+  <4\left(\frac13+\frac{(1/3)^3}{3(1-1/9)}\right)
+  =\frac{25}{18}<\frac{60}{43}.
+\]
+The middle expression in the strict comparison is $V_{\mathrm{ref}}$.
+Hence $c<s<r$ and even $B_s(0)$ falls strictly below the maximum
+at the root in $(0,c)$.
+
+\section{Rational probabilities and the transition}
+
+\begin{proposition}\label{rational}
+If the three probabilities are rational and the outer masses differ,
+the extended quotient $b$ has a unique maximizer. Its case in
+Theorem~\ref{main} can be selected by integer arithmetic.
+\end{proposition}
+
+\begin{proof}
+Write $(p_-,p_0,p_+)=(L,M,R)/N$ with positive integers $L,M,R$,
+$R>L$ and $N=L+M+R$. The only possible tie in the asymmetric case
+is at $s=r$. Equality in \eqref{direct} would require
+\begin{equation}\label{integer}
+ R^{R-L}(M+2\sqrt{LR})^{4N}=L^{R-L}N^{4N}.
+\end{equation}
+If $LR$ is not a square, conjugation in the quadratic field replaces
+$M+2\sqrt{LR}$ by $M-2\sqrt{LR}$, strictly smaller in absolute value.
+The right side stays fixed, which is impossible.
+
+Otherwise let $x=\sqrt{R/L}>1$ be rational and set $\delta=(R-L)/N$.
+Then
+\[
+  \frac{M+2\sqrt{LR}}N=1-\delta\frac{x-1}{x+1}.
+\]
+Writing $\delta/2=k/q$ in lowest terms gives $q>2k$.
+Equation~\eqref{integer} implies
+\[
+ x^{k/q}=\left(1-\delta\frac{x-1}{x+1}\right)^{-1}\in\mathbb Q.
+\]
+By B\'ezout's identity, $x^{1/q}$ is rational as well. Express it as
+$A/B$ with coprime integers $A>B>0$. Clearing denominators gives
+\[
+ q(A^k-B^k)(A^q+B^q)=2kA^k(A^q-B^q).
+\]
+Now $A^q+B^q$ is coprime to $A^k$, and its greatest common divisor
+with $A^q-B^q$ is at most two. Thus $A^q+B^q\le4k$, contradicting
+$A^q+B^q\ge2^q+1>4k$.
+
+To select the case, first compare $M^2$ with $16LR$.
+When $M^2>16LR$, the sign of $N^2-3N(L+R)+2(R-L)^2$ gives the sign
+of $K'''(s)$ and hence distinguishes $s<c$, $s=c$, and $s>c$.
+In the last case compare the two sides of \eqref{integer}.
+A larger left side means $s<r$ and a smaller one means $s>r$.
+This comparison uses only integers by expanding the left side as
+$U+W\sqrt{LR}$ with $W>0$, subtracting $U$ from the right side
+and squaring only if the remainder is positive.
+\end{proof}
+
+Once the case is known, any remaining root search has a prescribed
+interval. For $r$, increase the upper endpoint beyond $c$ until $G$
+is negative. For the other roots, $R_s(c)>0$ in both open rows of
+the table. The opposite sign holds at $r$ if $s<c$ and at zero if
+$c<s<r$, as proved above. The integer test decides which equation
+to use without requiring a numerical tolerance for equality.
+
+\par\medskip\noindent\makebox[\linewidth]{\parbox{.81\linewidth}{\centering\small\hyphenpenalty=10000\relax AI disclosure. Codex assisted with lean 4 computation checks, literature searches and manuscript Paraphrasing.}}\par
+\begin{thebibliography}{9}
+
+\bibitem{amn}
+J.~Arbel, O.~Marchal and H.~D.~Nguyen.
+On strict sub-Gaussianity, optimal proxy variance and symmetry for
+bounded random variables.
+\emph{ESAIM Probab. Stat.} \textbf{24} (2020), 39--55.
+\href{https://doi.org/10.1051/ps/2019018}{doi:10.1051/ps/2019018}.
+
+\bibitem{ama}
+S.~Atouani, O.~Marchal and J.~Arbel.
+Optimal sub-Gaussian variance proxy for 3-mass distributions.
+\href{https://arxiv.org/pdf/2510.06132v1}{arXiv:2510.06132v1},
+7 October 2025, pp.~7--10.
+
+\bibitem{eot}
+R.~S.~Ellis, P.~T.~Otto and H.~Touchette.
+Analysis of phase transitions in the mean-field Blume--Emery--Griffiths
+model.
+\emph{Ann. Appl. Probab.} \textbf{15} (2005), 2203--2254.
+\href{https://doi.org/10.1214/105051605000000421}{doi:10.1214/105051605000000421}.
+
+\bibitem{schlemm}
+E.~Schlemm.
+The Kearns--Saul inequality for Bernoulli and Poisson-binomial distributions.
+\emph{J. Theoret. Probab.} \textbf{29} (2016), 48--62.
+\href{https://doi.org/10.1007/s10959-014-0564-x}{doi:10.1007/s10959-014-0564-x}.
+Numbering follows \href{https://arxiv.org/pdf/1405.4496v1}{arXiv:1405.4496v1}.
+
+\end{thebibliography}
+\end{document}

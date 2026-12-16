@@ -1,0 +1,583 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=23.5mm,right=23.5mm,top=22mm,bottom=23.5mm]{geometry}
+\ifdefined\XeTeXversion\else\usepackage[T1]{fontenc}\usepackage{lmodern}\fi
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\definecolor{ink}{RGB}{18,72,106}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\clB}{\overline B}
+
+\definecolor{NoteInk}{RGB}{21,52,80}
+\definecolor{NoteLink}{RGB}{15,74,108}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NoteLink,citecolor=NoteLink,urlcolor=NoteLink,
+  pdfauthor={Kaizhe Zhang and Mingkang Zhao},pdftitle={When does a scale upper limit from one observation have a finite mean?},pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{2.7em}
+\setlength{\parindent}{1.35em}
+\setlength{\footskip}{26pt}
+\clubpenalty=7500
+\widowpenalty=7500
+\displaywidowpenalty=5000
+\raggedbottom
+\AddToHook{env/thebibliography/begin}{\small\raggedright}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.85ex \@plus -.7ex \@minus -.2ex}{1.25ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{NoteInk}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2.3ex \@plus -.55ex \@minus -.2ex}{.9ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries\color{NoteInk}}}
+\renewcommand{\@maketitle}{%
+  \newpage\begingroup\centering
+  {\fontsize{17.4}{21.4}\selectfont\bfseries\color{NoteInk}\@title\par}
+  \vspace{10pt}\@author\par
+  \vspace{6pt}{\color{NoteInk}\hrule height .5pt}\endgroup}
+\makeatother
+\renewenvironment{abstract}{\par\vspace{10pt}\begingroup\small\noindent
+  \textbf{\textcolor{NoteInk}{Abstract.}}\enspace\ignorespaces}%
+  {\par\endgroup\vspace{3pt}}
+\newcommand{\NoteAuthor}{%
+  {\large Kaizhe Zhang\textsuperscript{1,*}\quad and\quad
+   Mingkang Zhao\textsuperscript{2}\par}
+  \vspace{5pt}
+  {\fontsize{9}{11.3}\selectfont
+  \textsuperscript{1}School of Energy and Environment, City University of Hong Kong,\\
+  Tat Chee Avenue, Kowloon, Hong~Kong~SAR,~China\par
+  \vspace{2pt}
+  \textsuperscript{2}School of Physics and Astronomy, Sun Yat-sen University,\\
+  2 Daxue Road, Zhuhai 519082, Guangdong,~China\par
+  \vspace{4pt}
+  \textsuperscript{*}Correspondence \href{mailto:kaizzhang9-c@my.cityu.edu.hk}{kaizzhang9-c@my.cityu.edu.hk} (K.Z.)\qquad
+  \href{mailto:zhaomk5@mail3.sysu.edu.cn}{zhaomk5@mail3.sysu.edu.cn} (M.Z.)\par
+  K.Z. \href{https://orcid.org/0009-0007-5676-122X}{ORCID 0009-0007-5676-122X}\qquad
+  M.Z. \href{https://orcid.org/0009-0003-4485-8092}{ORCID 0009-0003-4485-8092}\par}}
+
+\title{When does a scale upper limit from one observation\\ have a finite mean?}
+\author{\NoteAuthor}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose a random signal vanishes with probability exactly equal to the
+allowed chance of excluding its true amplitude. An unknown additive
+offset can then place the entire missing signal at any observed value.
+We ask which moments of an upper confidence limit can still be finite.
+For one observation $Y=b+hX$ with unrestricted $b$, let $C(r)$ be the
+largest probability, in the sense of a supremum, of a radius-$r$ ball
+under any allowed law of $X$. At error level $\alpha$, an honest
+randomized limit with locally bounded moment of order $s>0$ exists
+exactly when
+$\int_0^1 (C(r)-\alpha)_+\,r^{-1-s}\dd r<\infty$.
+One rule works for every such $s$. For a known law whose largest atom
+has mass $\alpha$, the criterion reduces to inverse moments of distance
+from each largest atom, with the atom itself removed. Deterministic
+limits face a stricter condition, namely isolation of these atoms.
+\end{abstract}
+
+\section{A missing signal and an unknown offset}
+
+A detector returns a single amplitude reading. With probability $0.05$
+the source contributes nothing. On the other trials its contribution is
+the unknown amplitude $h$ times a random response in $[0,1]$. An
+unknown offset adds to the reading on every trial. Can a 95\% upper
+confidence limit have a finite mean?
+
+The answer depends on how often the response is \emph{almost} zero.
+A uniform response on the active trials forces the mean to diverge for
+almost every input reading. A response with density $2x$ on $[0,1]$
+allows a finite mean at every reading. In both cases a procedure with
+these coverage requirements needs randomization even to return finite
+values on a set of positive length. We prove these statements below
+and give a construction that uses one independent uniform draw.
+
+In fixed units, the experiment is
+\begin{equation}\label{eq:model}
+   Y=b+hX,\qquad b\in\R^d,\quad h>0,\quad X\sim\mu\in\cP .
+\end{equation}
+Here $d\ge1$ and $\cP$ is any nonempty family of Borel probability
+measures. All combinations of $b,h,\mu$ are admissible. The offset is
+fixed before observing $X$. A single record can be a vector, for
+example two measured quadratures. No independence between its
+coordinates is needed.
+
+An upper limit assigns to $y$ a probability distribution on
+$[0,\infty]$, measurably in $y$. We write $U(y)$ for a draw from this
+distribution and use a private source of randomness independent of
+the experiment. A point mass gives a deterministic rule. The limit
+is \emph{honest} at error level $0<\alpha<1$ if
+\begin{equation}\label{eq:honest}
+   \PP_{b,h,\mu}\{U(Y)<h\}\le\alpha
+       \qquad\text{for all } b,h,\mu .
+\end{equation}
+The event uses a strict inequality, so the endpoint itself is covered.
+One rule must work for all $h$. For a fixed input $y$, put
+\[
+   S_y(h)=\PP\{U(y)\ge h\},\qquad
+   M_s(y)=\EE[U(y)^s]\quad(s>0).
+\]
+Only the auxiliary draw is random in these quantities.
+A bound on $M_s$ on every bounded set of inputs gives a finite
+$s$th moment under any data distribution with bounded support. It
+does not give a uniform bound over offsets or control arbitrary
+unbounded reference distributions.
+
+\subsection*{What is known from one observation}
+
+For a normal observation with unknown mean and standard deviation
+$h$, Portnoy and DasGupta \cite[Theorem~2.1]{PD} give the upper endpoint
+$|Y|/c$ with $c=\Phi^{-1}((1+\alpha)/2)$, where $\Phi$ is the standard
+normal distribution function. Their Theorem~3.1 covers a symmetric
+density strictly decreasing on the positive half-line. The key
+observation is that a centered interval captures the most probability
+among intervals of a given length. Rodr\'iguez \cite[Section~4]{Rod}
+studies scale intervals of finite logarithmic length under a restriction
+on the standardized location.
+
+Gleser and Hwang \cite{GH} and Dufour \cite[Theorems~3.3 and~3.6]{JD}
+give conditions under which valid confidence sets must have large or
+infinite diameter in models with poor identification. Here just a
+fraction of the probability may stay at a fixed observation as $h$
+increases. When this fraction equals $\alpha$, a finite answer with
+probability one can coexist with an infinite mean. We study that
+boundary by integrating the probabilities of covering candidate
+values, as in the confidence set length identity of Ghosh and
+Pratt \cite{Ghosh,Pratt}. The essential steps are a lower bound that
+uses translations and a construction that makes the exclusion events
+nested in $h$.
+
+\section{The concentration criterion}
+
+Fix any norm and let $\clB(z,r)$ be its closed ball. Define
+\begin{equation}\label{eq:con}
+ C(r)=\sup_{\mu\in\cP,\,z\in\R^d}\mu(\clB(z,r)),\quad
+ p_*=\lim_{r\downarrow0}C(r),\quad
+ \Delta(r)=(C(r)-\alpha)_+ .
+\end{equation}
+The limit exists by monotonicity. Closed balls avoid any regularity
+requirement on $\mu$ at their boundaries. Define the auxiliary function
+\[
+ D(a)=1-\min\{1,\alpha/a\}\quad(0<a\le1),\qquad D(0)=0 .
+\]
+It is continuous and nondecreasing, with
+$\Delta(r)\le D(C(r))\le\Delta(r)/\alpha$.
+
+\begin{theorem}[Local moments]\label{th:main}
+For each $s>0$, the following are equivalent.
+\begin{enumerate}
+\item There is an honest limit with $\sup_{\norm{y}\le L}M_s(y)<\infty$
+      for every finite $L>0$.
+\item There is an honest limit for which $M_s$ is Lebesgue integrable
+      on some nonempty open ball.
+\item The integral
+\begin{equation}\label{eq:integral}
+  I_s=\int_0^1 \frac{\Delta(r)}{r^{1+s}}\dd r
+\end{equation}
+is finite.
+\end{enumerate}
+One honest limit achieves the first property simultaneously for every
+$s$ with $I_s<\infty$.
+\end{theorem}
+
+If $p_*<\alpha$, the integrand vanishes for small $r$ and every
+positive moment is possible. If $p_*>\alpha$, no positive moment
+passes this test. Only at $p_*=\alpha$ does the rate at which the
+excess probability tends to zero decide the answer.
+
+\subsection{Why a concentrated signal forces a long tail}
+
+Write $B_L$ for an open ball of radius $L$ in the space of records,
+and $B_{2L}$ for the concentric ball of twice the radius.
+Lebesgue measure is denoted by $|\cdot|$.
+
+\begin{lemma}\label{lem:tail}
+Every honest rule satisfies, for $h,L>0$,
+\begin{equation}\label{eq:tail}
+   \int_{B_{2L}} S_v(h)\dd v
+      \ \ge\ |B_L|D(C(L/h)).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix a ball $A=\clB(z,L/h)$ of signal probability $a=\mu(A)>0$.
+For each $y\in B_L$, choose the allowed offset $b=y-hz$.
+On $A$ the record is then within distance $L$ of $y$. Even if all
+the error occurs on $A$, honesty requires
+\[
+  \int_A S_{y+h(x-z)}(h)\dd\mu(x)\ \ge\ (a-\alpha)_+ .
+\]
+Integrate over $B_L$ and interchange the integrals. For each $x\in A$
+the translated ball $B_L+h(x-z)$ lies in $B_{2L}$, giving
+\[
+ a\int_{B_{2L}} S_v(h)\dd v\ \ge\ |B_L|(a-\alpha)_+ .
+\]
+Divide by $a$ and let the ball probabilities approach their supremum.
+\end{proof}
+
+\begin{proof}[Proof of necessity in Theorem~\ref{th:main}]
+The first property implies the second. Under the second, choose
+$B_{2L}$ inside the given ball. The tail identity
+$M_s(y)=\int_0^\infty s h^{s-1}S_y(h)\dd h$
+holds also for infinite moments by Tonelli's theorem.
+Integrating \eqref{eq:tail} for $h\ge L$ and substituting $r=L/h$ gives
+\[
+  \int_{B_{2L}} M_s(v)\dd v
+       \ \ge\ s|B_L| L^s
+               \int_0^1 \frac{\Delta(r)}{r^{1+s}}\dd r .
+\]
+Thus $I_s<\infty$. The same bound proves divergence under any
+reference law with a density bounded below by a positive constant
+on some open ball when $I_s=\infty$.
+\end{proof}
+
+\subsection{One uniform draw for all candidate amplitudes}
+
+The idea is to exclude $h$ only on a ball of records of radius $g(h)$.
+A larger ball gives a shorter reported limit but can capture more
+than $\alpha$ of the signal probability. We therefore use the same
+independent draw to thin the exclusion events at all amplitudes.
+
+Let $g$ be continuous and strictly increasing on $[0,\infty)$ with
+$g(0)=0$ and $g(h)\to\infty$. Require $r(h)=g(h)/h$ to be nonincreasing
+for $h>0$ and tend to zero at infinity. One choice is $g(h)=\sqrt h$.
+Set
+\begin{equation}\label{eq:construction}
+ \begin{split}
+ A(h)&=1-D(C(r(h))),\qquad V\sim\mathrm{Uniform}(0,1),\\
+ W&=\inf\{t>0:A(t)\ge V\},\qquad
+ U(y)=\max\{g^{-1}(\norm{y}),W\},
+ \end{split}
+\end{equation}
+where the empty infimum is infinity. As $h$ increases, $A(h)$ is
+nondecreasing. The infimum defining $W$ can equivalently be taken
+over positive rationals, which gives measurability. For every $h>0$,
+\[
+ \PP\{W<h\}=A(h-)\le A(h).
+\]
+Indeed the event on the left is the union over rational $t$ in $(0,h)$
+of $\{V\le A(t)\}$. This left limit matters if the signal law has
+atoms. By independence,
+\begin{equation}\label{eq:error}
+ \PP_{b,h,\mu}\{U(Y)<h\}
+    =\PP_{b,h,\mu}\{\norm{Y}<g(h)\}\,A(h-)
+    \le C(r(h))A(h)\le\alpha .
+\end{equation}
+The center of the signal ball in this calculation is $-b/h$.
+Thus the rule is honest. Except at the countably many jumps of $A$,
+\begin{equation}\label{eq:W}
+ \PP\{W\ge h\}=D(C(r(h)))\le\Delta(r(h))/\alpha .
+\end{equation}
+
+\begin{proof}[Proof of sufficiency and simultaneous attainment in Theorem~\ref{th:main}]
+We choose $g$ to increase slowly enough that the tail in
+\eqref{eq:W} has every required moment. If there are passing orders
+$s>0$, list a sequence $s_1,s_2,\ldots$ of them such that each passing
+order is at most some $s_j$. This is possible by approaching the
+supremum from below, repeating the largest order if there is one.
+If there are no passing orders, the simultaneous assertion is vacuous.
+
+For each $k,j\ge1$, substitution of $r=(k+1)/h$ gives
+\[
+ \int_{k+1}^{\infty} h^{s_j-1}\Delta((k+1)/h)\dd h
+        =(k+1)^{s_j}I_{s_j}<\infty .
+\]
+Choose $H_1,H_2,\ldots$ successively with $H_k\ge k+1$ and
+$H_{k+1}\ge4H_k$ such that
+\[
+ \int_{H_k}^{\infty} h^{s_j-1}\Delta((k+1)/h)\dd h<2^{-k}
+           \qquad (1\le j\le k).
+\]
+Set $g(h)=\sqrt{h/H_1}$ for $0\le h\le H_1$. Join the points
+$(H_k,k)$ by line segments thereafter. Each segment has positive
+slope and positive vertical intercept since $kH_{k+1}>(k+1)H_k$.
+Consequently $g(h)/h$ decreases to zero. On $[H_k,H_{k+1}]$,
+$g(h)\le k+1$. For fixed $j$, the integral of
+$h^{s_j-1}\Delta(g(h)/h)$ over this segment is bounded by $2^{-k}$
+once $k\ge j$. Equation~\eqref{eq:W} and the tail identity give
+$\EE W^{s_j}<\infty$. Since $g^{-1}$ is bounded on bounded sets,
+\eqref{eq:construction} has locally bounded moments of all these
+orders, and hence of every smaller positive order.
+\end{proof}
+
+\section{How often must the answer be infinite?}
+
+\begin{proposition}\label{pr:infinity}
+Every honest limit satisfies
+\begin{equation}\label{eq:infinite}
+   \PP\{U(y)=\infty\}\ \ge\ D(p_*)
+\end{equation}
+for Lebesgue-almost every $y$, and at every $y$ if $C(0)=p_*$.
+Every rule of the form \eqref{eq:construction} attains equality at
+all $y$. A deterministic honest limit bounded on a nonempty open ball
+exists exactly when $C(r)\le\alpha$ for some $r>0$. In that case
+$U(y)=\norm{y}/r$ is honest and finite everywhere.
+\end{proposition}
+
+\begin{proof}
+An atom of mass $a>0$ at $z$ can be placed at any chosen $y$ by
+taking $b=y-hz$. Therefore $a(1-S_y(h))\le\alpha$. Taking the
+supremum over atoms gives $S_y(h)\ge D(C(0))$ pointwise.
+
+For a general family fix $h$ and a bounded measurable set $E$ of
+positive measure. Take $r_n\downarrow0$ and balls of radii $r_n$
+with probabilities $a_n\to p_*$, using a different law if needed.
+As in Lemma~\ref{lem:tail}, place the center at each $y\in E$ and
+integrate over $E$. Now each translate is by some $v$ with
+$\norm{v}\le hr_n$. This gives
+\[
+ |E|(a_n-\alpha)_+
+  \le a_n\left(\int_E S_y(h)\dd y
+           +\sup_{\norm{v}\le hr_n}|(E+v)\mathbin{\triangle} E|\right).
+\]
+The symmetric difference tends to zero uniformly in this range,
+by continuity of translations in $L^1$ applied to the indicator of
+$E$. This continuity follows by approximating the indicator in $L^1$
+by continuous functions of compact support. When $p_*>0$, passing to
+the limit gives $\int_E S_y(h)\dd y\ge |E|D(p_*)$. For $p_*=0$
+the inequality is automatic. Since $E$ was arbitrary, the pointwise
+bound holds almost everywhere at each fixed $h$. Taking $h$ through
+the positive integers proves \eqref{eq:infinite}. For the construction,
+$\PP(W=\infty)=1-\lim_{h\to\infty}A(h)=D(p_*)$.
+
+If a deterministic rule is bounded on $B_{2L}$, the left side of
+\eqref{eq:tail} vanishes for every $h$ larger than its bound.
+This forces $C(L/h)\le\alpha$. Conversely, the error event for
+$\norm{Y}/r$ requires $X$ to fall in the radius-$r$ ball centered at
+$-b/h$, proving the assertion.
+\end{proof}
+
+The distinction between $C(0)$ and $p_*$ is real. If $\cP$ consists
+of the uniform laws on $[0,1/n]$ for positive integers $n$, then
+$C(0)=0$ and $p_*=1$. These laws remain atomless after translation
+and scaling. Reporting zero at a particular input and infinity
+elsewhere is honest. Thus one cannot in general remove the exceptional
+null set from \eqref{eq:infinite}.
+
+\section{A known law at the critical level}
+
+For one law, the behavior at each of the largest atoms can be tested
+separately. The next theorem strengthens the necessity in
+Theorem~\ref{th:main} from an open ball to a set of positive measure,
+without presupposing integrability there.
+
+\begin{theorem}[Inverse moments]\label{th:known}
+Let $\cP=\{\mu\}$ and let $\alpha$ be the largest atom mass of $\mu$,
+with $0<\alpha<1$. Write $Z=\{z:\mu(\{z\})=\alpha\}$. For $s>0$ the
+following statements are equivalent.
+\begin{enumerate}
+\item An honest randomized rule has locally bounded $M_s$.
+\item An honest randomized rule has finite $M_s(y)$ on a set of
+      positive Lebesgue measure.
+\item At each $z\in Z$,
+\begin{equation}\label{eq:negative}
+          \int_{x\ne z}\norm{x-z}^{-s}\dd\mu(x)<\infty .
+\end{equation}
+\end{enumerate}
+A deterministic honest rule can be finite on a set of positive
+Lebesgue measure exactly when every $z\in Z$ is isolated in the support
+of $\mu$. In that case there is one finite everywhere.
+\end{theorem}
+
+\begin{proof}
+For any finite Borel measure on $\R^d$, the supremum of the masses of
+closed balls of radius $r$ tends as $r\downarrow0$ to the supremum of
+its point masses. To see this, if the limit is positive, take balls
+with radii tending to zero and masses tending to the limit. A large
+fixed compact ball contains all but less than half this limiting
+mass of the measure, so the small balls must eventually intersect it.
+Their centers have a convergent subsequence. Every closed ball of
+positive radius about the limiting center contains the subsequence
+eventually. Shrinking these fixed balls proves the claim and shows
+that a positive supremum is attained. The zero case is immediate.
+
+It follows that $p_*=\alpha$ and $Z$ is finite and nonempty. After
+removing all the atoms in $Z$, the remaining measure has maximal point
+mass strictly below $\alpha$. For all sufficiently small $r$, any
+radius-$r$ ball of mass greater than $\alpha$ must therefore contain
+some $z\in Z$. Put
+\[
+ m_z(r)=\mu\{x:0<\norm{x-z}\le r\}.
+\]
+Centering a ball at $z$, and in the opposite direction enlarging a
+ball containing $z$ to one of twice the radius centered at $z$, gives
+\begin{equation}\label{eq:compare}
+   \max_{z\in Z}m_z(r)\le\Delta(r)\le\max_{z\in Z}m_z(2r)
+                    \qquad(r\text{ sufficiently small}).
+\end{equation}
+Tonelli's theorem gives
+\[
+  s\int_0^1 m_z(r)r^{-1-s}\dd r
+    =\int_{0<\norm{x-z}\le1}
+             \big(\norm{x-z}^{-s}-1\big)\dd\mu(x).
+\]
+Thus \eqref{eq:negative} for all $z$ is equivalent to $I_s<\infty$.
+By Theorem~\ref{th:main} it implies the first assertion, which implies
+the second. Isolation of every largest atom makes $\Delta$ vanish
+near zero, giving the deterministic construction of
+Proposition~\ref{pr:infinity}.
+
+For the stronger necessity, fix $z\in Z$ and choose $b=y-hz$.
+Splitting off the atom in \eqref{eq:honest} gives
+\begin{equation}\label{eq:neighbor}
+ \alpha S_y(h)\ \ge\
+    \int_{x\ne z}\big(1-S_{y+h(x-z)}(h)\big)\dd\mu(x).
+\end{equation}
+If $M_s$ is finite on a set of positive measure, there is a bounded
+measurable subset $E$ of positive measure on which $M_s$ is bounded.
+Indeed, intersect the original set with balls and moment sublevel
+sets of increasing integer size. Translation continuity gives
+$\delta>0$ such that $|(E+v)\cap E|\ge 3|E|/4$ whenever
+$\norm{v}\le\delta$. For all sufficiently large $h$, Markov's
+inequality gives $\int_E S_y(h)\dd y\le |E|/4$. Thus for the same $v$,
+\[
+ \int_E (1-S_{y+v}(h))\dd y
+ \ \ge\ |(E+v)\cap E|-\int_E S_y(h)\dd y
+ \ \ge\ |E|/2 .
+\]
+Integrate \eqref{eq:neighbor} over $E$ and restrict the right side to
+$0<\norm{x-z}\le\delta/h$ to obtain
+\[
+  \alpha\int_E S_y(h)\dd y\ \ge\ \tfrac12|E|\, m_z(\delta/h).
+\]
+Integrating against $s h^{s-1}\dd h$ for large $h$ now forces
+\eqref{eq:negative}. For a deterministic rule finite on a set of
+positive measure, choose $E$ where the rule is bounded and take $h$
+larger than this bound. The left side is then zero. Hence
+$m_z(\delta/h)=0$ for every $z\in Z$, proving isolation.
+\end{proof}
+
+At the critical level, \eqref{eq:neighbor} explains the role of the
+auxiliary draw. The atom alone could use the whole error allowance.
+Returning a large value with some probability at $y$ leaves room for
+erroneous exclusions at nearby records. The required probabilities
+are exactly what enter the moment calculation.
+
+\section{Three responses with the same probability of zero}
+
+Let $d=1$ and $X$ have mass $\alpha=0.05$ at zero. Conditional on
+$X\ne0$, use one of the three distributions in Table~\ref{tab:cases}.
+In each case a randomized limit can be finite almost surely at every
+fixed input by Proposition~\ref{pr:infinity}.
+
+\begin{table}[htbp]
+\centering
+\caption{What a 95\% upper limit can achieve. The last column gives
+the positive orders with locally bounded moments under a single
+randomized rule for the indicated response.}\label{tab:cases}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Active response & Finite deterministic limit & Moment orders \\
+\midrule
+Uniform on $[1,2]$ & Everywhere & All $s>0$ \\
+Uniform on $[0,1]$ & At most on a null set & $0<s<1$ \\
+Density $2x$ on $[0,1]$ & At most on a null set & $0<s<2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The first law leaves a gap next to zero. For example, $r=1/40$
+keeps any interval of length $2r$ from meeting both parts of the
+distribution, and $(1-\alpha)2r<\alpha$. Thus $40|Y|$ is honest.
+For an active density $\beta x^{\beta-1}$ on $(0,1)$, where $\beta>0$,
+the integral in \eqref{eq:negative} is
+\[
+ (1-\alpha)\beta\int_0^1 x^{\beta-1-s}\dd x .
+\]
+It is finite exactly for $s<\beta$. The last two rows follow by
+setting $\beta=1,2$. For $s\ge\beta$ every honest rule has infinite
+$s$th moment at Lebesgue-almost every input.
+
+There is also a direct implementation for these power densities.
+For $t=\min(2r,1)$ the concentration function is
+\[
+ C(r)=\max\big\{\alpha+(1-\alpha)t^\beta,\,
+                   (1-\alpha)[1-(1-t)^\beta]\big\}.
+\]
+Indeed, an interval containing zero does best by starting there.
+For intervals missing zero the monotone density puts the greatest
+continuous mass at one of the two ends of $[0,1]$. The left end is
+already covered by the first term. Take $g(h)=\log(1+h)$ in
+\eqref{eq:construction}. The ratio $g(h)/h$ decreases to zero by
+concavity, and the reported value is $\max\{\exp(|y|)-1,W\}$.
+For small $r$ the first term in $C(r)$ dominates, so for fixed $y$
+\[
+  S_y(h)=O\!\left(\left(\frac{\log(1+h)}{h}\right)^\beta\right)
+       \qquad(h\to\infty).
+\]
+This rule therefore achieves every order below $\beta$.
+
+The power $h^{-\beta}$ alone cannot bound the tail at \emph{any}
+input if the rule is almost surely finite at every input. Indeed,
+fix $y$ and $R>0$. Substituting $v=hx$ in \eqref{eq:neighbor} at
+$z=0$ gives, for $h>R$,
+\[
+  \alpha h^\beta S_y(h)\ \ge\
+  (1-\alpha)\int_0^R (1-S_{y+v}(h))\beta v^{\beta-1}\dd v .
+\]
+The right side tends to $(1-\alpha)R^\beta$ by dominated convergence.
+Since $R$ is arbitrary, $h^\beta S_y(h)\to\infty$. In particular,
+the moment of order $\beta$ diverges at every input under this
+everywhere-finite requirement.
+
+These distinctions matter when the physical parameter is power
+$a=h^2$. Squaring a nonnegative upper endpoint for $h$ gives an
+endpoint for $a$ with the same coverage, and taking square roots
+reverses the operation. In the last row of Table~\ref{tab:cases}
+the amplitude limit can have a finite mean on every bounded range
+of readings. Every honest power limit still has infinite mean at
+almost every reading. A detector's probability of missing the signal
+entirely cannot by itself resolve either question.
+
+\par\medskip\noindent\makebox[\linewidth]{\parbox{.81\linewidth}{\centering\small\hyphenpenalty=10000\relax AI disclosure. Codex assisted with lean 4 computation checks, literature searches and manuscript Paraphrasing.}}\par
+\begin{thebibliography}{9}
+
+\bibitem{PD}
+S. Portnoy and A. DasGupta.
+\href{https://arxiv.org/abs/2202.03556}{Valid confidence intervals
+for $\mu,\sigma$ when there is only one observation available}.
+arXiv:2202.03556 (2022).
+\href{https://doi.org/10.1007/s13171-023-00338-2}{Journal version
+in \emph{Sankhya A}}.
+
+\bibitem{Rod}
+C. C. Rodr\'iguez.
+\href{https://arxiv.org/abs/bayes-an/9504001}{Confidence intervals
+from one observation}. arXiv:bayes-an/9504001 (1995).
+
+\bibitem{GH}
+L. J. Gleser and J. T. Hwang.
+\href{https://doi.org/10.1214/aos/1176350597}{The nonexistence of
+$100(1-\alpha)\%$ confidence sets of finite expected diameter in
+errors-in-variables and related models}.
+\emph{Annals of Statistics} \textbf{15} (1987), 1351--1362.
+
+\bibitem{JD}
+J.-M. Dufour.
+\href{https://doi.org/10.2307/2171740}{Some impossibility theorems
+in econometrics with applications to structural and dynamic models}.
+\emph{Econometrica} \textbf{65} (1997).
+\href{https://jeanmariedufour.github.io/Dufour_1994_ImpossibilityTheorems_W.pdf}{Author's version}.
+
+\bibitem{Ghosh}
+J. K. Ghosh.
+\href{https://doi.org/10.1177/0008068319610404}{On the relation among
+shortest confidence intervals of different types}.
+\emph{Calcutta Statistical Association Bulletin} \textbf{10}
+(1961), 147--152.
+
+\bibitem{Pratt}
+J. W. Pratt.
+\href{https://doi.org/10.1080/01621459.1961.10480644}{Length of
+confidence intervals}.
+\emph{Journal of the American Statistical Association} \textbf{56}
+(1961), 549--567.
+
+\end{thebibliography}
+\end{document}

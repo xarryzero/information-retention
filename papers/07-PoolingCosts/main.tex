@@ -1,0 +1,563 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25.0mm,right=25.0mm,top=22mm,bottom=25.0mm]{geometry}
+\ifdefined\XeTeXversion\else\usepackage[T1]{fontenc}\usepackage{lmodern}\fi
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+
+\definecolor{NoteInk}{RGB}{21,52,80}
+\definecolor{NoteLink}{RGB}{15,74,108}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NoteLink,citecolor=NoteLink,urlcolor=NoteLink,
+  pdfauthor={Kaizhe Zhang and Mingkang Zhao},pdftitle={When pooling Poisson counts preserves the error exponent but costs detection power},pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{2.7em}
+\setlength{\parindent}{1.35em}
+\setlength{\footskip}{26pt}
+\clubpenalty=7500
+\widowpenalty=7500
+\displaywidowpenalty=5000
+\raggedbottom
+\AddToHook{env/thebibliography/begin}{\small\raggedright}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.85ex \@plus -.7ex \@minus -.2ex}{1.25ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{NoteInk}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2.3ex \@plus -.55ex \@minus -.2ex}{.9ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries\color{NoteInk}}}
+\renewcommand{\@maketitle}{%
+  \newpage\begingroup\centering
+  {\fontsize{17.4}{21.4}\selectfont\bfseries\color{NoteInk}\@title\par}
+  \vspace{10pt}\@author\par
+  \vspace{6pt}{\color{NoteInk}\hrule height .5pt}\endgroup}
+\makeatother
+\renewenvironment{abstract}{\par\vspace{10pt}\begingroup\small\noindent
+  \textbf{\textcolor{NoteInk}{Abstract.}}\enspace\ignorespaces}%
+  {\par\endgroup\vspace{3pt}}
+\newcommand{\NoteAuthor}{%
+  {\large Kaizhe Zhang\textsuperscript{1,*}\quad and\quad
+   Mingkang Zhao\textsuperscript{2}\par}
+  \vspace{5pt}
+  {\fontsize{9}{11.3}\selectfont
+  \textsuperscript{1}School of Energy and Environment, City University of Hong Kong,\\
+  Tat Chee Avenue, Kowloon, Hong~Kong~SAR,~China\par
+  \vspace{2pt}
+  \textsuperscript{2}School of Physics and Astronomy, Sun Yat-sen University,\\
+  2 Daxue Road, Zhuhai 519082, Guangdong,~China\par
+  \vspace{4pt}
+  \textsuperscript{*}Correspondence \href{mailto:kaizzhang9-c@my.cityu.edu.hk}{kaizzhang9-c@my.cityu.edu.hk} (K.Z.)\qquad
+  \href{mailto:zhaomk5@mail3.sysu.edu.cn}{zhaomk5@mail3.sysu.edu.cn} (M.Z.)\par
+  K.Z. \href{https://orcid.org/0009-0007-5676-122X}{ORCID 0009-0007-5676-122X}\qquad
+  M.Z. \href{https://orcid.org/0009-0003-4485-8092}{ORCID 0009-0003-4485-8092}\par}}
+
+\title{When pooling Poisson counts preserves\\the error exponent 
+but costs detection power}
+\author{\NoteAuthor}
+\date{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\power}{V_T(\alpha)}
+\newcommand{\poolpower}{V_T^G(\alpha)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+An instrument can save space by adding two photon counts before
+transmission. Can one certify the merge by checking the pair of spectra
+that are hardest to distinguish at long exposures? We give a three-channel
+example in which the merge preserves the minimum Chernoff divergence at
+every order between zero and one, both minimum relative entropies and the
+minimax error exponent. At the planned exposure, the full counts allow
+$80\%$ power at $5\%$ size, whereas every randomized test of the merged
+counts falls short. The same loss occurs with four channels and a common
+total intensity. Both channel counts are minimal for positive compact
+convex intensity classes. Conversely, a merge can preserve the optimal
+power over a range of exposures and sizes while strictly decreasing all
+these divergence minima.
+\end{abstract}
+
+\section{Which spectrum limits the observation?}
+
+Suppose that a signal can move between energy channels 1 and 3.
+Counting photons in their union can give a stable detection probability
+even when neither channel works well alone. Now suppose that a recorder
+combines channel 1 with the less informative channel 2.
+The cost of this choice depends on which signal shape limits the test.
+A shape that determines the exponential rate of error at long exposures
+can leave the test at a particular false-alarm level relatively easy.
+
+There is a close precedent for this distinction. G\"ul
+\cite[Theorems IV.2 and V.1]{gul} considers a single categorical
+observation, a fixed null and a segment of alternatives. He separates
+simultaneous optimization of the Chernoff affinities from optimization
+of a convex divergence with a kink, and analyzes the two-point case.
+We ask how a \emph{specified pooling of counts} changes the best
+attainable detection probability. We give the two experiments on the
+same photons, prove the crossing of a fixed power requirement and find
+the minimum number of channels needed. We also give an example in the
+other direction.
+
+For independent Poisson observations, Goldenshluger, Juditsky and
+Nemirovski \cite[Section 2.3.3]{gjn} use a closest pair in square-root
+intensity coordinates to bound testing risk over convex sets. Li, Liu
+and Ying \cite[Theorem 4]{lly} obtain a minimum pairwise Chernoff
+index for separate parametric families under their regularity conditions.
+Here the count model allows a short direct proof of the exponent.
+The distinction of interest is between that exponent and power at a
+given exposure.
+
+\subsection{Two criteria for a merge}
+
+At exposure $T>0$ we observe independent counts
+$N_j\sim\Pois(Tu_j)$ for $1\le j\le m$. One unknown intensity vector
+$u$ applies throughout the observation. The null and alternative sets
+$\mathcal P,\mathcal Q\subset(0,\infty)^m$ are nonempty, compact and
+convex. Write $P_{T,u}$ for the count law and $\E_{T,u}$ for expectation.
+A test $\phi$ gives the probability of rejection for each vector of
+nonnegative integer counts. Its best guaranteed power at size $\alpha$
+is
+\[
+ \power=\sup_{\substack{0\le\phi\le1\\
+             \sup_{p\in\mathcal P}\E_{T,p}\phi\le\alpha}}
+                  \ \inf_{q\in\mathcal Q}\E_{T,q}\phi .
+\]
+A partition $G$ reports the sum in each group, so the two sets of
+reported intensities are $G\mathcal P$ and $G\mathcal Q$.
+Write $\poolpower$ for the corresponding optimum. Always
+$\poolpower\le\power$.
+
+For $0<s<1$ let
+\[
+ H_s(p,q)=\sum_j\bigl[sp_j+(1-s)q_j-p_j^s q_j^{1-s}\bigr],
+ \qquad h_s=\min_{p\in\mathcal P,\,q\in\mathcal Q}H_s(p,q).
+\]
+The power affinity $\sum_n P_{T,p}(n)^s P_{T,q}(n)^{1-s}$
+equals $\exp[-T H_s(p,q)]$ by the exponential series.
+At $s=1/2$, $H_s$ is half the squared distance between the square
+roots of the intensities. At the endpoints,
+\[
+ \lim_{s\downarrow0}\frac{H_s(p,q)}s=D(q\Vert p),\qquad
+ \lim_{s\uparrow1}\frac{H_s(p,q)}{1-s}=D(p\Vert q),\qquad
+ D(p\Vert q)=\sum_j\left[p_j\log\frac{p_j}{q_j}-p_j+q_j\right].
+\]
+Thus $\KL(P_{T,p}\Vert P_{T,q})=T D(p\Vert q)$.
+See also Leskel\"a \cite[Sections V and VI.B]{leskela}.
+These limits are uniform on the compact positive sets, by continuity
+of the derivative in $s$. We write $h_s^G$ for the analogous minimum
+after pooling. Equality of $h_s$ and $h_s^G$ throughout the open
+interval includes equality of the two minimum relative entropies.
+
+For a single pair, H\"older's inequality gives
+\begin{equation}
+ H_s(Gp,Gq)\le H_s(p,q) .
+ \label{eq:processing}
+\end{equation}
+Equality at even one interior order requires $q_j/p_j$ to be constant
+within each group and then holds at every order. Given each group count,
+its allocation to the original channels is multinomial with probabilities
+proportional to the channel intensities. Under the equality condition,
+the allocation is the same for both spectra. One can therefore simulate
+the full counts from the pooled counts for that pair at any exposure.
+Preserving a \emph{minimum} can protect just this pair.
+
+\subsection{The long-exposure criterion}
+
+Let $R_T$ be the infimum over all tests of the larger of the worst
+false-alarm and worst missed-detection probabilities. Extend $H_s$
+by zero at $s=0,1$ and put $C(p,q)=\max_{0\le s\le1}H_s(p,q)$.
+The following argument records which error exponent is at issue.
+
+\begin{lemma}\label{lem:exponent}
+For the classes above,
+\[
+ \lim_{T\to\infty}-T^{-1}\log R_T
+ =r:=\min_{p\in\mathcal P,\,q\in\mathcal Q} C(p,q)
+ =\max_{0\le s\le1} h_s .
+\]
+\end{lemma}
+
+\begin{proof}
+If the classes intersect, $R_T=1/2$ and the identities follow.
+Otherwise take a minimizing pair $p,q$. The maximizing order $s$
+is interior and unique by strict concavity in the order.
+This pair minimizes $H_s$ at that fixed order. Indeed, move a fraction
+$t$ of the way from $(p,q)$ toward any $(u,v)$ in the product of the
+classes, and let $s_t$ maximize at the new point. Compactness and
+uniqueness give $s_t\to s$. The change in $H_{s_t}$ between the two
+points is nonnegative since the maximum cannot fall. Dividing by $t$
+and taking the limit gives a nonnegative directional derivative for
+$H_s$. Joint convexity, from concavity of the weighted geometric mean,
+proves the assertion and hence $\max h_s=r$.
+
+Let $L=\log(P_{T,q}(N)/P_{T,p}(N))$. The derivative just obtained
+in the first argument gives, for each $u\in\mathcal P$,
+\[
+ \log\E_{T,u}e^{(1-s)L}
+ =-Tr+T\sum_j(u_j-p_j)\bigl[(q_j/p_j)^{1-s}-1\bigr]\le-Tr .
+\]
+The derivative in the second gives
+$\log\E_{T,v}e^{-sL}\le-Tr$ for $v\in\mathcal Q$.
+Rejecting at $L\ge0$ bounds both errors by $e^{-Tr}$.
+
+For the reverse bound, the mass function
+$Z=e^{Tr}P_{T,p}^{s}P_{T,q}^{1-s}$ is a product of Poisson laws of
+means $Tp_j^s q_j^{1-s}$. Under $Z$, $L$ has mean zero by stationarity
+in $s$, and variance $O(T)$ since it is affine in the counts. On
+$|L|\le T^{2/3}$, both original masses are at least
+$Z\exp(-Tr-T^{2/3})$. This event has $Z$-probability tending to one.
+The sum of the two errors of any test on this pair is at least the
+sum of the smaller masses on the event. This proves the limit.
+\end{proof}
+
+\section{A merge that fails the detection requirement}
+
+The following rates are exact. The null consists of $p$ alone.
+The alternative consists of the entire segment
+$q(t)=(1-t)q^0+tq^1$, $0\le t\le1$.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Intensity & Channel 1 & Channel 2 & Channel 3\\
+\midrule
+$p$   & $51/1000$ & $1/1000$ & $10^{-9}$\\
+$q^0$ & $161/100$ & $161/5100$ & $1/10000$\\
+$q^1$ & $41/100$ & $1/10000$ & $12001/10000$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use these three channels alone in the first experiment. In the second,
+add a fourth channel with rate $20-u_1-u_2-u_3$ in each row $u$.
+Its count is observed in both versions of the second experiment.
+Thus the total \emph{mean} is $20T$, and the realized total is random.
+In each experiment $G$ combines channels 1 and 2 and leaves the rest
+unchanged.
+
+The design has two features. First, every alternative gives exactly
+$1.6101$ expected photons per unit exposure in channels 1 and 3
+together. Second, channel 2 has the same relative weight within the
+merged pair under $p$ and $q^0$. At $q^1$ its rate has fallen below
+the null rate. Keeping it separate lets a detector ignore its contribution
+to false alarms.
+
+\begin{theorem}\label{thm:forward}
+In both experiments $h_s^G=h_s$ for every $0<s<1$, with a common
+minimizer $p,q^0$. Both minimum relative entropies and the exponent
+$r$ are preserved. At exposure $T=1$ and $\alpha=0.05$,
+\[
+ V_1(0.05)>0.800132373,\qquad
+ V_1^G(0.05)<
+ \begin{cases}
+ 0.79903813  &\text{with three original channels},\\
+ 0.799766451 &\text{with four original channels}.
+ \end{cases}
+\]
+\end{theorem}
+
+\subsection{One endpoint minimizes all orders}
+
+Write $A$ for the pooled channel, $B$ for channel 3, and $C$ for
+channel 4 when present. Subscripts $A,B,C$ on a vector denote the
+reported rates. Set $x_i=p_i/q_i^0$ and $\Delta_i=q_i^1-q_i^0$ in
+these coordinates. Direct substitution gives
+\[
+ 0<x_B=10^{-5}<x_A=51/1610<1<x_C,\qquad
+ \Delta_A<0,\quad \Delta_B>0,\quad \Delta_C>0 ,
+\]
+where terms involving $C$ are omitted for the three-channel case.
+The right derivative of $H_s(Gp,Gq(t))$ at zero, divided by $1-s$,
+is
+\[
+ M_s=\sum_i\Delta_i(1-x_i^s).
+\]
+To determine the sign simultaneously for all orders, divide by
+$1-x_B^s$. The $B$ term becomes the constant $\Delta_B$.
+The absolute values of the other two terms increase with $s$.
+Indeed, for $0<a<b$ and $d>0$ the ratios
+\begin{equation}
+ \frac{1-e^{-as}}{1-e^{-bs}},\qquad
+ \frac{e^{ds}-1}{1-e^{-bs}}
+ \label{eq:ratios}
+\end{equation}
+are increasing. They are ratios of integrals of $e^{-su}$ over
+$[0,a]$ and $[-d,0]$, respectively, to its integral over $[0,b]$.
+The logarithmic derivative of each ratio is the denominator's
+weighted mean of $u$ minus the numerator's, which is positive.
+Both nonconstant terms in $M_s/(1-x_B^s)$ are negative, so it suffices
+to check $s=1$. The exact values are
+\[
+ M_1=\frac{30908779}{4105500000}\quad\text{and}\quad
+ M_1=\frac{658285896956899}{137036599000000000},
+\]
+respectively. Both are positive. Convexity along the segment shows
+that $t=0$ minimizes the pooled divergence. At this point
+$q_1^0/p_1=q_2^0/p_2$. By \eqref{eq:processing}, the same point
+minimizes the full divergence at the same value. The endpoint limits
+and Lemma~\ref{lem:exponent} give the remaining information claims.
+
+\subsection{A full-count test and a bound on every pooled test}
+
+With all counts available, reject when $N_1+N_3\ge1$.
+The size and the power at every alternative are, respectively,
+\begin{equation}
+ 1-e^{-0.051000001}<0.049721331,\qquad
+ 1-e^{-1.6101}>0.800132373 .
+ \label{eq:alarm}
+\end{equation}
+Thus even the single bit recording this event suffices.
+The choice of which channels to combine matters.
+
+For the upper bounds we can use $q^1$ alone. Write $P,Q$ for the
+reported count laws under $p,q^1$ at $T=1$. For $\ell>0$ and
+any test of size at most $\alpha$,
+\begin{equation}
+ \E_Q\phi\le 1-(1-\alpha)\ell+
+                 \sum_n[\ell P(n)-Q(n)]_+ .
+ \label{eq:dual}
+\end{equation}
+Indeed, multiply $\ell P-Q$ by the acceptance probability $1-\phi$
+and sum. This bound applies to all randomized uses of the report.
+Write $a=q_A^1/p_A=4101/520$ and $b=q_B^1/p_B=1200100000$.
+
+\paragraph{Three channels reduced to two.}
+The likelihood ratio is $Q(0)a^{n_A} b^{n_B}/P(0)$, where $0$
+denotes the empty record. Since $b>a>1$, take
+$\ell=Q(0)a/P(0)$ so that only the empty record contributes a
+positive term. Then
+\begin{equation}
+ \E_Q\phi\le 1-Q(0)\left[1+a\left(\frac{0.95}{P(0)}-1\right)\right]
+ <0.79903813 ,
+ \label{eq:three}
+\end{equation}
+with $P(0)=e^{-0.052000001}$ and $Q(0)=e^{-1.6102}$.
+
+\paragraph{Four channels reduced to three.}
+The extra count carries information, so the preceding upper bound
+does not apply. Here the total rates agree. The likelihood ratio is
+$a^{n_A}b^{n_B}c^{n_C}$, where
+\[
+  c=\frac{q_C^1}{p_C}=\frac{18.3898}{19.947999999},
+  \qquad \ell=ac^{30}.
+\]
+This choice puts the record $(1,0,30)$ exactly on the dividing line.
+For $n_B=0$ and $n_A=0$, the likelihood ratio is below $\ell$
+precisely when $n_C\ge5$, since $c^5<\ell<c^4$.
+For $n_B=0$ and $n_A=1$, the condition is $n_C\ge31$.
+All remaining positive contributions require $n_C\ge56$, since
+$b>a^2$ and $a^2c^{55}>\ell$.
+
+For an intensity row $u$ of total 20, define
+\[
+ F_j(z)=e^{z-20}-e^{-20}\sum_{i=0}^{j-1}\frac{z^i}{i!},
+ \qquad B(u)=F_5(u_C)+u_A F_{31}(u_C).
+\]
+The first two disjoint events just specified have combined probability
+$B(u)$, by independence. The remaining contribution to the sum
+in \eqref{eq:dual} is bounded by $\ell\varepsilon$, with
+\begin{align*}
+ \varepsilon
+ &=P\{N_A\ge2\ \text{or}\ N_B\ge1\}\,P\{N_C\ge56\}\\
+ &\le (p_A^2/2+p_B)\,\frac{e^{p_C}}{2^{56}}
+ <10^{-11}.
+\end{align*}
+Here $\E_P\binom{N_A}{2}=p_A^2/2$ and
+$\E_P 2^{N_C}=e^{p_C}$. Substitution yields
+\begin{equation}
+ \E_Q\phi\le 1-0.95\ell+\ell B(p)-B(q^1)+\ell\varepsilon
+ <0.799766451 .
+ \label{eq:four}
+\end{equation}
+
+\paragraph{Rational checks.}
+For reproducibility, set $E_k(x)=\sum_{j=0}^k(-x)^j/j!$.
+Taylor's remainder gives
+$E_{121}(x)\le e^{-x}\le E_{120}(x)$ for $0\le x\le20$.
+In \eqref{eq:alarm} use the lower then the upper truncation.
+In \eqref{eq:three} use the upper one for $P(0)$ and the lower one
+for $Q(0)$, since $P(0)<0.95$. For \eqref{eq:four} use
+\[
+ F_j^{+}(z)=E_{120}(20-z)-E_{121}(20)
+                    \sum_{i=0}^{j-1}z^i/i!
+\]
+for $p$ and interchange $120,121$ for $q^1$ to obtain $F_j^{-}$.
+The rational comparisons are
+\begin{align*}
+  E_{121}(20)&>2\cdot10^{-9},\\
+  0.687409961741&<\ell<0.687409961742,\\
+  \ell B^+(p)-B^-(q^1)&<0.452805914514 ,
+\end{align*}
+where $B^\pm$ uses $F_j^\pm$. The first inequality gives
+$e^{p_C}<5\cdot10^8$ in the remainder estimate. These inequalities
+prove the strict bounds in Theorem~\ref{thm:forward}.
+\hfill$\square$
+
+\section{Why fewer channels cannot work}
+
+\begin{proposition}\label{prop:min}
+Suppose pooling preserves $r$. If it leaves only one reported channel,
+then $\poolpower=\power$ at every $T>0$ and $0<\alpha<1$.
+The same conclusion holds with two reported channels if the total
+intensity is fixed within each class. The two fixed totals may differ.
+\end{proposition}
+
+\begin{proof}
+If $r=0$, the classes intersect and both optima equal $\alpha$.
+Otherwise choose a pair $p,q$ minimizing $C$ before pooling. Then
+\[
+ r\le C(Gp,Gq)\le C(p,q)=r .
+\]
+At an order maximizing $H_s(Gp,Gq)$, necessarily interior, equality
+holds in \eqref{eq:processing}. Thus the full and reported experiments
+on this simple pair have identical power curves. Its optimal power
+bounds $\power$ from above. It suffices to show that its reported
+likelihood ratio test works uniformly for the two reported classes.
+
+With one channel, the possible rates are disjoint compact intervals.
+For $u<v$, $H_s(u,v)$ decreases strictly in $u$ and increases strictly
+in $v$ at every interior order. Therefore the reported minimizing pair
+consists of the closest endpoints. The likelihood ratio test is
+monotone in the count, with possible randomization at the cutoff.
+Poisson counts increase stochastically with their means, so these
+endpoints are worst for both errors.
+
+With two channels, write the reported rates as
+$U(x,1-x)$ and $W(y,1-y)$. The constants $U,W$ are positive and
+$x,y$ range over compact intervals. The part of $H_s$ depending on
+the shares is
+\[
+ -U^sW^{1-s}
+ \bigl[x^s y^{1-s}+(1-x)^s(1-y)^{1-s}\bigr].
+\]
+For $x<y$ the bracket increases strictly with $x$ and decreases
+strictly with $y$, by differentiation. Thus disjoint intervals again
+give the closest endpoints, in either order. Conditional on a fixed
+observed total $n$, the first count is binomial with success
+probability $x$ or $y$. The likelihood ratio test is monotone in
+that count, in the same direction for every $n$. Since the total
+count distribution is fixed within each class, the endpoint test
+works uniformly after averaging over $n$.
+
+If the intervals overlap, a minimizing pair must have equal shares.
+Indeed, at every interior order a mismatch makes the bracket strictly
+less than one. Equal shares give a likelihood ratio depending only on
+the total, whose law is fixed on each side. In all cases the reported
+test attains the simple-pair bound, as required.
+\end{proof}
+
+Any genuine pooling starts with at least one more channel than it
+reports. Hence three original channels are necessary in general,
+and four are necessary with fixed class totals. Theorem~\ref{thm:forward}
+attains both minima.
+
+\section{Preserved power over a range of short exposures}
+
+The reverse question arises when an instrument passes its tests at
+short exposures and is later used for longer observations.
+Use a new table, dividing every entry by $100$. Again the null is
+$p$, the alternative is the entire segment $q(t)$ and the recorder
+adds channels 1 and 2.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Row & Channel 1 & Channel 2 & Channel 3 & Channel 4\\
+\midrule
+$100p$   & 25&25&25&25\\
+$100q^0$ & 26&26&38&10\\
+$100q^1$ & 55& 5&31& 9\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{theorem}\label{thm:back}
+For $0<T\le1/20$ and $1/20\le\alpha\le19/20$ the pooled and full
+experiments have equal optimal guaranteed power. Yet $h_s^G<h_s$
+at every interior order, both minimum relative entropies decrease
+strictly, and so does the minimax error exponent.
+\end{theorem}
+
+\begin{proof}
+For the simple pair $p,q^0$ the likelihood ratio is observable after
+pooling. Reject when it exceeds one, and randomize on the empty record
+to attain size $\alpha$. Accept on all other records. This is possible
+since the nonempty probability $1-e^{-T}$ is less than $1/20$ and
+the empty probability exceeds $19/20$. Empty records have likelihood
+ratio one, so this is a most powerful simple-pair test.
+
+Given exactly one photon the test rejects on the first three original
+channels. Its rejection probability at $q(t)$ exceeds that at $q^0$
+by $t/100$. Given $n\ge2$ photons, the rejection probability can
+fall by at most $8nt/100$. Indeed the reported single-photon
+probability vectors differ by $t(8,-7,-1)/100$, of total variation
+$8t/100$. Couple the photons independently, matching the common
+mass of each pair of distributions, and use a union bound.
+The empty-record term is unchanged. Averaging over $\Pois(T)$
+gives a power increase of at least
+\[
+ \frac{tTe^{-T}}{100}\,[1-8(e^T-1)]\ge0 ,
+\]
+since $e^T\le1/(1-T)\le20/19$. Thus the test attains the full
+simple-pair upper bound uniformly on the segment.
+
+For the divergences, the pooled vectors give
+$x=(25/26,25/38,5/2)$ and $\Delta=(8,-7,-1)/100$ in the notation
+of Section 2. The two nonconstant terms in $M_s/(1-x_B^s)$ are
+now positive. By \eqref{eq:ratios},
+\[
+ \frac{M_s}{1-x_B^s}\le \frac{M_1}{1-x_B}
+ <0,\qquad M_1=-\frac{29}{4940}.
+\]
+Hence the derivative of the reported $H_s$ along the segment at
+zero is strictly negative. The same holds for the two relative
+entropies. Their derivatives there are $M_1$ and
+$\lim_{s\downarrow0}M_s/s$, the latter strictly negative by the
+displayed bound and $(1-x_B^s)/s\to-\log x_B>0$.
+
+For each of these divergences, equality under pooling is possible
+only at $t=0$, by the equality case in H\"older's inequality or
+the log-sum inequality. That point cannot minimize the reported
+divergence. Taking a full minimizer thus proves a strict decrease
+in each minimum. Finally, the pooled classes are disjoint, so
+$h_s^G$ attains its positive maximum at an interior order.
+At that order $h_s^G<h_s$, which proves strict loss of the exponent
+by Lemma~\ref{lem:exponent}.
+\end{proof}
+
+The second example concerns equality of two power curves over a
+specified range. At such short exposures most records are empty,
+and equality alone says little about the probability of detection.
+In the first example the required detection probability is explicit.
+A useful check for a proposed merge is to exhibit one rule on the
+original channels and bound every merged rule at a second spectrum,
+even if that spectrum never minimizes the divergence used for design.
+
+\par\medskip\noindent\makebox[\linewidth]{\parbox{.81\linewidth}{\centering\small\hyphenpenalty=10000\relax AI disclosure. Codex assisted with lean 4 computation checks, literature searches and manuscript Paraphrasing.}}\par
+\begin{thebibliography}{9}
+\bibitem{gul}
+G.~G\"ul (2026).
+A structural separation between Chernoff and convex-order optimality
+in robust testing.
+\href{https://arxiv.org/abs/2606.10977v1}{arXiv:2606.10977v1}.
+
+\bibitem{gjn}
+A.~Goldenshluger, A.~Juditsky and A.~Nemirovski (2015).
+Hypothesis testing by convex optimization.
+\emph{Electronic Journal of Statistics} \textbf{9}, 1645--1712.
+\href{https://doi.org/10.1214/15-EJS1054}{doi:10.1214/15-EJS1054}.
+
+\bibitem{lly}
+X.~Li, J.~Liu and Z.~Ying (2018).
+Chernoff index for Cox test of separate parametric families.
+\emph{Annals of Statistics} \textbf{46}, 1--29.
+\href{https://doi.org/10.1214/16-AOS1532}{doi:10.1214/16-AOS1532}.
+
+\bibitem{leskela}
+L.~Leskel\"a (2024).
+Information divergences and likelihood ratios of Poisson processes
+and point patterns.
+\emph{IEEE Transactions on Information Theory} \textbf{70}, 9084--9101.
+\href{https://doi.org/10.1109/TIT.2024.3472448}{doi:10.1109/TIT.2024.3472448}.
+\end{thebibliography}
+\end{document}

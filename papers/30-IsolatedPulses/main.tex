@@ -1,0 +1,614 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=23.5mm,right=23.5mm,top=22mm,bottom=23.5mm]{geometry}
+\ifdefined\XeTeXversion\else\usepackage[T1]{fontenc}\usepackage{lmodern}\fi
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\topEig}{\lambda_{\max}}
+\IfFileExists{mathtools.sty}{\usepackage{mathtools}}{}
+
+\definecolor{NoteInk}{RGB}{21,52,80}
+\definecolor{NoteLink}{RGB}{15,74,108}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NoteLink,citecolor=NoteLink,urlcolor=NoteLink,
+  pdfauthor={Kaizhe Zhang and Mingkang Zhao},pdftitle={When do isolated pulses obey Poisson upper bounds? A variance criterion and a sharp rate threshold},pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{2.7em}
+\setlength{\parindent}{1.35em}
+\setlength{\footskip}{26pt}
+\clubpenalty=7500
+\widowpenalty=7500
+\displaywidowpenalty=5000
+\raggedbottom
+\AddToHook{env/thebibliography/begin}{\small\raggedright}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.85ex \@plus -.7ex \@minus -.2ex}{1.25ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{NoteInk}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2.3ex \@plus -.55ex \@minus -.2ex}{.9ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries\color{NoteInk}}}
+\renewcommand{\@maketitle}{%
+  \newpage\begingroup\centering
+  {\fontsize{17.4}{21.4}\selectfont\bfseries\color{NoteInk}\@title\par}
+  \vspace{10pt}\@author\par
+  \vspace{6pt}{\color{NoteInk}\hrule height .5pt}\endgroup}
+\makeatother
+\renewenvironment{abstract}{\par\vspace{10pt}\begingroup\small\noindent
+  \textbf{\textcolor{NoteInk}{Abstract.}}\enspace\ignorespaces}%
+  {\par\endgroup\vspace{3pt}}
+\newcommand{\NoteAuthor}{%
+  {\large Kaizhe Zhang\textsuperscript{1,*}\quad and\quad
+   Mingkang Zhao\textsuperscript{2}\par}
+  \vspace{5pt}
+  {\fontsize{9}{11.3}\selectfont
+  \textsuperscript{1}School of Energy and Environment, City University of Hong Kong,\\
+  Tat Chee Avenue, Kowloon, Hong~Kong~SAR,~China\par
+  \vspace{2pt}
+  \textsuperscript{2}School of Physics and Astronomy, Sun Yat-sen University,\\
+  2 Daxue Road, Zhuhai 519082, Guangdong,~China\par
+  \vspace{4pt}
+  \textsuperscript{*}Correspondence \href{mailto:kaizzhang9-c@my.cityu.edu.hk}{kaizzhang9-c@my.cityu.edu.hk} (K.Z.)\qquad
+  \href{mailto:zhaomk5@mail3.sysu.edu.cn}{zhaomk5@mail3.sysu.edu.cn} (M.Z.)\par
+  K.Z. \href{https://orcid.org/0009-0007-5676-122X}{ORCID 0009-0007-5676-122X}\qquad
+  M.Z. \href{https://orcid.org/0009-0003-4485-8092}{ORCID 0009-0003-4485-8092}\par}}
+
+\title{When do isolated pulses obey Poisson upper bounds?\\[3pt]
+\large A variance criterion and a sharp rate threshold}
+\author{\NoteAuthor}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A detector may keep a pulse only when it has no close neighbour.
+Two retained pulses can be positively correlated because they require
+some of the same time interval to be empty. We determine when the
+exponential moment of every nonnegative weighted count is bounded
+by its value for a Poisson process with the same retained intensity.
+For a finite marked Poisson input on a time line, with diffuse times
+and possibly different exclusion intervals for different pulses, this
+is equivalent to the corresponding variance bound for every
+nonnegative weight. Both conditions reduce to an eigenvalue test on
+ordered lists of pulses that can survive together. If all intervals
+extend a fixed time to either side, a bound on the input rate
+guarantees the comparison for every exposure duration exactly when
+the rate bound times the shorter extension is at most $\log(3/2)$.
+We give the sharp finite-duration criterion and a lower confidence
+bound for the expected number of retained pulses.
+\end{abstract}
+
+\section{The mean an observer wants to bound}
+
+Suppose an observer has recorded a number of well separated pulses
+in an energy band. Planning a second observation may require a
+conservative estimate of how many \emph{usable} pulses the first
+observation could be expected to deliver. A large observed count
+suggests a large mean. To turn this observation into a lower
+confidence bound, one needs an upper bound on the chance that the
+count fluctuates far above its mean.
+
+A Poisson model for the arriving pulses does not by itself justify
+using Poisson tails for the retained count. Consider a detector that
+rejects a pulse whenever another pulse arrives within time $\tau$
+on either side. Pulses closer than $\tau$ cannot both survive.
+Pulses separated by a little more than $\tau$ can both survive,
+and then part of the required quiet time is common to both.
+These two effects have opposite signs. The question is whether
+exclusion can compensate for the common quiet time, even when an
+observer puts different nonnegative weights on different times
+or energies.
+
+We compare exponential moments with those of a Poisson process
+having the same \emph{retained} mean measure. This comparison
+licenses a Chernoff bound. It makes no assertion that individual
+Poisson tail probabilities are upper bounds. We will see that
+variance suffices to decide the exponential comparison if it is
+checked for \emph{all} nonnegative weights. The time order of
+pulses is essential to the proof.
+
+\paragraph{Relation to existing comparisons.}
+The fixed symmetric rule is a one-dimensional Mat\'ern type~I
+thinning. Villa and Sabatini \cite{VS} give factorial moment
+measures of all orders for general thinnings of inhomogeneous
+marked Poisson processes. Hlyniana \cite{H} treats pair densities
+and Poisson approximation for rules based on neighbour counts.
+The pair factor for equal symmetric intervals follows by requiring
+zero neighbours in that model. We derive the joint factors here
+to show exactly where the order of points enters.
+
+One route to a Poisson exponential bound is to dominate the
+factorial moment measures order by order, as in
+B{\l}aszczyszyn and Yogeshwaran \cite[Lemma~3.1]{BY}.
+In our model even the second factorial moment measure can exceed
+its Poisson counterpart on some pairs of intervals.
+For a single count, the desired inequality is an upper
+sub-Poisson bound in the sense of Leskel\"a and V\"alimaa
+\cite[Section~2]{LV}, with the count mean as variance proxy.
+For a general weight the reference law is a Poisson integral,
+whose law includes the sizes as well as the frequency of jumps.
+We give a criterion for this entire family of comparisons by
+combining exclusion within a small interval with a quadratic
+bound on interactions along an ordered list.
+
+\section{Pulses and their exclusion intervals}
+
+A candidate pulse is a point $x=(t,m)$, with time $t=t(x)$
+and a mark $m$ such as an energy label. Let $\Pi$ be a Poisson
+process with finite deterministic mean measure $\mu$ on the
+product of the real line and a standard Borel mark space.
+Its time marginal $\Lambda$ has no atoms. A measurable set $S$
+specifies which times and marks can enter the analysis. The input
+includes every pulse that can veto an eligible one, including
+pulses outside the scored time interval or energy band.
+
+For each candidate specify two measurable lengths
+$0<\ell_x,r_x<\infty$ and write
+\[
+     I_x=(t(x)-\ell_x,t(x)+r_x).
+\]
+The lengths may depend on time and on the candidate's own mark.
+We retain a point of $\Pi$ in the process $N$ exactly when it is
+in $S$ and no \emph{other} point of $\Pi$ has time in $I_x$.
+A vetoing point need not survive its own test. We write $N(h)$
+for $\int h\,dN$. The retained mean measure is
+\begin{equation}\label{eq:nu}
+    \nu(dx)=\ind_S(x)e^{-\Lambda(I_x)}\,\mu(dx).
+\end{equation}
+The exponential is the probability that the interval contains
+no other candidate. We justify this and the joint version below.
+
+Call a list $x_1,\ldots,x_k$ \emph{compatible} if its times are
+strictly increasing and no time lies in any other member's
+interval. Write $I_i=I_{x_i}$. On this list form the symmetric
+$k\times k$ matrix $A$ with
+\begin{equation}\label{eq:path}
+    A_{i,i+1}=A_{i+1,i}=c_i
+           =\exp\{\Lambda(I_i\cap I_{i+1})\}-1
+        \qquad (1\le i<k)
+\end{equation}
+and all other entries zero. For a single point $A$ is zero.
+Thus each edge of this path records the excess pair factor
+due to common quiet time.
+
+\begin{theorem}\label{thm:path}
+The following conditions are equivalent.
+\begin{enumerate}
+\item[(E)] For every bounded measurable $f\ge0$,
+\begin{equation}\label{eq:expo}
+       \E e^{N(f)}\le
+       \exp\left\{\int (e^f-1)\,d\nu\right\}.
+\end{equation}
+\item[(V)] For every bounded measurable $h\ge0$,
+\begin{equation}\label{eq:variance}
+       \Var N(h)\le\int h^2\,d\nu .
+\end{equation}
+\item[(P)] For each $k\ge1$, the compatible lists with
+$\topEig(A)>1$ form a set of $\nu^{\otimes k}$-measure zero.
+\end{enumerate}
+When these conditions hold, \eqref{eq:expo} extends to every
+measurable $f\ge0$ for which its right side is finite.
+\end{theorem}
+
+Condition (P) depends only on the model for the candidates and
+the eligibility rule. Checking the pulses in one observed record
+alone would miss other lists allowed by that model.
+
+\section{Proof of the criterion}
+
+\subsection{Joint retention and the variance test}
+
+For a tuple of distinct times, reorder it by time and define
+$G_k$ to be zero if it is incompatible and otherwise to be
+\begin{equation}\label{eq:joint}
+       G_k(x_1,\ldots,x_k)=\prod_{i=1}^{k-1}(1+c_i)
+\end{equation}
+in the sorted order. The product is evaluated after sorting, so the result is
+symmetric in the original arguments. Set $G_0=G_1=1$. Ties may be assigned zero for
+$k\ge2$, since the time marginal has no atoms.
+
+\begin{lemma}\label{lem:joint}
+For nonnegative measurable $F$ and $k\ge1$,
+\[
+  \E\sum_{x_1,\ldots,x_k\in N}^{\ne} F(x_1,\ldots,x_k)
+       =\int F G_k\,d\nu^{\otimes k},
+\]
+where the sum runs over ordered tuples of distinct points.
+\end{lemma}
+\begin{proof}
+In the finite setting one can verify the multivariate Poisson
+insertion formula \cite[Theorem~4.4]{LP} directly. Let $M$ be
+the mass of $\mu$, with $M>0$ since the zero case is immediate.
+Given $n$ candidates, their locations and marks are independent
+draws from $\mu/M$. Designating $k$ of them in order gives
+$n!/(n-k)!$ choices. Multiplication by the Poisson probability
+$e^{-M}M^n/n!$ and by $M^{-k}$ from the designated draws leaves
+$e^{-M}M^{n-k}/(n-k)!$. Summing over $n\ge k$ leaves the
+designated points integrated against $\mu^{\otimes k}$ and all
+remaining points distributed as an independent copy of $\Pi$.
+
+The designated points must be eligible and compatible. The
+remaining process must avoid $\bigcup_i I_i$, with probability
+$\exp\{-\Lambda(\bigcup_i I_i)\}$. This proves \eqref{eq:nu}
+when $k=1$. On a compatible list, any intervening time separates
+two nonconsecutive intervals. The left interval ends no later
+than that time and the right interval begins no earlier.
+Consequently only consecutive intervals can overlap, and no
+three share a region of positive measure. Subtracting adjacent
+overlap masses from the sum of the interval masses gives the
+union mass. Factoring out the single-point survivals in
+\eqref{eq:nu} gives \eqref{eq:joint}.
+\end{proof}
+
+\paragraph{From (E) to (V).}
+Use $f=sh$ with $s\ge0$ in \eqref{eq:expo}.
+At $s=0$ the two sides agree in value and first derivative,
+since $\E N(h)=\int h\,d\nu$. Their second derivatives must
+therefore be ordered at zero. They exist because $h$ is bounded
+and the total candidate count has all exponential moments.
+Subtracting the common squared mean gives \eqref{eq:variance}.
+
+\paragraph{From (V) to (P).}
+Lemma~\ref{lem:joint} gives the variance excess explicitly,
+\begin{equation}\label{eq:excess}
+ \Var N(h)-\int h^2\,d\nu
+   =\iint h(x)h(y)\,[G_2(x,y)-1]\,\nu(dx)\nu(dy).
+\end{equation}
+Suppose (P) fails. We show how to put weight on small time
+intervals so that this excess becomes positive.
+
+Push $\nu$ forward by $x\mapsto(t(x),\ell_x,r_x)$ into
+$\mathbb R\times(0,\infty)^2$. This finite Borel measure gives
+full mass to its support. A time coincides with an endpoint of another pulse's interval
+only on a set of product measure zero. Indeed, for fixed $x$
+the two endpoints of $I_x$ have zero time mass. Thus
+we may choose a violating list with all triples in the support
+and each time strictly outside the closures of the other intervals. There is a nonnegative vector
+$v$ such that
+\[
+             v^\top A v>\|v\|_2^2 .
+\]
+Indeed, taking coordinatewise absolute values of a top
+eigenvector can only increase the quadratic form.
+
+Take disjoint open boxes around the triples and denote their
+inverse images by $H_i$. Each has positive $\nu$-mass. The
+boxes can be made so small that two points from the same box
+always exclude each other, since both lengths there are bounded
+away from zero. Points from distinct boxes remain compatible
+in the prescribed order by strict separation. Set
+\[
+             h=\sum_{i=1}^k \frac{v_i}{\nu(H_i)}\ind_{H_i}.
+\]
+For any fixed boxes this function is bounded. In \eqref{eq:excess},
+the same-box terms sum to $-\sum_i v_i^2$. Between distinct
+boxes, overlap masses vary continuously with the endpoints
+because $\Lambda$ is diffuse. As the boxes shrink, these terms
+converge in sum to $2\sum_{i<k} c_i v_i v_{i+1}=v^\top A v$.
+The excess is positive for sufficiently small boxes,
+contradicting (V).
+
+\subsection{A finite sum over subsets}
+
+It remains to prove (P) implies (E). The second-order test
+will control the exponential series as a whole, allowing some
+individual terms to exceed their Poisson counterparts. First fix
+distinct candidate positions $x_1,\dots,x_n$ in $S$ with distinct
+times. Assume that every compatible sublist in time order satisfies
+the eigenvalue bound in (P). Put a nonnegative mass $a_i$ at
+position $i$ and form
+\begin{equation}\label{eq:poly}
+       Z=\sum_{J\subseteq\{1,\ldots,n\}}
+               G_{|J|}\bigl((x_j)_{j\in J}\bigr)\prod_{j\in J} a_j .
+\end{equation}
+The empty term is one. The masses are variables in a polynomial.
+Changing them leaves $\Lambda$ and every exclusion interval
+unchanged.
+
+\begin{lemma}\label{lem:finite}
+For such a list and arbitrary nonnegative masses,
+$\log Z\le\sum_{i=1}^n a_i$.
+\end{lemma}
+\begin{proof}
+First remove conflicts. If positions $i$ and $j$ cannot survive
+together, no nonzero term contains both masses. With their sum
+fixed and all other masses fixed, $Z$ is affine in $a_i$.
+At least one of the two ways of moving the entire mass to
+a single member of the pair leaves $Z$ unchanged or increases it.
+This support reduction is analogous to the clique reduction
+in graph optimization \cite[Theorem~1]{MS}.
+Apply it to conflicting pairs of positive mass until the
+positive masses have a compatible support. Each move removes
+at least one such position. The total mass is unchanged, so it
+suffices to bound the final sum.
+
+If any mass remains, relabel those positions $1,\ldots,k$ in
+time order. Even in a subset that skips some positions, only
+neighbours in this full compatible list can have an overlap
+factor different from one. An omitted intermediate position
+still separates the two original intervals geometrically.
+
+Let $Z_i$ be the sum \eqref{eq:poly} on the first $i$ positions
+and $Z_0=1$. After dividing the subset weights by $Z_i$, let
+$p_i$ be the probability that the subset contains its last
+position $i$. Write $p_0=c_0=0$. Appending $i$ contributes its
+mass times an extra factor $1+c_{i-1}$ precisely when $i-1$
+was selected. Hence
+\begin{equation}\label{eq:step}
+ y_i=a_i(1+c_{i-1}p_{i-1}),\qquad
+ \frac{Z_i}{Z_{i-1}}=1+y_i,\qquad p_i=\frac{y_i}{1+y_i}.
+\end{equation}
+
+The key is to charge each adjacent interaction only once.
+Set $p=p_i$ and $s=c_{i-1}p_{i-1}$. Since $0\le p<1$,
+\begin{align}
+  a_i+sp
+     &=\frac{p}{(1-p)(1+s)}+(1+s)p-p \notag\\
+     &\ge \frac{2p}{\sqrt{1-p}}-p \notag\\
+     &\ge -\log(1-p)+\frac{p^2}{2} . \label{eq:local}
+\end{align}
+The first inequality is the arithmetic--geometric mean
+inequality. For the second, one copy of $p/\sqrt{1-p}$ is at
+least $-\log(1-p)$. Indeed, for $u=(1-p)^{-1/2}\ge1$ this says
+$u-u^{-1}\ge 2\log u$, with equality at $1$ and derivative
+of the difference $(1-1/u)^2$. For the other copy use
+$(1-p)^{-1/2}\ge1+p/2$.
+
+Since $-\log(1-p_i)=\log(Z_i/Z_{i-1})$, the sum of
+\eqref{eq:local} gives, for the reduced list and
+$\mathbf p=(p_1,\ldots,p_k)^\top$,
+\begin{equation}\label{eq:master}
+  \log Z_k\le
+  \sum_{i=1}^k a_i+\tfrac12\mathbf p^\top(A-I)\mathbf p
+  \le\sum_{i=1}^k a_i .
+\end{equation}
+Here $I$ is the identity matrix and the last inequality is
+exactly the assumed eigenvalue bound on this sublist. The
+initial sum is no larger than $Z_k$.
+\end{proof}
+
+\subsection{From finite lists back to the process}
+
+\paragraph{From (P) to (E).}
+Fix bounded measurable $f\ge0$. Write $\sigma(dx)=(e^{f(x)}-1)\nu(dx)$ and let $b$ be its
+total mass. Expanding the product of $1+(e^{f(x)}-1)$ over
+retained points and using Lemma~\ref{lem:joint} yields
+\begin{equation}\label{eq:series}
+    \E e^{N(f)}
+       =\sum_{k=0}^{\infty}\frac{1}{k!}
+                \int G_k\,d\sigma^{\otimes k}.
+\end{equation}
+The factor $1/k!$ converts ordered tuples to subsets. All
+terms are nonnegative, and the term for $k=0$ is one.
+If $b=0$ the result follows immediately.
+
+For $b>0$, draw $n$ independent positions from $\sigma/b$,
+each with mass $b/n$. Their times are distinct almost surely.
+Since $\sigma$ is absolutely continuous with respect to $\nu$,
+every compatible sublist satisfies the required bound almost
+surely. For fixed $n$ there are only finitely many sublists and
+orderings to check. Thus the random sum in \eqref{eq:poly}
+is at most $e^b$ by Lemma~\ref{lem:finite}. Its expectation is
+\[
+   \sum_{k=0}^{n}
+      \frac{n(n-1)\cdots(n-k+1)}{n^k}
+      \frac{1}{k!}\int G_k\,d\sigma^{\otimes k}.
+\]
+Indeed, there are $\binom nk$ choices of a subset of size $k$.
+For each fixed $k$, the prefactor before $1/k!$ increases to one,
+taking it as zero when $k>n$. Monotone convergence in the series
+proves \eqref{eq:expo}. Applying the result to $\min(f,j)$ and
+letting $j$ tend to infinity gives the extension in
+Theorem~\ref{thm:path}. \hfill$\square$
+
+\section{What a bound on the input rate guarantees}
+
+In a common design the exclusion lengths are fixed across all
+times and marks. A detector specification may give only an
+upper bound on the total rate of pulses that can veto an event.
+We can then ask for a guarantee uniform over every intensity
+profile under that bound.
+
+\begin{theorem}\label{thm:rate}
+Suppose $\ell_x=\tau_->0$ and $r_x=\tau_+>0$.
+The eligible times lie in a single interval of length $T>0$.
+Assume the time intensity has a density at most $r_*$,
+including in the guard intervals. Put
+\[
+  d=\max(\tau_-,\tau_+),\quad b=\min(\tau_-,\tau_+),\quad
+  K=\lceil T/d\rceil,\quad c_*=\exp(r_* b)-1.
+\]
+Condition (E) holds uniformly over this class of inputs and
+eligibility rules if and only if
+\begin{equation}\label{eq:finite}
+       2c_* \cos\!\left(\frac{\pi}{K+1}\right)\le1 .
+\end{equation}
+The guarantee holds for all $T>0$ if and only if
+\begin{equation}\label{eq:alltime}
+                    r_* b\le\log(3/2).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Apart from endpoint coincidences of measure zero, two compatible
+times must be more than $d$ apart. Thus a compatible list has
+at most $K$ members. For a gap $u>d$ the interval overlap has
+length $(\tau_-+\tau_+-u)_+$, at most $b$. Each edge weight
+therefore lies in $[0,c_*]$.
+
+The greatest possible top eigenvalue is bounded by that of a
+$K$-vertex path with constant edge weight $c_*$. To see this,
+replace a test vector by its absolute values, pad it with zeros
+and increase each edge weight to $c_*$. These operations cannot
+decrease its Rayleigh quotient. On the constant path the vector
+with entries $\sin(i\pi/(K+1))$ is positive and has eigenvalue
+$2c_*\cos(\pi/(K+1))$, by the sine addition formula with zero
+boundary entries. It is a top eigenvector because a top
+eigenvector can be chosen nonnegative and hence cannot be
+orthogonal to it. This also covers $K=1$ and $c_*=0$.
+Theorem~\ref{thm:path} proves sufficiency.
+
+If \eqref{eq:finite} fails, use a homogeneous input of rate
+$r_*$ on the observation interval and the two guard intervals,
+with every pulse in the observation interval eligible.
+Since $(K-1)d<T$, we can place $K$ times in its interior at
+spacing $d+\varepsilon$ for all sufficiently small
+$\varepsilon>0$. As $\varepsilon\downarrow0$ the common
+overlap length tends to $b$, and the top eigenvalue tends
+to the left side of \eqref{eq:finite}. It exceeds one for some
+strictly positive $\varepsilon$. All sufficiently small
+perturbations of these times still give a violation. They have
+positive product measure, so (P) fails. The narrow intervals
+of the proof of Theorem~\ref{thm:path} give a nonnegative
+weight violating (V), and a sufficiently small positive
+multiple of this weight violates (E) by the second derivative
+comparison.
+
+As $T$ increases without bound, the cosine in \eqref{eq:finite}
+tends to one. Hence the uniform condition for all durations is
+$2(\exp(r_* b)-1)\le1$, which is \eqref{eq:alltime}, with
+equality allowed.
+\end{proof}
+
+The longer side sets the minimum spacing and hence the number
+of pulses that can coexist. The shorter side sets how much
+quiet time a neighbouring pair can share. For instance, if
+$T\le d$, there can be at most one retained pulse and the rate
+bound imposes no further restriction. For $d<T\le2d$, at
+most two can remain, so \eqref{eq:finite} becomes
+$r_* b\le\log 2$. Longer lists can impose a stricter limit.
+Failure of the uniform condition need not invalidate a bound
+for a particular source or for the unweighted count alone.
+
+\section{Using the bound for a fixed exposure}
+
+Let $w\ge0$ be a bounded weight chosen in advance, $X=N(w)$
+and $0<\alpha<1$. When Theorem~\ref{thm:path} applies, each fixed
+$\theta>0$ gives, by Markov's inequality,
+\begin{equation}\label{eq:risk}
+  \Prob\left\{\theta X-\int(e^{\theta w}-1)\,d\nu
+                   \ge\log(1/\alpha)\right\}\le\alpha .
+\end{equation}
+For the indicator of an energy band $W$, this gives a lower
+confidence bound for the expected count in the band,
+\[
+    \Prob\left\{
+          \nu(W)\ge\frac{\theta N(W)-\log(1/\alpha)}{e^\theta-1}
+        \right\}\ge1-\alpha .
+\]
+The right side of the inequality inside the braces is computed
+from the recorded count. Once a suitable rate guarantee has
+been established, no reconstruction of the full time profile
+of the retained intensity is needed for this calculation.
+
+As an illustration, the timing coefficients for XRISM/Resolve
+give a separation scale of $70.72$~ms \cite[p.~6]{clock}.
+Consider a continuous-time model on one pixel with both
+extensions equal to $0.07072$~s and assume that the rate of
+\emph{all} candidate pulses never exceeds $0.1$ per second.
+The product is $0.007072$, well within \eqref{eq:alltime}.
+Even under these conditions, two short intervals with every
+cross-gap strictly between $\tau$ and $2\tau$ for
+$\tau=0.07072$~s have positively correlated retained counts
+under a homogeneous positive rate with all pulses eligible.
+Indeed, their pair factor in \eqref{eq:joint} is greater than
+one. The exponential guarantee is compatible with that local
+correlation.
+
+This numerical illustration specifies a rate assumption and a
+continuous clock. It does not establish the input rate, timing
+logic or trigger model for a particular observation. The result
+can be applied separately to independent pixels, since their
+exponential moments multiply and their log bounds add.
+Shared triggers, vetoes across pixels and time stamps with ties
+need separate justification.
+
+The mean $\nu(W)$ includes every source of retained events
+in $W$. Inferring the contribution of a specific source or
+predicting another observation requires further physical
+assumptions. A lower bound for the mean \emph{before}
+selection is easier to obtain. Each retained count is bounded
+by the original count, so the original Poisson upper bound
+already suffices for that larger mean. Equation~\eqref{eq:risk}
+addresses the smaller mean after selection. Its use presumes
+a fixed observation region, weight and exponential parameter.
+Choosing them after inspecting the same pulses requires further
+control. In particular, deciding whether a pulse survives
+can involve later arrivals.
+
+\paragraph{Why subtraction changes the question.}
+To see why the sign restriction matters, take equal gates of
+radius $\tau$ and a homogeneous input of any positive rate
+on a sufficiently long region with guard intervals. All pulses
+in the region of interest are eligible. Choose three sufficiently
+short intervals of the same length centred at $0$, $3\tau/4$
+and $3\tau/2$, with respective weights $+1,-1,+1$ and zero
+weight elsewhere. Each interval has the same retained mean
+$q>0$. In \eqref{eq:excess} the three within-interval terms
+give $-3q^2$. The two neighbouring pairs exclude each other
+and have opposite weights, so they give $+4q^2$ counting both
+orders. The outer pair has equal signs and strictly positive
+overlap, adding a positive term. Thus the signed score has
+variance greater than the Poisson benchmark even at arbitrarily
+low input rates. A difference of two counts calls for its own
+error analysis.
+
+\par\medskip\noindent\makebox[\linewidth]{\parbox{.81\linewidth}{\centering\small\hyphenpenalty=10000\relax AI disclosure. Codex assisted with lean 4 computation checks, literature searches and manuscript Paraphrasing.}}\par
+\begin{thebibliography}{9}
+
+\bibitem{VS}
+E.~Villa and S.~Sabatini.
+\href{https://doi.org/10.1080/15326349.2025.2544275}
+{Void probabilities and factorial moment measures of generalized
+Mat\'ern hard-core point processes}.
+\emph{Stochastic Models} \textbf{42} (2026), 126--157.
+
+\bibitem{H}
+K.~Hlyniana.
+\href{https://doi.org/10.1016/j.spa.2026.105089}
+{Neighbour-count dependent thinning of Poisson point processes:
+Correlation structure and Poisson approximation}.
+\emph{Stochastic Processes and their Applications}
+\textbf{202} (2026), 105089.
+
+\bibitem{BY}
+B.~B{\l}aszczyszyn and D.~Yogeshwaran.
+\href{https://doi.org/10.1214/EJP.v18-2468}
+{Clustering and percolation of point processes}.
+\emph{Electronic Journal of Probability} \textbf{18} (2013),
+no.~72, 1--20.
+
+\bibitem{LV}
+L.~Leskel\"a and I.~V\"alimaa.
+\href{https://doi.org/10.1007/s13171-026-00444-x}
+{Sub-Poisson distributions: Concentration inequalities,
+optimal variance proxies, and closure properties}.
+\emph{Sankhya A} \textbf{88} (2026), 638--657.
+
+\bibitem{LP}
+G.~Last and M.~Penrose.
+\href{https://doi.org/10.1017/9781316104477}
+{\emph{Lectures on the Poisson Process}}.
+Cambridge University Press, 2017.
+
+\bibitem{MS}
+T.~S.~Motzkin and E.~G.~Straus.
+\href{https://doi.org/10.4153/CJM-1965-053-6}
+{Maxima for graphs and a new proof of a theorem of Tur\'an}.
+\emph{Canadian Journal of Mathematics} \textbf{17} (1965), 533--540.
+
+\bibitem{clock}
+XRISM Project.
+\href{https://heasarc.gsfc.nasa.gov/docs/xrism/calib/calib_docs/xrism_resolve_caldb_coeftime_v20230705.pdf}
+{\emph{Resolve Timing Coefficients}}.
+Instrument Calibration Report XRISM-RESOLVE-CALDB-COEFTIME-207,
+Revision B, NASA Goddard Space Flight Center, 2023.
+
+\end{thebibliography}
+\end{document}

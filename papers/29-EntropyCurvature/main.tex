@@ -1,0 +1,381 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=23.5mm,right=23.5mm,top=22mm,bottom=23.5mm]{geometry}
+\ifdefined\XeTeXversion\else\usepackage[T1]{fontenc}\usepackage{lmodern}\fi
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diver}{div}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\IfFileExists{mathtools.sty}{\usepackage{mathtools}}{}
+
+\definecolor{NoteInk}{RGB}{21,52,80}
+\definecolor{NoteLink}{RGB}{15,74,108}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NoteLink,citecolor=NoteLink,urlcolor=NoteLink,
+  pdfauthor={Kaizhe Zhang and Mingkang Zhao},pdftitle={A sharp diameter threshold for entropy curvature under Gaussian broadening},pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{2.7em}
+\setlength{\parindent}{1.35em}
+\setlength{\footskip}{26pt}
+\clubpenalty=7500
+\widowpenalty=7500
+\displaywidowpenalty=5000
+\raggedbottom
+\AddToHook{env/thebibliography/begin}{\small\raggedright}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.85ex \@plus -.7ex \@minus -.2ex}{1.25ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{NoteInk}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2.3ex \@plus -.55ex \@minus -.2ex}{.9ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries\color{NoteInk}}}
+\renewcommand{\@maketitle}{%
+  \newpage\begingroup\centering
+  {\fontsize{17.4}{21.4}\selectfont\bfseries\color{NoteInk}\@title\par}
+  \vspace{10pt}\@author\par
+  \vspace{6pt}{\color{NoteInk}\hrule height .5pt}\endgroup}
+\makeatother
+\renewenvironment{abstract}{\par\vspace{10pt}\begingroup\small\noindent
+  \textbf{\textcolor{NoteInk}{Abstract.}}\enspace\ignorespaces}%
+  {\par\endgroup\vspace{3pt}}
+\newcommand{\NoteAuthor}{%
+  {\large Kaizhe Zhang\textsuperscript{1,*}\quad and\quad
+   Mingkang Zhao\textsuperscript{2}\par}
+  \vspace{5pt}
+  {\fontsize{9}{11.3}\selectfont
+  \textsuperscript{1}School of Energy and Environment, City University of Hong Kong,\\
+  Tat Chee Avenue, Kowloon, Hong~Kong~SAR,~China\par
+  \vspace{2pt}
+  \textsuperscript{2}School of Physics and Astronomy, Sun Yat-sen University,\\
+  2 Daxue Road, Zhuhai 519082, Guangdong,~China\par
+  \vspace{4pt}
+  \textsuperscript{*}Correspondence \href{mailto:kaizzhang9-c@my.cityu.edu.hk}{kaizzhang9-c@my.cityu.edu.hk} (K.Z.)\qquad
+  \href{mailto:zhaomk5@mail3.sysu.edu.cn}{zhaomk5@mail3.sysu.edu.cn} (M.Z.)\par
+  K.Z. \href{https://orcid.org/0009-0007-5676-122X}{ORCID 0009-0007-5676-122X}\qquad
+  M.Z. \href{https://orcid.org/0009-0003-4485-8092}{ORCID 0009-0003-4485-8092}\par}}
+
+\title{A sharp diameter threshold for entropy curvature\\under Gaussian broadening}
+\author{\NoteAuthor}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+If all emitters lie in a small region, how does the entropy of a Gaussian-blurred image change as they move along straight lines? We find the largest diameter for which the differential entropy is convex along every such interpolation. It is approximately $1.63626$ times the noise standard deviation, independently of dimension. An equally weighted pair realizes the sharp upper bound on the curvature of negative entropy. The proof compares posterior variances after weighting each observation by the uncertainty that remains about the motion. The same comparison bounds how fast the minimum mean-square error can decrease between two positive signal-to-noise ratios.
+\end{abstract}
+
+\section{What does the diameter control?}
+
+Consider a photon whose true energy $X$ is drawn from a distribution of line positions, possibly with a continuous component. Its recorded energy is $X+\sigma Z$, where $Z$ is standard normal. Suppose each emitting component moves linearly from one energy to another, with fixed weight and fixed instrument width $\sigma$. A single line can split if different parts of its mass move differently. How wide can the range of line positions be if the entropy of the recorded spectrum is to stay convex throughout every such motion?
+
+This question concerns the dependence on the \emph{positions}. Mixing two fixed output densities by varying their weights gives a different interpolation. Even for two equally bright lines, a change in curvature as they separate can occur while the broadened spectrum still has one peak. The result concerns the distribution of a single reading. It gives no photon count or significance threshold for detecting a second line.
+
+We work in $\R^d$ with independent noise $Z\sim N(0,I_d)$. Let $(X,U)$ be jointly distributed bounded vectors, with $U$ the velocity. Write $p_t$ for the density of $X+tU+\sigma Z$, where $\sigma>0$, and set
+\[
+  F(t)=\int_{\R^d}p_t(y)\log p_t(y)\,dy,\qquad
+  Y=X+\sigma Z,\qquad
+  B=\sigma^{-2}\Cov(U\mid Y).
+\]
+Thus $F$ is \emph{negative} differential entropy in natural units. The trace of $B$ measures the residual mean-square error in predicting $U$ from $Y$, conditionally on the reading and in noise units.
+
+Let $\phi$ be the standard normal density on $\R$. For $a>0$ define
+\begin{equation}\label{eq:profile}
+ v_a(y)=a^2\sech^2(ay),\qquad
+ w_a(y)=\frac{\phi(y)\sech(ay)}{\int_{\R}\phi(s)\sech(as)\,ds},
+ \qquad c(a)=\int_{\R}v_a(y)w_a(y)\,dy .
+\end{equation}
+For equally likely positions $\pm a$ in unit noise, the posterior mean is $a\tanh(ay)$ and the posterior variance is $v_a(y)$. The observation density is $e^{-a^2/2}\phi(y)\cosh(ay)$. Multiplying it by $v_a$ and normalizing gives $w_a$. Thus $c(a)$ measures posterior variance with extra weight on readings for which the source is still uncertain.
+
+\begin{theorem}\label{th:curvature}
+If $\diam(\supp X)\le 2a\sigma$, then
+\begin{equation}\label{eq:curvature}
+  -\E\tr B\ \le\ F''(0)\ \le\ (2c(a)-1)\E\tr B.
+\end{equation}
+For nonconstant $U$, equality on the right holds exactly when $X$ has two equally likely values at distance $2a\sigma$ and $U=u_0+\lambda X$ almost surely for a vector $u_0$ and a scalar $\lambda\ne0$. The left bound is attained for constant $X$. A common translation has both bounds zero.
+\end{theorem}
+
+\begin{corollary}\label{cor:threshold}
+There is a unique $a_0>0$ with $2c(a_0)=1$. Fix $a>0$ and let $X_0,X_1$ have supports of diameter at most $2a\sigma$ each. The differential entropy of
+\[
+             (1-t)X_0+tX_1+\sigma Z,\qquad 0\le t\le1,
+\]
+is convex for \emph{every} such pair of laws and every coupling independent of $Z$ if and only if $a\le a_0$. Here $1/\sqrt{2}<a_0<1$ and $2a_0\simeq1.63626$. For $a>a_0$, even the increasing coupling of two equally weighted pairs on a line can violate convexity.
+\end{corollary}
+
+\paragraph{Relation to earlier work.}
+The entropy Hessian for a linear vector Gaussian channel is known from Payar\'o and Palomar \cite[Theorem~4]{PP}. Taking the joint input $(X,U)$ and channel matrix $[I_d\ \ tI_d]$ gives the starting identity below. Guo, Shamai and Verd\'u \cite[Theorem~2]{GSV} related information to minimum mean-square error (MMSE). Guo, Wu, Shamai and Verd\'u \cite[Propositions~9 and 15--17]{GWSV} obtained scalar MMSE derivatives and comparisons with a Gaussian reference under a variance constraint. Binary reductions also occur in strong data processing \cite[Theorem~2]{OP}. Klartag and Ordentlich \cite[Theorem~1.1]{KO} relate normalized estimation error to contraction under Gaussian smoothing.
+
+Here the constraint is on diameter. We need an average of a posterior variance \emph{weighted by another posterior variance}, at a fixed positive noise level. Bounding each projected variance separately by $a^2$ would only give $a\le1/\sqrt{2}$ in Corollary~\ref{cor:threshold}. The main step is to compare the weights as well as the variances. It identifies the extremal pair and gives a comparison of MMSE curves at arbitrary positive signal strengths.
+
+\section{The curvature identity and the averaging problem}
+
+Divide $X,U,Y$ by $\sigma$. This adds only a constant to $F$, so until we restore units take $\sigma=1$. Write
+\[
+  A=\Cov(X\mid Y),\quad B=\Cov(U\mid Y),\quad
+  C=\Cov(U,X\mid Y),\qquad p=p_0.
+\]
+Matrix-valued conditional moments are evaluated at $Y=y$ when inside an integral in $y$. The Hessian identity in these coordinates is
+\begin{equation}\label{eq:hessian}
+   F''(0)=\E\big[\tr(C^2)+\tr((A-I_d)B)\big].
+\end{equation}
+In particular $C$ need not be symmetric.
+
+For a direct verification put $g(y)=\E[U\mid Y=y]$ and $H(y)=\E[UU^\top\mid Y=y]$. Differentiating the Gaussian density and the conditional moment quotients gives
+\[
+  \dot p=-\diver(pg),\qquad
+  \ddot p=\sum_{i,j}\partial_{ij}(pH_{ij}),\qquad
+  Dg=C,\qquad D^2\log p=A-I_d ,
+\]
+where dots denote derivatives at $t=0$. These calculations allow differentiation under the integral. On bounded $t$-intervals, derivatives of the Gaussian translates up to the required orders are bounded by a polynomial in $|y|$ times the translates themselves, uniformly in the bounded input and velocity. The resulting mixtures have Gaussian tails, $|\log p_t(y)|=O(1+|y|^2)$, and the same quotient estimates give polynomial growth for derivatives of the conditional moments. Boundary terms therefore vanish.
+
+Write $\ell=\log p$. With repeated indices summed in the next display, integration by parts gives
+\[
+ \begin{aligned}
+ \int\frac{\dot p^2}{p}
+  &=-\int p g_i\,\partial_i(\partial_j g_j+g_j\partial_j\ell)\\
+  &=\int p\,\partial_j g_i\,\partial_i g_j
+       -\int p g_i g_j\,\partial_{ij}\ell .
+ \end{aligned}
+\]
+Indeed integrating the term with $\partial_{ij}g_j$ in $j$ cancels the term with $\partial_i g_j\,\partial_j\ell$. Adding
+$\int\ddot p(1+\ell)=\int p\tr(H D^2\ell)$ gives \eqref{eq:hessian} since $H-gg^\top=B$.
+
+Conditional Cauchy--Schwarz gives $C=B^{1/2}R A^{1/2}$ for a contraction $R$. Explicitly, $u^\top C v$ defines a bilinear form on $B^{1/2}u,A^{1/2}v$ bounded by the product of their norms. Extend by zero on the orthogonal complements of the two ranges. For $T=A^{1/2}B^{1/2}R$, cyclicity of trace gives
+\[
+  |\tr(C^2)|=|\tr(T^2)|\le \tr(TT^\top)\le\tr(AB).
+\]
+This proves the lower bound and reduces the upper bound to
+\begin{equation}\label{eq:AB}
+                 \E\tr(AB)\le c(a)\E\tr B .
+\end{equation}
+
+To see which weights matter, write $p_x(y)=\phi_d(y-x)$ for the translated standard normal density in dimension $d$, and let $(X',U')$ be an independent copy. Define
+\[
+ K_{x,x'}(y)=\frac{p_x(y)p_{x'}(y)}{p(y)}.
+\]
+Each such kernel is positive and integrable, since its logarithm is $-|y|^2/2+O(1+|y|)$ for fixed $x,x'$. Taking two independent draws from the posterior and then using Bayes' formula gives
+\begin{equation}\label{eq:pair}
+ p(y)B(y)=\frac12\E\left[(U-U')(U-U')^\top K_{X,X'}(y)\right],
+\end{equation}
+where the expectation on the right uses the two \emph{prior} draws. We can therefore prove \eqref{eq:AB} by bounding the average variance in a single direction for every pair kernel.
+
+\section{A one-dimensional rearrangement}
+
+Let $\rho$ be any law on $[-a,a]$, observed in unit Gaussian noise. Write
+\[
+ L(y)=\int e^{xy-x^2/2}\rho(dx),\qquad
+ m(y)=(\log L)'(y),\qquad V(y)=(\log L)''(y).
+\]
+The reading has density $\phi L$, and $m,V$ are the posterior mean and variance. For $b\in\R$ define
+\[
+ W_b(y)=(y-b)^2/2+\log L(y),\qquad
+ q_b(y)=\frac{e^{-W_b(y)}}{\int_{\R}e^{-W_b(s)}\,ds}.
+\]
+The one-dimensional kernel $K_{x,x'}$ is proportional to $e^{-W_b}$ with $b=x+x'$. The freedom to choose $b$ will also let us take arbitrary slices in higher dimensions.
+
+\begin{lemma}\label{lem:rearrange}
+For every continuous nondecreasing convex function $\Phi$ on $[0,a^2]$ and every $b\in\R$,
+\begin{equation}\label{eq:rearrange}
+      \int q_b(y)\Phi(V(y))\,dy\le \int w_a(y)\Phi(v_a(y))\,dy .
+\end{equation}
+For $\Phi(v)=v$, equality holds exactly when $\rho$ is supported on the two endpoints with both masses positive and
+\[
+             b=-\frac{1}{2a}\log\frac{\rho\{a\}}{\rho\{-a\}} .
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{How much variance fits in a set of given length?}
+A point mass gives $V=0$, so the bound holds by monotonicity and the linear inequality is strict. Otherwise the posterior is equivalent to $\rho$ at every finite reading. Thus $-a<m<a$ and
+\[
+   0<V=m'\le a^2-m^2,\qquad
+   s(y)=\operatorname{arctanh}(m(y)/a),\qquad 0<s'(y)\le a .
+\]
+The upper bounds are strict if $\rho((-a,a))>0$, since then $\E[X^2\mid Y=y]<a^2$. For a measurable set $E$ of length $2r<\infty$, the image $s(E)$ has length at most $2ar$. Changing variables and using that $\sech^2$ decreases strictly with distance from zero yields
+\begin{equation}\label{eq:set}
+   \int_E V(y)\,dy
+     =a\int_{s(E)}\sech^2 u\,du
+     \le 2a\tanh(ar)=\int_{-r}^{r}v_a(y)\,dy .
+\end{equation}
+For $r>0$ the inequality is strict with interior mass. With only the endpoints present, $s(y)=ay+\beta$ where $2\beta=\log(\rho\{a\}/\rho\{-a\})$. Equality then requires the interval centered at $-\beta/a$, up to a null set.
+
+For $t\ge0$, take the supremum of $\int_D(V-t)$ over measurable $D\subseteq E$. By \eqref{eq:set} each such integral is bounded by the integral of $v_a-t$ over a centered interval contained in $[-r,r]$. Thus
+\[
+        \int_E(V-t)_+\le\int_{-r}^{r}(v_a-t)_+ .
+\]
+A nondecreasing convex polygonal function is a constant plus a nonnegative linear combination of $v$ and $(v-t)_+$. Uniform approximation by linear interpolants now gives \eqref{eq:set} with $V,v_a$ replaced by $\Phi(V),\Phi(v_a)$.
+
+\emph{How concentrated can the weight be?}
+Since $W_b''=1+V\ge1$, each level above the minimum has two roots. Parameterize the height $h(r)$ by their separation $y_+(r)-y_-(r)=2r$ for $r>0$, and set $h(0)=\min W_b$. Let $d_+=W_b'(y_+)$ and $d_-=-W_b'(y_-)$, both positive. Differentiating the separation, using the arithmetic mean bound on the harmonic mean and then \eqref{eq:set}, gives
+\[
+ \begin{aligned}
+    h'(r)&=\frac{2}{1/d_++1/d_-}\le\frac{d_++d_-}{2}\\
+          &=r+\frac12\int_{y_-}^{y_+}V(y)\,dy
+            \le r+a\tanh(ar)
+             =\frac{d}{dr}\left(\frac{r^2}{2}+\log\cosh(ar)\right).
+ \end{aligned}
+\]
+Center every upper level interval of $q_b$ without changing its length. The resulting density $q^*(y)=e^{-h(|y|)}/\int e^{-W_b}$ still integrates to one. Apply the set bound to each level interval and integrate over the levels, subtracting $\Phi(0)$ first to keep integrands nonnegative. This gives
+\[
+       \int q_b\Phi(V)\le\int q^*\Phi(v_a)\le\int w_a\Phi(v_a).
+\]
+For the second inequality, the bound on $h'$ makes $q^*/w_a$ nondecreasing in $|y|$, whereas $\Phi(v_a)$ is nonincreasing in $|y|$. Their covariance under $w_a$ is nonpositive, as follows by averaging the product of their differences at two independent draws.
+
+For the linear function, interior mass makes the set bound strict on all levels of positive finite length. With only endpoints, equality requires almost every level interval to have center $-\beta/a$. Shrinking these intervals to the minimizer and using $W_b'(y)=y-b+m(y)$ gives $b=-\beta/a$. Conversely at this value a translation by the common center gives exactly the profiles in \eqref{eq:profile}.
+\end{proof}
+
+In one dimension, \eqref{eq:pair} and Lemma~\ref{lem:rearrange} immediately imply
+\[
+ \frac{\E[\Var(U\mid Y)\Phi(V(Y))]}{\E\Var(U\mid Y)}
+       \le \int w_a\Phi(v_a)
+\]
+for every nonconstant square-integrable real mark $U$ jointly drawn with $X$ and independent of the noise as a pair. Indeed \eqref{eq:pair} follows from the second-moment identity also in this case, and the posterior is equivalent to the joint prior. Taking $U=X$ and $\Phi(v)=v$ bounds $\E V^2/\E V$ by $c(a)$ whenever $X$ is nonconstant.
+
+Convexity of the test function matters. For $0<d'<a$ consider the shorter equal pair $\pm d'$ and put $U=X$. Under its variance-weighted density $w_{d'}$, the event $v_{d'}\le u$ is
+$|Y|\ge (d')^{-1}\operatorname{arcosh}(d'/\sqrt{u})$ for $0<u<(d')^2$. On $y\ge0$, $w_{d'}$ lies between positive multiples of $e^{-y^2/2-d'y}$. Consequently
+\[
+   \log\Pr_{w_{d'}}(v_{d'}\le u)
+       \sim-\frac{\log^2(1/u)}{8(d')^2}\qquad (u\downarrow0).
+\]
+Indeed the log tail beyond $z$ is $-z^2/2+O(z)$ by integrating over $[z,z+1]$ for a lower bound and using $y^2\ge z^2+2z(y-z)$ for the upper bound. Hence the shorter pair exceeds very small thresholds more often, while the longer pair alone can exceed a threshold between $(d')^2$ and $a^2$. Ordinary stochastic domination fails.
+
+\section{From slices to the sharp bound}
+
+\begin{proof}[Proof of Theorem~\ref{th:curvature}]
+Still in unit noise, we claim that for each pair $x,x'$,
+\begin{equation}\label{eq:slice}
+       \int K_{x,x'}(y)A(y)\,dy
+          \preceq c(a)I_d\int K_{x,x'}(y)\,dy ,
+\end{equation}
+where the order is that of quadratic forms. Fix a unit vector $e$. On a line $y=z+se$, $z\perp e$, first reweight the prior of $X$ by
+$\exp(-|z-\Pi_{e^\perp}X|^2/2)$ and normalize. Project onto $e$ and subtract the midpoint $\ell$ of the projected range. The resulting law is supported in $[-a,a]$ and is equivalent to the original centered projection.
+
+On this line $e^\top A(y)e$ is the posterior variance of this scalar variable at reading $s-\ell$. The kernel, as a function of $s-\ell$, is proportional to $q_b$ for the reweighted law with
+$b=e^\top(x+x')-2\ell$. This follows by factoring each Gaussian into its transverse and longitudinal densities. Apply Lemma~\ref{lem:rearrange} with the linear function and integrate in $z$ to get \eqref{eq:slice}.
+
+Equality in direction $e$ requires the projected support to consist of two points at distance $2a$. Every pair of original support points on opposite ends then has identical transverse coordinates, since its total distance is at most $2a$. Thus the entire support is a pair parallel to $e$ and the transverse weighting leaves the two probabilities unchanged. If $x,x'$ are distinct members of this pair, then $b=0$, forcing equal probabilities by the lemma.
+
+Use \eqref{eq:slice} in \eqref{eq:pair}, in the direction $U-U'$ for each nonzero difference. This gives
+\[
+ \begin{aligned}
+ \E\tr(AB)
+ &=\tfrac12\E\int K_{X,X'}(y)(U-U')^\top A(y)(U-U')\,dy\\
+ &\le\tfrac12 c(a)\E\int K_{X,X'}(y)|U-U'|^2\,dy
+ =c(a)\E\tr B .
+ \end{aligned}
+\]
+This proves \eqref{eq:AB} and hence \eqref{eq:curvature}.
+
+If $U$ is nonconstant, the right equality requires equality in \eqref{eq:slice} for almost every pair with different velocities, a set of positive probability. The support is therefore a pair. Across opposite endpoints the velocities must differ with positive probability, since otherwise independent sampling from the two conditional laws would give one common constant velocity. The two endpoints thus have equal weights. If either endpoint allowed varying velocities, two draws at that endpoint could differ in velocity. Equality would require their difference to be parallel to the support and $b=\pm2a$ to equal zero, which is impossible. The two fixed velocities differ along the line of the pair, precisely the stated affine form. Conversely $B=\lambda^2 A$, $C=\lambda A$ for this form, and $\E\tr(A^2)/\E\tr A=c(a)$ for the balanced pair by \eqref{eq:profile}. Substitution gives equality. The remaining cases follow directly from \eqref{eq:hessian}. Rescaling restores $\sigma$.
+\end{proof}
+
+\section{The threshold and an example}
+
+\begin{proof}[Proof of Corollary~\ref{cor:threshold}]
+Write $J_j(a)=\int_{\R}e^{-u^2/(2a^2)}\sech^j u\,du$ and let $\E_j$ denote expectation for the corresponding normalized integrand. Then $c(a)=a^2J_3(a)/J_1(a)$. The ratio $J_3/J_1$ lies strictly between $1/2$ and $1$. Indeed $\int\sech u\,du=\pi$ and $\int\sech^3u\,du=\pi/2$ over the real line by the substitution $\tanh u$. Reweighting the density proportional to $\sech u$ by the Gaussian factor strictly increases the average of $\sech^2u$ since both decrease strictly with $|u|$.
+
+Differentiating under the integral and integrating by parts respectively give
+\[
+ \frac{d\log c(a)}{d\log a}
+   =2+\frac{\E_3 u^2-\E_1 u^2}{a^2}>1,\qquad
+ 1=\E_1(u^2)/a^2+\E_1(u\tanh u).
+\]
+The identity on the right proves the strict inequality on the left. These bounds give the unique root $2c(a_0)=1$ in $(1/\sqrt{2},1)$.
+
+The diameter bound holds along the whole interpolation by the triangle inequality applied to differences of two coupled samples. At each time use Theorem~\ref{th:curvature} with velocity $X_1-X_0$. For $a\le a_0$ it gives $F''\le0$, hence convexity of differential entropy. If $a>a_0$, choose $a_0<r<a$ and $0<\varepsilon<\min(r,a-r)$. Take
+\[
+        X_0=\sigma(r-\varepsilon)S e,\qquad
+        X_1=\sigma(r+\varepsilon)S e ,
+\]
+with $S$ a fair random sign and $e$ a unit vector. At the midpoint the upper bound with parameter $r$ is positive and attained. Thus differential entropy has strictly negative second derivative there.
+\end{proof}
+
+\paragraph{Numerical scale.}
+For reproducibility, the sign of $2c(a)-1$ is the sign of
+\[
+ G(a)=\int_{\R}e^{-y^2/2}\sech(ay)
+             \big(2a^2\sech^2(ay)-1\big)\,dy .
+\]
+At $a=0.81812786074048$ and $0.81812786074050$ the respective values of $10^{14}G(a)$ are approximately $-2.42033$ and $5.94030$. These numbers can be reproduced by ball quadrature on $[-16,16]$ at 168-bit precision with absolute and relative tolerances $2^{-119}$. For $a<1$ the omitted absolute integral is at most $2e^{-128}/16$ by the Gaussian tail bound. The exact characterization uses only the integral equation and uniqueness.
+
+\paragraph{A single peak after the sign change.}
+Take $r=(1+a_0)/2$ and equal lines at $\pm r\sigma$, approximately $\pm0.909\sigma$. Their separation exceeds the curvature threshold. Further small changes of separation have a locally concave effect on differential entropy. Yet in noise units the second derivative of the log density is $v_r(y)-1\le r^2-1<0$ everywhere. The density is symmetric with a unique peak at zero. Thus using the universal curvature threshold to decide whether an image has two peaks would already fail for this simple spectrum.
+
+\section{Comparison between two positive signal strengths}
+
+Let $X$ now have diameter at most $2a$ and be nonconstant. With $Y_r=\sqrt r X+Z$, define
+\[
+ M_X(r)=\E|X-\E[X\mid Y_r]|^2,\qquad I_X(r)=I(X;Y_r),
+\]
+where $I$ denotes mutual information. A star denotes the same quantities for $X_*=aSe$ with the fair sign and unit vector used above.
+
+\begin{corollary}\label{cor:mmse}
+For $r>0$,
+\[
+ -\frac{d\log M_X(r)}{d\log r}\le c(a\sqrt r)
+           =-\frac{d\log M_*(r)}{d\log r}.
+\]
+Both $M_X/M_*$ and $I_X/I_*$ are strictly increasing on $(0,\infty)$ unless $X$ is a rigid image of $X_*$, in which case they equal one. In particular,
+\[
+ \frac{\tr\Cov(X)}{a^2}\le\frac{I_X(r)}{I_*(r)}
+        \le\frac{M_X(r)}{M_*(r)} .
+\]
+\end{corollary}
+
+\begin{proof}
+For completeness, $I_X(r)$ is the differential entropy of $Y_r$ minus that of $Z$, by averaging the log ratio of conditional to marginal density. For the density $\pi_r$ of $Y_r$ and $m_r(y)=\E[X\mid Y_r=y]$ we have
+\[
+   \partial_r \pi_r=-\diver(\pi_r m_r)/(2\sqrt r),\qquad
+   \nabla\log \pi_r=-y+\sqrt r\,m_r .
+\]
+Integration by parts gives
+$2I_X'(r)=\E[m_r(Y_r)^\top Y_r]/\sqrt r-\E|m_r(Y_r)|^2=M_X(r)$.
+This is the vector information--estimation identity \cite{GSV}.
+
+Put $A=\Cov(\sqrt r X\mid Y_r)$, so $\E\tr A=rM_X(r)$. Apply \eqref{eq:hessian} with position and velocity both $\sqrt r X$. Along that dilation the signal parameter is $r(1+t)^2$, hence
+\[
+  2\E\tr(A^2)-\E\tr A=-2r I_X'(r)-4r^2 I_X''(r)
+       =-rM_X(r)-2r^2M_X'(r).
+\]
+It follows that $-rM_X'(r)/M_X(r)=\E\tr(A^2)/\E\tr A$. Equation~\eqref{eq:AB} and the equality analysis give the claim for the slopes. Integrating their difference proves the MMSE ratio assertion. Boundedness gives continuity at zero by dominated convergence in the density formulas, with $I_X(0)=0$ and $M_X(0)=\tr\Cov(X)$. The information ratio is therefore the weighted average of $M_X/M_*$ on $[0,r]$ with strictly positive weight $M_*$. This proves both the monotonicity and the displayed bounds.
+\end{proof}
+
+For instance, at $0<r_1<r_2$ the fraction of estimation error left after increasing the signal strength is at least $M_*(r_2)/M_*(r_1)$. A comparison from zero signal strength alone does not give this conclusion by division. The weighted posterior comparison controls the rate of decrease throughout the interval.
+
+\par\medskip\noindent\makebox[\linewidth]{\parbox{.81\linewidth}{\centering\small\hyphenpenalty=10000\relax AI disclosure. Codex assisted with lean 4 computation checks, literature searches and manuscript Paraphrasing.}}\par
+\begin{thebibliography}{9}
+\bibitem{PP}
+M.~Payar\'o and D.~P.~Palomar.
+\href{https://arxiv.org/pdf/0903.1945}{Hessian and concavity of mutual information, differential entropy, and entropy power in linear vector Gaussian channels}.
+arXiv:0903.1945 (2009).
+
+\bibitem{GSV}
+D.~Guo, S.~Shamai (Shitz) and S.~Verd\'u.
+\href{https://arxiv.org/pdf/cs/0412108}{Mutual information and minimum mean-square error in Gaussian channels}.
+arXiv:cs/0412108 (2004).
+
+\bibitem{GWSV}
+D.~Guo, Y.~Wu, S.~Shamai (Shitz) and S.~Verd\'u.
+\href{https://arxiv.org/pdf/1004.3332}{Estimation in Gaussian noise: Properties of the minimum mean-square error}.
+arXiv:1004.3332 (2010).
+
+\bibitem{OP}
+O.~Ordentlich and Y.~Polyanskiy.
+\href{https://arxiv.org/pdf/2010.01987}{Strong data processing constant is achieved by binary inputs}.
+arXiv:2010.01987v2 (2021).
+
+\bibitem{KO}
+B.~Klartag and O.~Ordentlich.
+\href{https://arxiv.org/pdf/2406.03427}{The strong data processing inequality under the heat flow}.
+arXiv:2406.03427 (2024).
+\end{thebibliography}
+\end{document}

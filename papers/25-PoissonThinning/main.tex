@@ -1,0 +1,781 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=23.5mm,right=23.5mm,top=22mm,bottom=23.5mm]{geometry}
+\ifdefined\XeTeXversion\else\usepackage[T1]{fontenc}\usepackage{lmodern}\fi
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+
+\definecolor{NoteInk}{RGB}{21,52,80}
+\definecolor{NoteLink}{RGB}{15,74,108}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NoteLink,citecolor=NoteLink,urlcolor=NoteLink,
+  pdfauthor={Kaizhe Zhang and Mingkang Zhao},pdftitle={One vertex of a Poisson power curve certifies exact thinning},pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{2.7em}
+\setlength{\parindent}{1.35em}
+\setlength{\footskip}{26pt}
+\clubpenalty=7500
+\widowpenalty=7500
+\displaywidowpenalty=5000
+\raggedbottom
+\AddToHook{env/thebibliography/begin}{\small\raggedright}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.85ex \@plus -.7ex \@minus -.2ex}{1.25ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{NoteInk}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2.3ex \@plus -.55ex \@minus -.2ex}{.9ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries\color{NoteInk}}}
+\renewcommand{\@maketitle}{%
+  \newpage\begingroup\centering
+  {\fontsize{17.4}{21.4}\selectfont\bfseries\color{NoteInk}\@title\par}
+  \vspace{10pt}\@author\par
+  \vspace{6pt}{\color{NoteInk}\hrule height .5pt}\endgroup}
+\makeatother
+\renewenvironment{abstract}{\par\vspace{10pt}\begingroup\small\noindent
+  \textbf{\textcolor{NoteInk}{Abstract.}}\enspace\ignorespaces}%
+  {\par\endgroup\vspace{3pt}}
+\newcommand{\NoteAuthor}{%
+  {\large Kaizhe Zhang\textsuperscript{1,*}\quad and\quad
+   Mingkang Zhao\textsuperscript{2}\par}
+  \vspace{5pt}
+  {\fontsize{9}{11.3}\selectfont
+  \textsuperscript{1}School of Energy and Environment, City University of Hong Kong,\\
+  Tat Chee Avenue, Kowloon, Hong~Kong~SAR,~China\par
+  \vspace{2pt}
+  \textsuperscript{2}School of Physics and Astronomy, Sun Yat-sen University,\\
+  2 Daxue Road, Zhuhai 519082, Guangdong,~China\par
+  \vspace{4pt}
+  \textsuperscript{*}Correspondence \href{mailto:kaizzhang9-c@my.cityu.edu.hk}{kaizzhang9-c@my.cityu.edu.hk} (K.Z.)\qquad
+  \href{mailto:zhaomk5@mail3.sysu.edu.cn}{zhaomk5@mail3.sysu.edu.cn} (M.Z.)\par
+  K.Z. \href{https://orcid.org/0009-0007-5676-122X}{ORCID 0009-0007-5676-122X}\qquad
+  M.Z. \href{https://orcid.org/0009-0003-4485-8092}{ORCID 0009-0003-4485-8092}\par}}
+
+\title{One vertex of a Poisson power curve\\certifies exact thinning}
+\author{\NoteAuthor}
+\date{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A photon counter reports labels that may combine several spectral
+channels. We test the total intensity in a band with arbitrary spectral
+composition and unrestricted intensity outside it. The benchmark keeps each in-band photon independently at a common
+rate equal to the smallest probability of an exclusively in-band
+label across in-band channels. We prove that matching the benchmark at
+one nonrandomized threshold forces the existence of a fixed thinning
+rule that reproduces its count law for every spectrum. Every strictly
+randomized threshold admits counterexamples, including randomization
+on an empty record. For approximate equality we give sharp bounds,
+independent of the number of labels, on the power loss in terms of
+the error in a finite system of linear equations. The bounds change
+at the threshold of one detected photon.
+\end{abstract}
+
+\section{A count that a receiver can use again}
+
+Suppose an instrument must distinguish a faint line complex from a
+bright one. The total flux is of interest, but the relative strengths
+of its lines are unknown. The instrument assigns a short label to
+each photon and sends a count for each label. A label used only inside
+the band identifies a useful photon. If the chance of getting such
+a label varies across the band, can we still obtain a single count
+with a known efficiency, independent of the line ratios?
+
+Independent thinning gives a direct way to do this. A receiver keeps
+each photon with a probability determined by its label. We prove a converse.
+One successful decision based on the entire vector of counts can
+certify that thinning is possible.
+The certificate is exact attainment of a benchmark at just one corner
+of its size--power curve. Equality inside a straight segment of the
+same curve has a different meaning.
+
+For a simple Poisson null and a composite alternative, Burnashev and
+Kutoyants \cite[Section 2.3 of the Russian original]{bk} give ordering conditions under which
+a single alternative controls the test. Burnashev \cite{b21,b22}
+also studies reduction to a single intensity or a pair of intensities
+at fixed size, including asymptotic results. Our two hypotheses
+allow separate, arbitrary compositions. We ask what a finite-exposure
+equality at one point forces on the labeling probabilities, including
+labels absent under the pair that gives the benchmark. The marking
+and thinning facts we use are classical \cite[Chapter 5]{lp}.
+
+\subsection{Observation model}
+
+The input counts are independent Poisson variables. Let $x\ge0$ be
+the vector of in-band means and $z\ge0$ the vector of all other means.
+Both have finite dimension, with at least one in-band channel. Each photon independently receives one
+reported label or is lost. The observed counts are independent Poisson
+variables with mean vector
+\[
+                       Gx+Hz .
+\]
+Here $G,H$ are finite nonnegative matrices with column sums at most one.
+Indeed, splitting a Poisson count of mean $u$ with label probabilities
+$g_y$ gives probability generating function
+$\exp\{u\sum_y g_y(t_y-1)\}$, which factors over labels. Multiplying
+over input channels proves the assertion. The same model covers an
+independent choice of a routing table for each photon when the table
+identifier is included in the reported label. A single random table
+shared by the whole exposure would require a different analysis.
+
+Write $\lambda=\one^\top x$ and fix $0<a<b$. The hypotheses are
+\[
+ H_0:\ \lambda\le a,\qquad H_1:\ \lambda\ge b .
+\]
+At every total, all nonnegative compositions of that total are allowed.
+Each component of $z$ can be arbitrarily large on either side. A
+randomized test $\phi$ specifies a rejection probability in $[0,1]$
+at each reported vector. Let $V_{a,b}(\alpha)$ be the largest worst-case
+power among tests with worst-case null rejection probability at most
+$\alpha$. The maximum exists. On the countable record space a
+maximizing sequence has a pointwise convergent subsequence, and
+bounded convergence preserves each individual risk constraint.
+
+Call a label \emph{pure} if its row of $H$ is zero. Let $R$ consist
+of the rows of $G$ for those labels. Denote its columns by $R_j$,
+their sums by $s_j$, and their minimum by $r$. Write $\Pois(v)$ for
+independent Poisson counts of means $v$ when $v$ is a vector.
+
+\begin{lemma}\label{lem:pure}
+The optimum is unchanged if only the pure counts of law $\Pois(Rx)$
+are reported.
+\end{lemma}
+\begin{proof}
+Any test of the pure counts can ignore the other counts. Conversely,
+set every component of $z$ equal to $M>0$. For each impure label $y$
+write $h_y=\sum_i H_{yi}>0$. Given the pure counts, average the
+original test over independent impure counts of means $Mh_y$.
+For each fixed $x$, the expectation of this new test differs from the
+original one at $(x,M\one)$ by at most
+\[
+ \left(\frac{1}{2M}\sum_{y:h_y>0}\frac{(Gx)_y^2}{h_y}\right)^{1/2}.
+\]
+Indeed, the relative entropy of $\Pois(u+v)$ from $\Pois(u)$ is
+$(u+v)\log(1+v/u)-v\le v^2/u$ for $u>0$, $v\ge0$. Sum over
+coordinates and apply Pinsker's inequality. For completeness, grouping
+the masses on an event and its complement lowers relative entropy by
+the log-sum inequality. The binary relative entropy as a function of
+its first argument has second derivative at least four and minimum
+zero at its second argument. Thus it bounds twice the squared
+probability difference on any event, which gives the stated bound
+also for tests in $[0,1]$ by integrating their level sets.
+
+Take one pointwise convergent subsequence of the new tests as
+$M\to\infty$. The displayed bound tends to zero for every fixed $x$.
+The limiting test inherits all the original uniform risk constraints
+by bounded convergence. This argument requires no uniform convergence
+over unbounded alternatives.
+\end{proof}
+
+\subsection{The benchmark}
+
+If $r=0$, concentrating the whole signal in a zero column gives
+identical pure reports on the two sides and $V_{a,b}(\alpha)=\alpha$.
+Assume henceforth $r>0$. Concentrate all of $x$ in a column $j$ with
+$s_j=r$. The pure total $N$ has law $\Pois(r\lambda)$, and given
+$N=n$ the label counts have multinomial probabilities $R_j/r$ on
+both sides. Write $P_\mu$ for the law $\Pois(\mu)$ on nonnegative
+integers and $p_n(\mu)=e^{-\mu}\mu^n/n!$. The likelihood ratio at
+$\lambda=b$ against $\lambda=a$ is
+\[
+             L_n=e^{-r(b-a)}(b/a)^n .
+\]
+It increases strictly with $n$. Thus $V_{a,b}(\alpha)$ is at most
+the simple-pair power for $P_{ra}$ against $P_{rb}$ at size $\alpha$.
+The latter curve joins the vertices
+\begin{equation}
+   \alpha_k=P_{ra}(N>k),\qquad
+   \beta_k=P_{rb}(N>k),\qquad k=0,1,\ldots .
+   \label{eq:vertex}
+\end{equation}
+The segment above vertex $k$ is obtained by also rejecting with
+probability $w$ at $N=k$, up to the constant rejection rule for
+$k=0,w=1$. Optimality follows by maximizing the power minus $L_k$
+times the size at each observation. The two constant decisions are
+excluded from our use of the word vertex.
+
+\section{An exact converse at one vertex}
+
+\begin{theorem}\label{thm:vertex}
+For any fixed $0<a<b$ and integer $k\ge0$, the following statements
+are equivalent.
+\begin{enumerate}
+\item $V_{a,b}(\alpha_k)=\beta_k$.
+\item There are retention probabilities $c_y$ for the pure labels satisfying
+\begin{equation}
+                   0\le c\le1,\qquad R^\top c=r\one .
+                   \label{eq:box}
+\end{equation}
+\item A single randomized procedure on the observed counts generates
+a count of law $\Pois(r\lambda)$ for every $x,z\ge0$.
+\item The simple-pair power bound is exact for every choice of
+$0<a<b$ and every size.
+\end{enumerate}
+The test in the first statement may itself be randomized.
+\end{theorem}
+
+The recovered count has the law of an ideal detector of efficiency $r$.
+This conclusion concerns the total in the band. Individual input
+channel counts may still be impossible to recover.
+
+\begin{proof}
+Given \eqref{eq:box}, independently keep each photon of label $y$
+with probability $c_y$, or equivalently draw an independent binomial
+subcount in each row. Their sum has mean $c^\top Rx=r\lambda$
+and is Poisson. The generated count permits every benchmark threshold
+test. Each is nondecreasing in the count, so the worst totals on the
+two sides are $a,b$ by independent Poisson superposition. This proves
+$(2)\Rightarrow(3)\Rightarrow(4)\Rightarrow(1)$.
+
+For necessity take an attaining pure-count test by Lemma~\ref{lem:pure}.
+Fix a minimum column $j$ and let $X\sim\Pois(\lambda R_j)$,
+$N=\one^\top X$. In this proof $\E_\lambda$ refers to this column.
+Choose $l$ strictly between $L_k$ and $L_{k+1}$. On the support of this pair,
+the unique maximizer of power minus $l$ times size is
+$\phi_*(X)=\one_{\{N>k\}}$. The first statement forces equality of
+both risks and $\phi=\phi_*$ everywhere on the support of $X$.
+Rows with $R_{yj}=0$ are still unconstrained by this argument.
+
+For each pure label $y$, including those absent from column $j$,
+investigate the effect of adding just one photon. With $e_y$ the
+coordinate vector, define
+\begin{align}
+ h_y(n)&=\E_\lambda[\phi(X+e_y)\mid N=n],\nonumber\\
+ U_y(\lambda)&=\sum_{n\ge0}
+ [h_y(n)-\one_{\{n>k\}}]\frac{k!}{n!}(\lambda r)^{n-k}.
+ \label{eq:add}
+\end{align}
+Thus $U_y(\lambda)$ is the difference between the rejection probability
+after inserting a photon of label $y$ and the benchmark rejection
+probability, divided by $p_k(\lambda r)$. The conditional multinomial
+law makes $h_y(n)$ independent of $\lambda>0$. Every term of $U_y$ is nonincreasing. Below $k$ the
+coefficient is nonnegative and the exponent negative. Above $k$ the
+coefficient is nonpositive and the exponent positive. The constant
+term is $h_y(k)$. Consequently
+\begin{equation}
+ U_y(a)=U_y(b)\quad\Longrightarrow\quad
+ U_y(a)=U_y(b)=h_y(k)\in[0,1].
+ \label{eq:constant}
+\end{equation}
+Both series converge absolutely and every nonconstant nonzero term
+decreases strictly. For $R_{yj}>0$, adding a photon stays on the
+support of $X$ and $U_y$ is identically one.
+
+For any column $i$, move a fraction $t$ of the intensity from $j$
+to $i$. Let $f_\lambda(t)$ be the rejection probability under
+$\Pois(\lambda[(1-t)R_j+tR_i])$. Differentiating at zero gives
+\begin{align}
+ f'_\lambda(0+)
+ &=\lambda\sum_y(R_{yi}-R_{yj})
+                 \E_\lambda[\phi(X+e_y)-\phi(X)]\nonumber\\
+ &=\lambda p_k(\lambda r)
+          \left[\sum_yR_{yi}U_y(\lambda)-r\right].
+ \label{eq:direction}
+\end{align}
+For the first line, differentiating $p_n(\mu)$ gives
+$p_{n-1}(\mu)-p_n(\mu)$ with $p_{-1}=0$. The series and its
+derivatives converge absolutely on bounded mean intervals, including
+right derivatives at zero. For the second line use $\phi=\phi_*$
+on the original support and \eqref{eq:add}.
+
+At $\lambda=a$ the test starts at the allowed size and cannot
+increase. At $\lambda=b$ it starts at the guaranteed power and cannot
+decrease. Hence
+\[
+ r\ \ge\ \sum_yR_{yi}U_y(a)
+       \ \ge\ \sum_yR_{yi}U_y(b)\ \ge\ r .
+\]
+Every label used by column $i$ must have equality in
+\eqref{eq:constant}. The same choice $c_y=h_y(k)$ therefore solves
+\eqref{eq:box} for all columns at once.
+\end{proof}
+
+\subsection{A detector with no guaranteed gain}
+
+Take three in-band channels and one outside. For each photon choose
+one of two tables with equal probability, independently of its origin.
+The first table isolates the set $\{1,3\}$ and the second isolates
+$\{2,3\}$. In each table the complementary label can receive the
+outside photon. Reporting the table identifier with its binary outcome
+gives
+\[
+ R=\tfrac12\begin{pmatrix}1&0&1\\0&1&1\end{pmatrix},
+ \qquad r=\tfrac12 .
+\]
+The first two columns require $c_1=c_2=1$, which fails for the
+third. In fact, if $b\le2a$, a null spectrum of total $b/2$ entirely
+in channel 3 and an alternative of total $b$ split equally between
+channels 1 and 2 give the same pure law. Thus the best guaranteed
+power is $\alpha$ at every size.
+
+There is a separate, simple check for any gain at all. It illustrates
+how much stronger \eqref{eq:box} is than distinguishability.
+
+\begin{proposition}\label{prop:gain}
+For $0<\alpha<1$, $V_{a,b}(\alpha)>\alpha$ if and only if there
+is a real vector $v$ with
+\[
+               b\min_i (R^\top v)_i>a\max_i (R^\top v)_i .
+\]
+\end{proposition}
+\begin{proof}
+Let $\Delta$ be the simplex of in-band compositions. If
+$aR\Delta$ and $bR\Delta$ meet, a pair of identical pure laws
+precludes a gain. Otherwise strict separation of these compact
+convex sets gives the displayed condition. Its minimum on the
+left before multiplication by $b$ must be positive.
+
+To obtain a bounded test even with negative entries of $v$, take
+$\rho>0$ so small that all $1-\rho v_y$ are positive. For pure
+counts $Y$, set $Z=\prod_y(1-\rho v_y)^{Y_y}$. Then
+$\E_x Z=\exp(-\rho v^\top Rx)$ has a strictly larger infimum on
+the null than its supremum on the alternative. The null second
+moment is uniformly bounded by the same generating function
+calculation, since the null total is bounded. Truncating $Z$ at a
+large constant preserves this strict gap, as the alternative means
+can only fall. Choose $u$ in the gap of the truncated means.
+Writing $Z_0$ for the truncation, the test $\alpha+\delta(u-Z_0)$
+has the required gain and lies in $[0,1]$ for small $\delta>0$.
+\end{proof}
+
+\section{Why a randomized boundary changes the conclusion}
+
+Fix any $a,b$ as above, any $k\ge0$ and $0<w<1$. At the benchmark
+test that partly rejects at $k$, the rejection probability at mean
+$\mu$ is
+\[
+                     F(\mu)=P_\mu(N>k)+w p_k(\mu).
+\]
+We construct instruments with $r=3/8$ that attain
+$(F(ra),F(rb))$ but fail \eqref{eq:box}, hence miss every vertex.
+All use three in-band channels and one outside. In the constructions
+below a row $(S,p)$ stands for a binary table chosen with probability
+$p$ independently for each photon. Its pure label receives precisely
+the channels in $S$. The complementary label includes the outside
+channel. Any unused probability is assigned to a table pooling
+everything. All subsequent randomization is by the receiver.
+
+\subsection{A positive boundary count}
+
+Let $k\ge1$, $p=(r+\delta)/2$, $q=(r-\delta)/2$ for small $\delta>0$.
+Use the three rows
+\[
+       (\{1,3\},p),\qquad(\{2,3\},p),\qquad(\{1,2\},q).
+\]
+Their table probabilities sum to less than one for small $\delta$.
+The column sums are $r,r,r+\delta$. The first two force all retention
+probabilities to be one, contradicting \eqref{eq:box} on the third.
+
+Write $u=x_3/\lambda$ (zero at $\lambda=0$) and $s=r+\delta u$.
+The pure total $N$ is Poisson of mean $\lambda s$. Reject above $k$
+and accept below $k$. At $N=k$ choose one of these $k$ photons
+uniformly and reject with respective row probabilities
+\[
+ w-h,\quad w-h,\quad w+(p/q)h,\qquad
+ H_*=\frac{a+b}{2}(1-w)+\frac{kw}{r},\quad
+ h=\frac{\delta r H_*}{r+\delta}.
+\]
+They lie in $[0,1]$ for sufficiently small $\delta$. The conditional
+rejection probability at $k$ is $w-\delta rH_*u/s$, by averaging
+with row weights proportional to their means. Thus at fixed composition
+the rule is nondecreasing in total count after conditioning on that
+count. It suffices to check $\lambda=a,b$.
+
+Putting $z'=\delta u$, the change from the benchmark is
+\begin{align*}
+ &F(\lambda s)-\frac{z' r H_*}{s}p_k(\lambda s)-F(\lambda r)\\
+ &\qquad=z'p_k(\lambda r)
+       \left[\lambda(1-w)+\frac{kw}{r}-H_*\right]+O((z')^2).
+\end{align*}
+This follows by differentiating the Poisson tail. The remainder is
+uniform for $0\le z'\le\delta$ at the two fixed endpoints.
+The bracket is strictly negative at $a$ and strictly positive at $b$.
+For small enough $\delta$ the test meets both requirements for every
+composition, with equality at $u=0$.
+
+\subsection{Randomization on an empty record}
+
+When $k=0$ there is no photon to inspect at the boundary.
+Instead, the receiver can use pairs of photons on other records.
+Index the inputs by $0,1,2$. Put $z_*=1/8$, $r=3z_*$ and choose
+$1<t\le33/32$ with $(1-w)t\le1$. Use six binary tables.
+\begin{center}
+\small
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Pure label & Input set & Probability & Pure label and input set & Probability\\
+\midrule
+$C_1$ & $\{0,1,2\}$ & $z_*t/2$ & $D_1\quad\{1\}$   & $2z_*$\\
+$C_2$ & $\{0,1\}$   & $2z_*t$  & $D_2\quad\{1,2\}$ & $z_*$\\
+$C_3$ & $\{0\}$     & $z_*(3-5t/2)$ & $D_3\quad\{2\}$ & $2z_*$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The probabilities sum to one. The column sums exceed $r$ by
+$0,5z_*t/2,z_*t/2$, respectively. All $C$ photons would have to be
+retained. The probabilities $b_i$ of discarding $D_i$ photons would
+then have to satisfy
+\[
+                2b_1+b_2=5t/2,\qquad b_2+2b_3=t/2 .
+\]
+This implies $b_1-b_3=t>1$, so extraction is impossible.
+
+The mean vector of the three $D$ counts and the weights used by the
+receiver are
+\[
+ \xi=z_*(2x_1,x_1+x_2,2x_2)^\top,\quad
+ v=(1,1/2,0)^\top,\quad
+ Q=\frac1{16}\begin{pmatrix}15&10&0\\10&0&0\\0&0&1\end{pmatrix}.
+\]
+Because $2\xi_2=\xi_1+\xi_3$, direct multiplication gives
+\begin{equation}
+   \xi^\top Q\xi=(v^\top\xi)^2,\qquad
+   0\le t^2Q_{ij}\le 16335/16384<1 .
+   \label{eq:pairs}
+\end{equation}
+
+Reject whenever a $C$ photon appears. Otherwise randomly permute
+the list of $D$ labels, pair successive entries, and leave a singleton
+if the list is odd. Multiply $1-w$ by a factor $t^2Q_{ij}$ for
+each pair $(i,j)$ and $tv_i$ for a singleton $i$. Use the result as
+the \emph{acceptance} probability, with empty product one. The
+singleton factor can exceed one, but it occurs at most once and
+$(1-w)t\le1$.
+
+Given $n$ photons of type $D$, the permuted labels are independent
+with probabilities $\xi_i/\|\xi\|_1$, by the conditional multinomial law.
+By \eqref{eq:pairs} the expected product of the label factors is
+$(tv^\top\xi/\|\xi\|_1)^n$. For $\|\xi\|_1=0$ the list is empty almost
+surely. Summing over the Poisson total and requiring no $C$ photons
+gives the exact acceptance probability
+\begin{equation}
+ (1-w)\exp(-\one^\top Rx+tv^\top\xi)=(1-w)e^{-r\lambda}.
+ \label{eq:empty}
+\end{equation}
+Thus the rejection probability agrees with the benchmark at
+\emph{every} intensity vector. The benchmark count itself cannot
+be generated by any randomized procedure, by Theorem~\ref{thm:vertex}.
+
+For example take $a=0.04$, $t=33/32$, $1-w=0.95e^{ar}$ and
+$b=a+\log(0.95/0.20)/r$. Then $0<1-w<32/33$ since
+$e^{0.015}\le 1/(1-0.015)$. The worst size is exactly $5\%$ and
+the guaranteed power exactly $80\%$. This point lies strictly inside
+the segment associated with the empty record.
+
+\section{How much does a near miss tell us?}
+
+The retention probabilities can be fitted by a small linear program.
+How accurately does a small deficit in power constrain its optimum?
+For fixed $0<a<b$, $0<r<1$ and $k\ge0$, put
+\[
+ d=\min_{0\le c\le1}\|R^\top c-r\one\|_\infty,\qquad
+ \epsilon=\beta_k-V_{a,b}(\alpha_k),\qquad
+ L(x)=\frac{\log(1/x)}{\log\log(1/x)}
+\]
+with $L$ used only for small positive $x$. Allow the dimensions of
+$R$ to vary, keeping its minimum column sum $r$ and all sums at
+most one. The notation $\lesssim$ suppresses constants depending
+only on $a,b,r,k$, and $\asymp$ means inequalities in both directions.
+
+\begin{theorem}\label{thm:rates}
+For all sufficiently small $d>0$,
+\[
+ \begin{array}{ll}
+ d^2\lesssim\epsilon\lesssim d & (k\ge1),\\[2pt]
+ d/L(d)^2\lesssim\epsilon\lesssim d & (k=0).
+ \end{array}
+\]
+Both ends of each range are sharp in order.
+\end{theorem}
+
+\subsection{The upper bound and the general quadratic lower bound}
+
+Write $\alpha=\alpha_k$, $\beta=\beta_k$. A minimizing vector $c$
+gives a thinned mean between $(r-d)\lambda$ and $(r+d)\lambda$.
+Testing the thinned count above $k$ has size at most $\alpha+ad$
+and power at least $\beta-bd$. Indeed adding an independent Poisson
+count of mean $h$ changes any tail probability by at most
+$1-e^{-h}\le h$. Multiplying the rejection probability by
+$\alpha/(\alpha+ad)$ proves $\epsilon\lesssim d$.
+
+For the other direction take an optimal pure-count test $\phi$ and
+return to the minimum column $j$. Use \eqref{eq:add} for this test,
+without assuming equality on column $j$. With the same $l$ as before,
+\begin{equation}
+ 0\le(\beta-\E_b\phi)+l(\E_a\phi-\alpha)
+ =\E_a[|\phi-\phi_*|\,|L_N-l|]\le\epsilon .
+ \label{eq:price}
+\end{equation}
+The ratio $|L_n-l|/(1+L_n)$ tends to one and is bounded away from zero since $l$ is
+strictly between consecutive likelihood ratios. Hence
+$\E_a|\phi-\phi_*|+\E_b|\phi-\phi_*|\lesssim\epsilon$.
+In particular, at column $j$ the size is within $O(\epsilon)$ of
+$\alpha$ and the power within $O(\epsilon)$ of $\beta$.
+
+Let $G_i(\lambda)=\sum_yR_{yi}U_y(\lambda)$.
+For $\lambda=a,b$ we have
+\[
+ |G_j(\lambda)-r|
+ \le\frac{\E_\lambda[N|\phi-\phi_*|]}{\lambda p_k(\lambda r)}
+ \lesssim\sqrt{\epsilon}.
+\]
+To see this, the add-one formula \eqref{eq:add} for $\phi_*$ gives
+$U_y=1$ for every $y$. For the difference use the Poisson identity
+$\lambda R_{yj}\E_\lambda g(X+e_y)=\E_\lambda[X_y g(X)]$,
+obtained by shifting a factorial in the mass function. Sum over
+$y$ and use Cauchy--Schwarz with the fixed second moment of $N$.
+This step needs no lower bound on individual positive row probabilities.
+
+For the path $f_\lambda$ in \eqref{eq:direction},
+$|f_\lambda''(t)|\le8\lambda^2$. Indeed the first derivative formula
+applies twice, $\|R_i-R_j\|_1\le2$, and each second difference of
+a test in $[0,1]$ has absolute value at most two. Since
+$f_a(t)\le\alpha$ and $f_b(t)\ge\beta-\epsilon$, using
+$t=\sqrt{\epsilon}$ in Taylor's formula gives
+\[
+        f_a'(0+)\le C\sqrt{\epsilon},\qquad
+        f_b'(0+)\ge-C\sqrt{\epsilon}.
+\]
+For the current $\phi$ the first line of \eqref{eq:direction} yields
+\[
+ \frac{f'_\lambda(0+)}{\lambda p_k(\lambda r)}
+ =G_i(\lambda)-G_j(\lambda)
+   +(s_i-r)\frac{\E_\lambda(\phi_*-\phi)}{p_k(\lambda r)} .
+\]
+The last term is $O(\epsilon)$ by \eqref{eq:price}. Monotonicity of
+$U_y$ therefore gives
+\[
+ r+C\sqrt{\epsilon}\ \ge\ G_i(a)\ \ge\ G_i(b)\
+              \ge\ r-C\sqrt{\epsilon}.
+\]
+Take $c_y=h_y(k)$. Each nonconstant term in \eqref{eq:add}
+decreases from $a$ to $b$ by at least $1-a/b$ times its absolute
+value at $a$. This follows from the integer exponents of
+$\lambda$ and the signs of the coefficients. Thus
+\[
+ (1-a/b)|G_i(a)-(R^\top c)_i|\le G_i(a)-G_i(b),
+\]
+which proves $d\lesssim\sqrt\epsilon$ for every $k$.
+
+\subsection{A stronger bound when the vertex rejects any photon}
+
+Now $k=0$. Let $q=1-\phi$ be the acceptance probability.
+Fix a column $i$. For $0\le t\le a$ take $X_t\sim\Pois(tR_i)$
+and independently add $Y_{s-t}\sim\Pois((s-t)R_j)$ to reach total
+input $s=a$ or $b$. Define
+\[
+ H_s(t)=e^{rs}\E q(X_t+Y_{s-t}),\qquad
+ P_i(t)=e^{rt}\E q(X_t).
+\]
+Expanding by the number added shows that $H_s(t)$ is a series in
+$s-t$ with nonnegative coefficients and constant term $P_i(t)$.
+The exponential prefactor cancels the Poisson zero-count factor
+of the added observations. By the two risk constraints,
+\[
+ 1\le H_a(t)\le H_b(t)\le1+e^{rb}\epsilon,\qquad
+ 0\le H_a(t)-P_i(t)\le
+       \frac{a}{b-a}\bigl[H_b(t)-H_a(t)\bigr].
+\]
+For the last inequality compare each positive power, using
+$(a-t)^n/[(b-t)^n-(a-t)^n]\le a/(b-a)$ for $n\ge1$.
+Hence $|P_i(t)-1|\lesssim\epsilon$ throughout $[0,a]$.
+
+The function $P_i(t)$ is $e^{(r-s_i)t}$ times a power series with
+coefficients between zero and $s_i^n/n!$, again by conditioning on
+the total. Its own coefficients have absolute value at most
+$(|r-s_i|+s_i)^n/n!\le2^n/n!$. Truncate at
+$m=\lceil3L(\epsilon)\rceil$. On $[0,a]$ the omitted terms sum in
+absolute value to at most $2(2a)^{m+1}/(m+1)!\le\epsilon$ for
+sufficiently small $\epsilon$, since
+$m\log m\sim3\log(1/\epsilon)$.
+
+The derivative at zero is unchanged by truncation. Markov's
+polynomial inequality \cite[Theorem 1]{harris} on $[0,a]$ bounds
+the endpoint derivative by $2m^2/a$ times the uniform norm. To
+recall the endpoint argument, interpolate on $[-1,1]$ at
+$\cos(j\pi/m)$, $0\le j\le m$. The Lagrange basis derivatives at
+$1$ have signs $(-1)^j$ by the product formula. The sum of their
+absolute values equals $T_m'(1)=m^2$, since the Chebyshev polynomial
+$T_m(\cos\theta)=\cos(m\theta)$ takes exactly those signs. Rescale
+the interval and apply this bound to the truncation minus one.
+We obtain
+\[
+ |P_i'(0)|\lesssim\epsilon m^2,\qquad
+ P_i'(0)=\sum_yR_{yi}q(e_y)+(r-s_i)q(0).
+\]
+Since $q(0)=1+O(\epsilon)$, choosing $c_y=1-q(e_y)$ yields
+$d\lesssim\epsilon L(\epsilon)^2$. If $\epsilon<d$, the quadratic
+bound already proved implies $\epsilon\gtrsim d^2$, hence
+$L(\epsilon)\lesssim L(d)$. If $\epsilon\ge d$ the conclusion
+is immediate. This proves both lower bounds.
+
+\section{Examples attaining both ends of the bounds}
+
+\subsection{Linear loss for any vertex}
+
+Take one pure row $(r,r+\eta)$ with $\eta>0$ small, allowing
+unreported photons. Balancing the two column errors gives
+$d=r\eta/(2r+\eta)$. Use the larger column on the null side and the
+smaller on the alternative side, giving means $a(r+\eta)$ and $br$.
+For small $\eta$ these means remain ordered. The rule $N>k$ now
+exceeds its allowed size by
+\[
+       a\eta p_k(ar)+O(\eta^2).
+\]
+This follows by differentiating the Poisson tail. For the optimal
+test of this pair, the excess is removed by reducing rejection at
+$k+1$, since it is smaller than the null mass there. The power
+decrease equals the excess times $p_{k+1}(br)/p_{k+1}(a(r+\eta))$,
+which gives $\epsilon\gtrsim d$.
+
+\subsection{Quadratic loss for a positive boundary count}
+
+Let $k\ge1$. Fix $s>0$ small enough that $2s<1-r$ and
+$ar<(r-2s)b$. For $0<\eta<s$ tending to zero, use two types of
+binary tables with the indicated sets and probabilities.
+\[
+ \begin{array}{ll}
+ C &(\{0,1,2\},r-s-\eta),\quad(\{0,1\},\eta),\quad(\{0\},s),\\
+ D &(\{1,2\},2s).
+ \end{array}
+\]
+The column sums are $r,r+s,r+s-\eta$. For a fit of error $d$, the
+total discarded weight on the $C$ rows is at most $d$ by column 0.
+The fitted value for column 1 exceeds that for column 2 by at least
+$\eta-d$ and at most $2d$. Thus $d\ge\eta/3$. Keeping every $C$
+and half the $D$ photons gives $d\le\eta$.
+
+Put $u=x_1+x_2$. The $C,D$ totals are independent with laws
+\[
+ X\sim\Pois(\mu),\qquad \mu=r\lambda-su-\eta x_2,\qquad
+ Y\sim\Pois(2su).
+\]
+Start with the threshold $>k$ after keeping all $C$ and half the $D$
+photons independently. Its effective mean $r\lambda-\eta x_2$
+ensures the size bound. Modify the conditional rejection probability
+given $X,Y$ only when $Y=2$. Choose
+\[
+       ar<m<(r-2s)b,\qquad 0<c<\tfrac14\min(1,k/m).
+\]
+At $X=k$ increase the original probability $3/4$ by $c$.
+At $X=k-1$ decrease the original probability $1/4$ by $cm/k$.
+These probabilities remain valid. The change in overall rejection is
+\[
+               \Pr(Y=2)\frac{c}{k}p_{k-1}(\mu)(\mu-m).
+\]
+It is nonpositive under the null and nonnegative under the alternative.
+For $b\le\lambda\le2b$, the mean $\mu$ is in
+$[(r-2s)b,2rb]$, bounded away from both zero and $m$. Also
+$\Pr(Y=2)=e^{-2su}(2su)^2/2$ with $u\le2b$. Hence the improvement
+is at least $c_1u^2$ for a constant $c_1>0$. The initial power
+shortfall was at most $\eta u$ by Poisson superposition.
+After correction it is at most $\eta^2/(4c_1)$. For $\lambda\ge2b$
+the initial effective mean is at least $rb$ for sufficiently small
+$\eta$. Thus $\epsilon\lesssim\eta^2$, giving $\epsilon\asymp d^2$.
+
+\subsection{The logarithmic correction at zero}
+
+Fix $0<z_*<\min(r/3,(1-r)/5)$ and use the six tables of the
+empty-record construction with this $z_*$ and $t=1+\eta$.
+Increase the probability of the first $C$ table by $r-3z_*$.
+The total table probability used is $r+5z_*<1$. The minimum is
+again $r$ at input 0, and the excesses in columns 1 and 2 remain
+$5z_*t/2$ and $z_*t/2$.
+
+If a fit has error $d$, the $C$ rows together discard at most $d$.
+Comparing columns 1 and 2 with $D$ discard probabilities $b_i$ gives
+$2z_*t\le2z_*(b_1-b_3)+3d$, so $d\ge2z_*\eta/3$. Retaining
+all $C$ photons and taking $(b_1,b_2,b_3)=(1,t/2,0)$ gives
+$d\le2z_*\eta$.
+
+Temporarily use the pairing formula \eqref{eq:empty} with $w=0$,
+allowing an acceptance weight above one. Its expectation is still
+$e^{-r\lambda}$ because the added table increases every column sum
+equally. For small $\eta$, $t^3(15/16)<1$. Thus every list with at
+least one pair has a valid weight, even if a singleton follows it.
+The only invalid record has no $C$ photons and just one $D_1$ photon.
+Clipping this one weight would incur a first-order cost. Instead we
+alter the weights on records with no $C$ photons and all $n$ other
+photons of type $D_1$. Their original weights are
+\[
+                  w_n=t^n(15/16)^{\lfloor n/2\rfloor}.
+\]
+For $n\ge2$ they are uniformly bounded away from one for small
+$\eta$, and $w_n\ge(15/16)^n$.
+
+Let $A=2z_*a$ and take the largest odd integer $m\le L(\eta)/3$.
+For small $\eta$ this gives $m\ge3$. Define
+\[
+       P_m(y)=\frac{A}{2m^2}\bigl[T_m(1-2y/A)-1\bigr].
+\]
+Then $P_m(0)=0$, $P_m'(0)=-1$, and $-A/m^2\le P_m(y)\le0$ for
+$0\le y\le A$. For $y>A$ the argument of $T_m$ is below $-1$,
+so oddness and $T_m(\cosh u)=\cosh(mu)$ give $P_m(y)<0$.
+Replace the indicated acceptance weights by
+\[
+                   w_n+\eta\, n!\,[y^n]P_m(y),\qquad 1\le n\le m .
+\]
+Here $[y^n]$ denotes a polynomial coefficient. The first weight
+becomes exactly one. For the remaining weights, the recurrence
+$T_{j+1}(u)=2uT_j(u)-T_{j-1}(u)$ after affine substitution bounds
+the sum of the absolute coefficients by $C_A^m$ for a fixed
+$C_A>1$. Indeed multiplication by $1-2y/A$ increases this sum by
+a factor at most $1+2/A$. Since
+$m\log m\sim\frac13\log(1/\eta)$,
+$\eta m!C_A^m=o((15/16)^m)$, so every corrected weight is valid.
+
+The change in unconditional acceptance is exactly
+$e^{-\one^\top Rx}\eta P_m(2z_*x_1)$, by the Poisson mass formula
+for these records. On the null it is bounded in absolute value by
+$\eta A/m^2$. On the alternative it is nonpositive. Scaling all
+rejection probabilities by $\alpha/(\alpha+\eta A/m^2)$ restores
+the size constraint at power cost $O(\eta/m^2)$. Since
+$d\asymp\eta$ and $m\asymp L(d)$, this attains the second lower
+bound in Theorem~\ref{thm:rates} and completes its proof.
+
+For a detector design, \eqref{eq:box} tests whether the same reported
+counts can support the entire benchmark curve. Its failure rules out
+every exact vertex. The empty-record construction explains why even
+an exact match to a requested pair of error probabilities can leave
+that question open.
+
+\par\medskip\noindent\makebox[\linewidth]{\parbox{.81\linewidth}{\centering\small\hyphenpenalty=10000\relax AI disclosure. Codex assisted with lean 4 computation checks, literature searches and manuscript Paraphrasing.}}\par
+\begin{thebibliography}{9}
+\bibitem{bk}
+M.~V. Burnashev and Y.~A. Kutoyants (2013).
+On minimax detection of Poisson process intensity.
+\emph{Theory of Probability and Its Applications} \textbf{57}, 183--195.
+\href{https://doi.org/10.1137/S0040585X9798590X}{doi:10.1137/S0040585X9798590X}.
+\href{https://www.mathnet.ru/eng/tvp4444}{Russian original} (2012).
+
+\bibitem{b21}
+M.~V. Burnashev (2021).
+On Neyman--Pearson minimax detection of Poisson process intensity.
+\emph{Statistical Inference for Stochastic Processes} \textbf{24}, 211--221.
+\href{https://doi.org/10.1007/s11203-020-09230-4}{doi:10.1007/s11203-020-09230-4}.
+
+\bibitem{b22}
+M.~V. Burnashev (2022).
+On minimax robust testing of composite hypotheses on Poisson process
+intensity. \emph{Statistical Inference for Stochastic Processes}
+\textbf{25}, 431--448.
+\href{https://doi.org/10.1007/s11203-021-09265-1}{doi:10.1007/s11203-021-09265-1}.
+
+\bibitem{lp}
+G.~Last and M.~Penrose (2017).
+\emph{Lectures on the Poisson Process}. Cambridge University Press.
+\href{https://doi.org/10.1017/9781316104477}{doi:10.1017/9781316104477}.
+
+\bibitem{harris}
+L.~A. Harris (2002).
+\href{https://www.ms.uky.edu/~larry/paper.dir/markov.baks/markov.pdf}{Markov's
+inequality for polynomials on normed linear spaces}.
+\emph{Mathematica Balkanica} \textbf{16}, 315--326.
+\end{thebibliography}
+\end{document}

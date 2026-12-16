@@ -1,0 +1,582 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=23.5mm,right=23.5mm,top=22mm,bottom=23.5mm]{geometry}
+\ifdefined\XeTeXversion\else\usepackage[T1]{fontenc}\usepackage{lmodern}\fi
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\IfFileExists{mathtools.sty}{\usepackage{mathtools}}{}
+
+\definecolor{NoteInk}{RGB}{21,52,80}
+\definecolor{NoteLink}{RGB}{15,74,108}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NoteLink,citecolor=NoteLink,urlcolor=NoteLink,
+  pdfauthor={Kaizhe Zhang and Mingkang Zhao},pdftitle={Four dimensions of a compact set and its repeated sum},pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{2.7em}
+\setlength{\parindent}{1.35em}
+\setlength{\footskip}{26pt}
+\clubpenalty=7500
+\widowpenalty=7500
+\displaywidowpenalty=5000
+\raggedbottom
+\AddToHook{env/thebibliography/begin}{\small\raggedright}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.85ex \@plus -.7ex \@minus -.2ex}{1.25ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{NoteInk}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2.3ex \@plus -.55ex \@minus -.2ex}{.9ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries\color{NoteInk}}}
+\renewcommand{\@maketitle}{%
+  \newpage\begingroup\centering
+  {\fontsize{17.4}{21.4}\selectfont\bfseries\color{NoteInk}\@title\par}
+  \vspace{10pt}\@author\par
+  \vspace{6pt}{\color{NoteInk}\hrule height .5pt}\endgroup}
+\makeatother
+\renewenvironment{abstract}{\par\vspace{10pt}\begingroup\small\noindent
+  \textbf{\textcolor{NoteInk}{Abstract.}}\enspace\ignorespaces}%
+  {\par\endgroup\vspace{3pt}}
+\newcommand{\NoteAuthor}{%
+  {\large Kaizhe Zhang\textsuperscript{1,*}\quad and\quad
+   Mingkang Zhao\textsuperscript{2}\par}
+  \vspace{5pt}
+  {\fontsize{9}{11.3}\selectfont
+  \textsuperscript{1}School of Energy and Environment, City University of Hong Kong,\\
+  Tat Chee Avenue, Kowloon, Hong~Kong~SAR,~China\par
+  \vspace{2pt}
+  \textsuperscript{2}School of Physics and Astronomy, Sun Yat-sen University,\\
+  2 Daxue Road, Zhuhai 519082, Guangdong,~China\par
+  \vspace{4pt}
+  \textsuperscript{*}Correspondence \href{mailto:kaizzhang9-c@my.cityu.edu.hk}{kaizzhang9-c@my.cityu.edu.hk} (K.Z.)\qquad
+  \href{mailto:zhaomk5@mail3.sysu.edu.cn}{zhaomk5@mail3.sysu.edu.cn} (M.Z.)\par
+  K.Z. \href{https://orcid.org/0009-0007-5676-122X}{ORCID 0009-0007-5676-122X}\qquad
+  M.Z. \href{https://orcid.org/0009-0003-4485-8092}{ORCID 0009-0003-4485-8092}\par}}
+
+\title{Four dimensions of a compact set\\and its repeated sum}
+\author{\NoteAuthor}
+\date{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\hdimset}{\dim_{\mathrm H}}
+\newcommand{\packingdim}{\dim_{\mathrm P}}
+\newcommand{\lowbox}{\underline{\dim}_{\mathrm B}}
+\newcommand{\upbox}{\overline{\dim}_{\mathrm B}}
+\newcommand{\dvecset}{\mathcal D}
+\newcommand{\DigitSet}{\mathcal C}
+\newcommand{\TruncatedDigits}{\mathcal T}
+\newcommand{\PositiveInts}{\mathbb N}
+\newcommand{\RealAmbient}{\mathbb R}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a fixed integer \(m\ge2\), which dimensions can a compact
+set \(A\subset[0,1]^d\) and its sum \(mA=A+\cdots+A\) have
+simultaneously? We characterize all eight values of Hausdorff,
+packing, lower box and upper box dimension. In addition to the
+usual order relations, four upper bounds suffice. In particular,
+the increase in Hausdorff dimension is at most \(m-1\) times the
+packing dimension of \(A\). This constraint is essential even when
+only Hausdorff and box dimensions are specified. The construction
+uses binary digits on long blocks. A countable compact part of
+the construction and its repeated sum control the covering numbers
+at every scale while leaving
+both Hausdorff and packing dimensions unchanged.
+\end{abstract}
+
+\section{What can be inferred from a single component?}
+
+Suppose that a component of an unresolved source can have any
+brightness in a compact set \(A\subset[0,1]\). If each of \(m\)
+components can take any allowed value, their possible total
+brightnesses form
+\[
+ mA=\{x_1+\cdots+x_m:x_i\in A\}.
+\]
+The choices range over all tuples, including repetitions. No
+probability model is needed. At resolution \(\delta\), one can
+ask how many intervals of length \(\delta\) are needed to cover the
+possible totals. The lower and upper box dimensions record how
+the growth exponent of this count can vary with resolution. To see
+what happens when one can use different resolutions on different
+parts of the set,
+we also consider Hausdorff and packing dimensions.
+
+There is considerable freedom if one asks only for Hausdorff
+dimension. K\"orner \cite[Theorems~1.2 and 1.3]{Korner} prescribed
+the Hausdorff dimensions of successive sums on the circle.
+Schmeling and Shmerkin \cite[Example~5]{SS} constructed a compact
+subset of the line whose successive sums follow any given
+nondecreasing sequence of Hausdorff dimensions in \([0,1]\).
+For a single set, Mitchell and Olsen \cite[Theorem~1.1]{MO} give
+simultaneous prescriptions for six dimensions with positive values,
+including the four used here. Wei, Wen and Wen \cite{WWW} study
+sharp dimension bounds for Cartesian products by prescribing binary
+digits. We ask for four dimensions at each of two orders, \(1\)
+and a fixed \(m\), with the same compact set used in every summand.
+
+For a nonempty bounded set \(E\subset\RealAmbient^d\), write
+\[
+ \dvecset(E)=(\hdimset E,\packingdim E,\lowbox E,\upbox E).
+\]
+We give precise conventions in Section~\ref{sec:necessary}.
+The order of the entries matters. In particular neither packing
+dimension nor lower box dimension is always the larger of the two.
+
+\begin{theorem}\label{main}
+Fix integers \(d\ge1\) and \(m\ge2\). There exists a nonempty
+compact \(A\subset[0,1]^d\) with
+\[
+   \dvecset(A)=(h,r,\ell,u),\qquad \dvecset(mA)=(H,R,L,U)
+\]
+if and only if
+\begin{align}
+ 0\le h\le\min(r,\ell)&\le\max(r,\ell)\le u\le d,\notag\\
+ 0\le H\le\min(R,L)&\le\max(R,L)\le U\le d,\label{order}\\
+ (h,r,\ell,u)&\le(H,R,L,U)\quad\text{coordinatewise},\label{monotone}\\
+ H\le h+(m-1)r,\qquad R&\le mr,\qquad L\le m\ell,\qquad U\le mu .
+ \label{additive}
+\end{align}
+One can always arrange \(0\in A\). If \(H=d\), one can also arrange
+\([0,1]^d\subset mA\).
+\end{theorem}
+
+\begin{corollary}\label{six}
+If only the triples \((h,\ell,u)\) and \((H,L,U)\) are prescribed,
+the necessary and sufficient conditions are the order relations
+\(0\le h\le\ell\le u\le d\), \(0\le H\le L\le U\le d\),
+\((h,\ell,u)\le(H,L,U)\) coordinatewise, and
+\[
+         H\le h+(m-1)u,\qquad L\le m\ell,\qquad U\le mu .
+\]
+\end{corollary}
+\begin{proof}
+Necessity uses \(r\le u\) in \eqref{additive}. Conversely take
+\(r=u\) and \(R=U\) in Theorem~\ref{main}.
+\end{proof}
+
+\subsection*{A constraint visible already in a double sum}
+
+Consider the following proposed dimensions on the line.
+\[
+\begin{array}{c@{\qquad}ccc}
+\toprule
+ E & \hdimset E & \lowbox E & \upbox E\\
+\midrule
+ A & 1/8 & 1/2 & 1/2\\
+ A+A & 3/4 & 7/8 & 7/8\\
+\bottomrule
+\end{array}
+\]
+The box dimensions grow by less than a factor of two, but these
+data cannot occur. The Hausdorff dimension of \(A+A\) is at most
+\(1/8+1/2=5/8\). Replacing the single entry \(3/4\) by \(5/8\)
+makes the table attainable.
+
+This example clarifies the scope of the joint prescriptions
+in the public preprint of Schmeling and Shmerkin
+\cite[Examples~7 and 8, pp.~10 and 12]{SS}. In version~2 the
+hypotheses listed in Example~7 hold for the displayed table.
+For Example~8 one may append the triple \((7/8,1,1)\) at order
+three. Both additional box bounds hold since
+\(1\le 2(7/8)-1/2\). The first two rows still violate the Hausdorff
+bound. Corollary~\ref{six} gives the exact additional condition
+for the two-order problem in Example~7. We refer here to the
+stated hypotheses of that preprint version only. We do not give
+a classification for three or more prescribed orders.
+
+\section{Why the inequalities are necessary}\label{sec:necessary}
+
+Use the maximum norm and let \(N_\delta(E)\) be the least number
+of closed axis-parallel cubes of side \(\delta\) covering \(E\).
+Write
+\[
+ \lowbox E=\liminf_{\delta\downarrow0}
+ \frac{\log N_\delta(E)}{\log(1/\delta)},\qquad
+ \upbox E=\limsup_{\delta\downarrow0}
+ \frac{\log N_\delta(E)}{\log(1/\delta)} .
+\]
+Dyadic scales give the same values by monotonicity. The Hausdorff
+dimension is the infimum of \(s>0\) for which there are countable
+cube covers with arbitrarily small side lengths \(\delta_i>0\)
+and arbitrarily small sum \(\sum_i\delta_i^s\). For packing
+dimension we use the equivalent countable-cover formula
+\cite[Section~2]{MO}
+\begin{equation}\label{modified}
+ \packingdim E=\inf_{E\subset\bigcup_j E_j}\ \sup_j\upbox E_j ,
+\end{equation}
+where \(E_j\) are nonempty and bounded and the covers are countable.
+Both Hausdorff and packing dimensions are stable under countable
+unions. For the former, combine covers whose costs are at most
+\(\varepsilon 2^{-j}\) at an exponent strictly above the
+supremum of the individual dimensions. For the latter, combine covers
+in \eqref{modified} with a common upper bound strictly above the
+supremum. The reverse inequalities follow by inclusion.
+
+Single-scale covers along a subsequence give
+\(\hdimset E\le\lowbox E\), and \eqref{modified} gives
+\(\packingdim E\le\upbox E\). Countable stability of Hausdorff
+dimension then gives \(\hdimset E\le\packingdim E\). The ambient bound
+follows by covering a bounded cube. This proves \eqref{order}.
+For any \(x\in A\), the set \(A+(m-1)x\) lies in \(mA\).
+Translation invariance gives \eqref{monotone}.
+
+The Hausdorff and packing bounds are consequences of Tricot's
+product inequalities \cite[Theorem~3]{Tricot}. We give the
+covering proof for sums. For bounded \(E,F\subset\RealAmbient^d\),
+\begin{equation}\label{two}
+ \hdimset(E+F)\le\hdimset E+\packingdim F,\qquad
+ \packingdim(E+F)\le\packingdim E+\packingdim F .
+\end{equation}
+Choose \(b>\packingdim F\) and cover \(F\) by sets \(F_j\) with
+\(\upbox F_j<b\). For each fixed \(j\),
+\(N_\delta(F_j)\le\delta^{-b}\) at all sufficiently small scales.
+If \(s>\hdimset E\), cover \(E\) by cubes of sides \(\delta_i\)
+below this threshold. Each cube plus \(F_j\) is covered by
+at most \(\delta_i^{-b}\) cubes of side \(2\delta_i\). The total
+cost at exponent \(s+b\) is at most
+\(2^{s+b}\sum_i\delta_i^s\), which can be arbitrarily small.
+Taking the countable union and decreasing \(s,b\) proves the
+first inequality. For the second use
+\[
+ N_{2\delta}(E_i+F_j)\le N_\delta(E_i)N_\delta(F_j)
+\]
+on pairs from two covers in \eqref{modified}, then take the
+infima. Iteration gives the first two bounds in \eqref{additive}.
+
+Finally
+\[
+ N_{m\delta}(mA)\le N_\delta(A)^m .
+\]
+Taking the lower and upper limits gives the last two bounds.
+For the lower limit it is essential that the same set occurs
+in every factor. Two distinct sets need not approach their lower
+box dimensions at the same scales.
+
+\section{Binary digits and the cost of carries}\label{digitssec}
+
+For \(F\subset\PositiveInts=\{1,2,\ldots\}\), put
+\[
+ \DigitSet(F)=
+ \left\{\sum_{i\in F}2^{-i}v_i:
+                   v_i\in\{0,1\}^d\right\},\qquad
+ f(N)=|F\cap\{1,\ldots,N\}|.
+\]
+At each allowed position all \(d\) binary digits are free.
+This compact set is the continuous image of a product of finite
+sets. We keep every value produced by the series, including those
+with two possible binary expansions. Let
+\(\underline\rho(F)\) and \(\overline\rho(F)\) denote the lower
+and upper limits of \(f(N)/N\).
+
+\begin{lemma}\label{full}
+The four dimensions of \(\DigitSet(F)\), in the order used above, are
+\[
+ d\bigl(\underline\rho(F),\overline\rho(F),
+         \underline\rho(F),\overline\rho(F)\bigr).
+\]
+\end{lemma}
+\begin{proof}
+For nonempty proper subsets \(F\) of \(\PositiveInts\), these
+formulas are a special case of \cite[Lemma~1 of the preprint]{WWW}.
+There are \(2^{df(N)}\)
+prefixes of length \(N\), each giving a cube of side \(2^{-N}\).
+Setting the tail to zero gives the same number of distinct points
+on the grid of mesh \(2^{-N}\). A closed cube of that side contains
+at most \(2^d\) such points. This proves both box formulas.
+
+Choose the free bits independently and uniformly. A cube of side
+\(2^{-N}\) meets the prefix cubes for at most \(3^d\) different
+prefixes, so its mass is at most \(3^d 2^{-df(N)}\).
+For \(0<s<d\underline\rho(F)\) this is \(O(2^{-Ns})\).
+Comparison with neighboring dyadic scales bounds the mass of
+any sufficiently small cube by a constant times its side to
+the power \(s\). Summing over a cover gives a positive lower
+bound for its cost at exponent \(s\). This proves the Hausdorff
+lower bound, with the zero case immediate.
+
+In \eqref{modified} we can close the covering sets without changing
+their upper box dimensions, since finite closed cube covers also
+cover their closures. By the Baire category theorem some closed
+member of the cover contains a nonempty relatively open part of
+\(\DigitSet(F)\). That part contains a complete tail obtained by
+fixing finitely many initial digits of one of its points, since
+prefix diameters tend to zero. Fixing those digits leaves the
+upper box dimension unchanged. This proves the packing lower
+bound. The other directions follow from \eqref{order}.
+\end{proof}
+
+\begin{lemma}\label{carries}
+Take \(m\) sets of positions \(F_1,\ldots,F_m\), possibly repeated,
+and write \(F=\bigcup_i F_i\). Let \(b(N)\) be the number of
+consecutive runs of \(F\) in \(\{1,\ldots,N\}\). Then
+\[
+ \DigitSet(F)\subset\sum_{i=1}^m\DigitSet(F_i),\qquad
+ N_{2^{-N}}\left(\sum_{i=1}^m\DigitSet(F_i)\right)
+ \le m^{d(b(N)+1)}2^{df(N)} .
+\]
+If \(b(N)=o(N)\), the four dimensions of the sum equal those of
+\(\DigitSet(F)\).
+\end{lemma}
+\begin{proof}
+Assign each position of \(F\) to one summand that allows it.
+This realizes \(\DigitSet(F)\) without any carries. For an upper
+bound, consider a single coordinate and a run of length \(k\)
+ending at position \(j\). Its contribution to the sum lies in
+\[
+    2^{-j}\{0,1,\ldots,m(2^k-1)\}.
+\]
+This gives at most \(m2^k\) possible contributions even if the sum
+carries to earlier positions. Multiply over runs and coordinates.
+For each choice, the tail lies in a translate of \([0,m2^{-N}]^d\),
+requiring at most \(m^d\) cubes. This proves the bound.
+When \(b(N)=o(N)\), it gives the required upper bounds on both
+box dimensions, hence also on Hausdorff and packing dimensions.
+The inclusion and Lemma~\ref{full} give the reverse bounds.
+\end{proof}
+
+Using countable unions to separate box dimensions from Hausdorff
+and packing dimensions has a precedent in the single-set problem
+\cite[pp.~1--2, discussion of Spear's construction]{MO}.
+Here we need simultaneous lower bounds for covering numbers before
+and after addition. Keep only finitely many digits at a time,
+starting progressively farther from the binary point. Define
+\begin{equation}\label{truncation}
+ \TruncatedDigits(F)=\{0\}\cup\bigcup_{N\ge1}
+ \DigitSet\bigl(F\cap[\lceil\sqrt N\rceil,N]\bigr),
+\end{equation}
+where intervals of positions refer to integers. This set is
+countable and compact. Each term is finite, and all its points
+lie within \(2^{1-\lceil\sqrt N\rceil}\) of zero.
+Thus both its Hausdorff and packing dimensions are zero.
+
+For the box dimensions, \(\TruncatedDigits(F)\subset\DigitSet(F)\), yet
+the term indexed by \(N\) still provides at least
+\(2^{d(f(N)-\lceil\sqrt N\rceil)}\) distinct grid points of
+mesh \(2^{-N}\). More generally, for the position sets in
+Lemma~\ref{carries}, assigning digits in the same truncated
+range to the \(m\) summands gives
+\begin{equation}\label{truncbound}
+ \log_2 N_{2^{-N}}\left(\sum_{i=1}^m\TruncatedDigits(F_i)\right)
+       \ge df(N)-d\lceil\sqrt N\rceil-d .
+\end{equation}
+The last subtraction accounts for grid points sharing a closed
+cube. The use of the same \(N\) in all summands will let us
+control the lower box dimensions at intermediate scales.
+
+\section{Constructing the two prescribed dimension vectors}
+
+We prove sufficiency in Theorem~\ref{main}. For the construction
+divide all eight prescribed values by \(d\), keeping the same
+letters for the resulting numbers in \([0,1]\).
+We use three groups of \(m\) sets of positions,
+\(I_i,J_i,K_i\) for \(1\le i\le m\), and put
+\begin{equation}\label{defA}
+ A_*=\bigcup_{i=1}^m\bigl(\DigitSet(I_i)\cup\DigitSet(J_i)\bigr),
+ \qquad
+ A=A_*\cup\bigcup_{i=1}^m\TruncatedDigits(K_i).
+\end{equation}
+Each set in this finite union is compact and contains zero.
+The \(I_i\) will provide the Hausdorff dimensions and the \(J_i\)
+the packing dimensions. The \(K_i\) will control the two box
+dimensions without changing the first two entries.
+
+\subsection*{Turning intervals into digit positions}
+
+Partition the positive integers into consecutive blocks of lengths
+\(1,2,3,\ldots\). Label the positions in block \(k\) by
+\(0,1/k,\ldots,(k-1)/k\). A row of the construction specifies one
+half-open subinterval of \([0,1)\) per block, possibly empty.
+Allow the positions whose labels belong to that interval.
+We will use only finitely many arrangements of the rows.
+Use one arrangement throughout a long succession of blocks,
+called a stage. Cycle through all arrangements indefinitely,
+ending the first stage at block \(16\) and every subsequent
+stage at the square of the previous final block number.
+
+For a given row or union of rows, let \(w_k\) be the length
+of the corresponding interval or union of intervals in block \(k\).
+Up to position \(N\), the number of allowed positions is
+\begin{equation}\label{density}
+        \sum_{k:\,k(k+1)/2\le N} k w_k+O_m(\sqrt N).
+\end{equation}
+Each complete block contributes bounded rounding error per row.
+There are \(O(\sqrt N)\) blocks and the unfinished one has length
+\(O(\sqrt N)\). Every union of rows therefore has \(O_m(\sqrt N)\)
+runs up to \(N\), so Lemma~\ref{carries} applies.
+
+The lower and upper densities of the union are exactly the minimum
+and maximum of its lengths over the arrangements. Indeed, after
+division by \(N\), \eqref{density} is a weighted average up to a
+vanishing error. At the end of a stage the earlier stages occupy
+a vanishing fraction of positions, and each arrangement recurs
+infinitely often.
+
+\subsection*{Choosing the intervals}
+
+Call the arrangements \(S,T,C_1,\ldots,C_m\). In each arrangement
+the \(m\) intervals for the \(I\) rows cover exactly \([0,H)\).
+The \(J\) rows contribute only in \(T\). The \(K\) rows cover
+\([0,L)\) in \(S\) and \([0,U)\) otherwise.
+The following choices specify all lengths and locations.
+
+\emph{The \(I\) rows.}
+In \(S\) and \(T\), use \(m\) intervals of equal length
+\[
+                  b=\max\{h,H/m\}.
+\]
+We have \(b\le H\) and \(mb\ge H\). Also \(b\le\min(\ell,r)\)
+by \(H\le L\le m\ell\) and \(H\le R\le mr\).
+In \(C_i\), give row \(i\) length \(h\) and every other row length
+\[
+                 c=\max\{h,(H-h)/(m-1)\}.
+\]
+Here \(h\le c\le H\), \(c\le r\) by \(H\le h+(m-1)r\),
+and \(h+(m-1)c\ge H\).
+In each case place the intervals inside \([0,H)\) so that their
+union is all of it. To do this, place intervals consecutively
+from zero until one would extend beyond \(H\). Align its right
+endpoint with \(H\) and fit the remaining intervals anywhere
+inside. This works because each length is at most \(H\) and their
+sum is at least \(H\).
+
+\emph{The \(J\) rows.}
+In \(T\), partition \([0,R)\) consecutively into intervals of lengths
+\[
+                 r,\quad \frac{R-r}{m-1},\ldots,\frac{R-r}{m-1}.
+\]
+The first is longest since \(r\le R\le mr\). In all other
+arrangements use empty intervals for these rows.
+
+\emph{The \(K\) rows.}
+Set \((v,w)=(\ell,L)\) in \(S\), and \((v,w)=(u,U)\) in every
+other arrangement. Partition \([0,w)\) consecutively into
+intervals of lengths
+\[
+                 v,\quad \frac{w-v}{m-1},\ldots,\frac{w-v}{m-1}.
+\]
+These lengths lie in \([0,v]\) because \(v\le w\le mv\).
+Every \(I\) and \(J\) interval is contained in \([0,w)\) and has
+length at most \(v\). In \(S\) this uses \(H\le L\),
+\(b\le\ell\) and the empty \(J\) rows. Elsewhere it follows from
+\(H\le R\le U\) and \(r\le u\). Hence the same row \(K_1\) is
+always one of the longest, and the union of the \(K\) rows
+contains every row. Empty intervals cover all cases of zero length.
+
+\subsection*{Checking Hausdorff and packing dimensions}
+
+Every \(I\) row has lower density \(h\), attained along its own
+\(C_i\) stages. Its upper density is at most \(r\). Every \(J\)
+row has lower density zero and upper density at most \(r\),
+with equality in the upper bound for \(J_1\).
+Lemma~\ref{full} and finite stability now give
+\(\hdimset A_*=dh\) and \(\packingdim A_*=dr\).
+
+Expand \(mA_*\) as a finite union of sums of \(m\) rows, allowing
+repetitions. In \(S\) any such union of positions has interval
+length at most \(H\), and in all arrangements its length is at
+most \(R\). Lemmas~\ref{full} and \ref{carries} give upper bounds
+\(dH\) and \(dR\) on the two dimensions of every sum.
+Taking all \(I\) rows gives interval length \(H\) in every
+arrangement. Taking all \(J\) rows gives length \(R\) in \(T\).
+These two sums attain the respective bounds. If \(H=1\) after
+normalization, the union of the \(I\) rows contains every digit
+position, so their sum contains \([0,1]^d\).
+
+The extra part in \eqref{defA} is countable. Any sum using one
+or more of its points belongs to a translate of \(mA_*\), since
+we can pad the remaining summands with zeros. Only countably many
+translations are needed. Thus
+\[
+ \hdimset A=dh,\quad \packingdim A=dr,\qquad
+ \hdimset(mA)=dH,\quad \packingdim(mA)=dR .
+\]
+
+\subsection*{Checking both box dimensions at every scale}
+
+Write \(k_1(N)\) and \(k(N)\) for the numbers of positions up to
+\(N\) in \(K_1\) and in \(\bigcup_i K_i\), respectively.
+By \eqref{density}, every row has at most
+\(k_1(N)+O_m(\sqrt N)\) positions up to \(N\). Covering all
+\(3m\) rows by their full prefix cubes and using the truncated
+\(K_1\) row for the reverse bound proves
+\[
+            \log_2 N_{2^{-N}}(A)=d k_1(N)+O_{d,m}(\sqrt N).
+\]
+For \(mA\), every union of \(m\) rows lies in \(\bigcup_i K_i\).
+There are at most \((3m)^m\) choices of ordered rows. Enlarge any
+truncated row to its full digit set for the upper bound and use
+Lemma~\ref{carries}. For the lower bound take all \(m\) truncated
+\(K\) rows together in \eqref{truncbound}. This gives
+\[
+            \log_2 N_{2^{-N}}(mA)=d k(N)+O_{d,m}(\sqrt N).
+\]
+The lower and upper limits of \(k_1(N)/N\) are \(\ell,u\), and
+those of \(k(N)/N\) are \(L,U\). The estimates hold even during
+transitions between stages, when a lower box dimension could be
+lost by considering only stage endpoints. Restoring the original
+units proves Theorem~\ref{main}.
+
+\section{Two sets with the same covering exponents}
+
+For a final example take \(d=1\) and \(m=2\). Both rows of the
+following table are attainable by Theorem~\ref{main}.
+\[
+\begin{array}{c@{\qquad}cc}
+\toprule
+ &\dvecset(A)&\dvecset(A+A)\\
+\midrule
+ \text{First choice} &(0,0,1/2,1)&(0,0,1,1)\\
+ \text{Second choice}&(0,1,1/2,1)&(1,1,1,1)\\
+\bottomrule
+\end{array}
+\]
+In the first case all \(I\) and \(J\) rows are empty as sets of
+digit positions. The resulting \(A\) and \(A+A\) are countable.
+In the second case \(A\) still has Hausdorff dimension zero,
+but \(A+A\) contains the entire unit interval. The single component
+and the total have the same lower and upper covering exponents
+in the two examples. The difference in packing dimension permits
+a completely different set of attainable totals.
+
+\par\medskip\noindent\makebox[\linewidth]{\parbox{.81\linewidth}{\centering\small\hyphenpenalty=10000\relax AI disclosure. Codex assisted with lean 4 computation checks, literature searches and manuscript Paraphrasing.}}\par
+\begin{thebibliography}{9}
+
+\bibitem{Korner}
+T.~W.~K\"orner.
+Hausdorff dimension of sums of sets with themselves.
+\emph{Studia Mathematica} \textbf{188} (2008), 287--295.
+\href{https://doi.org/10.4064/sm188-3-4}{doi:10.4064/sm188-3-4}.
+
+\bibitem{MO}
+A.~Mitchell and L.~Olsen.
+Coincidence and noncoincidence of dimensions in compact subsets of
+\([0,1]\).
+\href{https://arxiv.org/abs/1812.09542v1}{arXiv:1812.09542v1} (2018).
+
+\bibitem{SS}
+J.~Schmeling and P.~Shmerkin.
+On the dimension of iterated sumsets.
+\href{https://arxiv.org/abs/0906.1537v2}{arXiv:0906.1537v2}.
+Example numbers and pages refer to this version.
+The book chapter appeared in J.~Barral and S.~Seuret (eds.),
+\emph{Recent Developments in Fractals and Related Fields},
+Birkh\"auser, 2010, pp.~55--72.
+\href{https://doi.org/10.1007/978-0-8176-4888-6_5}{Chapter DOI}.
+
+\bibitem{Tricot}
+C.~Tricot, Jr.
+Two definitions of fractional dimension.
+\emph{Mathematical Proceedings of the Cambridge Philosophical Society}
+\textbf{91} (1982), 57--74.
+\href{https://doi.org/10.1017/S0305004100059119}{doi:10.1017/S0305004100059119}.
+
+\bibitem{WWW}
+C.~Wei, S.~Wen and Z.~Wen.
+Remarks on dimensions of Cartesian product sets.
+\emph{Fractals} \textbf{24} (2016), article 1650031.
+\href{https://doi.org/10.1142/S0218348X16500316}{doi:10.1142/S0218348X16500316}.
+\href{https://arxiv.org/abs/1501.01713v2}{Preprint}.
+
+\end{thebibliography}
+\end{document}

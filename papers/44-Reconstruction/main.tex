@@ -1,0 +1,626 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=23.5mm,right=23.5mm,top=22mm,bottom=23.5mm]{geometry}
+\ifdefined\XeTeXversion\else\usepackage[T1]{fontenc}\usepackage{lmodern}\fi
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Cset}{\mathcal C}
+\newcommand{\Poi}{\operatorname{Pois}}
+\newcommand{\tv}{d_{\rm TV}}
+\newcommand{\ov}{\operatorname{ov}}
+\newcommand{\ninf}[1]{\lVert #1\rVert_\infty}
+\newcommand{\kl}{D}
+\IfFileExists{mathtools.sty}{\usepackage{mathtools}}{}
+
+\definecolor{NoteInk}{RGB}{21,52,80}
+\definecolor{NoteLink}{RGB}{15,74,108}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NoteLink,citecolor=NoteLink,urlcolor=NoteLink,
+  pdfauthor={Kaizhe Zhang and Mingkang Zhao},pdftitle={Reconstructing Poisson counts from a compressed spectrum How many spectra fit within the noise of one report?},pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{2.7em}
+\setlength{\parindent}{1.35em}
+\setlength{\footskip}{26pt}
+\clubpenalty=7500
+\widowpenalty=7500
+\displaywidowpenalty=5000
+\raggedbottom
+\AddToHook{env/thebibliography/begin}{\small\raggedright}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.85ex \@plus -.7ex \@minus -.2ex}{1.25ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{NoteInk}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2.3ex \@plus -.55ex \@minus -.2ex}{.9ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries\color{NoteInk}}}
+\renewcommand{\@maketitle}{%
+  \newpage\begingroup\centering
+  {\fontsize{17.4}{21.4}\selectfont\bfseries\color{NoteInk}\@title\par}
+  \vspace{10pt}\@author\par
+  \vspace{6pt}{\color{NoteInk}\hrule height .5pt}\endgroup}
+\makeatother
+\renewenvironment{abstract}{\par\vspace{10pt}\begingroup\small\noindent
+  \textbf{\textcolor{NoteInk}{Abstract.}}\enspace\ignorespaces}%
+  {\par\endgroup\vspace{3pt}}
+\newcommand{\NoteAuthor}{%
+  {\large Kaizhe Zhang\textsuperscript{1,*}\quad and\quad
+   Mingkang Zhao\textsuperscript{2}\par}
+  \vspace{5pt}
+  {\fontsize{9}{11.3}\selectfont
+  \textsuperscript{1}School of Energy and Environment, City University of Hong Kong,\\
+  Tat Chee Avenue, Kowloon, Hong~Kong~SAR,~China\par
+  \vspace{2pt}
+  \textsuperscript{2}School of Physics and Astronomy, Sun Yat-sen University,\\
+  2 Daxue Road, Zhuhai 519082, Guangdong,~China\par
+  \vspace{4pt}
+  \textsuperscript{*}Correspondence \href{mailto:kaizzhang9-c@my.cityu.edu.hk}{kaizzhang9-c@my.cityu.edu.hk} (K.Z.)\qquad
+  \href{mailto:zhaomk5@mail3.sysu.edu.cn}{zhaomk5@mail3.sysu.edu.cn} (M.Z.)\par
+  K.Z. \href{https://orcid.org/0009-0007-5676-122X}{ORCID 0009-0007-5676-122X}\qquad
+  M.Z. \href{https://orcid.org/0009-0003-4485-8092}{ORCID 0009-0003-4485-8092}\par}}
+
+\title{Reconstructing Poisson counts\\from a compressed spectrum\\[3pt]
+\large How many spectra fit within the noise of one report?}
+\author{\NoteAuthor}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A detector combines counts from several channels. Even if the reported
+means determine all the original intensities, a long exposure can make
+the original count distribution increasingly difficult to simulate.
+For a fixed number of channels we quantify this difficulty by counting
+spectra that are close in the reported means and separated in the original
+means, using square roots in both spaces. If this count is \(M\) at unit
+resolution, the minimax relative entropy of reconstruction is
+\(\log M+O(1)\). For the overlap of probability laws one must count again
+at the coarser original resolution \(\sqrt{1+\log M}\).
+Both estimates hold even if the reconstruction must respect the
+reported labels. A five-channel example has a one-to-one map of means
+on its parameter set, yet its best guaranteed overlap decays as
+\(t^{-3/8}\log t\) with exposure \(t\).
+\end{abstract}
+
+\section{What can one recover from three counters?}
+
+Consider a spectrum with five independent Poisson counts. The instrument
+pools the first two channels, keeps the third, and pools the last two.
+Suppose the mean counts per unit exposure are related by
+\begin{equation}\label{ex}
+ (1,x,z,z,y)\ \longmapsto\ (1+x,z,z+y),
+ \qquad 0\le y\le x\le1,\quad x\le z\le2x .
+\end{equation}
+At the level of means two subtractions recover the entire spectrum.
+At the level of counts the two estimates inherit fluctuations from
+different backgrounds. The first background has intensity one.
+The second has intensity \(z\), which can itself be small.
+
+An observer who has only the pooled report may want to run an analysis
+designed for the five original channels. Can the observer randomize the
+report to produce a record with nearly the same \emph{law} as those five
+counts, uniformly over the allowed spectra? This question concerns the
+distribution of the record. It does not require guessing the actual
+channel of each photon. We also consider an observer who must keep every
+reported count and supply the missing subdivisions.
+
+The key quantity counts how many spectra are distinguishable at the
+original resolution within one noise neighbourhood of the report.
+We give two ways of measuring reconstruction error. They require the
+same neighbourhood but different resolutions inside it.
+
+\paragraph{Related work.}
+Simulation by a common randomized rule is the basis of Le Cam's
+comparison of experiments. Raginsky \cite[Sec.~III.A, Eq.~(3)]{raginsky}
+gives the channel formulation. A related question asks how many extra
+samples can be simulated from a smaller sample. Axelrod et al.\
+\cite[Example~A.14 in the authors' version]{axelrod} treat product Poisson
+laws. Changing exposure alone preserves the separate channels.
+
+When the report must be kept, relative entropy measures the cost of
+predicting missing data conditional on observed data. Komaki
+\cite[Theorem~2]{komaki} studies minimax prediction on finite spaces
+through conditional mutual information. For independent Poisson counts
+at two exposures, Li and Komaki \cite[Theorem~3]{li} give nearly
+minimax predictive risk bounds. Independent thinning with the original
+channel labels retained leads to just this prediction problem.
+Pooling also leaves unknown allocations \emph{within} the observed groups.
+
+In universal coding the difficulty of describing one unknown law
+can be measured by covering numbers. For Gaussian location families,
+Mourtada \cite[Theorem~4.3 in the preprint]{mourtada} characterizes
+minimax redundancy using global covers. Here the observer already has
+a noisy report. We use a local packing in two different spaces, and
+show how the scale of this packing changes when the aim is to retain
+even a small common probability mass.
+
+\section{The experiment and the two resolutions}
+
+Let \(\Cset\) be any nonempty bounded subset of \([0,\infty)^a\).
+The exposure \(t>0\) is known. For \(p\in\Cset\) the raw counts
+\(X_i\) are independent Poisson variables with means \(tp_i\). A known
+nonnegative \(b\times a\) matrix \(T\) has column sums at most one.
+Independently for each photon in channel \(i\), the instrument reports
+label \(j\) with probability \(T_{ji}\) or omits the photon with
+probability \(T_{0i}=1-\sum_{j=1}^b T_{ji}\). Write \(A_{ji}\) for
+the count taking that route, including \(j=0\). Then
+\[
+ A_{ji}\sim\Poi(tT_{ji}p_i)\quad\text{independently},\qquad
+ X_i=\sum_{j=0}^b A_{ji},\qquad
+ Y_j=\sum_{i=1}^a A_{ji}\quad(1\le j\le b).
+\]
+Indeed the generating function for column \(i\) is
+\(\exp\{tp_i\sum_{j=0}^b T_{ji}(u_j-1)\}\), a product.
+Only \(Y\) is reported. Its coordinates are independent Poisson counts
+with mean vector \(tTp\). Delete impossible labels, or leave them at
+zero throughout. If none are possible, the report is empty and its
+norm is zero.
+
+Write \(P_p,Q_p,J_p\) for the laws of \(X,Y,(Y,A)\), respectively.
+A decoder \(K\) for the raw counts sends \(Y\) to a random count vector
+with marginal law \(Q_pK\). A completion rule \(L\) keeps \(Y\) and
+draws a table with those reported row sums and with zeros on impossible
+routes. Its joint law is denoted by \(Q_p\otimes L\). Rules may depend
+on \(\Cset,T,t\) but must be the same for every \(p\).
+Use natural logarithms and write
+\[
+ \kl(P\|Q)=\sum_v P(v)\log\frac{P(v)}{Q(v)},\qquad
+ \ov(P,Q)=\sum_v\min\{P(v),Q(v)\}=1-\tv(P,Q).
+\]
+Zero numerator terms contribute zero, and positive mass over zero gives
+infinite divergence. Total variation is half the sum of absolute
+differences. Define the smallest worst-case divergences and the
+largest guaranteed overlaps by
+\begin{align*}
+ D_X&=\inf_K\sup_p \kl(P_p\|Q_pK),
+ &D_J&=\inf_L\sup_p \kl(J_p\|Q_p\otimes L),\\
+ O_X&=\sup_K\inf_p \ov(P_p,Q_pK),
+ &O_J&=\sup_L\inf_p \ov(J_p,Q_p\otimes L).
+\end{align*}
+Summing the columns of a completed table gives a raw record. By the
+log-sum inequality and by summing common mass, \(D_X\le D_J\)
+and \(O_J\le O_X\).
+
+Take square roots coordinate by coordinate and set
+\[
+ u(p)=\sqrt{tp},\qquad v(p)=\sqrt{tTp}.
+\]
+This measures displacements in units of counting noise. For instance,
+summing the geometric means of the two Poisson mass functions gives
+\(\sum_x\sqrt{P_p(x)P_{p'}(x)}
+ =\exp(-\|u(p)-u(p')\|_2^2/2)\).
+The same formula holds for \(Q\) with \(v\).
+
+For \(R>0\), let \(M(R)\) be the largest number of points \(\theta_i\in\Cset\)
+for which there is a centre \(\theta_0\in\Cset\) with
+\begin{equation}\label{packing}
+ \ninf{v(\theta_i)-v(\theta_0)}\le1 \quad\text{for all }i,\qquad
+ \ninf{u(\theta_i)-u(\theta_k)}>R \quad\text{for }i\ne k .
+\end{equation}
+The centre need not be one of the points. Boundedness gives a finite
+upper bound on the possible packing sizes, so a maximum exists without
+closedness. Write \(M=M(1)\) and \(R_*=\sqrt{1+\log M}\).
+
+\begin{theorem}\label{main}
+There is a constant \(C\ge1\) depending only on \(a,b\) such that
+\begin{align}
+ \log M-C &\le D_X\le D_J\le\log M+C,\label{DK}\\
+ \frac{1}{C M(R_*)}&\le O_J\le O_X\le\frac{C}{M(R_*)}.\label{OT}
+\end{align}
+\end{theorem}
+
+No convexity, injectivity or lower bound on positive intensities is
+required. When \(M\) is small the theorem gives only a bounded divergence
+and a positive overlap. It is most informative when \(M\) grows.
+In \eqref{ex}, for example, the two answers will be
+\((3/8)\log t+O(1)\) and an overlap of order \(t^{-3/8}\log t\).
+The extra logarithm comes from the second resolution in \eqref{OT}.
+
+\section{Local estimates}
+
+Throughout the proof \(C,c\) denote positive constants depending only on
+the two dimensions, with values allowed to change. We write
+\(A\lesssim B\) if \(A\le CB\), and \(A\asymp B\) for two such bounds.
+
+\begin{lemma}\label{poisson}
+For \(N\sim\Poi(\lambda)\) and \(s>0\),
+\begin{equation}\label{tails}
+ \E(\sqrt N-\sqrt\lambda)^2\le1,\qquad
+ \Prb\{|\sqrt N-\sqrt\lambda|\ge s\}\le2e^{-s^2}.
+\end{equation}
+For all spectra in one report ball in \eqref{packing},
+\begin{equation}\label{envelope}
+ \sum_y\sup_p Q_p(y)\le 5^b .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The zero mean case of \eqref{tails} is immediate. Otherwise the squared
+difference is at most \((N-\lambda)^2/\lambda\). The exponential
+moment \(\E e^{rN}=\exp(\lambda(e^r-1))\) bounds either one-sided tail
+at a threshold \(x\) on that side of the mean by
+\(\exp[-d(x,\lambda)]\), taking \(r=\log(x/\lambda)\) and a limit
+at zero. Here
+\[
+ d(x,\lambda)=x\log(x/\lambda)-x+\lambda
+       \ge(\sqrt x-\sqrt\lambda)^2
+\]
+by \(w\log w-w+1\ge0\) at \(w=\sqrt{x/\lambda}\).
+Use the two thresholds \((\sqrt\lambda\pm s)^2\), dropping the lower
+tail if \(s>\sqrt\lambda\).
+
+For \eqref{envelope} we need the sum of pointwise maximum likelihoods,
+also called a Shtarkov sum. For a Poisson mean ranging from zero to
+a fixed ceiling see Acharya et al.\ \cite[Lemma~17]{acharya}.
+Here the interval may be far from zero, but its square-root length
+is at most two. Let \(N_w\sim\Poi(w^2)\) and \(f_n(w)=\Prb\{N_w=n\}\).
+For \(w>0\),
+\[
+ \sum_{n\ge0}|f_n'(w)|=\frac{2}{w}\E|N_w-w^2|\le2
+\]
+by the variance bound. Each mass is continuous and differentiable
+also at zero. Bounding its supremum by its left endpoint value plus
+the integral of its absolute derivative gives a sum at most \(1+4\).
+Multiplication over the report coordinates proves \eqref{envelope}.
+\end{proof}
+
+A set in a cube of radius \(R\) in the maximum norm contains at most
+\(C_a(1+R/r)^a\) points separated by more than \(r\). Partition the
+cube into pieces of side at most \(r\). Apply this observation inside
+one report ball, first taking a maximal \(R\)-separated subset of the
+original points and then covering by cubes about that subset. We get
+\begin{equation}\label{scale}
+ M(r)\le C_a(1+R/r)^a M(R)\qquad(0<r\le R).
+\end{equation}
+Here and below separation is strict. In particular, a fixed factor in
+the separation changes the packing number by at most a fixed factor.
+
+\paragraph{Choosing candidates from a noisy report.}
+Fix \(r>0\) and write \(m=M(r)\). Partition spectra by the integer
+vector \(\ell=\lfloor v(p)\rfloor\). In each occupied cell select a
+maximal subset separated by more than \(r\) in \(u\). It has at most
+\(m\) members, since any spectrum in the cell can serve as report
+centre. All selections are finite. Every true spectrum has a candidate
+\(\theta_i\) in its own cell with \(\ninf{u(p)-u(\theta_i)}\le r\).
+
+Upon receiving \(Y\), assign candidate \(i\), of cell \(\ell_i\),
+probability
+\[
+ \pi_i(Y)=
+ \frac{\exp(-\ninf{\sqrt Y-\ell_i}^2)}
+      {\sum_k\exp(-\ninf{\sqrt Y-\ell_k}^2)} .
+\]
+The denominator is at most \(C_b m\), since a lattice Gaussian sum
+is bounded uniformly in its centre. Indeed, the shell with distance
+between \(k\) and \(k+1\) contains at most \((2k+4)^b\) lattice points.
+For the candidate covering \(p\), let \(B=\ninf{\sqrt Y-v(p)}\).
+Then
+\begin{equation}\label{weight}
+ \pi_i(Y)\ge\frac{e^{-(B+1)^2}}{C_b m},\qquad
+ \E_{Q_p}[-\log\pi_i(Y)]\le\log m+C ,
+\end{equation}
+because \(\E_{Q_p}B^2\le b\) by \eqref{tails}. The choice of a
+covering candidate is for the analysis alone. The decoder mixes over
+all candidates.
+
+\section{Relative entropy at unit resolution}
+
+\paragraph{Lower bound even if the report can be discarded.}
+Take \(M\) spectra as in \eqref{packing} with \(R=1\). Draw an index
+\(U\) uniformly, then sample \(X\) from \(P_{\theta_U}\). Given \(X\),
+assign probabilities to the indices proportional to
+\(\exp(-\ninf{\sqrt X-u(\theta_i)}^2)\).
+Its normalizer is bounded by \(C_a\), by the same shell count as
+above since each unit cube contains at most one point.
+The expected negative log probability assigned to the true index
+is at most \(\log C_a+a\) by \eqref{tails}. Using the true posterior instead gives the
+conditional entropy \(H(U\mid X)\), no larger by nonnegativity of
+divergence from that posterior to the assigned probabilities. Thus
+\[
+ I(U;X)=\log M-H(U\mid X)\ge\log M-C.
+\]
+This argument keeps the coefficient of \(\log M\) even when identifying
+one index without error is difficult.
+
+Normalize \(\max_i Q_{\theta_i}(y)\) to a probability \(Q_*\).
+By \eqref{envelope}, \(Q_{\theta_i}\le5^b Q_*\) pointwise, and every
+decoder \(K\) preserves this domination. With
+\(\bar P=M^{-1}\sum_iP_{\theta_i}\),
+\begin{align*}
+ \frac1M\sum_i\kl(P_{\theta_i}\|Q_{\theta_i}K)
+ &\ge \frac1M\sum_i\kl(P_{\theta_i}\|Q_*K)-b\log5\\
+ &=I(U;X)+\kl(\bar P\|Q_*K)-b\log5 .
+\end{align*}
+The equality follows by inserting \(\bar P\) into each likelihood ratio.
+This proves the lower bound in \eqref{DK}.
+
+\paragraph{A completion that keeps the report.}
+Use the cells at \(r=1\). For each candidate \(\theta_i\), construct an
+auxiliary experiment with original means \(a_k+1\), where
+\(a_k=t\theta_{i,k}\), and use the same reporting channel.
+Let \(L_i\) be its conditional allocation law given \(Y\).
+For clarity, under any specified means the unreported counts are
+mutually independent Poisson variables, also independent of \(Y\). In each
+observed row, given its total, the counts are multinomial with
+probabilities proportional to their means. This follows by dividing
+the product of their Poisson masses by the mass of the row total.
+Rows are conditionally independent. A row of zero mean has total zero
+almost surely. The auxiliary means permit every possible report.
+
+For a candidate covering the truth, set \(\lambda_k=tp_k\).
+Then \(|\sqrt{\lambda_k}-\sqrt{a_k}|\le1\), whence
+\[
+ d(\lambda_k,a_k+1)
+ \le\frac{(\lambda_k-a_k-1)^2}{a_k+1}
+ \le\frac{(2\sqrt{a_k}+2)^2}{a_k+1}\le8 .
+\]
+The first bound uses \(\log w\le w-1\). The sum over channels is the
+divergence from the true raw law to the auxiliary law. It is also the
+joint divergence before conditioning, since the allocation given the
+raw counts uses the same \(T\) under both laws. On factoring each
+joint mass into a report mass and a conditional mass, the divergence
+of the reports is a nonnegative summand. Hence
+\[
+ \E_{Q_p}\kl(J_p(\cdot\mid Y)\|L_i(\cdot\mid Y))\le8a ,
+\]
+where \(J_p(\cdot\mid Y)\) denotes the true conditional table law.
+The decoder uses \(L=\sum_i\pi_i(Y)L_i\). Retaining just the covering
+term in the denominator of the likelihood ratio adds at most
+\(\E_{Q_p}[-\log\pi_i(Y)]\) to this bound. Equation~\eqref{weight}
+proves \eqref{DK}. The unit increment is internal to the decoder.
+No photons have been added to the observations.
+
+\section{Overlap at a coarser resolution}
+
+The decoder must now put mass where the truth can cover it. With \(m\)
+plausible spectra, each may receive a weight of order \(1/m\).
+An allocation law can therefore be useful even if its likelihood
+relative to the truth is as large as \(m\) on much of its mass.
+This allows a log likelihood cost of order \(\log m\), corresponding
+to a square-root displacement of order \(\sqrt{\log m}\).
+
+\paragraph{No decoder can guarantee more.}
+Take \(m=M(4R_*)\) spectra in one report ball. The raw count events
+\[
+ E_i=\{x:\ninf{\sqrt x-u(\theta_i)}\le2R_*\}
+\]
+are disjoint. For any decoder \(K\), the overlap under \(\theta_i\) is at
+most \(P_{\theta_i}(E_i^c)+(Q_{\theta_i}K)(E_i)\). By \eqref{tails} and the
+common domination used in the preceding section, the average is at most
+\[
+ 2a e^{-4R_*^2}+\frac{5^b}{m}\sum_i (Q_*K)(E_i)
+ \le 2a e^{-4R_*^2}+\frac{5^b}{m}.
+\]
+Now \(m\le M\) and \(M(R_*)\le C_a m\) by \eqref{scale}.
+This proves the upper bound in \eqref{OT}.
+
+\paragraph{Why zero intensities require care.}
+For the lower bound we need to control the likelihood of a proposed
+allocation relative to the truth. The unit increment used for
+\eqref{DK} could put mass on a channel that is absent in the true
+spectrum, giving infinite divergence in this direction.
+
+\begin{lemma}\label{reverse}
+For \(r\ge1\) and any candidate \(\theta_i\), one can specify at most
+\((a+1)^b\) completion rules using \(\theta_i,T,t,r\) alone.
+For every \(p\) with \(\ninf{u(p)-u(\theta_i)}\le r\), some rule \(K\)
+on this list satisfies
+\begin{equation}\label{reverseKL}
+ \kl(Q_p\otimes K\|J_p)\le C r^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix a row \(j\), possibly unreported, and put
+\(w_k=tT_{jk}p_k\), \(w'_k=tT_{jk}\theta_{i,k}\).
+The square roots differ by at most \(r\) coordinatewise.
+Set \(v_k=w'_k\) if \(\sqrt{w'_k}\ge2r\) and \(v_k=0\) otherwise.
+A discarded entry has \(w_k\le9r^2\).
+A retained entry has \(\sqrt{w_k}\ge r\) and
+\(|v_k-w_k|\le3r\sqrt{w_k}\). Consequently
+\begin{equation}\label{row}
+ \sum_k d(v_k,w_k)\le9ar^2,\qquad
+ \|\sqrt v-\sqrt w\|_2\le3\sqrt a\,r .
+\end{equation}
+Here \(d(0,w_k)=w_k\), including zero. For retained entries use the
+squared-difference bound from the preceding section.
+In the unreported row simply simulate independent Poisson counts
+with means \(v_k\).
+
+In each visible row offer the multinomial allocation with probabilities
+\(v/V\), where \(V=\sum_k v_k>0\), and also each rule that assigns
+the whole row to one accessible original channel. Omit the multinomial
+choice if \(V=0\). Form the Cartesian product of the row choices.
+
+To verify the list, write \(W=\sum_k w_k\).
+If \(W\ge36ar^2\), \eqref{row} implies
+\(\sqrt V\ge\sqrt W-3\sqrt a\,r\ge\sqrt W/2\).
+The identity
+\[
+ \sum_k d(v_k,w_k)=d(V,W)+V\kl(v/V\|w/W)
+\]
+shows that the multinomial choice costs at most \(36ar^2\) in
+expected conditional divergence. Indeed, for a total \(n\) the
+multinomial log likelihood ratio has expectation
+\(n\kl(v/V\|w/W)\), and the true total has mean \(W\).
+If \(0<W<36ar^2\), there is an accessible channel of true proportion
+at least \(1/a\). Assigning the whole row to it costs at most
+\(W\log a\), since at total \(n\) this allocation has true probability
+at least \(a^{-n}\). A row with \(W=0\) needs no allocation on the
+true reports. Adding the bounds proves \eqref{reverseKL}.
+\end{proof}
+
+\paragraph{Obtaining common mass.}
+First take \(M\) large. Choose a small constant \(\eta\in(0,1)\)
+depending only on \(a,b\), and use the cells with \(r=\eta R_*\ge1\).
+Write \(m=M(r)\). By \eqref{scale},
+\[
+ m\ge M/(C_a r^a),\qquad \log m\ge\tfrac12\log M
+\]
+once \(M\) is large enough. Choose a candidate with probabilities
+\(\pi_i(Y)\), then mix uniformly over its list in Lemma~\ref{reverse}.
+Each row uses its chosen rule for the entire row. Denote this completion
+kernel by \(L\).
+
+Fix \(p\), a covering candidate, and a good rule \(K\) from its list.
+Under \(F=Q_p\otimes K\), the event
+\(\ninf{\sqrt Y-v(p)}\le\sqrt{8b+1}\) has probability at least \(7/8\)
+by \eqref{tails}. On this event the weight of that particular rule
+is at least \(c/m\) by \eqref{weight}, with \(0<c\le1\).
+On the support of \(F\) put \(Z=\log(F/J_p)\).
+By \eqref{reverseKL}, \(F\) is absolutely continuous with respect to
+\(J_p\), and
+\[
+ \E_F Z_-\le\E_F e^{-Z}\le1,\qquad
+ \E_F Z_+\le Cr^2+1 .
+\]
+Here \(Z_\pm\) are the positive and negative parts.
+Choose \(\eta\) small enough, then \(M\) large enough, that
+\((C\eta^2(1+\log M)+1)/\log m\le1/4\).
+Markov's inequality gives \(Z\le\log m\) with probability at least
+\(3/4\) under \(F\). On the intersection, of \(F\)-mass at least
+\(1/2\), we have pointwise
+\[
+ J_p\ge F/m,\qquad Q_p\otimes L\ge cF/m .
+\]
+Thus the overlap is at least \(c/(2m)\).
+Since \(m\le C_{a,\eta} M(R_*)\) by \eqref{scale}, this is the
+desired bound.
+
+For bounded \(M\) the decoder in \eqref{DK} has bounded divergence.
+For any laws \(P,Q\) with finite divergence, Jensen's inequality and
+Cauchy--Schwarz give
+\[
+ e^{-\kl(P\|Q)/2}\le\sum_v\sqrt{P(v)Q(v)}
+ \le\sqrt{\ov(P,Q)\,[2-\ov(P,Q)]}.
+\]
+For the second inequality write the product as the minimum times the
+maximum. Hence the overlap is bounded below by a positive constant.
+This completes the proof of Theorem~\ref{main}.
+
+\section{Two backgrounds at different intensities}
+
+\begin{proposition}\label{example}
+For the pooling scheme \eqref{ex}, as \(t\) grows,
+\[
+ D_X=\tfrac38\log t+O(1),\qquad D_J=\tfrac38\log t+O(1),
+ \qquad O_J\asymp O_X\asymp t^{-3/8}\log t .
+\]
+\end{proposition}
+
+\begin{proof}
+Put \(h=t^{-1/2}\) and work with square roots of intensities per unit
+exposure. The radii in \eqref{packing} now become \(h\) and \(Rh\).
+We show, uniformly for \(1\le R\le h^{-1/4}\) and small \(h\), that
+\begin{equation}\label{twolayers}
+ M(R)\asymp h^{-3/4}R^{-2}.
+\end{equation}
+For the lower bound, fix \(z=3h/2\) and vary the other intensities
+independently in
+\[
+ 0.9h\le x\le1.1h,\qquad 0\le y\le h^{3/2}/4 .
+\]
+These spectra satisfy \eqref{ex}. The first reported square root varies
+by at most \(0.1h\), the second is fixed and the third varies by at
+most \(h^{3/2}/(8\sqrt{3h/2})<h\). Thus all spectra fit in one
+report ball. The original coordinates \(\sqrt x,\sqrt y\) range over
+intervals of lengths \((\sqrt{1.1}-\sqrt{0.9})h^{1/2}\) and
+\(h^{3/4}/2\). A rectangular grid with step \(2Rh\) has at least
+a constant times \(h^{-3/4}R^{-2}\) points.
+
+For the upper bound take any report ball and set
+\(B=\max(h,\sup\sqrt x)\) over its spectra.
+Each reported square root has diameter at most \(2h\).
+Writing differences of intensities as differences of square roots
+times their sums gives
+\[
+ |\Delta x|\lesssim h,\qquad
+ |\Delta y|\le|\Delta(z+y)|+|\Delta z|\lesssim hB
+\]
+for any two spectra there, since \(z+y\le3x\).
+Let \(d_x,d_y\) be the diameters of \(\sqrt x,\sqrt y\).
+Then
+\[
+ d_x\lesssim\min(B,h/B),\qquad d_y\lesssim\sqrt{hB}.
+\]
+For the first estimate use \(d_x\le B\) and, when \(B>h\), divide
+the range of \(x\) by the sum of its extreme square roots, at least
+\(B\). The second follows from
+\(|\sqrt y-\sqrt{y'}|\le\sqrt{|y-y'|}\).
+Both diameters are \(O(\sqrt h)\). Their product is \(O(h^{3/4})\)
+by splitting at \(B=\sqrt h\).
+The repeated coordinate \(\sqrt z\) has diameter at most \(2h\).
+Cubes of side \(Rh\) thus give a packing bound
+\[
+ C(1+d_x/(Rh))(1+d_y/(Rh))
+ \lesssim 1+h^{-1/2}R^{-1}+h^{-3/4}R^{-2}
+ \lesssim h^{-3/4}R^{-2}
+\]
+in the indicated range. This proves \eqref{twolayers}.
+In particular \(M\asymp h^{-3/4}\), so \(R_*\asymp\sqrt{\log t}\)
+lies in that range for large \(t\). Apply Theorem~\ref{main}.
+\end{proof}
+
+At unit resolution the first hidden channel supplies order \(t^{1/4}\)
+positions and the second another factor \(t^{1/8}\) in the same report
+ball. The second loss persists even though the instrument measures
+\(z\) separately. Subtracting its estimate from the pooled count does
+not remove the counting fluctuations of either measurement.
+
+The spectra producing the lower bound move towards the boundary as
+exposure increases. The conclusion concerns a uniform guarantee over
+the family at each exposure. It does not imply that a particular
+fixed source becomes harder to measure, or that every scientific test
+on the pooled data fails. For an archive meant to support different
+later analyses, it identifies what checking invertibility alone misses.
+
+\par\medskip\noindent\makebox[\linewidth]{\parbox{.81\linewidth}{\centering\small\hyphenpenalty=10000\relax AI disclosure. Codex assisted with lean 4 computation checks, literature searches and manuscript Paraphrasing.}}\par
+\begin{thebibliography}{9}
+
+\bibitem{raginsky}
+M. Raginsky.
+\href{https://doi.org/10.1109/ISIT.2011.6033729}{Shannon meets Blackwell
+and Le Cam: Channels, codes, and statistical experiments}.
+\emph{2011 IEEE International Symposium on Information Theory},
+1145--1149.
+\href{https://maxim.ece.illinois.edu/pubs/raginsky_ISIT11.pdf}{Author's version}.
+
+\bibitem{axelrod}
+B. Axelrod, S. Garg, Y. Han, V. Sharan and G. Valiant.
+\href{https://doi.org/10.1214/24-AOS2444}{On the statistical complexity
+of sample amplification}.
+\emph{Annals of Statistics} \textbf{52} (2024), 2767--2790.
+\href{https://vatsalsharan.github.io/annals_sample_amplification.pdf}{Authors' version with appendix}.
+
+\bibitem{komaki}
+F. Komaki.
+\href{https://doi.org/10.1016/j.jspi.2011.06.009}{Bayesian predictive
+densities based on latent information priors}.
+\emph{Journal of Statistical Planning and Inference} \textbf{141} (2011),
+3705--3715.
+\href{https://arxiv.org/pdf/1009.5072v1}{Preprint}.
+
+\bibitem{li}
+X. Li and F. Komaki.
+\href{https://arxiv.org/pdf/2209.14618v4}{Improved nearly minimax
+prediction for independent Poisson processes under Kullback--Leibler loss}.
+arXiv:2209.14618v4 (2026).
+
+\bibitem{mourtada}
+J. Mourtada.
+\href{https://doi.org/10.4171/JEMS/1649}{Universal coding, intrinsic
+volumes, and metric complexity}.
+\emph{Journal of the European Mathematical Society}, online first (2025).
+\href{https://arxiv.org/pdf/2303.07279v2}{Preprint}.
+
+\bibitem{acharya}
+J. Acharya, A. Jafarpour, A. Orlitsky and A. T. Suresh.
+\href{https://arxiv.org/pdf/1405.7460v1}{Universal compression of
+envelope classes: Tight characterization via Poisson sampling}.
+arXiv:1405.7460v1 (2014).
+
+\end{thebibliography}
+\end{document}

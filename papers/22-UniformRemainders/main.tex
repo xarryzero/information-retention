@@ -1,0 +1,768 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=23.5mm,right=23.5mm,top=22mm,bottom=23.5mm]{geometry}
+\ifdefined\XeTeXversion\else\usepackage[T1]{fontenc}\usepackage{lmodern}\fi
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\definecolor{ink}{RGB}{22,64,103}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\dd}{\,d}
+\newcommand{\clip}{\operatorname{clip}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\IfFileExists{mathtools.sty}{\usepackage{mathtools}}{}
+
+\definecolor{NoteInk}{RGB}{21,52,80}
+\definecolor{NoteLink}{RGB}{15,74,108}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NoteLink,citecolor=NoteLink,urlcolor=NoteLink,
+  pdfauthor={Kaizhe Zhang and Mingkang Zhao},pdftitle={When remainders preserve the power of a test for a uniform signal},pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{2.7em}
+\setlength{\parindent}{1.35em}
+\setlength{\footskip}{26pt}
+\clubpenalty=7500
+\widowpenalty=7500
+\displaywidowpenalty=5000
+\raggedbottom
+\AddToHook{env/thebibliography/begin}{\small\raggedright}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.85ex \@plus -.7ex \@minus -.2ex}{1.25ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{NoteInk}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2.3ex \@plus -.55ex \@minus -.2ex}{.9ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries\color{NoteInk}}}
+\renewcommand{\@maketitle}{%
+  \newpage\begingroup\centering
+  {\fontsize{17.4}{21.4}\selectfont\bfseries\color{NoteInk}\@title\par}
+  \vspace{10pt}\@author\par
+  \vspace{6pt}{\color{NoteInk}\hrule height .5pt}\endgroup}
+\makeatother
+\renewenvironment{abstract}{\par\vspace{10pt}\begingroup\small\noindent
+  \textbf{\textcolor{NoteInk}{Abstract.}}\enspace\ignorespaces}%
+  {\par\endgroup\vspace{3pt}}
+\newcommand{\NoteAuthor}{%
+  {\large Kaizhe Zhang\textsuperscript{1,*}\quad and\quad
+   Mingkang Zhao\textsuperscript{2}\par}
+  \vspace{5pt}
+  {\fontsize{9}{11.3}\selectfont
+  \textsuperscript{1}School of Energy and Environment, City University of Hong Kong,\\
+  Tat Chee Avenue, Kowloon, Hong~Kong~SAR,~China\par
+  \vspace{2pt}
+  \textsuperscript{2}School of Physics and Astronomy, Sun Yat-sen University,\\
+  2 Daxue Road, Zhuhai 519082, Guangdong,~China\par
+  \vspace{4pt}
+  \textsuperscript{*}Correspondence \href{mailto:kaizzhang9-c@my.cityu.edu.hk}{kaizzhang9-c@my.cityu.edu.hk} (K.Z.)\qquad
+  \href{mailto:zhaomk5@mail3.sysu.edu.cn}{zhaomk5@mail3.sysu.edu.cn} (M.Z.)\par
+  K.Z. \href{https://orcid.org/0009-0007-5676-122X}{ORCID 0009-0007-5676-122X}\qquad
+  M.Z. \href{https://orcid.org/0009-0003-4485-8092}{ORCID 0009-0003-4485-8092}\par}}
+
+\title{When remainders preserve the power of a test\\for a uniform signal}
+\author{\NoteAuthor}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A uniform signal is added to a background whose joint law across readings
+is unknown. Can an experiment exclude the signal just as well after
+discarding the integer part of each reading in units of one period?
+For a positive log-concave reference density the answer is yes, even
+when either side may replace whole readings after seeing the sample.
+We give a reverse simulation that explains why. For a Gaussian reference
+with several channels we find the exact number of extra labels required
+when the instrument has already chosen which remainders to record.
+Finally we derive the limiting power for shrinking signal widths.
+Under replacements, an odd number of possible signal levels makes
+a uniform grid easier to conceal than a continuous signal of the same
+period.
+\end{abstract}
+
+\section{Why the order of the arithmetic matters}
+
+Consider a detector and a channel monitoring a common disturbance.
+Under a reference model without the source, let
+\begin{equation}\label{eq:pair}
+ Y_1=X+E/4,\qquad Y_2=4X,
+ \qquad X,E\ \text{independent standard normals}.
+\end{equation}
+The proposed source adds a uniform draw on $[0,1]$ to the first channel.
+When the source is present we leave both background contributions
+unspecified, requiring only independence from the source.
+One reason to study a uniform draw is that the projection of a uniformly
+oriented three-dimensional unit vector onto a fixed axis is uniform
+on $[-1,1]$, as follows by comparing areas of spherical bands.
+
+Write $[x]_A=x-A\lfloor x/A\rfloor$. Under the reference, the difference
+$Y_1-Y_2/4$ equals $E/4$, so its remainder modulo one tends to lie
+near zero on the circle. With the source present its remainder is
+uniform, whatever the background. But if both channels are reduced
+modulo one \emph{before} division by four, the same two stored numbers
+leave four possible remainders for the difference.
+We will see why all four possibilities matter for preserving optimal
+tests and how a single bit computed in advance can still be useful.
+
+\paragraph{Direction and timing of the test.}
+Our null hypothesis is that the specified source is present.
+Rejection excludes it. The probability of rejection under the reference
+is called power. For scalar readings the clean sample has laws
+\[
+ H_0:\quad Y_i=Z_i+S_i,\quad 1\le i\le n,\qquad
+ H_1:\quad Y_i\ \text{independent with common density } f .
+\]
+Under $H_0$ the $S_i$ are independent copies of the specified signal.
+The vector $Z$ has any joint distribution independent of the
+\emph{entire} source vector. This permits arbitrary dependence across
+times and, in the vector version, across channels.
+
+A record is one reading, including all its channels. For either the
+full records or their stored summaries, an editor sees the clean sample
+in that representation and may replace at most $k$ records under $H_0$
+and at most $\ell$ under $H_1$. The locations and new values may depend
+on the entire sample and on private randomization. The statistician
+then applies a measurable rejection probability $\varphi\in[0,1]$.
+All spaces use their Borel sets. Writing $\mathcal P_k,\mathcal Q_\ell$
+for the two sets of possible reported laws, our criterion is
+\begin{equation}\label{eq:criterion}
+ \beta_n(\alpha)=
+ \sup_{\varphi:\ \sup_{P\in\mathcal P_k}\E_P\varphi\le\alpha}
+     \inf_{Q\in\mathcal Q_\ell}\E_Q\varphi,\qquad 0\le\alpha\le1 .
+\end{equation}
+We compare this value across storage formats. A reverse simulation
+only has to produce \emph{some} allowed background under the null.
+Recovering the particular background that generated the data is a
+different requirement.
+
+\paragraph{Earlier results.}
+Independent uniform addition modulo a lattice is the familiar dither
+identity \cite[Lemma~9]{nazer}. The associated inverse sum is known
+from uniform deconvolution \cite[Lemma~2.1]{es} and from the study of
+laws uniform modulo one \cite[Section~4]{benford}. The issue for
+testing is whether the inverse of a specific conditional reconstruction
+gives a probability law. We prove positivity and show how to preserve
+the replacement budgets. Integer combinations have also been used
+to compress correlated Gaussian data \cite{ord} and to recover missing
+integer parts \cite{romanov}. Our storage requirement concerns the
+whole size--power curve, so the quantity to preserve is a likelihood
+ratio. We discuss the connection to robust testing when we turn to
+shrinking signals in Section~\ref{sec:small}.
+
+\section{Putting back the missing integers}\label{sec:restore}
+
+For now suppose $f$ is continuous, everywhere positive, and
+$f(x)\le C e^{-c|x|}$ for some $C,c>0$. These properties hold for
+a positive log-concave density on the line. Indeed its logarithm is
+finite and concave. Integrability supplies a decreasing secant to
+the right and an increasing one to the left, each bounding the
+corresponding tail from above by its affine extension.
+
+Use either of the following signal distributions with period $A>0$.
+\begin{itemize}
+ \item The continuous signal is uniform on $[0,A]$.
+ \item The grid signal is uniform on $0,a,\ldots,(m-1)a$,
+ where $m\ge2$ is an integer and $A=ma$. Its span is $(m-1)a$.
+\end{itemize}
+Any fixed shift of the signal can be absorbed into the background.
+Define
+\begin{equation}\label{eq:period}
+ F_A(y)=\sum_{j\in\Z} f(y+jA),\qquad
+ W_A(y)=\frac{\sum_{j\le0}f(y+jA)}{F_A(y)}.
+\end{equation}
+The sums converge locally uniformly. The positive periodic function
+$F_A$ has a positive minimum and is the reference density of $[Y]_A$
+on $[0,A)$. For a reported remainder $t$ let the reconstruction
+kernel $K$ draw the full reading according to
+\begin{equation}\label{eq:K}
+ K(t,\{t+jA\})=\frac{f(t+jA)}{F_A(t)},\qquad j\in\Z.
+\end{equation}
+This is the conditional distribution under the reference.
+
+\begin{theorem}[One period suffices]\label{th:restore}
+For the continuous signal, $K$ sends the uniform remainder to an
+admissible null law if and only if $W_A$ is nondecreasing.
+For the grid signal, $K$ sends every admissible null remainder law
+to an admissible null law if and only if
+\begin{equation}\label{eq:gridcriterion}
+ W_A(y)\ge W_A(y-a)\qquad(y\in\R).
+\end{equation}
+Each condition implies equality of \eqref{eq:criterion} for the full
+sample and the sample of remainders $[Y_i]_A$, for all $n,\alpha,k,\ell$.
+Log-concavity of $f$ implies both conditions.
+\end{theorem}
+
+\begin{proof}
+\emph{Continuous signal.}
+Conditional on the whole background, the remainders are independent
+uniforms. Feeding one uniform remainder to $K$ gives the density
+\[
+ M(y)=\frac{f(y)}{A F_A(y)},\qquad
+ W_A(y)-W_A(y-A)=A M(y).
+\]
+The difference identity follows by shifting the summation index.
+The tails and the positive minimum of $F_A$ give limits zero and one
+for $W_A$ at the two ends of the line. If nondecreasing, it is therefore
+a continuous distribution function. An independent draw from this
+distribution, plus the specified uniform signal, has density $M$.
+Conversely any background distribution function $H$ giving that
+density satisfies $H(y)-H(y-A)=A M(y)$ almost everywhere.
+Iterating to the left outside the countable union of translated
+exceptional sets gives $H=W_A$ almost everywhere, hence everywhere
+by right continuity. This is the uniform inversion in
+\cite[Eq.~(4)]{es}, rescaled to width $A$.
+
+Uniformity of the remainder by itself would not justify this step.
+For example, the density equal to one on $[0,1/2)$ and $[3/2,2)$
+and zero elsewhere has a uniform remainder modulo one. No interval
+of length one lies in that set up to null sets, so no mixture of
+unit-width uniform distributions can have this density.
+
+\emph{Grid signal.}
+Write $[Y]_A=r+ja$ with $0\le r<a$ and $0\le j<m$. The smaller
+remainder $r=[Z]_a$ is arbitrary. Conditional on the background,
+$j$ is uniform by addition modulo $m$. Fix $r$ and let $y_i=r+ia$
+for $i\in\Z$. Applied to a uniform $j$, the kernel gives mass
+$M_i=f(y_i)/(m F_A(y_i))$ to $y_i$. The candidate background masses are
+\begin{equation}\label{eq:gridmass}
+ h_i=W_A(y_i)-W_A(y_{i-1}).
+\end{equation}
+Under \eqref{eq:gridcriterion} these are nonnegative and sum to one.
+Telescoping gives $\sum_{u=0}^{m-1}h_{i-u}=m M_i$ as required.
+Conversely a background producing these $M_i$ must have the same
+$r$. Its masses must satisfy the averaging equations. Subtracting
+successive equations gives $h_i-h_{i-m}=m(M_i-M_{i-1})$.
+Iteration to the left, where masses tend to zero, uniquely determines
+\eqref{eq:gridmass}. Since $r$ can be fixed arbitrarily, this proves
+necessity. All the probabilities are measurable functions of $r$.
+
+\emph{Positivity under log-concavity.}
+For $y'>y$ the ratio $f(y'+jA)/f(y+jA)$ decreases weakly with $j$
+because increments of $\log f$ decrease with the starting point.
+This is the usual monotone likelihood ratio property of translations
+\cite[Proposition~2.3(b)]{sw}. Under weights proportional to
+$f(y+jA)$ the ratio has nonnegative covariance with $\ind_{\{j\le0\}}$.
+Indeed both are nonincreasing, so the product of their differences at
+two independent indices is nonnegative. Dividing by the mean ratio
+gives $W_A(y')\ge W_A(y)$.
+
+\emph{Several records and replacements.}
+Independently applying $K$ to the clean remainders restores the
+reference. Under the continuous null it gives the product of the
+admissible densities $M$. Under the grid null the vector of smaller
+remainders has arbitrary law, and the labels are independent uniforms
+independent of this vector. Draw that vector first, then independent
+backgrounds conditionally on it by \eqref{eq:gridmass}, and only
+then the independent signals. This realizes the reconstructed null.
+
+A remainder test can be used on full reports. Any full editor induces
+an allowed remainder editor by conditioning its output remainders on
+the clean remainders. This conditional law exists on Borel spaces and
+cannot change more positions. For the converse, turn a full test into
+a remainder test by averaging over independent reconstructions of the
+reported entries. To verify its guarantees, fix any clean remainder
+law and any remainder editor. Start with the admissible clean full law
+constructed above. Apply the editor to the clean remainders using fresh
+randomness. Keep the full entries at unchanged positions. At changed
+positions reconstruct afresh from the new remainders. Conditional on the
+clean remainders and the edit, unchanged entries still have their
+independent laws \eqref{eq:K}. This full editor therefore realizes the
+averaged test without exceeding the allowed number of changes. The argument
+holds separately for each hypothesis, proving equality.
+\end{proof}
+
+\paragraph{The clean test.}
+With no edits the continuous likelihood ratio on the remainders is
+$\prod_i A F_A(t_i)$. For the grid, condition on all smaller remainders.
+At $r$, the reference label probabilities are
+\[
+ \pi_j(r)=\frac{F_A(r+ja)}{\sum_{u=0}^{m-1} F_A(r+ua)}.
+\]
+Every fixed vector of smaller remainders is allowed under the null, so
+size must hold separately for each such vector. Rank the finite label
+sequences by $\prod_i m\pi_{j_i}(r_i)$ and spend size $\alpha$ from the
+top, splitting ties as needed. Conditional likelihood ordering maximizes
+power for each vector and hence after averaging. A fixed lexicographic
+order for ties gives a measurable implementation.
+
+\section{Which channel combination should be stored?}\label{sec:bits}
+
+Let a clean null record be $Y=Z+vU$ in $\R^d$, where $v\ne0$ is known
+and $U$ is uniform on $[0,1]$. The previous independence assumptions
+hold across records. The reference now consists of independent
+$N(0,\Sigma)$ vectors with known positive definite covariance. Define
+\begin{equation}\label{eq:w}
+ w=\frac{\Sigma^{-1}v}{v\tr\Sigma^{-1}v},\qquad
+ \sigma^2=\frac1{v\tr\Sigma^{-1}v},\qquad
+ \theta(y)=[w\tr y]_1 .
+\end{equation}
+
+\begin{proposition}\label{prop:phase}
+The single phase $\theta$ per record preserves \eqref{eq:criterion}
+for every length and pair of replacement budgets. Under the null the
+clean phases are independent uniforms. Under the reference they are
+independent with density
+\begin{equation}\label{eq:fourier}
+ L_\sigma(t)=1+2\sum_{j\ge1} e^{-2\pi^2\sigma^2 j^2}\cos(2\pi j t).
+\end{equation}
+There exists an admissible one-record null law $P_*$ with everywhere
+positive density for which the reference likelihood ratio is
+$L_\sigma(\theta(y))$.
+\end{proposition}
+\begin{proof}
+Complete $w\tr$ to a basis of rows with the remaining rows annihilating
+$v$. Under the reference the first reading has variance $\sigma^2$
+and is independent of the remaining readings by Gaussianity and
+$\Sigma w=\sigma^2 v$. Under the null it has signal $U$, while the
+remaining readings have no signal. Apply Theorem~\ref{th:restore} to
+the first coordinate and draw the others independently with their
+reference distribution. This is an admissible choice of background.
+The same simulation of whole-record changes applies. Drawing the phase
+uniformly in this construction gives $P_*$. The likelihood ratio is
+the periodized univariate Gaussian density. Its Fourier coefficients
+are the normal characteristic function at $2\pi j$, giving the
+absolutely convergent wrapped-normal expansion \eqref{eq:fourier}
+\cite[p.~2]{kurz}.
+\end{proof}
+
+Suppose hardware already returns the coordinatewise remainders
+$T(y)=[By]_1$ for a real $p$-by-$d$ matrix $B$. We may compute a
+supplementary label from the full reading before the integer parts
+are lost. The remainders themselves are exact real numbers. A label
+of alphabet size $D$ conveys one of $D$ possible values. The encoder
+may randomize, with only the resulting label and $T$ available to
+the test. Fix the encoder for the whole size--power curve.
+
+\begin{theorem}[Minimum supplementary alphabet]\label{th:labels}
+Set
+\[
+ G=\{h\in\R^d: Bh\in\Z^p\},\qquad
+ H=\{[w\tr h]_1:h\in G\}\subset\R/\Z .
+\]
+For one clean record, a finite label can preserve the entire power curve
+if and only if $H$ is finite, and the minimum alphabet size is $|H|$.
+Using that label separately on each record suffices for every length
+and all whole-record replacement budgets. For $n$ clean records even
+a single joint label needs $|H|^n$ values when $H$ is finite, and no
+finite joint label suffices otherwise.
+
+If $B$ has full row rank, $|H|$ is the least positive integer $q$
+with $qw=B\tr z$ for some $z\in\Z^p$, and is infinite if no such $q$
+exists.
+\end{theorem}
+
+\begin{proof}
+\emph{Achievability.}
+Choose a measurable representative $y_t$ for each attainable value
+$t$ of $T$. Enumerate $j\in\Z^p$, take the first with $t+j$ in the
+range of $B$, and solve $By_t=t+j$ by a fixed linear right inverse
+on that range. The tests of membership in the range are Borel.
+The label $[w\tr(y-y_t)]_1\in H$ recovers $\theta(y)$ from $t$.
+An invalid code, if allowed, can be assigned any fixed phase.
+A change to one stored record changes at most one decoded phase.
+Proposition~\ref{prop:phase} therefore supplies the guarantee, and
+a full observer can also apply this deterministic encoding.
+
+\emph{Why the likelihood must be recovered.}
+For the simple pair consisting of $P_*^n$ and the product reference,
+the likelihood ratio is
+\[
+ \Lambda(y)=\prod_{i=1}^n L_\sigma(\theta(y_i)).
+\]
+Its likelihood tests are feasible for the entire clean null family
+because the phases have the same law throughout that family.
+Thus the full simple and composite curves coincide. For any encoded
+record $C$ the composite curve is at most the encoded simple curve,
+itself at most the full simple curve. If the composite curve is
+preserved, the two simple curves must coincide.
+
+Under $P_*^n$ the encoded ratio is $\E(\Lambda\mid C)$. At price
+$\lambda\ge0$ the supremum of power minus $\lambda$ times size is
+$\E(\Lambda-\lambda)_+$ by pointwise maximization, and is determined
+by the simple curve \cite[Theorem~21]{reid}. The same formula holds
+for the encoded ratio. Integrating the equal prices over $\lambda$
+gives equal second moments since $\int_0^\infty(x-\lambda)_+\dd\lambda
+=x^2/2$ for $x\ge0$. The ratio is bounded. Hence the conditional
+variance vanishes, so a measurable function of $C$ must recover
+$\Lambda$ almost surely.
+
+\emph{Counting distinguishable values.}
+Choose any finite list of different elements of $H^n$ and a tuple of
+shifts in $G^n$ for each. All translated inputs have the same stored
+remainders. For almost every starting input their likelihood ratios
+are pairwise distinct. Indeed, for a pair of shifts choose a coordinate
+where the induced phases differ. With other records fixed, equality
+would require two different translates of $L_\sigma$ to agree up to a
+positive multiplier at that phase. They cannot be proportional as
+functions. Integration over one period forces the multiplier to be
+one, then the nonzero first Fourier coefficient forces the shifts
+to agree modulo one. The series \eqref{eq:fourier} is real analytic
+by its Gaussian decay, so equality holds only on a null set of phases.
+Since $w\ne0$, Fubini's theorem gives the claim on the input space.
+
+The density of $P_*^n$ is positive. The almost sure decoding assertion
+thus holds for Lebesgue-almost every input, with probability one over
+encoder randomization. The finitely many translations preserve this
+full-measure property. At such a starting input the different ratios
+must use disjoint sets of labels of positive conditional probability.
+This is the elementary distinguishability requirement of zero-error
+coding with side information \cite[p.~100]{koulgi}. The list may
+contain all of $H^n$ if finite and may otherwise be arbitrarily long.
+
+\emph{Arithmetic form.}
+A finite subgroup of the circle of order $q$ consists of the multiples
+of $1/q$ modulo one, since every element is killed by $q$.
+Thus its order is the smallest positive integer annihilating it.
+For such a $q$, $qw$ vanishes on $\ker B$ as a linear functional
+because arbitrary real multiples of each kernel vector belong to $G$.
+Write $qw=B\tr z$ for real $z$. Full row rank makes every integer
+vector attainable as $Bh$, forcing every coordinate of $z$ to be an
+integer. Conversely such a representation annihilates $H$.
+\end{proof}
+
+\section{Two exact remainders versus one selected bit}\label{sec:example}
+
+In \eqref{eq:pair} let $v=(1,0)\tr$. Then $w=(1,-1/4)\tr$ and
+$\sigma=1/4$. With $B=I_2$, four labels are necessary and sufficient
+to preserve the full clean curve. One can append $\lfloor Y_2\rfloor$
+modulo four. How much is at stake for a single target size?
+
+Take $n=400$, $k=\ell=10$, $\alpha=0.05$. This is a design example
+under the stated laws. For the separate
+remainders there is an admissible null law giving independent uniforms
+on the unit square, by taking zero first background and independent
+uniform second backgrounds. Against that law, even without edits, the
+one-record reference Fourier coefficient at $(j,h)\in\Z^2$ is
+\[
+ \exp\{-2\pi^2[(j+4h)^2+j^2/16]\}.
+\]
+Put $q=e^{-4\pi^2}$ and $d_0=e^{-\pi^2/4}$. By Parseval the
+one-record chi-square divergence from uniform is the sum of squared
+nonconstant coefficients. On the line $j+4h=0$, $j$ is a multiple
+of four. On every other line $j+4h=u$ enlarge the inner sum to
+all $j\in\Z$. Using $i^2\ge i$ for positive integers gives
+\[
+ \chi_1^2\le \frac{2q}{1-q}
+       +\frac{2q}{1-q}\left(1+\frac{2d_0}{1-d_0}\right)<5q .
+\]
+By multiplication of second moments and Cauchy--Schwarz, total
+variation for 400 records is at most
+$\tfrac12\sqrt{(1+5q)^{400}-1}<6\cdot10^{-8}$.
+Thus every test on the two remainders has guaranteed power below
+$0.05000006$.
+
+Instead, before any reduction, store only
+\[
+ D_i=\ind_{\{\operatorname{dist}(Y_{i1}-Y_{i2}/4,\Z)\le1/4\}} .
+\]
+Under the null these bits are independent fair coins even conditional
+on the background. Under the reference a bit is one with probability
+at least $\Pr(|E|\le1)>p_0=0.68268949$. Reject if at least 227
+reported bits are one. Each replacement changes the count by at most
+one, so
+\begin{align*}
+ \mathrm{size}&\le\Pr\{\operatorname{Bin}(400,1/2)\ge217\}<0.049411,\\
+ \mathrm{power}&\ge\Pr\{\operatorname{Bin}(400,p_0)\ge237\}>0.999941 .
+\end{align*}
+The bit serves a particular operating point. The four-label minimum
+concerns exact preservation at every size.
+
+\paragraph{Reproducible inequalities.}
+For the first bound $q<7.16\cdot10^{-18}$ and $d_0<0.09$ follow
+by lower Taylor sums for the positive exponential through degrees
+65 and 7, using $\pi>3.14159$. Use
+$(1+5q)^{400}\le(1-2000q)^{-1}$. For the bit,
+\[
+ \Pr(|E|\le1)\ge
+ \sqrt{\frac{2}{3.141592654}}
+ \sum_{j=0}^{9}\frac{(-1)^j}{2^j j!(2j+1)}>p_0
+\]
+by integrating the alternating expansion and using
+$\pi<3.141592654$. Both rational bounds on $\pi$ follow from
+$\pi=16\arctan(1/5)-4\arctan(1/239)$ with consecutive partial
+sums through indices $7,8$ and $2,3$ respectively, starting at zero.
+The binomial comparisons reduce to summing
+$\binom{400}{i}a^i(b-a)^{400-i}$ from the stated cutoff to 400
+and dividing by $b^{400}$ at probability $a/b$.
+
+\section{Shrinking signals and the cost of replacements}\label{sec:small}
+
+Return to the scalar problem with standard normal reference. Let
+$A=A_n\downarrow0$, keeping $m$ fixed in the grid case. Put
+\[
+ \delta_n=e^{-2\pi^2/A_n^2},\qquad
+ \sqrt n\,\delta_n\longrightarrow s\in[0,\infty],\qquad
+ (k_n+\ell_n)/\sqrt n\longrightarrow c<\infty .
+\]
+We now calculate the power of the full experiment by working entirely
+with remainders. The null permits every joint background law as before.
+The threshold for a nontrivial clean limit is set by the first Fourier
+coefficient, so the relevant period is near $2\pi/\sqrt{\log n}$.
+The exact limit is indexed by $s$.
+
+Let $t=[Y]_A/A$ and let $\mu$ be uniform probability on $[0,1)$.
+The reference phase density relative to $\mu$ is, uniformly in $t$,
+\begin{equation}\label{eq:local}
+ L_{1/A_n}(t)=1+2\delta_n\cos(2\pi t)+O(\delta_n^4)
+\end{equation}
+by \eqref{eq:fourier}. In the continuous case the null phase is
+uniform. On a grid, conditional on $u=[mt]_1$, it is uniform on
+\[
+ \mathcal F_u=\{(j+u)/m:0\le j<m\}.
+\]
+These sets are called fibres. The entire vector of $u$ values can have
+any joint law, with conditionally independent uniform labels. Under
+$\mu$, $u$ itself is uniform. In the continuous case use a single fibre,
+the whole circle. A bar denotes averaging uniformly on a fibre.
+
+\paragraph{Clipping after conditional centring.}
+For $0<s<\infty$ write $a_s(t)=2s\cos(2\pi t)$ and
+$\clip_b(x)=\max(-b,\min(b,x))$. For $0\le b\le2s$ put
+\begin{equation}\label{eq:clip}
+ g_b(t)=\clip_b(a_s(t)-d_b(u)),\quad
+ r_b(t)=a_s(t)-d_b(u)-g_b(t),\quad
+ C(b)=\tfrac12\int |r_b|\dd\mu .
+\end{equation}
+Take $d_b=0$ in the continuous case and for even $m$. For odd $m$
+choose $d_b(u)$ to make $\overline{g_b}(u)=0$ when $b>0$, and use
+the median of $a_s$ on the fibre when $b=0$.
+
+The clipped score and the Gaussian power formula have direct
+antecedents in testing on total variation neighbourhoods
+\cite[Theorems~8.1 and~8.5]{rieder}. Adaptive modifications of a
+sample have also been studied in robust testing \cite[Section~7]{vpj}.
+Here both budgets are hard limits on the number of changed records.
+The grid adds a nuisance distribution that can put all its mass on
+a single vector of fibres. This requires conditional control of
+both the mean and the variance.
+
+\begin{theorem}[Power at the transition]\label{th:local}
+Let $0<\alpha<1$ and $z_\alpha=\Phi^{-1}(\alpha)$ for the standard
+normal distribution function $\Phi$. For $0<s<\infty$ define
+\[
+ c_*=\begin{cases}
+ 2s/\pi,&\text{continuous signal or even }m,\\
+ (2s/\pi)\cos(\pi/(2m)),&\text{odd }m .
+ \end{cases}
+\]
+If $c\ge c_*$, then $\beta_n(\alpha)\to\alpha$.
+For $c<c_*$ one can choose $b\in(0,2s]$ with $C(b)=c$ and
+\begin{equation}\label{eq:limit}
+ \lim_n\beta_n(\alpha)=\Phi\big(z_\alpha+\|g_b\|_{L^2(\mu)}\big).
+\end{equation}
+The limits for $s=0$ and $s=\infty$ are $\alpha$ and one respectively.
+For $c=0$ and finite $s$ the limit is $\Phi(z_\alpha+\sqrt2\,s)$.
+\end{theorem}
+
+\begin{proof}
+\emph{The centre and the cost.}
+In the continuous or even case a half-turn preserves each fibre and
+reverses the score, so clipping at zero centre gives zero conditional
+mean. For odd $m$ and $b>0$ the sum of clipped values is continuous
+and nonincreasing in the centre. It crosses zero between the smallest
+and largest values of $a_s$ on the fibre. At a zero at least one term
+lies strictly inside $(-b,b)$ since an odd number of signs cannot
+balance. This gives strict decrease locally and hence uniqueness.
+The root is measurable and continuous in $b>0$ by continuity and
+uniqueness on a bounded interval. As $b\downarrow0$ the centre tends
+to the median, since a separated centre would leave a strict majority
+saturated on one side. A half-turn exchanges fibres for odd $m$
+and negates the centre. Thus $\int d_b\dd\mu=0$ in all cases.
+
+The function $C$ is continuous by bounded convergence and $C(2s)=0$
+since $\overline{a_s}=0$. In the continuous and even cases
+$C(0)=\tfrac12\int|a_s|\dd\mu=2s/\pi$. If $m=2q+1$, the sum of
+absolute deviations from the median equals the sum of the largest
+$q$ values minus the sum of the smallest $q$. Except for endpoints
+on a null set of fibres, the arc of length $q/m$ centred at zero
+contains exactly the $q$ largest values, and the opposite arc the
+$q$ smallest. Integrating and including the factor $1/2$ gives
+\[
+ C(0)=\int_{-q/(2m)}^{q/(2m)} 2s\cos(2\pi t)\dd t
+      =\frac{2s}{\pi}\cos\frac{\pi}{2m}.
+\]
+This proves existence of the stated $b$. Two identities will be useful,
+\begin{equation}\label{eq:product}
+ \int r_b\dd\mu=0,\qquad
+ \int a_s g_b\dd\mu=\int g_b^2\dd\mu+2bC(b).
+\end{equation}
+The centre is constant on each fibre, where the clipped score has
+mean zero. On the support of a nonzero residual, $g_b r_b=b|r_b|$.
+
+\emph{An attainable rule.}
+Suppose $0<s<\infty$ and $c<c_*$. Fix the above $b$, write $g=g_b$
+and $v=\int g^2\dd\mu>0$. Indeed, $a_s$ is nonconstant on almost every
+fibre. In the grid case equality of even the first two cosine values
+occurs only at isolated $u$. From the reported phases form
+\[
+ T=n^{-1/2}\sum_i g(t_i),\qquad V=n^{-1}\sum_i g(t_i)^2 .
+\]
+Reject when both
+\begin{equation}\label{eq:rule}
+ V\ge v/2,\qquad T>2bk_n/\sqrt n-z_\alpha\sqrt V .
+\end{equation}
+One replacement changes $T$ by at most $2b/\sqrt n$ and $V$ by at
+most $b^2/n$.
+
+Under the null, condition on the entire clean vector of fibres.
+The clean scores are independent, bounded by $b$ and centred.
+Let $v_n$ denote their average conditional second moment.
+The clean average of squares has conditional variance at most $b^4/n$.
+Thus $V-v_n$ tends to zero in probability uniformly over fibre
+vectors and edits. If $v_n<v/4$, the first requirement is met with
+probability tending uniformly to zero. Otherwise the clean sum
+divided by $\sqrt{n v_n}$ converges uniformly in distribution to a
+standard normal by the Berry--Esseen bound for independent summands, whose error
+is at most a universal constant times $b^3/(\sqrt n\,v_n^{3/2})$.
+Rejection requires the clean value of $T$ to exceed $-z_\alpha\sqrt V$.
+On $|V-v_n|\le\varepsilon$ bracket this threshold by the two values
+at $v_n\pm\varepsilon$ and let $\varepsilon\downarrow0$. The worst
+size is at most $\alpha+o(1)$. If necessary multiply the rejection
+probability by $\alpha$ divided by its worst size when that size
+exceeds $\alpha$. The factor tends to one and enforces exact validity.
+
+Under the reference $V$ tends to $v$ uniformly over edits. By
+\eqref{eq:local} and \eqref{eq:product} the clean $T$ tends to a normal
+law with mean $v+2bc$ and variance $v$, by the bounded triangular
+array central limit theorem. Its downward change is at most
+$2b\ell_n/\sqrt n$. The combined allowance in \eqref{eq:rule}
+therefore cancels the $2bc$ term, giving the lower bound in
+\eqref{eq:limit}. For $c\ge c_*$ the constant test gives $\alpha$.
+
+\emph{An upper bound for every test.}
+For $c<c_*$ keep this $b$, otherwise set $b=0$.
+Use independent null phases with density $1+d_b(u)/\sqrt n$ relative
+to $\mu$. This is admissible for large $n$ because the shift has
+zero integral, is bounded and is constant on each fibre. The reference
+density is $1+a_s/\sqrt n+o(n^{-1/2})$ uniformly.
+
+Along a subsequence suppose $k_n/\sqrt n\to c_1$ and
+$\ell_n/\sqrt n\to c_2$, so $c_1+c_2=c$. If $C(b)>0$, fix
+$0<\varepsilon<1$ and put $\eta_i=(1-\varepsilon)c_i/c$.
+Otherwise take both $\eta_i=0$. Add $\eta_1 r_b/\sqrt n$ to the null
+density and subtract $\eta_2 r_b/\sqrt n$ from the reference density.
+The intended new densities are positive for large $n$ and have integral
+one. Each change can be implemented by coupling its original and
+intended law, keeping the common density given by their pointwise
+minimum and drawing from the remaining part on a mismatch.
+The per-record probability of a change is $\eta_i C(b)/\sqrt n$.
+Use these conditional couplings independently, stopping once the actual
+budget is spent. For $c_i>0$ the expected number of requested changes
+is at most $(1-\varepsilon)c_i\sqrt n$ since $C(b)\le c$.
+Its variance is $O(\sqrt n)$, so overflow has probability $o(1)$.
+For $c_i=0$ no changes are requested. Each attainable report law is
+therefore within $o(1)$ in total variation of its intended product law.
+
+For clarity, two product laws with one-record densities
+$1+A_n/\sqrt n$ and $1+B_n/\sqrt n$, for bounded centred functions
+converging uniformly to $A,B$, have limiting optimal power
+$\Phi(z_\alpha+\Delta)$ with $\Delta=\|B-A\|_2$.
+Indeed the one-record log likelihood is
+\[
+ (B_n-A_n)/\sqrt n-(B_n^2-A_n^2)/(2n)+O(n^{-3/2}).
+\]
+Under the two laws the sum has limiting means $-\Delta^2/2$ and
+$\Delta^2/2$, and limiting variance $\Delta^2$. For $\Delta>0$
+the central limit theorem and likelihood ordering give the stated
+power, also for sizes tending to $\alpha$. For $\Delta=0$ the
+one-record chi-square divergence is $o(1/n)$, so product total
+variation tends to zero.
+
+Apply this comparison to the intended products. Their limiting
+difference of coefficients is $g_b+(1-\eta_1-\eta_2)r_b$.
+The vanishing total variation errors perturb size and power by $o(1)$.
+Letting $\varepsilon\downarrow0$ leaves only $g_b$, also when
+$C(b)=0$ since then $r_b=0$ almost everywhere. This proves the
+upper bound, including $b=0$. Every subsequence of the budgets has a
+further subsequence with a limiting split and the same bound.
+
+\emph{Endpoints.}
+For $s=0$ use independent uniform null phases and no edits.
+Equation~\eqref{eq:local} gives vanishing product chi-square divergence.
+For $s=\infty$ the sum of $\cos(2\pi t)$ has conditional null mean
+zero and reference mean $n\delta_n$, with variance at most $n$ on
+both sides. Replacements change the sum by $O(\sqrt n)$. A threshold
+at $n\delta_n/2$ separates the laws by Chebyshev's inequality.
+Finally $c=0$ permits $b=2s$ for finite positive $s$, giving
+$g_b=a_s$ and $\|g_b\|_2=\sqrt2\,s$.
+\end{proof}
+
+For example, at $s=1$ the total replacement allowance that eliminates
+the limiting advantage is about $0.637\sqrt n$ for a continuous signal
+and $0.551\sqrt n$ for three equally spaced levels of the same period.
+With no replacements the two limiting power curves coincide.
+The difference comes from the freedom to choose the smaller remainders.
+All these conclusions use independent source draws, an unrestricted
+independent background and exact remainders at a specified period.
+
+\par\medskip\noindent\makebox[\linewidth]{\parbox{.81\linewidth}{\centering\small\hyphenpenalty=10000\relax AI disclosure. Codex assisted with lean 4 computation checks, literature searches and manuscript Paraphrasing.}}\par
+\begin{thebibliography}{99}
+
+\bibitem{nazer}
+B.~Nazer, V.~Cadambe, V.~Ntranos and G.~Caire.
+\href{https://arxiv.org/pdf/1504.01690}{Expanding the compute-and-forward
+framework: Unequal powers, signal levels, and multiple linear combinations}.
+arXiv:1504.01690v3 (2016).
+
+\bibitem{es}
+B.~van Es.
+\href{https://arxiv.org/pdf/math/0211079}{Combining kernel estimators
+in the uniform deconvolution problem}.
+arXiv:math/0211079v3 (2011).
+
+\bibitem{benford}
+F.~A.~Benford.
+\href{https://arxiv.org/pdf/1609.04852}{Construction of Benford random
+variables: Generators and seed functions}.
+arXiv:1609.04852v2 (2020).
+
+\bibitem{ord}
+O.~Ordentlich and U.~Erez.
+\href{https://arxiv.org/pdf/1308.6552}{Integer-forcing source coding}.
+arXiv:1308.6552 (2013).
+
+\bibitem{romanov}
+E.~Romanov and O.~Ordentlich.
+\href{https://doi.org/10.1109/TIT.2021.3053426}{Blind unwrapping of
+modulo reduced Gaussian vectors: Recovering MSBs from LSBs}.
+\emph{IEEE Transactions on Information Theory} (2021).
+
+\bibitem{sw}
+A.~Saumard and J.~A.~Wellner.
+\href{https://arxiv.org/pdf/1404.5886}{Log-concavity and strong
+log-concavity: A review}. arXiv:1404.5886 (2014).
+
+\bibitem{kurz}
+G.~Kurz, I.~Gilitschenski and U.~D.~Hanebeck.
+\href{https://arxiv.org/pdf/1405.6397}{Efficient evaluation of the
+probability density function of a wrapped normal distribution}.
+arXiv:1405.6397 (2014).
+
+\bibitem{reid}
+M.~D.~Reid and R.~C.~Williamson.
+\href{https://www.jmlr.org/papers/volume12/reid11a/reid11a.pdf}{Information,
+divergence and risk for binary experiments}.
+\emph{Journal of Machine Learning Research} \textbf{12} (2011), 731--817.
+
+\bibitem{koulgi}
+P.~Koulgi, E.~Tuncel, S.~L.~Regunathan and K.~Rose.
+\href{https://doi.org/10.1109/TIT.2002.806154}{On zero-error source
+coding with decoder side information}.
+\emph{IEEE Transactions on Information Theory} \textbf{49} (2003), 99--111.
+
+\bibitem{rieder}
+H.~Rieder.
+\href{https://arxiv.org/pdf/1412.1711}{Neighborhoods as nuisance
+parameters? Robustness vs.\ semiparametrics}.
+arXiv:1412.1711 (2014).
+
+\bibitem{vpj}
+S.~Vallinayagam, A.~Pensia and V.~Jog.
+\href{https://arxiv.org/pdf/2605.24741}{On the sample complexity of
+robust binary hypothesis testing}. arXiv:2605.24741 (2026).
+
+\end{thebibliography}
+\end{document}

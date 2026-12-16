@@ -1,0 +1,494 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=23.5mm,right=23.5mm,top=22mm,bottom=23.5mm]{geometry}
+\ifdefined\XeTeXversion\else\usepackage[T1]{fontenc}\usepackage{lmodern}\fi
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\esssup}{\operatorname*{ess\,sup}}
+\newcommand{\argmin}{\operatorname*{arg\,min}}
+
+\definecolor{NoteInk}{RGB}{21,52,80}
+\definecolor{NoteLink}{RGB}{15,74,108}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NoteLink,citecolor=NoteLink,urlcolor=NoteLink,
+  pdfauthor={Kaizhe Zhang and Mingkang Zhao},pdftitle={A matroid criterion for the smallest possible quantile of a selected sum},pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{2.7em}
+\setlength{\parindent}{1.35em}
+\setlength{\footskip}{26pt}
+\clubpenalty=7500
+\widowpenalty=7500
+\displaywidowpenalty=5000
+\raggedbottom
+\AddToHook{env/thebibliography/begin}{\small\raggedright}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.85ex \@plus -.7ex \@minus -.2ex}{1.25ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{NoteInk}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2.3ex \@plus -.55ex \@minus -.2ex}{.9ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries\color{NoteInk}}}
+\renewcommand{\@maketitle}{%
+  \newpage\begingroup\centering
+  {\fontsize{17.4}{21.4}\selectfont\bfseries\color{NoteInk}\@title\par}
+  \vspace{10pt}\@author\par
+  \vspace{6pt}{\color{NoteInk}\hrule height .5pt}\endgroup}
+\makeatother
+\renewenvironment{abstract}{\par\vspace{10pt}\begingroup\small\noindent
+  \textbf{\textcolor{NoteInk}{Abstract.}}\enspace\ignorespaces}%
+  {\par\endgroup\vspace{3pt}}
+\newcommand{\NoteAuthor}{%
+  {\large Kaizhe Zhang\textsuperscript{1,*}\quad and\quad
+   Mingkang Zhao\textsuperscript{2}\par}
+  \vspace{5pt}
+  {\fontsize{9}{11.3}\selectfont
+  \textsuperscript{1}School of Energy and Environment, City University of Hong Kong,\\
+  Tat Chee Avenue, Kowloon, Hong~Kong~SAR,~China\par
+  \vspace{2pt}
+  \textsuperscript{2}School of Physics and Astronomy, Sun Yat-sen University,\\
+  2 Daxue Road, Zhuhai 519082, Guangdong,~China\par
+  \vspace{4pt}
+  \textsuperscript{*}Correspondence \href{mailto:kaizzhang9-c@my.cityu.edu.hk}{kaizzhang9-c@my.cityu.edu.hk} (K.Z.)\qquad
+  \href{mailto:zhaomk5@mail3.sysu.edu.cn}{zhaomk5@mail3.sysu.edu.cn} (M.Z.)\par
+  K.Z. \href{https://orcid.org/0009-0007-5676-122X}{ORCID 0009-0007-5676-122X}\qquad
+  M.Z. \href{https://orcid.org/0009-0003-4485-8092}{ORCID 0009-0003-4485-8092}\par}}
+
+\title{A matroid criterion for the smallest possible\\quantile of a selected sum}
+\author{\NoteAuthor}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+After observing several costs, one may keep a feasible subset with
+the smallest total. Each cost is a positive multiple of a common
+power of a uniform random variable. Only the marginal laws are
+specified. For a family of equal-size sets we give a convex
+calculation that always yields an attainable upper bound on the
+smallest possible lower quantile. The bound is exact for every
+positive weight vector if and only if the family consists of the
+bases of a matroid. This holds for any one fixed exponent at least
+one and any one fixed probability in $(0,1)$. We give an explicit
+failure for two inseparable pairs and an application to cancellation
+of signals with uniform phases.
+\end{abstract}
+
+\section{Selection after observation}
+
+Suppose that a fixed number of readings can be discarded after an observation.
+If the remaining energy is small, the record may look consistent
+with a weak source. How small can the retained energy be with
+probability at least $p$ when each reading has a known distribution
+but their dependence is unknown? The answer depends on which
+readings must be kept together.
+
+Let $\B$ be a nonempty family of $m$-element subsets of
+$[n]=\{1,\ldots,n\}$, with $1\le m\le n$. For $q_i>0$ and
+$\gamma\ge1$ put
+\[
+ X_i=q_i U_i^\gamma,\qquad
+ L(X)=\min_{S\in\B}\sum_{i\in S} X_i .
+\]
+Each $U_i$ is uniform on $[0,1]$. A coupling is any joint law with
+these marginals. For $0<p<1$ define
+\begin{equation}\label{eq:R}
+ R(p)=\inf\{r:\ \text{some coupling satisfies }\PP(L(X)\le r)\ge p\}.
+\end{equation}
+The set in the minimum defining $L$ can depend on the whole observed
+vector. The coupling in \eqref{eq:R} can depend on $p$.
+
+Write $P$ for the convex hull of the incidence vectors $\ind_S$,
+$S\in\B$. Its points are exactly the vectors of inclusion probabilities
+of random feasible sets. Define
+\begin{equation}\label{eq:opt}
+ H(v)=\frac{1}{\gamma+1}\sum_{i=1}^n q_i v_i^{\gamma+1},
+ \qquad A(v)=\max_i q_i v_i^\gamma,\qquad
+ u=\argmin_{v\in P} H(v).
+\end{equation}
+Compactness and strict convexity give a unique $u$. At inclusion
+frequency $v_i$, the cheapest ranks that could be used for coordinate
+$i$ form the interval $[0,v_i]$. The contribution of these ranks to
+the mean is $q_i v_i^{\gamma+1}/(\gamma+1)$. Their largest cost is
+$q_i v_i^\gamma$. The two terms in \eqref{eq:opt} measure different
+obstructions to keeping a selected sum small.
+
+We say that $\B$ is the family of bases of a matroid if it satisfies
+the basis exchange axiom. For $B,C\in\B$ and $i\in B\setminus C$,
+some $j\in C\setminus B$ satisfies
+$B-i+j:=(B\setminus\{i\})\cup\{j\}\in\B$.
+For example, one can retain any $m$ readings, or impose fixed
+quotas within disjoint groups.
+
+\begin{theorem}\label{th:criterion}
+Fix $\gamma\ge1$ and $0<p<1$. For every positive weight vector $q$,
+\begin{equation}\label{eq:bounds}
+ \max\{H(u),\min_{v\in P}A(v)\}
+ \ \le\ \frac{R(p)}{p^\gamma}\
+ \le\ \max\{H(u),A(u)\}.
+\end{equation}
+There is a coupling realizing the threshold on the right multiplied
+by $p^\gamma$. Moreover,
+\begin{equation}\label{eq:formula}
+ R(p)=p^\gamma\max\{H(u),A(u)\}\quad
+ \text{for every }q\in(0,\infty)^n
+\end{equation}
+if and only if $\B$ is the family of bases of a matroid.
+\end{theorem}
+
+\paragraph{Related work.}
+After changing signs, the selected minimum is a maximum of linear
+forms. Meilijson \cite{Mei} studied sharp expectation bounds for
+increasing convex functions of such maxima. Padmanabhan et al.\
+\cite{Pad} studied sharp event probabilities for combinatorial
+optima with specified discrete marginals. For a fixed sum, the
+quantile aggregation bounds of Blanchet et al.\
+\cite[Theorem A.2(iii) in the author version]{BLLW} are exact for
+decreasing densities below the target quantile. We use the
+joint mixability theorem of Wang and Wang \cite{WW} for that part
+of the construction.
+
+The exchange geometry of matroid polytopes is classical
+\cite[Theorem 4.1]{GGMS}. Simultaneous minimization on base
+polyhedra is also well established, as discussed by Schoot Uiterkamp
+\cite{SU}. Here the question is whether the inclusion frequencies
+minimizing the average lead to an exact probability threshold when
+one can choose the set after observing the costs. To prove necessity
+we construct, from each failure of exchange, a coupling that strictly
+improves the proposed threshold.
+
+\section{From a probability to a bound on every outcome}
+
+Write
+\[
+ D=\inf_{\text{couplings}}\esssup L(X).
+\]
+The essential supremum is the least upper bound that holds with
+probability one. We first prove
+\begin{equation}\label{eq:scale}
+                         R(p)=p^\gamma D .
+\end{equation}
+Indeed, from an event $\{L(X)\le r\}$ of probability at least $p$,
+extract an event $E$ of probability $p$, using an extra independent
+uniform variable if necessary. The conditional distribution function
+$F_i(t)=\PP(U_i\le t\mid E)$ is continuous because the conditional
+law is dominated by $1/p$ times Lebesgue measure on $[0,1]$.
+Thus $V_i=F_i(U_i)$ is uniform given $E$ and $V_i\le U_i/p$.
+Under that conditional law the $V_i$ form an admissible coupling
+with $L((q_i V_i^\gamma)_i)\le r/p^\gamma$.
+
+Conversely, on an event of probability $p$ use $U_i=pV_i$ from any
+coupling of uniform ranks. On the complementary event use ranks
+uniform on $[p,1]$. Each full marginal is uniform, and the selected
+sum on the first event is scaled by $p^\gamma$. This proves
+\eqref{eq:scale} and transfers any construction for $D$ to $R(p)$.
+
+\paragraph{Lower bounds.}
+For any coupling, choose a minimizing set $S$ with a fixed tie rule.
+Let $v_i=\PP(i\in S)$, so $v\in P$. For $0\le t\le1$,
+$\PP(i\in S,U_i>t)\ge(v_i-t)_+$, where $x_+=\max(x,0)$. Hence
+\[
+ \E[X_i\ind_{\{i\in S\}}]
+ \ge q_i\int_0^{v_i}\gamma t^{\gamma-1}(v_i-t)\,dt
+ =\frac{q_i v_i^{\gamma+1}}{\gamma+1}.
+\]
+Summing gives $\esssup L\ge \E L\ge H(v)\ge H(u)$.
+Also, if $L\le r$ almost surely then selection of $i$ requires
+$X_i\le r$, as all costs are nonnegative. Consequently
+$v_i\le (r/q_i)^{1/\gamma}$ and $r\ge A(v)$.
+This proves the left side of \eqref{eq:bounds}.
+
+\section{Attaining a threshold with random sets}\label{sec:coupling}
+
+We need one result about a sum over a fixed set. A collection of
+marginal laws is \emph{jointly mixable} if some coupling makes the
+sum constant. We use Wang and Wang's theorem for nonincreasing
+densities \cite[Theorem 3.2 and (2.2)]{WW}. For laws supported on
+$[0,d_i]$ with such densities, it suffices that the sum $M$ of the
+means satisfies
+\[
+                  \max_i d_i\le M\le\sum_i d_i-\max_i d_i .
+\]
+
+\begin{lemma}\label{lem:fixed}
+Given $d_i\ge0$ on a nonempty finite index set, there are uniform
+ranks $V_i$ such that
+\[
+   \sum_i d_i V_i^\gamma\le
+    \max\left\{\frac{\sum_i d_i}{\gamma+1},\,\max_i d_i\right\}
+    \quad\text{almost surely}.
+\]
+This is the least possible almost sure upper bound.
+\end{lemma}
+
+\begin{proof}
+The mean and the individual upper endpoints give the two necessary
+bounds. Drop zero terms, with the all-zero case immediate.
+For $d_i>0$ the distribution function on $[0,d_i]$ is
+$(x/d_i)^{1/\gamma}$, so the density is nonincreasing.
+Let $M=\sum_i d_i/(\gamma+1)$ and $d_*=\max_i d_i$.
+If $M<d_*$, append two uniform variables on $[0,d_*-M]$ to the
+list of marginal laws. Otherwise append nothing. The sum of the
+means of the resulting list is $M'=\max(M,d_*)$, and its largest
+upper endpoint is still $d_*$. Every mean is at most half its
+upper endpoint. Thus the sum of the endpoints is at least $2M'$,
+so both inequalities of the cited theorem hold. Couple the enlarged
+list to have constant sum $M'$ and discard any appended terms.
+Inverting each positive marginal by $x\mapsto(x/d_i)^{1/\gamma}$
+gives the required ranks.
+\end{proof}
+
+\paragraph{The coupling.}
+Choose any random feasible set $S$ with inclusion probabilities
+$v\in P$. Given $S$, let $U_i=v_iV_i$ for $i\in S$, where the
+uniform ranks $V_i$ within this set are coupled by
+Lemma~\ref{lem:fixed} with $d_i=q_i v_i^\gamma$.
+For $i\notin S$, draw $U_i$ uniformly on $[v_i,1]$. Only branches
+of positive probability need be defined. For each $i$, the two
+intervals $[0,v_i]$ and $[v_i,1]$ are used with probabilities
+$v_i$ and $1-v_i$, respectively. This gives the prescribed marginal,
+including when $v_i=0$ or $1$. The observed minimum is bounded above
+by the sum on the sampled set, whether or not that set is cheapest.
+
+Take $v=u$ and put $a_i=q_i u_i^\gamma$. The first derivative
+condition at $u$ gives $a\cdot(v-u)\ge0$ for every $v\in P$.
+Each feasible set therefore has $\sum_{i\in S}a_i\ge a\cdot u$.
+Averaging over the sets drawn with inclusion probabilities $u$
+gives equality, so every set drawn with positive probability has
+\[
+          \frac{1}{\gamma+1}\sum_{i\in S}a_i
+             =\frac{a\cdot u}{\gamma+1}=H(u).
+\]
+This common conditional mean is what permits the fixed-set bound to
+be used simultaneously. The largest endpoint within each set is at
+most $A(u)$. Lemma~\ref{lem:fixed} now gives the right side of
+\eqref{eq:bounds}. The same construction also proves
+$\inf_{\text{couplings}}\E L(X)=H(u)$ for every family, by the
+mean lower bound above.
+
+
+\section{When is the bound exact?}
+
+\paragraph{Exchange suffices.}
+Assume the basis exchange axiom. Let $J=\{i:a_i=A(u)\}$, the
+coordinates with the largest derivative. We claim that every basis
+$B$ minimizing $\sum_{i\in B}a_i$ contains as few members of $J$
+as possible.
+
+Suppose a basis $C$ has fewer. While there is an element of
+$(C\setminus B)\cap J$, exchange it in $C$ for an element of
+$B\setminus C$ by the axiom. Each step increases $|C\cap B|$
+and cannot increase $|C\cap J|$. Eventually $C\setminus B$
+contains no member of $J$. There is still an $i\in (B\setminus C)
+\cap J$. Exchanging $i$ in $B$ for a member of $C\setminus B$
+strictly lowers the sum of derivatives, a contradiction.
+
+Every basis used in the construction at $u$ minimizes that sum.
+Consequently $\sum_{i\in J}v_i\ge\sum_{i\in J}u_i$ for every
+$v\in P$. At least one $i\in J$ has $v_i\ge u_i$, so
+$A(v)\ge q_i u_i^\gamma=A(u)$. The two bounds in
+\eqref{eq:bounds} coincide.
+
+\paragraph{A failed exchange produces a strict improvement.}
+Suppose that $B,C\in\B$ and $i\in B\setminus C$ violate exchange.
+Among feasible sets contained in $B\cup C$ and omitting $i$,
+choose $F$ minimizing $k=|F\setminus B|$. Such a set exists
+because $C$ qualifies. Equal cardinalities and the failure of
+exchange give $k\ge2$.
+
+First allow only sets contained in $I=B\cup F$. Assign charges to
+coordinates in $I$ by
+\[
+ d_j=\epsilon+
+ \begin{cases}
+ k & j=i,\\
+ 1 & j\in F\setminus B,\\
+ 0 & \text{otherwise},
+ \end{cases}
+ \qquad \epsilon>0 .
+\]
+Each allowed set pays at least $k+m\epsilon$. A set omitting $i$
+needs at least $k$ coordinates from $F\setminus B$, and a set
+containing $i$ pays the full extra $k$ there. Both $B$ and $F$
+attain the minimum charge.
+
+Set
+\[
+ v=\tfrac12(\ind_B+\ind_F),\qquad
+ q_j=
+ \begin{cases}
+ d_j/v_j^\gamma & j\in I,\\
+ M & j\notin I,
+ \end{cases}
+ \qquad M>0 .
+\]
+All denominators on $I$ are positive. The gradient of $H$ at $v$
+on $I$ equals $d$. Since $v$ minimizes the linear charge there,
+strict convexity makes it the unique minimizer of the restricted
+problem. For each fixed $\epsilon$ the full minimizer $u_M$
+converges to $v$ as $M\to\infty$. In fact $H(u_M)\le H(v)$ forces
+every coordinate outside $I$ to tend to zero. A point of $P$ that
+vanishes outside $I$ uses only sets contained in $I$ in any convex
+decomposition. Dropping the nonnegative terms outside $I$ in the
+last inequality shows that every limit point minimizes the restricted
+problem. In particular, the term at $i$ gives
+\begin{equation}\label{eq:gap}
+                  \liminf_{M\to\infty} A(u_M)\ge k+\epsilon .
+\end{equation}
+
+Instead of sampling $B,F$ equally, give them probabilities
+$(1-\delta)/2,(1+\delta)/2$, where $0<\delta<1$ and
+$(1+\delta)^\gamma<2$. Write $w$ for these inclusion frequencies.
+Use the coupling of Section~\ref{sec:coupling} at $w$. In each sampled set the
+conditional upper endpoints are $q_j w_j^\gamma$. As $\epsilon$
+decreases to zero, the only nonzero limiting endpoint in $B$ is
+$k(1-\delta)^\gamma$ at $i$. In $F$ the $k$ new coordinates have
+limiting endpoints $(1+\delta)^\gamma$, and all others tend to zero.
+The mean within each set is the sum of its endpoints divided by
+$\gamma+1$. Lemma~\ref{lem:fixed} therefore gives a bound on $D$
+independent of $M$ that converges to
+\[
+ \max\left\{ k(1-\delta)^\gamma,\ (1+\delta)^\gamma,\
+               \frac{k(1+\delta)^\gamma}{\gamma+1}\right\}< k .
+\]
+The strict inequality uses $k\ge2$ and $\gamma+1\ge2$.
+First take $\epsilon$ small enough for the bound to be below $k$,
+then take $M$ large enough in \eqref{eq:gap}. This gives $D<A(u_M)$.
+By \eqref{eq:scale}, formula~\eqref{eq:formula} fails for these
+positive weights. This finishes the proof of Theorem~\ref{th:criterion}.
+
+\section{What changes when readings come in pairs?}
+
+If any $m$ of $n$ readings can be retained and $q_i=q$, symmetry
+and uniqueness give $u_i=m/n$. Thus
+\[
+           R(p)=q\left(\frac{pm}{n}\right)^\gamma
+                   \max\left\{1,\frac{m}{\gamma+1}\right\}.
+\]
+For $m<\gamma+1$ the largest individual endpoint sets the threshold.
+For $m>\gamma+1$ the sum of the means does.
+
+Now let $\B=\{\{1,2\},\{3,4\}\}$, $\gamma=2$ and $q=(9,1,5,5)$.
+One must keep a whole pair. At $v=(a,a,1-a,1-a)$,
+\[
+ H(v)=\tfrac{10}{3}\big(a^3+(1-a)^3\big),\qquad
+ A(v)=\max\{9a^2,5(1-a)^2\}.
+\]
+The mean is minimized at $a=1/2$, giving the upper bound $9/4$
+on $D$. For either pair, the sum of its two conditional endpoints
+divided by three is at most the larger endpoint. Thus the coupling
+at any $a$ attains a bound of $A(v)$, which we can minimize.
+Equating the endpoints gives $a=\sqrt5/(3+\sqrt5)$. The lower
+bound in \eqref{eq:bounds} now proves
+\[
+                R(p)=p^2\,\frac{45}{(3+\sqrt5)^2}
+                                <p^2\,\frac94 .
+\]
+Using the first pair less often reduces the largest cost one has
+to accommodate, even though the mean calculation favors equal use.
+
+\section{Cancellation with uniform phases}
+
+Consider complex readings
+\[
+ Y_i=b_i+\sqrt{q_i}\,e^{\mathrm i\theta_i},\qquad X_i=|Y_i|^2 .
+\]
+The offsets $b_i$ are arbitrary complex numbers fixed before the
+draw. Each phase is uniform modulo $2\pi$, with arbitrary dependence
+among phases. Let $R_\circ(p)$ be the infimum in \eqref{eq:R} for
+these energies, now over both offsets and phase laws. Write $D_2$
+for $D$ in the power model with $\gamma=2$.
+
+\begin{corollary}
+For every selection family as above and $0<p\le 1/2$,
+\[
+          \sin^2(\pi p)D_2\le R_\circ(p)\le(\pi p)^2 D_2.
+\]
+Thus $R_\circ(p)/(\pi p)^2\to D_2$ as $p\downarrow0$.
+The identity
+\[
+ D_2=\max\left\{\tfrac13\sum_i q_i u_i^3,\ \max_i q_i u_i^2\right\},
+ \qquad u=\argmin_{v\in P}\sum_i q_i v_i^3 ,
+\]
+holds for every positive $q$ if and only if $\B$ is a matroid basis family.
+\end{corollary}
+
+\begin{proof}
+Let $V_i$ be the absolute angular deviation from the direction
+opposite $b_i$, divided by $\pi$, using any fixed direction if
+$b_i=0$. Then $V_i$ is uniform on $[0,1]$ and, with
+$t_i=|b_i|/\sqrt{q_i}$,
+\[
+            X_i=q_i(1+t_i^2-2t_i\cos(\pi V_i)).
+\]
+This is nondecreasing in $V_i$. On a favorable event of mass $p$,
+the conditional ranks used in \eqref{eq:scale} give $V_i\ge pU_i$
+with each $U_i$ conditionally uniform. Completing the square at
+$pU_i$ and using concavity of sine on $[0,\pi/2]$ gives
+\[
+ X_i\ge q_i\sin^2(\pi pU_i)\ge q_i U_i^2\sin^2(\pi p).
+\]
+Taking the selected sum gives the lower bound.
+
+Conversely, set $b_i=-\sqrt{q_i}$. On an event of mass $p$ use
+$V_i=pU_i$ from any coupling in the definition of $D_2$.
+Complete each marginal off the event as in \eqref{eq:scale}, and
+give $\pi V_i$ an independent fair sign to obtain a uniform phase.
+On the event,
+\[
+             X_i=4q_i\sin^2(\pi p U_i/2)
+                    \le q_i(\pi p U_i)^2 .
+\]
+Taking infima gives the upper bound. The limit follows by squeezing,
+and the criterion follows from Theorem~\ref{th:criterion}.
+\end{proof}
+
+The bounds describe how often a strong signal can leave a small
+retained energy when only separate phase laws are known. The
+quadratic formula gives the leading coefficient at small probability.
+At finite $p$ the two bounds differ by a factor of
+$(\pi p/\sin(\pi p))^2$ whenever $D_2>0$.
+
+\par\medskip\noindent\makebox[\linewidth]{\parbox{.81\linewidth}{\centering\small\hyphenpenalty=10000\relax AI disclosure. Codex assisted with lean 4 computation checks, literature searches and manuscript Paraphrasing.}}\par
+\begin{thebibliography}{9}
+
+\bibitem{BLLW}
+J. Blanchet, H. Lam, Y. Liu and R. Wang.
+\href{https://doi.org/10.1287/opre.2021.0765}{Convolution bounds on quantile aggregation}.
+\emph{Operations Research} \textbf{73} (2025), 2761--2781.
+\href{https://arxiv.org/abs/2007.09320}{Author version}, Appendix A.
+
+\bibitem{GGMS}
+I. M. Gelfand, R. M. Goresky, R. D. MacPherson and V. V. Serganova.
+\href{https://www.math.ias.edu/~goresky/pdf/combinatorial.jour.pdf}{Combinatorial geometries, convex polyhedra, and Schubert cells}.
+\emph{Advances in Mathematics} \textbf{63} (1987), 301--316.
+
+\bibitem{Mei}
+I. Meilijson.
+\href{https://doi.org/10.1017/S0269964800001856}{Sharp bounds on the largest of some linear combinations of random variables with given marginal distributions}.
+\emph{Probability in the Engineering and Informational Sciences}
+\textbf{5} (1991), 1--14.
+
+\bibitem{Pad}
+D. Padmanabhan, S. D. Ahipasaoglu, A. Ramachandra and K. Natarajan.
+\href{https://doi.org/10.1137/21M1442504}{Extremal probability bounds in combinatorial optimization}.
+\emph{SIAM Journal on Optimization} \textbf{32} (2022), 2828--2858.
+
+\bibitem{SU}
+M. H. H. Schoot Uiterkamp.
+\href{https://doi.org/10.1287/moor.2023.0054}{A characterization of simultaneous optimization, majorization, and (bi-)submodular polyhedra}.
+\emph{Mathematics of Operations Research} \textbf{50} (2025), 252--276.
+
+\bibitem{WW}
+B. Wang and R. Wang.
+\href{https://doi.org/10.1287/moor.2015.0755}{Joint mixability}.
+\emph{Mathematics of Operations Research} \textbf{41} (2016), 808--826.
+\href{https://sas.uwaterloo.ca/~wang/papers/2015Wang-Wang-MOR.pdf}{Author version}, Theorem 3.2.
+
+\end{thebibliography}
+\end{document}

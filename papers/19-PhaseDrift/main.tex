@@ -1,0 +1,704 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=22.0mm,right=22.0mm,top=22mm,bottom=22.0mm]{geometry}
+\ifdefined\XeTeXversion\else\usepackage[T1]{fontenc}\usepackage{lmodern}\fi
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\expt}{\mathrm e}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\lcm}{lcm}
+
+\definecolor{NoteInk}{RGB}{21,52,80}
+\definecolor{NoteLink}{RGB}{15,74,108}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NoteLink,citecolor=NoteLink,urlcolor=NoteLink,
+  pdfauthor={Kaizhe Zhang and Mingkang Zhao},pdftitle={Measuring a distribution of phase drifts with uncalibrated instruments},pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{2.7em}
+\setlength{\parindent}{1.35em}
+\setlength{\footskip}{26pt}
+\clubpenalty=7500
+\widowpenalty=7500
+\displaywidowpenalty=5000
+\raggedbottom
+\AddToHook{env/thebibliography/begin}{\small\raggedright}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.85ex \@plus -.7ex \@minus -.2ex}{1.25ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{NoteInk}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2.3ex \@plus -.55ex \@minus -.2ex}{.9ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries\color{NoteInk}}}
+\renewcommand{\@maketitle}{%
+  \newpage\begingroup\centering
+  {\fontsize{17.4}{21.4}\selectfont\bfseries\color{NoteInk}\@title\par}
+  \vspace{10pt}\@author\par
+  \vspace{6pt}{\color{NoteInk}\hrule height .5pt}\endgroup}
+\makeatother
+\renewenvironment{abstract}{\par\vspace{10pt}\begingroup\small\noindent
+  \textbf{\textcolor{NoteInk}{Abstract.}}\enspace\ignorespaces}%
+  {\par\endgroup\vspace{3pt}}
+\newcommand{\NoteAuthor}{%
+  {\large Kaizhe Zhang\textsuperscript{1,*}\quad and\quad
+   Mingkang Zhao\textsuperscript{2}\par}
+  \vspace{5pt}
+  {\fontsize{9}{11.3}\selectfont
+  \textsuperscript{1}School of Energy and Environment, City University of Hong Kong,\\
+  Tat Chee Avenue, Kowloon, Hong~Kong~SAR,~China\par
+  \vspace{2pt}
+  \textsuperscript{2}School of Physics and Astronomy, Sun Yat-sen University,\\
+  2 Daxue Road, Zhuhai 519082, Guangdong,~China\par
+  \vspace{4pt}
+  \textsuperscript{*}Correspondence \href{mailto:kaizzhang9-c@my.cityu.edu.hk}{kaizzhang9-c@my.cityu.edu.hk} (K.Z.)\qquad
+  \href{mailto:zhaomk5@mail3.sysu.edu.cn}{zhaomk5@mail3.sysu.edu.cn} (M.Z.)\par
+  K.Z. \href{https://orcid.org/0009-0007-5676-122X}{ORCID 0009-0007-5676-122X}\qquad
+  M.Z. \href{https://orcid.org/0009-0003-4485-8092}{ORCID 0009-0003-4485-8092}\par}}
+
+\title{Measuring a distribution of phase drifts\\with uncalibrated instruments}
+\author{\NoteAuthor}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Two instruments observe a superposition of signals with quadratic phase.
+Each instrument has an unknown complex gain at each visit.
+We recover information about the distribution of second phase differences,
+weighted by the fourth power of amplitude, up to a common rotation.
+For exact recovery of its first $K$ harmonics from population statistics
+through order four, the minimum number of consecutive visits is one plus
+the sum of the two largest primes at most $K$, with four exceptions.
+For estimating the distribution as a whole, we prove a Wasserstein bound
+of order $L^{-1}$ plus a weighted root mean square error on observed
+entries, where $L$ is the number of visit intervals. The bound holds
+for arbitrary probability measures even when entire diagonals of the
+correlation matrix vanish. We also give a confidence region from repeated
+records under eighth moment bounds.
+\end{abstract}
+
+\section{What survives a change of phase at every visit?}
+
+Consider a population of unresolved sources with different frequency
+drifts. For a source with constant frequency derivative $\dot f$ in
+cycles per unit time squared, the second difference of phase sampled at
+spacing $\Delta t$ is $\dot f(\Delta t)^2$ turns, observed modulo one.
+The distribution of these differences can reveal whether the drifts
+are concentrated or dispersed. If the phase reference changes at every
+visit, even the origin of this distribution is arbitrary.
+
+A simple example illustrates the distinction between measuring a
+harmonic and learning its phase. Suppose the first harmonic vanishes
+and the second and third are present. Five consecutive visits reveal
+both magnitudes. Their relative phase can still be completely hidden
+by the instruments. The sixth visit fixes that phase relative to a
+common rotation. We will also ask how accurately one can estimate the
+mass in a broad range of drifts without resolving each harmonic.
+
+We measure angles in turns on $\TT=\mathbb R/\mathbb Z$ and write
+$\expt(x)=\exp(2\pi\ii x)$. At visits $j=0,\ldots,m-1$ let
+\begin{equation}\label{model}
+ S_j=\sum_{k=1}^N A_k\,\expt\left(\Phi_k+j F_k+\binom j2 D_k\right),
+ \quad Y_j=a_j S_j+U_j,\quad Z_j=b_j S_j+V_j .
+\end{equation}
+The count $N$ is finite almost surely. The amplitudes $A_k>0$ and the
+differences $D_k\in\TT$ may depend on each other and on $N$. Given all
+these variables, the $\Phi_k,F_k$ are mutually independent and uniform
+on $\TT$. The complex gains $a_j,b_j$ are fixed and nonzero.
+The vectors $S,U,V$ are independent. Within each instrument we allow
+arbitrary dependence across visits. The same signal must enter both
+instruments up to a scalar at each visit. Event-specific relative
+responses and correlated instrumental noise fall outside this model.
+
+Put $Q=\sum_k A_k^2$, $W=\sum_k A_k^4$, and suppose
+$0<\EE Q<\infty$, $\EE Q^2<\infty$. Since $0<\EE W\le \EE Q^2$, we
+can define the target probability and its Fourier coefficients by
+\begin{equation}\label{target}
+ \mu=\frac{\EE\sum_k A_k^4\delta_{D_k}}{\EE W},\qquad
+ \rho_n=\int_{\TT}\expt(nx)\,\mu(\dd x).
+\end{equation}
+Doubling a source's amplitude multiplies its weight by sixteen.
+Unweighted event counts generally describe a different population.
+Replacing every $D_k$ by $D_k+\omega$ and both gains at $j$ by their
+products with $\expt(-\binom j2\omega)$ preserves the entire record.
+Thus we seek $\mu$ up to translation, or equivalently its harmonics up
+to $\rho_n\mapsto\expt(n\omega)\rho_n$.
+
+\paragraph{Related work.}
+Fourth-order correlations have been used to study burst populations
+with several detectors \cite{seto} and to estimate directions with
+sensor gain and phase errors \cite{cao}. Zhou and Wang \cite{zhou}
+used coprime lags to resolve aliasing for polynomial phase signals.
+Here lags index harmonics of a population. Different factorizations of
+one index give different ways to compare phases on a finite record.
+
+For a line spectrum, Eldar, Liao and Tang \cite[Theorem~1 and
+Section~2.3]{eldar} establish calibration under a nonzero first lag
+and discuss a rank condition using several nonzero lags. We ask only
+for the distribution up to translation, allowing arbitrary missing
+harmonics and a continuous population. Our exact result uses additional
+four-time patterns. Our stability result uses just the diagonally
+rephased Toeplitz matrix. When the phases are already calibrated its
+bound follows from Fourier smoothing as in Borda \cite[Theorem~1]{borda}.
+The issue here is to obtain the same order from entries compared in
+different unknown phases.
+
+\section{Extracting the harmonics}
+
+A mixed cumulant uses entries of both instruments. We define the
+population data through order four even when the disturbances lack
+moments. Take characteristic functions in real coordinates with the
+convention $\EE\exp(\ii\langle s,X\rangle)$. Near zero form
+\[
+ \log\frac{\varphi_{Y,Z}(s,t)}{\varphi_Y(s)\varphi_Z(t)}
+\]
+with the continuous logarithm vanishing at zero. Independence cancels
+the noise factors before differentiation. Mixed derivatives at zero
+of orders $r\le4$, divided by $\ii^r$ and extended by complex
+multilinearity, give the mixed cumulants $\kappa$ of the signal parts.
+The derivatives exist by the fourth moment calculation below.
+When observed moments exist these are ordinary mixed cumulants.
+Conjugations are explicit throughout.
+
+For $m\ge2$ define
+\[
+ C_j=\kappa(Y_j,\overline Z_j),\qquad
+ B_{ij}=\frac{\kappa(Y_i,\overline Z_i,Y_j,\overline Z_j)}{C_i C_j},
+ \qquad M_{ij}=\kappa(Y_i,\overline Z_i,Y_j,\overline Y_j).
+\]
+For distinct $i,j$ we have
+\begin{align}
+ C_j&=a_j\overline b_j\,\EE Q,\qquad
+ B_{ij}=\frac{\Var Q}{(\EE Q)^2},\qquad
+ B_{ii}=\frac{2\Var Q-\EE W}{(\EE Q)^2},\label{powers}\\
+ D_*&=2B_{01}-B_{00}=\frac{\EE W}{(\EE Q)^2}>0,\qquad
+ P_j=\frac{2M_{ij}/C_i-M_{jj}/C_j}{D_*}=|a_j|^2\EE Q .\label{remove}
+\end{align}
+Indeed, conditional on $N,A,D$, the phases of a given event at two
+distinct visits are independent and uniform. The linear map on the
+two uniform angles has integer determinant $j-i\ne0$ and maps Haar
+probability onto Haar probability. Thus $S_i,S_j$ are conditionally
+independent, centered and circular with conditional mean square $Q$.
+At a single visit, expansion of $|S_i|^4$ gives two phase pairings,
+with the all-equal term counted twice. Its conditional expectation
+is $2Q^2-W$. Subtracting the three products of unconditional pair
+moments from the centered fourth moment gives \eqref{powers}.
+For $M_{ij}/C_i$ and $M_{jj}/C_j$ the same calculation gives,
+respectively, $\Var Q$ and $2\Var Q-\EE W$ times $|a_j|^2/\EE Q$.
+This proves \eqref{remove} and removes fluctuations in total power.
+
+Let $a_j/|a_j|=\expt(\theta_j)$. Use integers $u,v\ge1$, $t\ge0$ with
+$t+u+v<m$. The middle two visits may coincide. Define
+\begin{equation}\label{rect}
+\begin{aligned}
+ R_{t,u,v}
+ &=\frac{\kappa(Y_t,Y_{t+u+v},\overline Z_{t+u},\overline Z_{t+v})}
+ {D_* C_{t+u} C_{t+v}}
+ \sqrt{\frac{P_{t+u}P_{t+v}}{P_tP_{t+u+v}}}\\
+ &=\rho_{uv}\,\expt(\theta_t+\theta_{t+u+v}-\theta_{t+u}-\theta_{t+v}).
+\end{aligned}
+\end{equation}
+To see the second equality, give a conjugated entry a minus sign.
+Averaging over $\Phi_k,F_k$ requires both signed count and signed
+time to sum to zero within each event. Two events could contribute
+only by pairing equal times of opposite signs. The two sets of times
+are disjoint, so all pair subtractions vanish and one event supplies
+all four terms. Its coefficient of $D_k$ is
+\[
+ \binom t2+\binom{t+u+v}2-\binom{t+u}2-\binom{t+v}2=uv.
+\]
+This leaves $\EE W\,\rho_{uv}$ before gains. Substitution gives
+\eqref{rect} without division by any harmonic.
+
+This calculation also classifies all noiseless moments through
+degree four. Odd moments vanish. A second moment requires matched
+times with opposite signs. A fourth moment requires two positive
+and two negative times with equal sums. If they overlap, the two
+multisets coincide, cancelling the drifts and any gain phase common
+to both instruments at each visit. Otherwise the earliest and latest
+times have the same sign, giving \eqref{rect} up to permutation,
+instrument choice and conjugation.
+
+In particular, writing $L=m-1$ and $\phi_j=\theta_{j+1}-\theta_j$
+gives the upper diagonals of a Toeplitz matrix after a diagonal
+unitary change of basis,
+\begin{equation}\label{toeplitz}
+ R_{j,1,n}=\rho_n\,\expt(\phi_{j+n}-\phi_j),
+ \qquad n\ge1,\quad 0\le j<L-n .
+\end{equation}
+If $\rho_1\ne0$, one can rotate it to be positive. The first diagonal
+above the main diagonal then fixes all consecutive phase differences
+$\phi_{j+1}-\phi_j$. The next section allows $\rho_1=0$.
+
+\section{The exact number of visits}
+
+\begin{theorem}\label{exact}
+For any positive integer $K$, let $m_K$ be the least number of
+consecutive visits for which the population mixed cumulants through
+order four identify $(\rho_1,\ldots,\rho_K)$ up to a common rotation
+for every model \eqref{model}. There are no restrictions on higher
+harmonics. Then
+\begin{equation}\label{count}
+ m_1=3,\quad m_2=4,\quad m_6=10,\quad m_{10}=14,\qquad
+ m_K=p_K+q_K+1\quad\text{otherwise},
+\end{equation}
+where $p_K>q_K$ are the two largest primes at most $K$ in the last
+case. With fewer visits, identification can fail even with all
+moments through degree four, unit gain magnitudes and no disturbances.
+\end{theorem}
+
+\begin{center}
+\begin{tabular}{@{}c*{12}{r}@{}}
+\toprule
+$K$   &1&2&3&4&5&6&7&8&9&10&11&12\\
+$m_K$ &3&4&6&6&9&10&13&13&13&14&19&19\\
+\bottomrule
+\end{tabular}
+\end{center}
+Adding harmonic eleven costs five visits because the prime eleven can
+only be accessed with lags $1,11$. Harmonic ten also has the much
+shorter choice $2,5$. The length needed to compare two phases can
+exceed the length needed to measure either magnitude.
+
+\subsection{Phase comparisons on a finite record}
+
+Compare two models giving the same data. Every accessible modulus is
+fixed by \eqref{rect}. At each accessible nonzero harmonic write
+$\rho_n/\rho'_n=\expt(\xi_n)$. Put $x_t=\theta'_t-\theta_t$ and
+$s_t=x_{t+2}-2x_{t+1}+x_t$ for $0\le t\le m-3$, all in $\TT$.
+With the forward shift $E$ and $U_h(z)=1+z+\cdots+z^{h-1}$, equality
+of the entries in \eqref{rect} implies
+\begin{equation}\label{filter}
+ (U_u(E)U_v(E)s)_t=\xi_{uv}\qquad(t+u+v<m,\ \rho_{uv}\ne0).
+\end{equation}
+Indeed $E^u-1=(E-1)U_u(E)$, and likewise for $v$.
+
+For example, suppose only harmonics two and three are present among
+positive indices. At $m=5$ the constraints are
+\[
+ s_0+s_1=s_1+s_2=\xi_2,\qquad s_0+s_1+s_2=\xi_3.
+\]
+The solution $s_0=s_2=\xi_3-\xi_2$, $s_1=2\xi_2-\xi_3$ works for any
+two phases. At $m=6$ the additional equations $s_2+s_3=\xi_2$ and
+$s_1+s_2+s_3=\xi_3$ force $3\xi_2=2\xi_3$.
+
+There is a classical periodicity phenomenon here. Subtracting
+consecutive equations for lags $1,n$ makes $n$ a period of the
+length-$(m-2)$ sequence $s$. For coprime periods $n,\ell$, the
+Fine--Wilf threshold for constancy is $n+\ell-1$ entries
+\cite{fine}. The next comparison also exploits shorter factorizations
+and handles common divisors directly in $\TT$.
+
+\begin{lemma}\label{pair}
+Let $n,\ell$ be distinct positive indices with nonzero coefficients,
+$g=\gcd(n,\ell)$, $a=n/g$, $b=\ell/g$. Write
+$d(n)=\min_{uv=n}(u+v)$ over positive integer factors. Then
+\[
+ b\,\xi_n=a\,\xi_\ell\quad\text{in }\TT
+\]
+is forced if $m\ge g+a+b$. For $g=1$, $m\ge d(n)+d(\ell)-1$
+also suffices.
+\end{lemma}
+\begin{proof}
+Use the factorizations $(g,a)$ and $(g,b)$. Apply $U_b(E)$ to the
+first set of equalities \eqref{filter} and $U_a(E)$ to the second,
+starting at zero. The left sides agree. The degree $g+a+b-3$ fits in
+the available indices and the constants are multiplied by $b$ and
+$a$. Alternatively use factors attaining $d(n),d(\ell)$ and apply
+each pair of filters to the other equation. The degree is now
+$d(n)+d(\ell)-4$, and the relation is
+$\ell\xi_n=n\xi_\ell$. For $g=1$ this suffices. For $g>1$ division
+by $g$ in this congruence could lose information.
+\end{proof}
+
+\subsection{Sufficiency}
+
+The proposed counts are at least $K+2$ as seen from the table and
+the prime bound below. Hence \eqref{toeplitz} supplies all required
+moduli. For $g\ge2$ in Lemma~\ref{pair}, we have $2\le g\le K/2$
+and $a+b\le2K/g-1$ since $a,b$ are distinct. The convex function
+$g+2K/g-1$ on this interval is at most $K+1$ by its endpoint values.
+
+For coprime pairs, $d(p)=p+1$ for prime $p$. A composite $n\le K$
+has factors $u,v\ge2$ and $(u-2)(v-2)\ge0$, so
+$d(n)\le\lfloor K/2\rfloor+2$. For $K\ge11$, Ramanujan's bound
+\cite[Theorem~1]{sondow} gives two primes in $(K/2,K]$. Thus the
+two largest values of $d$ on distinct indices are $p_K+1,q_K+1$,
+allowing ties. Lemma~\ref{pair} gives the required comparisons.
+For $K\le10$ the successive $d$ values are $2,3,4,4,6,5,8,6,6,7$.
+Taking the two largest for each prefix suffices except for $3,4$
+at $K=4$. At six visits the degree-three identity
+\[
+ (2+2z)U_3(z)=U_4(z)+(1+z)U_2(z)^2
+\]
+gives $4\xi_3=3\xi_4$ whenever both are present.
+
+Finally the pairwise relations imply $\xi_n=n\omega$ for a single
+$\omega\in\TT$. For a nonempty set of nonzero indices through $K$,
+let $M$ be their least common multiple and choose real lifts of the
+$\xi_n$. We seek $M\omega$ congruent to $(M/n)\xi_n$ modulo $M/n$
+for each $n$. For every pair the target values differ by a multiple
+of $M/\lcm(n,\ell)=\gcd(M/n,M/\ell)$, by Lemma~\ref{pair} and the
+exceptional identity. They therefore have a common fractional part.
+Subtract it, solve the integer congruences by the Chinese remainder
+theorem and restore the fraction. Indeed for each prime the condition
+with the highest prime power implies all the others for that prime.
+If every coefficient vanishes there is nothing to align.
+
+\subsection{One fewer visit}
+
+Set $m=m_K-1$ and restrict the examples to obtain shorter records.
+For $K=1,2$ the last harmonic is inaccessible at this length.
+Compare uniform probability with a small cosine perturbation at
+that harmonic, using a single unit-amplitude event.
+
+Otherwise take $(n,\ell)=(p_K,q_K)$ in the prime case and
+$(6,5),(10,7)$ at $K=6,10$ respectively. Let the count be Poisson
+with mean one, the amplitudes one, and the differences independent
+of the count and of each other with density
+\[
+ 1+2c\cos(2\pi(nx-\gamma_n))+2c\cos(2\pi(\ell x-\gamma_\ell)),
+ \qquad 0<c<1/4
+\]
+relative to uniform probability. The two positive-index coefficients
+are $c\,\expt(\gamma_n),c\,\expt(\gamma_\ell)$. Start with both phases zero
+and both gains one. Change only $\gamma_\ell$ to $1/(2n)$. This changes
+$\ell\gamma_n-n\gamma_\ell$ by half a turn, which a rotation cannot do.
+
+For each prime $k$ let $H_k=U_k$. For $n=6,10$ put $H_n=U_2 U_{n/2}$.
+These choices cover all factorizations because in the composite cases
+\[
+ U_n(z)=H_n(z)\frac{1+z^{n/2}}{1+z},
+\]
+where the last factor is a polynomial taking value one at $z=1$.
+A constant prescribed for $H_n(E)s$ at every available shift therefore
+also holds for $U_n(E)s$ wherever that longer filter fits.
+
+The polynomials $H_n,H_\ell$ are coprime, since the orders of their
+roots of unity are disjoint, and $\deg H_n+\deg H_\ell=m-2$.
+The coefficient vectors of all shifts $z^t H_k$ of degree at most
+$m-3$, for $k=n,\ell$, are linearly independent over $\mathbb R$.
+A dependence would give $H_n A=-H_\ell B$ of degree below that of
+their least common multiple, forcing $A=B=0$. Thus one can prescribe
+the real values $-\gamma_k$ for every shift of $H_k(E)s$.
+Integrate twice by $x_0=x_1=0$ and $x_{t+2}=s_t+2x_{t+1}-x_t$.
+In the changed model set both gains at $t$ equal to $\expt(x_t)$.
+
+These phases cancel the two harmonic changes for every relevant
+four-time pattern. All other disjoint patterns have zero moment,
+and matched times cancel the phases. Taking zero disturbances, the
+classification after \eqref{rect} gives equality of all component
+moments through degree four. This completes Theorem~\ref{exact}.
+The lower bound concerns this order of information. Higher-order
+statistics or the full record law may distinguish the examples.
+
+\section{Accuracy for the whole distribution}
+
+For a broad feature of the population, recovering each complex phase
+separately can be unnecessary. Equip $\TT$ with distance
+$\|x-y\|_{\TT}$, the distance of $x-y$ to the nearest integer.
+Write $T_y\mu$ for translation by $y$. Use the dual form of the
+Wasserstein distance,
+\[
+ W_1(\mu,\nu)=\sup_{\operatorname{Lip}(f)\le1}
+ \left|\int f\,\dd(\mu-\nu)\right|,
+ \qquad \cW(\mu,\nu)=\min_{\omega\in\TT} W_1(\mu,T_\omega\nu),
+\]
+with real test functions. Translations by $x,y$ differ in $W_1$ by at most $\|x-y\|_{\TT}$,
+so the minimum exists.
+
+\begin{theorem}\label{accuracy}
+Let $\mu,\mu'$ be any two probabilities on $\TT$, with coefficients
+$\rho_n,\rho'_n$ defined as in \eqref{target}. For $L\ge4$, put
+$H=\lfloor L/4\rfloor$. For every choice of unit complex numbers
+$z_0,\ldots,z_{L-1}$,
+\begin{equation}\label{err}
+ \cW(\mu,\mu')\le C(L^{-1}+\cE),\qquad
+ \cE^2=\frac1L\sum_{n=1}^H\frac1{n^2}
+ \sum_{j=0}^{L-1-n}|\rho_n z_j-\rho'_n z_{j+n}|^2
+\end{equation}
+with an absolute constant $C$.
+\end{theorem}
+
+For two candidate models in \eqref{toeplitz}, take
+$z_j=\expt(\phi'_j-\phi_j)$. The absolute value in \eqref{err} is then
+exactly $|R_{j,1,n}-R'_{j,1,n}|$. Thus one can bound the diameter of
+a set of candidate distributions using the measured entries alone.
+The proof constructs possible rotations from the \emph{relative}
+phases of two candidates. It requires no estimate of a particular
+instrumental phase.
+
+\begin{proof}
+Constants $C$ may change from line to line. All circle integrals with
+$\dd x$ or $\dd y$ use Haar probability. Choose a nonzero real smooth
+function $w$ compactly supported in $(1/3,2/3)$, and set
+\[
+ w_j=c_L L^{-1/2}w(j/L),\qquad
+ \sum_{j\in\mathbb Z} w_j^2=1,\qquad
+ B(y)=\sum_{j=0}^{L-1}w_j z_j\expt(jy).
+\]
+For all sufficiently large $L$, Riemann sums give a bounded positive
+normalizer $c_L$. Smaller lengths are covered by increasing $C$ since
+$W_1\le1/2$. Parseval makes $|B(y)|^2\dd y$ a probability. We shall
+bound the root mean square cost of the rotation $-y$ under this law.
+
+\paragraph{Separating the measured error.}
+For $|n|\le H$, a change of index gives
+\begin{align}
+ B(y)(\rho_n-\expt(-ny)\rho'_n)
+ &=E_n(y)+\expt(-ny)\rho'_n G_n(y),\label{split}\\
+ E_n(y)&=\sum_{j:w_j\ne0}w_j(\rho_n z_j-\rho'_n z_{j+n})\expt(jy),\notag\\
+ G_n(y)&=\sum_{l=0}^{L-1}(w_{l-n}-w_l)z_l\expt(ly).\notag
+\end{align}
+The support of $w$ ensures $j+n$ is in range.
+For negative $n$, conjugacy of the Fourier coefficients and
+$|z_j|=1$ give the same absolute error as for the reversed pair.
+Both terms vanish at $n=0$. Parseval and $w_j^2\le C/L$ give
+\begin{equation}\label{residual}
+ \int\sum_{0<|n|\le H}\frac{|E_n(y)|^2}{n^2}\,\dd y\le C\cE^2 .
+\end{equation}
+
+\paragraph{Controlling the change of window.}
+Fix a smooth real even cutoff $\chi$ compactly supported in
+$(-1/4,1/4)$ with $\chi(0)=1$. For $f$ of Lipschitz constant at most
+one define
+\[
+ f_L(x)=\sum_n\chi(n/L)\widehat f(n)\expt(nx),\qquad
+ \widehat f(n)=\int f(x)\expt(-nx)\,\dd x .
+\]
+We use the estimate
+\begin{equation}\label{decay}
+ \left|\sum_n h(n/L)\expt(-nx)\right|
+ \le CL(1+L\|x\|_{\TT})^{-3}
+\end{equation}
+for $h$ with fixed compact support and uniformly bounded derivatives
+of orders zero through three. The sum is at most $CL$ in modulus.
+Multiplying by $(1-\expt(-x))^3$ gives a sum of third differences whose
+absolute sum is at most $CL^{-2}$ by three integrations of $h'''$.
+This proves \eqref{decay}. For $h=\chi$ the kernel has integral one
+and absolute first moment at most $C/L$, so
+$\|f_L-f\|_\infty\le C/L$.
+
+To control all shifts of the window together, form
+\begin{gather*}
+ h_l(t)=\chi(t)\frac{w(l/L-t)-w(l/L)}{2\pi\ii t},
+ \qquad h_l(0)=-\frac{w'(l/L)}{2\pi\ii},\\
+ T(x,y)=c_L L^{-3/2}
+   \sum_{l=0}^{L-1}z_l\expt(ly)\sum_n h_l(n/L)\expt(-nx).
+\end{gather*}
+The divided difference equals $-\int_0^1 w'(l/L-st)\,\dd s$
+before multiplication by $\chi(t)/(2\pi\ii)$, hence the bounds in
+\eqref{decay} are uniform in $l,L$. At $n\ne0$ the coefficient of
+$\expt(-nx)$ in $T$ is $\chi(n/L)G_n(y)/(2\pi\ii n)$. The chosen
+constant coefficient keeps $h_l$ smooth. By Parseval in $y$ and
+\eqref{decay},
+\[
+ \|T(x,\cdot)\|_2\le C(1+L\|x\|_{\TT})^{-3},\qquad
+ \left\|\int |T(x,\cdot)|\,\dd x\right\|_2\le C/L,
+\]
+where the second inequality follows by the integral triangle inequality.
+
+\paragraph{Averaging the cost.}
+Multiply $\int f_L\,\dd(\mu-T_{-y}\mu')$ by $B(y)$ and use
+\eqref{split}. The term with $E_n$ is bounded by
+$C(\sum_{0<|n|\le H}|E_n(y)|^2/n^2)^{1/2}$ by Cauchy--Schwarz and
+$\sum_n 4\pi^2 n^2|\widehat f(n)|^2=\|f'\|_2^2\le1$.
+For the other term, periodic integration by parts gives
+\[
+ \sum_n \widehat f(n)\chi(n/L)\expt(-ny)\rho'_n G_n(y)
+ =\iint f'(x) T(x+y-v,y)\,\dd x\,\mu'(\dd v).
+\]
+Indeed $\int f'(x)\expt(-nx)\,\dd x=2\pi\ii n\widehat f(n)$,
+including zero. The derivative exists almost everywhere since $f$
+is Lipschitz and the integration uses absolute continuity.
+As $\mu'$ is a probability, this term has modulus at most
+$\int |T(x,y)|\,\dd x$ for every such $f$. This is the step that
+retains the inverse length after summing all the shifts.
+
+Replacing $f_L$ by $f$ costs at most $C|B(y)|/L$. Take the supremum
+over $f$ at each $y$, then the $L^2(\dd y)$ norm. The bounds on $T$
+and \eqref{residual} give
+\[
+ \left(\int W_1(\mu,T_{-y}\mu')^2 |B(y)|^2\,\dd y\right)^{1/2}
+ \le C(L^{-1}+\cE).
+\]
+The minimum over rotations is bounded by this root mean square.
+\end{proof}
+
+\paragraph{Two limits on resolution.}
+Take one event of unit amplitude, unit gains and zero noise.
+Compare uniform probability with density $1+\cos(2\pi p x)$,
+where $m<p<2m$ is prime by Bertrand's postulate \cite{sondow}.
+No product $uv=p$ fits $u+v<m$, so even the full moments through
+degree four agree. For every rotation a correspondingly shifted
+cosine divided by $2\pi p$ is a Lipschitz test giving
+$\cW\ge1/(4\pi p)>1/(8\pi m)$. In particular, the occasional
+availability of harmonics of order $m^2$ does not give that resolution
+for the whole population. To see the effect of measurement error,
+use instead $1+a\cos(2\pi x)$ with $0<a\le1$. Taking all $z_j=1$
+gives $\cE\le a/2$ while $\cW\ge a/(4\pi)$. Both terms in
+\eqref{err} are therefore necessary in order.
+
+For example, weight an arc by one and let the weight decrease
+linearly to zero over a margin of width $h$. After alignment the
+difference in weighted fractions is at most $\cW/h$. A claim for a
+sharp boundary would also require control of mass in that margin.
+
+\section{From repeated records to a confidence region}
+
+A visit count determines which population statistics are available.
+Estimating them needs replication or further modelling. Suppose now
+that $m\ge5$ and that we have $R$ independent copies of the complete
+record with the same gains and law. Suppose a common positive bound
+on the centered $L^8$ norms of all complex observations is known.
+Rescale by this bound so that each such norm is at most one.
+This leaves $\mu$ and \eqref{rect} unchanged.
+
+For each pair $(j,n)$ in \eqref{err}, assemble a vector $T_{j,n}$ of
+seventeen raw mixed cumulants. Include $C_0,C_1$ and the numerators
+of $B_{01},B_{00}$. For each $r$ on the list $j,j+1,j+n,j+1+n$,
+keeping repetitions, include $C_r,M_{i(r),r},M_{rr}$, where
+$i(0)=1$ and $i(r)=0$ for $r>0$. Finally include the fourth cumulant
+in the numerator of \eqref{rect} for $(j,1,n)$. These entries suffice
+to compute the normalized observation. Use the norm
+\[
+ \|T\|_*^2=\frac1L\sum_{n=1}^H\frac1{n^2}
+          \sum_{j=0}^{L-1-n}\|T_{j,n}\|_2^2
+\]
+on the full vector of raw entries.
+
+\begin{corollary}\label{sample}
+For odd $q\ge1$ and $b=\lfloor R/(4q)\rfloor\ge1$, there is an
+observable $\widehat T$ such that with probability at least
+$1-\exp(-q/8)$ the true model belongs to the region
+\begin{equation}\label{region}
+ \{\,\text{admissible models with raw vector } T'
+          \text{ satisfying }\|T'-\widehat T\|_*\le 1020/\sqrt b\,\}.
+\end{equation}
+If the rescaled $|C_j|,P_j,D_*$ at the true model are all at least
+$c>0$, then on that event every model in the region satisfies
+\[
+ \cW(\mu,\mu')\le C_c\left(\frac1{m-1}+\sqrt{\frac qR}\right).
+\]
+Here $C_c$ depends only on $c$.
+\end{corollary}
+
+\begin{proof}
+Write $X$ for the two-instrument record. From four independent
+copies take $D=(X^{(1)}-X^{(2)})/\sqrt2$ and
+$F=(X^{(3)}-X^{(4)})/\sqrt2$. Using subscripts for selected entries,
+with repetitions and conjugations allowed, unbiased estimates of
+second and fourth cumulants are respectively
+\[
+ D_1D_2,\qquad
+ 2\left(D_1D_2D_3D_4-\sum_{\{ij\mid kl\}}D_iD_jF_kF_l\right).
+\]
+The sum uses all three pairings, with the pair containing entry one
+first. Differencing preserves the second cumulant and halves the
+fourth by independence and scaling. The independent vector $F$
+supplies the products of pair moments. Each differenced coordinate
+has $L^8$ norm at most $\sqrt2$. H\"older's inequality gives $L^2$
+bounds of $2$ and $32$ for the two estimates. The entire unbiased
+vector has root mean square norm at most $32\sqrt{17\pi^2/6}<170$.
+
+Make $q$ independent blocks of $b$ quadruples each and take the mean
+in each block. By the variance bound and Markov's inequality each
+mean lies within $r=340/\sqrt b$ of the truth with probability at
+least $3/4$. Hoeffding's inequality gives a strict majority of such
+means with probability at least $1-\exp(-q/8)$. Select the block
+mean whose smallest closed ball containing a strict majority of all
+means has least radius, breaking ties by index
+\cite[Proposition~8]{hsu}. On this event the selected radius is
+at most $2r$, and the ball intersects the good majority. Hence the
+selected $\widehat T$ lies within $3r$ of the truth.
+
+Now each true tuple has bounded entries, since a centered pair moment
+has modulus at most one and a fourth cumulant at most four.
+In a neighborhood of radius $\epsilon_c>0$ of each such tuple,
+\eqref{powers}--\eqref{rect} are uniformly Lipschitz as formulas for
+the normalized entry. Indeed all divisors and positive powers at the
+truth are bounded away from zero, and we may take real parts of the
+real-valued intermediate quantities before taking square roots.
+Compactness gives one neighborhood size for all indices. Outside the
+neighborhood the difference of normalized entries of two admissible
+models is at most two, hence at most $2/\epsilon_c$ times the tuple
+distance. Squaring and summing yields $\cE\le C_c\|T-T'\|_*$.
+Apply Theorem~\ref{accuracy} with $\|T-T'\|_*\le 6r$ and
+$b\ge R/(8q)$.
+\end{proof}
+
+The region fits raw cumulants before any division. Its coverage does
+not require a lower bound on the individual harmonics. The bound on
+its extent still requires a nonvanishing common signal in the sense
+of Corollary~\ref{sample}.
+
+Even with all observations available, a sampling term of order
+$R^{-1/2}$ is necessary at fixed confidence. Return to the one-event
+example with densities $1$ and $1+a\cos(2\pi x)$ and set
+$a=1/(2\sqrt R)$. The chi-squared divergence of the $R$ independent
+drifts relative to the uniform experiment is
+$(1+a^2/2)^R-1\le\exp(1/8)-1$. Their total variation is at most half
+the square root of this quantity by Cauchy--Schwarz. A common
+randomization generates the observations from these drifts and cannot
+increase total variation. Since the sum of the two testing errors is at least one minus total
+variation, at least one error exceeds $1/4$. Since the targets are separated by at least $a/(4\pi)$,
+choosing the nearer target rules out uniform estimation to less than
+half that separation with success probability above $3/4$. This
+sampling obstruction applies to full records. The inverse-length
+obstruction established earlier applies to fourth-order information.
+
+\par\medskip\noindent\makebox[\linewidth]{\parbox{.81\linewidth}{\centering\small\hyphenpenalty=10000\relax AI disclosure. Codex assisted with lean 4 computation checks, literature searches and manuscript Paraphrasing.}}\par
+\begin{thebibliography}{9}
+
+\bibitem{seto}
+N.~Seto.
+\href{https://doi.org/10.1103/PhysRevD.80.043003}{Non-Gaussianity analysis of a gravitational wave background made by short-duration burst signals}.
+\emph{Physical Review D} \textbf{80} (2009), 043003.
+
+\bibitem{cao}
+S.~Cao, Z.~Ye, N.~Hu and X.~Xu.
+\href{https://doi.org/10.1016/j.sigpro.2013.03.007}{DOA estimation based on fourth-order cumulants in the presence of sensor gain-phase errors}.
+\emph{Signal Processing} \textbf{93} (2013), 2581--2585.
+
+\bibitem{zhou}
+G.~T.~Zhou and Y.~Wang.
+\href{https://doi.org/10.1109/97.611290}{Exploring lag diversity in the high-order ambiguity function for polynomial phase signals}.
+\emph{IEEE Signal Processing Letters} \textbf{4} (1997), 240--242.
+
+\bibitem{eldar}
+Y.~C.~Eldar, W.~Liao and S.~Tang.
+\href{https://doi.org/10.1016/j.acha.2018.08.003}{Sensor calibration for off-the-grid spectral estimation}.
+\emph{Applied and Computational Harmonic Analysis} \textbf{48} (2020), 570--598.
+\href{https://arxiv.org/pdf/1707.03378}{Author version}.
+
+\bibitem{borda}
+B.~Borda.
+\href{https://doi.org/10.1007/s00041-020-09803-0}{Berry--Esseen smoothing inequality for the Wasserstein metric on compact Lie groups}.
+\emph{Journal of Fourier Analysis and Applications} \textbf{27} (2021), article 13.
+\href{https://arxiv.org/pdf/2005.04925}{Author version}.
+
+\bibitem{fine}
+N.~J.~Fine and H.~S.~Wilf.
+\href{https://doi.org/10.1090/S0002-9939-1965-0174934-9}{Uniqueness theorems for periodic functions}.
+\emph{Proceedings of the American Mathematical Society} \textbf{16} (1965), 109--114.
+
+\bibitem{sondow}
+J.~Sondow.
+\href{https://doi.org/10.1080/00029890.2009.11920980}{Ramanujan primes and Bertrand's postulate}.
+\emph{American Mathematical Monthly} \textbf{116} (2009), 630--635.
+\href{https://arxiv.org/pdf/0907.5232}{Author version}.
+
+\bibitem{hsu}
+D.~Hsu and S.~Sabato.
+\href{https://jmlr.org/papers/volume17/14-273/14-273.pdf}{Loss minimization and parameter estimation with heavy tails}.
+\emph{Journal of Machine Learning Research} \textbf{17} (2016), no.~18, 1--40.
+
+\end{thebibliography}
+\end{document}

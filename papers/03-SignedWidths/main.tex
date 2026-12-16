@@ -1,0 +1,659 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=23.5mm,right=23.5mm,top=22mm,bottom=23.5mm]{geometry}
+\ifdefined\XeTeXversion\else\usepackage[T1]{fontenc}\usepackage{lmodern}\fi
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm}
+\IfFileExists{mathtools.sty}{\usepackage{mathtools}}{}
+
+\definecolor{NoteInk}{RGB}{21,52,80}
+\definecolor{NoteLink}{RGB}{15,74,108}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NoteLink,citecolor=NoteLink,urlcolor=NoteLink,
+  pdfauthor={Kaizhe Zhang and Mingkang Zhao},pdftitle={Signed Wasserstein widths on the line vanish in dimension two},pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{2.7em}
+\setlength{\parindent}{1.35em}
+\setlength{\footskip}{26pt}
+\clubpenalty=7500
+\widowpenalty=7500
+\displaywidowpenalty=5000
+\raggedbottom
+\AddToHook{env/thebibliography/begin}{\small\raggedright}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.85ex \@plus -.7ex \@minus -.2ex}{1.25ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{NoteInk}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2.3ex \@plus -.55ex \@minus -.2ex}{.9ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries\color{NoteInk}}}
+\renewcommand{\@maketitle}{%
+  \newpage\begingroup\centering
+  {\fontsize{17.4}{21.4}\selectfont\bfseries\color{NoteInk}\@title\par}
+  \vspace{10pt}\@author\par
+  \vspace{6pt}{\color{NoteInk}\hrule height .5pt}\endgroup}
+\makeatother
+\renewenvironment{abstract}{\par\vspace{10pt}\begingroup\small\noindent
+  \textbf{\textcolor{NoteInk}{Abstract.}}\enspace\ignorespaces}%
+  {\par\endgroup\vspace{3pt}}
+\newcommand{\NoteAuthor}{%
+  {\large Kaizhe Zhang\textsuperscript{1,*}\quad and\quad
+   Mingkang Zhao\textsuperscript{2}\par}
+  \vspace{5pt}
+  {\fontsize{9}{11.3}\selectfont
+  \textsuperscript{1}School of Energy and Environment, City University of Hong Kong,\\
+  Tat Chee Avenue, Kowloon, Hong~Kong~SAR,~China\par
+  \vspace{2pt}
+  \textsuperscript{2}School of Physics and Astronomy, Sun Yat-sen University,\\
+  2 Daxue Road, Zhuhai 519082, Guangdong,~China\par
+  \vspace{4pt}
+  \textsuperscript{*}Correspondence \href{mailto:kaizzhang9-c@my.cityu.edu.hk}{kaizzhang9-c@my.cityu.edu.hk} (K.Z.)\qquad
+  \href{mailto:zhaomk5@mail3.sysu.edu.cn}{zhaomk5@mail3.sysu.edu.cn} (M.Z.)\par
+  K.Z. \href{https://orcid.org/0009-0007-5676-122X}{ORCID 0009-0007-5676-122X}\qquad
+  M.Z. \href{https://orcid.org/0009-0003-4485-8092}{ORCID 0009-0003-4485-8092}\par}}
+
+\title{Signed Wasserstein widths on the line\\vanish in dimension two}
+\author{\NoteAuthor}
+\date{}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\RealLine}{\mathbb R}
+\newcommand{\QuantCone}{\mathcal Q}
+\newcommand{\TargetSet}{\mathcal T}
+\newcommand{\BernoulliSet}{\mathcal B}
+\newcommand{\UnitFamily}{\mathcal U}
+\newcommand{\stepindicator}{\mathbf 1}
+\newcommand{\signedwidth}{\widetilde d}
+\DeclareMathOperator{\aff}{aff}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+How many reference distributions suffice to approximate every member of
+a compact family on the line by signed Wasserstein barycenters?
+Three suffice at every positive tolerance, and two can fail even for
+three Bernoulli laws. The construction uses the mean to select a target
+from a finite net and convex minorants to recover its quantile.
+For all laws on the unit interval, requiring the references to have
+the same support constraint raises the minimum to four. For a fixed list size of four or more, the least bound on the sum of
+absolute weights needed for worst-case error \(\varepsilon\) grows as
+\(\exp(\Theta(1/\varepsilon))\).
+If the references must be chosen once for all tolerances, the family
+of laws supported on at most \(k\) points of the interval needs exactly \(2k+1\)
+references for \(k\ge2\).
+\end{abstract}
+
+\section{Which reference distributions are available?}
+
+Consider a normalized spectrum with just two possible energies, zero
+and one. As their relative intensities vary, the quantile is the step
+\(b_t=\stepindicator_{[t,1]}\) with a moving jump at \(t\).
+The best selection of three such spectra as references gives a worst-case
+Wasserstein error of \(1/\sqrt{10}\), even with signed weights.
+If the three references may be arbitrary distributions on the line,
+the error can be made arbitrarily small. For a finite list of such
+spectra it can even be made zero. We will prove both statements and
+identify which features of this example extend to general families.
+
+Write \(X=\mathcal P_2(\RealLine)\) for Borel probability laws with finite
+second moment. Its distance \(W_2\) is the least root mean square
+difference over couplings. For anchors \(\nu_0,\ldots,\nu_N\in X\)
+and real weights with \(\sum_i\lambda_i=1\), the signed barycenter is
+the minimizer over \(\mu\in X\) of
+\(\sum_i\lambda_i W_2(\mu,\nu_i)^2\).
+For \(0<u<1\) the quantile of \(\mu\) is
+\[
+ q_\mu(u)=\inf\{x\in\RealLine:\mu((-\infty,x])\ge u\}.
+\]
+Quantiles identify \(X\) isometrically with the closed convex cone
+\(\QuantCone\) of nondecreasing functions in \(L^2(0,1)\), with equality
+understood almost everywhere. Indeed, a uniform variable passed through
+a quantile has the stated law. Using the same uniform variable for
+two bounded nonnegative laws maximizes the expectation of their product,
+since all pairs of upper level events then have intersection probability
+equal to the smaller probability. Integrating in both levels, translating
+bounded variables, and truncating general variables in \(L^2\) proves
+the distance formula. Conversely, a nondecreasing function is a quantile
+of its own output law up to null sets. Closedness follows by taking an
+almost everywhere convergent subsequence.
+
+Let \(P\) denote the metric projection onto \(\QuantCone\). Completing the
+square in the objective gives the unique barycenter quantile
+\(P(\sum_i\lambda_i q_{\nu_i})\), the finite case of the projection
+formula of Tornabene, Veneroni and Savar\'e \cite[Theorem 3]{TVS}.
+Following Dusson, Marcati and
+Penka \cite[Corollary 2.4 and Definition 3.2]{DMP}, we therefore write
+the signed width of a nonempty compact family \(\TargetSet\), identified with
+its quantiles, as
+\begin{equation}\label{width}
+ \signedwidth_N(\TargetSet)=
+ \inf_{q_0,\ldots,q_N\in\QuantCone}\ \sup_{f\in\TargetSet}\
+ \inf_{h\in\aff\{q_0,\ldots,q_N\}} \|f-Ph\|_2 .
+\end{equation}
+Here \(N\) counts affine dimensions, so there are \(N+1\) anchors.
+A single choice must work for the entire family at a given tolerance.
+It may change with the tolerance. All weights in this note sum to one.
+
+\begin{theorem}\label{main}
+For every nonempty compact \(\TargetSet\subset X\), one has
+\(\signedwidth_N(\TargetSet)=0\) for all \(N\ge2\).
+Moreover, \(\signedwidth_1(\{0,1,b_{1/2}\})=1/4\), where the constants
+represent point masses.
+\end{theorem}
+
+Projection can increase the affine dimension of a set, as discussed
+by Pegoraro and Beraha \cite[Remark 4]{PB} in the context of projected
+principal components. For signed widths the full projected set is
+available. Dusson, Marcati and Penka \cite[Proposition 4.10]{DMP}
+construct a particular compact countable family represented exactly by
+six fixed anchors, for which even the best selection of anchors from
+the family has a logarithmic lower bound on the error. Theorem~\ref{main}
+makes the zero-width conclusion universal from dimension two.
+Their exact representation and their lower bound for selections address
+separate questions. In particular, their convergence theorem for
+signed greedy approximations uses a width defined by nonnegative
+weights \cite[Theorem 4.1]{DMP}.
+
+\section{How a plane can represent a finite list}
+
+For \(h\in L^2(0,1)\), put \(F_h(t)=\int_0^t h(u)\,du\) and
+\(m(h)=F_h(1)\). A quantile has a convex primitive. Projection can be
+read directly from these primitives.
+
+\begin{lemma}\label{contact}
+The primitive \(H=F_{Ph}\) is the greatest convex minorant of \(F_h\).
+The two functions agree at both endpoints, and \(H\) is affine on
+each open interval where \(H<F_h\).
+If \(Ph_n\to f\) in \(L^2\) and \(f\) has a strict jump at an
+interior point \(t\), there exist \(s_n\to t\) with
+\(F_{h_n}(s_n)=F_{Ph_n}(s_n)\).
+\end{lemma}
+
+\begin{proof}
+We give the projection argument for convenience
+\cite[Theorem 3.1]{NS}. Put \(q=Ph\), \(r=h-q\) and \(R=F_r\).
+The projection inequality gives \(\langle r,q\rangle=0\) by
+scaling \(q\), and \(\langle r,v\rangle\le0\) for every \(v\in\QuantCone\).
+Testing both constant signs gives \(R(1)=0\). Testing \(b_t\) gives
+\(R(t)\ge0\). If \(q_M\) is \(q\) clipped to \([-M,M]\), integration
+by parts yields
+\[
+ 0\le \int_{(0,1)} R\,dq_M=-\int_0^1 r q_M \longrightarrow 0 .
+\]
+On any compact subinterval of \((0,1)\), the increasing function
+\(q\) is bounded and agrees with \(q_M\) there for large \(M\).
+Thus \(q\) is constant wherever \(R\) is strictly positive on an
+interval. On each such component \(H\) joins two contact values by a
+chord. Convexity keeps every convex minorant below this chord, proving
+maximality. Finally
+\(\|F_{Ph_n}-F_f\|_\infty\le\|Ph_n-f\|_2\).
+If a neighborhood of a jump were free of contacts along a subsequence,
+\(F_f\) would be affine there. This contradicts its unequal one-sided
+slopes.
+\end{proof}
+
+\begin{lemma}\label{finite}
+Let \(f_1,\ldots,f_K\) be nondecreasing step functions with finitely
+many jumps. Suppose their means are distinct and no interior jump
+is shared by two functions. Then three anchors in \(\QuantCone\) represent
+all \(K\) functions exactly by signed barycenters.
+\end{lemma}
+
+\begin{proof}
+Write \(m_i=m(f_i)\), \(G_i=F_{f_i}\) and
+\(g_i(t)=m_i t-G_i(t)\ge0\).
+Use all interior jumps together with 0 and 1 as a common grid. Assign
+each interior node to the function that jumps there. If there are no
+interior nodes, insert one and assign it to the first function.
+
+We seek a two-parameter family of polygonal functions whose greatest convex
+minorants include all \(G_i\). Give the \(i\)-th target the parameter
+\(z_i=(m_i,m_i^2)\). The affine expression
+\(y-2m_i x+m_i^2\) vanishes at \(z_i\) and takes the strictly positive
+value \((m_j-m_i)^2\) at every other \(z_j\). This lets us raise the
+polygon for all other targets at a node assigned to \(i\).
+
+Choose \(L>\max_i m_i^2\). Set \(F_{x,y}(0)=0\),
+\(F_{x,y}(1)=x\) and, at each interior node \(t\) assigned to \(i\), set
+\begin{equation}\label{plane}
+ a_t=\frac{C t(1-t)-g_i(t)}{L-m_i^2},\qquad
+ F_{x,y}(t)=xt-g_i(t)+a_t(y-2m_i x+m_i^2).
+\end{equation}
+Interpolate linearly on the grid. At this node \(F_{z_i}(t)=G_i(t)\).
+Choose \(C>0\) large enough that
+\(a_t(m_j-m_i)^2\ge g_i(t)\) for every other \(j\) and every such
+node. There are only finitely many inequalities. At all nodes
+\(F_{z_j}\ge G_j\), hence also between them. Equality holds at
+both endpoints and every corner of \(G_j\). The chords between these
+contacts force the greatest convex minorant to equal \(G_j\).
+
+It remains to find legitimate anchors spanning the construction.
+At \(z_*=(0,-L)\) the node values are exactly \(-Ct(1-t)\).
+The successive grid slopes strictly increase, and the same is true
+in a neighborhood of \(z_*\). Choose three noncollinear parameters
+there. Their slope functions are quantiles. Since \(F'_{x,y}\) depends
+affinely on \((x,y)\), they span all the required inputs. Apply
+Lemma~\ref{contact}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take a finite \(\varepsilon/3\)-net in \(\TargetSet\).
+Replace each quantile by its averages on a fine uniform partition,
+with error less than \(\varepsilon/3\). These averages are nondecreasing
+and converge in \(L^2\), for instance by density of continuous functions
+and contractivity of averaging. Move the finitely many jumps slightly
+to make their locations distinct, preserving their order within each
+function. Adjust each function by a small constant to separate the
+means. These two changes together can cost less than \(\varepsilon/3\),
+since a jump of size \(a\) moved by \(s\) costs \(|a|\sqrt{|s|}\).
+Lemma~\ref{finite} gives three common anchors. Additional anchors may
+be ignored.
+
+For the lower bound let \(\QuantCone_0\) be the mean-zero part of \(\QuantCone\).
+The cone is the orthogonal sum of the constants and \(\QuantCone_0\), so
+\[
+  \|Ph-m(h)\|_2
+   =\sup_{\substack{v\in\QuantCone_0\\\|v\|_2\le1}}\langle h,v\rangle .
+\]
+Indeed the projection residual pairs nonpositively with the cone and
+is orthogonal to the projected vector. The displayed function of \(h\)
+is convex. Suppose inputs on one line approximate the three targets
+after projection with errors strictly less than \(1/4\). Projection
+preserves means by Lemma~\ref{contact}. The input for \(b_{1/2}\)
+therefore lies between the other inputs on the line. For both constant
+targets the displayed norm is less than \(1/4\). By convexity the
+same holds at the middle input, although the centered step has norm
+\(1/2\) and centering is contractive. This is impossible.
+Equality is attained on the line of quantiles
+\(x+(b_{1/2}-1/2)/2\), spanned by its values at \(x=0,1\).
+\end{proof}
+
+\section{Selecting anchors or restricting their support}
+
+Write \(\BernoulliSet=\{b_t:0\le t\le1\}\) and
+\(\UnitFamily=\{q\in\QuantCone:0\le q\le1\}\), corresponding to the Bernoulli
+laws and all laws on \([0,1]\), respectively. Both are compact.
+For \(\BernoulliSet\) this follows from \(\|b_s-b_t\|_2=\sqrt{|s-t|}\).
+For \(\UnitFamily\), a subsequence converging at every rational point converges
+at all continuity points of the resulting monotone limit by squeezing,
+and then in \(L^2\) by bounded convergence. Such a subsequence exists
+by a diagonal argument.
+
+\begin{proposition}\label{selection}
+Every finite subset of \(\BernoulliSet\) is represented exactly by three
+unrestricted anchors. If all \(N+1\) anchors must belong to \(\BernoulliSet\),
+the best worst-case \emph{squared} error over \(\BernoulliSet\) is
+\(1/(4N+2)\), for either signed or nonnegative weights.
+\end{proposition}
+
+\begin{proof}
+Distinct steps in \(\BernoulliSet\) meet the hypotheses of Lemma~\ref{finite}.
+For the selection problem, order the chosen jump locations as
+\(0\le t_0\le\cdots\le t_N\le1\). Any affine combination \(h\)
+is constant on each gap and equals zero on the initial gap and one
+on the final gap. The projection stays constant on each gap. Indeed,
+averaging \(Ph\) separately over these intervals preserves monotonicity
+and can only decrease its squared distance from \(h\), with strict
+decrease unless it was already constant there. This is also
+\cite[Lemma 2.6]{DMP}.
+
+On the initial gap the projected constant is at most zero, since
+\(F_{Ph}\le F_h\) with equality at 0. On the final gap it is at
+least one by equality at 1. Hence a worst-case squared error \(D\)
+must satisfy \(t_0\le D\) and \(1-t_N\le D\), by considering the
+two constant targets. In an interior gap of length \(w\), a target
+jumping at the midpoint costs at least \(w/4\) against any constant.
+Thus \(1\le (4N+2)D\).
+
+For equality take \(D=1/(4N+2)\) and \(t_i=(4i+1)D\).
+Outside the extreme jumps use the closest anchor. In each interior
+gap interpolate the adjacent steps to equal the target's average
+over that gap. The squared error is \(w p(1-p)\le w/4\), where
+\(p\) is the fraction of the gap on which the target is one.
+All these combinations use nonnegative weights.
+\end{proof}
+
+We now allow arbitrary anchors from \(\UnitFamily\). The minimization defining
+the barycenter still takes place in \(X\), so no clipping of the
+projected quantile is imposed.
+
+\begin{theorem}\label{support}
+For the target family \(\UnitFamily\), the least \(N\) giving zero width
+with anchors in \(\UnitFamily\) is three. In fact, there are six two-point
+laws in \(\UnitFamily\) with the following property. If a plane of inputs
+approximates all six after projection with errors at most
+\(0<\varepsilon\le1/4096\), every \(a\) on that plane satisfies
+\(\|a\|_2>1/(1024\varepsilon)\).
+\end{theorem}
+
+\begin{proof}
+For the upper bound take the common grid and affine family from
+Lemma~\ref{finite} for a perturbed net. Enlarge the affine hull of
+the slope functions by one step function strictly increasing from
+cell to cell, with values strictly between zero and one.
+All functions in a sufficiently small relative neighborhood of this
+point are in \(\UnitFamily\), since there are only finitely many cells.
+Choose a spanning set of at most four anchors there.
+
+For the lower bound use two groups of three quantiles. Set
+\(m=1/4\) or \(3/4\), \(t_1=1/4,\ t_2=1/2,\ t_3=3/4\), and let
+\[
+ g_i(t)=\frac1{16}\min\left\{\frac{t}{t_i},
+                 \frac{1-t}{1-t_i}\right\},\qquad G_i(t)=mt-g_i(t).
+\]
+The left and right slopes of \(G_i\) are \(m-1/(16t_i)\) and
+\(m+1/(16(1-t_i))\), both in \([0,1]\). The jump is at least \(1/4\).
+Each tent \(g_i\) is \(1/4\)-Lipschitz, and
+\(g_i(t_i)-g_j(t_i)\ge1/48\) for \(j\ne i\).
+
+Let \(a\) be any point of the proposed affine plane and set \(A=F_a\).
+Choose the group with \(|m-A(1)|\ge1/4\). Write \(F_i\) for the
+three input primitives for this group, and \(H_i\) for their greatest
+convex minorants. Then \(\|H_i-G_i\|_\infty\le\varepsilon\).
+There is a contact \(u_i\) within \(\varepsilon\) of \(t_i\).
+Otherwise \(H_i'\) would be constant on the interval of length
+\(2\varepsilon\) centered there, incurring squared error at least
+\(\varepsilon/32>\varepsilon^2\). Consequently
+\[
+ F_j(u_i)-F_i(u_i)\ \ge\
+ G_j(u_i)-G_i(u_i)-2\varepsilon\
+ \ge\ \frac1{48}-\frac52\varepsilon\qquad(j\ne i).
+\]
+
+Put \(d_i=F_i(1)-A(1)\). These numbers have a common sign and
+\(|d_i|\ge1/4-\varepsilon\). The functions \(V_i=(F_i-A)/d_i\)
+belong to an affine line or a point, since they are in a direction
+space of dimension at most two and satisfy \(V_i(1)=1\).
+At \(u_i\) we have
+\[
+ d_j(V_j-V_i)
+   = F_j-F_i+(1-d_j/d_i)(F_i-A).
+\]
+The last term has magnitude at most
+\[
+ \frac{2\varepsilon}{1/4-\varepsilon}
+ (1+\varepsilon+\|a\|_2)
+\]
+because \(F_i(u_i)=H_i(u_i)\). If \(\|a\|_2\le1/(1024\varepsilon)\),
+this bound is less than \(1/96\), whereas
+\(1/48-5\varepsilon/2>1/96\).
+Thus each \(V_i\) is a strict extremum among the three under evaluation
+at \(u_i\). Three collinear points cannot each be strict extrema of
+linear functionals, since one lies between the other two.
+\end{proof}
+
+\section{One set of anchors for all tolerances}
+
+For a fixed affine space \(A\) generated by quantiles, arbitrary
+accuracy on \(\TargetSet\) means
+\begin{equation}\label{fixed}
+                \TargetSet\subset\overline{P(A)}^{\,L^2}.
+\end{equation}
+This requires one choice of anchors to attain a zero outer error in
+\eqref{width}. The weights for a given target may still change as
+the tolerance decreases.
+
+\begin{theorem}\label{atomic}
+Let \(\TargetSet_k\) consist of all laws on \([0,1]\) supported on at most
+\(k\) points, \(k\ge2\). The minimum dimension in \eqref{fixed}
+is \(2k\) for \(\TargetSet_k\), and is four for \(\BernoulliSet\). Both statements
+hold with unrestricted anchors and with anchors in \(\UnitFamily\).
+Even a countable collection of anchors cannot represent every member of
+\(\BernoulliSet\) exactly by finite signed barycenters.
+\end{theorem}
+
+\begin{proof}
+\emph{A polynomial space suffices.}
+Use all polynomials of degree at most \(2k-1\) as inputs.
+This space has dimension \(2k\) and is affinely spanned by \(2k+1\)
+quantiles in \(\UnitFamily\), since small coefficient perturbations of
+\(1/4+t/2\) remain strictly increasing with values in \((0,1)\).
+
+Let \(G\) be a target primitive, with interior corners at
+\(s_1,\ldots,s_j\), where \(j\le k-1\). Take a polynomial \(p\)
+of degree at most \(j+1\) interpolating \(G\) at these points and
+both endpoints. For \(M>0\) put
+\[
+  F_M(t)=p(t)+Mt(1-t)\prod_{i=1}^j(t-s_i)^2 .
+\]
+Its derivative lies in the fixed space. Its greatest convex minorant
+\(H_M\) satisfies \(H_M\le G\) by the interpolation chords. For each
+\(\delta>0\), one has \(F_M\ge G-\delta\) for large \(M\).
+Indeed \(p\ge G-\delta\) near the interpolation points by continuity,
+and the factor multiplying \(M\) has a positive minimum on the remaining
+compact set. Since \(G-\delta\) is convex, \(H_M\to G\) uniformly.
+
+To control endpoint slopes, choose \(C>0\) such that
+\(p(t)\ge bt-Ct(1-t)\) with \(b=G(1)\). This is possible since
+\(p-bt\) vanishes at both endpoints. The same convex lower bound holds
+for \(H_M\), with equality at 0 and 1, so all slopes lie between
+\(b-C\) and \(b+C\). At each differentiability point of \(G\),
+the one-sided slopes of \(H_M\) converge to \(G'\) by squeezing
+between secants. Bounded convergence gives \(H_M'\to G'\) in
+\(L^2\). For a Bernoulli step at \(s\) one can use simply
+\(p(t)=t(t-s)\) and \(j=1\) for \(0<s<1\).
+
+\emph{Choosing jumps that constrain a fixed space.}
+Suppose that an affine space of dimension \(N\le2k-1\) suffices.
+Its mean must vary, since projection preserves means. Its primitives
+can therefore be written
+\[
+             F_0+xF_1+w,\qquad w\in W,\qquad x\in\RealLine ,
+\]
+where \(F_0(1)=0,\ F_1(1)=1,\ w(1)=0\), and
+\(\dim W=N-1\le2(k-1)\). All these functions are absolutely
+continuous. Take an open interval \(J\) inside \((0,1)\) on which
+the dimension of the restriction \(W|_J\) is as small as possible.
+The minimum exists because dimensions are integers. A nonzero element
+of \(W|_J\) cannot vanish on an open subinterval, since restriction
+would then lower the dimension.
+
+We can choose \(k-1\) distinct points \(s_i\) of \(J\), all common
+differentiability points of \(F_0,F_1\) and a basis of \(W\), so that
+\begin{equation}\label{jets}
+ w\in W|_J,\quad w(s_i)=w'(s_i)=0\ \text{for all }i
+ \quad\Longrightarrow\quad w=0 .
+\end{equation}
+To see this, take independent \(u,v\) in the subspace left after
+previous conditions. On some closed subinterval of positive length
+avoiding previous points, \(|u|\) is bounded below by a positive
+constant. The absolutely continuous ratio \(v/u\) cannot be constant
+there, by minimality of the restriction dimension. Its derivative
+is nonzero on a set of positive measure. At a common differentiability
+point in that set, \(uv'-u'v\ne0\), so the two new conditions remove
+two dimensions. With one dimension left, evaluate where its generator
+is nonzero. Fill any unused positions with distinct common
+differentiability points. This proves \eqref{jets}.
+
+\emph{Two possible limits.}
+Take a step quantile with jumps at exactly these points and successive
+values \(0,1/(k-1),\ldots,1\). For \(k=2\) this is in \(\BernoulliSet\), so
+the same argument gives the lower bound for \(\BernoulliSet\) alone.
+Let \(G\) be its primitive. For an approximating sequence write
+\(F_n=F_0+x_n F_1+w_n\) and let \(H_n\) be their greatest convex minorants.
+We have \(H_n\to G\) uniformly, \(x_n=H_n(1)\) is bounded and
+each \(s_i\) is approached by contacts, by Lemma~\ref{contact}.
+
+If \(w_n|_J\) has a bounded subsequence, finite dimensionality gives
+a further subsequence for which \(F_n|_J\) converges uniformly to
+some \(F\) differentiable at every \(s_i\). Here and below one can
+use the supremum norm on the closure of \(J\).
+Then \(F\ge G\) and the contacts give \(F(s_i)=G(s_i)\).
+This would require \(F'(s_i)\le G'_-(s_i)<G'_+(s_i)\le F'(s_i)\).
+
+Otherwise divide by \(\|w_n\|_{\infty,J}\to\infty\).
+Along a subsequence the normalized \(F_n|_J\) converge uniformly
+to a norm-one \(w\in W|_J\). Since \(F_n\ge H_n\), the limit is
+nonnegative. Contacts give \(w(s_i)=0\), whence \(w'(s_i)=0\)
+at each interior minimum. This contradicts \eqref{jets}.
+
+Finally, an exact Bernoulli step forces contact at its jump and hence
+nondifferentiability of the input primitive there. A monotone anchor
+has only countably many interior discontinuities. Outside their union
+over a countable dictionary, every finite combination has a
+differentiable primitive. This proves the last claim.
+\end{proof}
+
+For \(k=1\) the constants form a line. At the opposite extreme,
+no fixed finite list can satisfy \eqref{fixed} for all of \(\UnitFamily\),
+since it would have to work for every \(k\).
+
+\section{The cost of bounded weights}
+
+How large must the coefficients be if every anchor belongs to \(\UnitFamily\)?
+For fixed \(N\), let \(B_N(\varepsilon)\) be the infimum of the
+numbers \(B\ge1\) for which a common list of \(N+1\) such anchors
+approximates every \(f\in\UnitFamily\) within \(\varepsilon\), using weights
+with \(\sum_i|\lambda_i|\le B\). The list may depend on
+\(\varepsilon\).
+
+\begin{theorem}\label{cost}
+For every fixed \(N\ge3\) and all sufficiently small \(\varepsilon>0\),
+\[
+  \exp(c_N/\varepsilon)\le B_N(\varepsilon)
+                          \le\exp(C/\varepsilon)
+\]
+for constants \(c_N>0\) and \(C>0\), with \(C\) independent of \(N\).
+\end{theorem}
+
+The lower bound follows from the known entropy of bounded monotone
+functions \cite[Theorem 1.1 in the preprint]{GW} and the covering bound
+for Lipschitz widths \cite[Proposition 4.4 in the preprint]{PW}. Indeed, the input plane intersected
+with the radius \(B\) ball is a ball of radius at most \(B\) in at most
+\(N\) dimensions, and projection is nonexpansive. We give the packing
+argument explicitly. The upper bound requires a net that can be
+represented with controlled coefficients by four interval-supported
+anchors.
+
+\begin{proof}
+\emph{Packing.}
+Take an integer \(m\ge1\). On the \(i\)-th of \(m\) equal cells,
+numbered from \(i=0\), take value \((i+\eta_i)/m\) for
+\(\eta_i\in\{0,1\}\). All these tables belong to \(\UnitFamily\).
+Successively retain one word and delete all words within Hamming
+distance \(m/4\). At each step the number removed, including the retained word, is at most
+\[
+ \sum_{j\le m/4}\binom mj
+  \le 3^{m/4}(1+1/3)^m < 2^{7m/8}.
+\]
+Thus at least \(2^{m/8}\) tables remain pairwise separated by
+\(1/(2m)\) or more in \(L^2\). At error \(\varepsilon\le1/(8m)\)
+their approximants, hence their inputs, are separated by at least
+\(1/(4m)\). Each input has norm at most \(B\). Comparing volumes of
+disjoint balls of radius \(1/(8m)\) in the input affine hull gives
+\[
+                2^{m/8}\le(1+8mB)^N.
+\]
+Set \(m=\lfloor1/(8\varepsilon)\rfloor\) to obtain the lower bound.
+
+\emph{A finite net on a common grid.}
+Take \(m\ge4\). For \(f\in\UnitFamily\) bisect dyadic cells until the length
+\(w\) of each remaining cell times its essential oscillation \(r\)
+is at most \(m^{-2}\). At depth \(\ell\) at most
+\(\min(2^\ell,m^2 2^{-\ell})\) cells split, since oscillations on
+disjoint intervals sum to at most one. Summing over depths gives
+\(O(m)\) splits. All endpoints lie on the grid of denominator
+\(Q=2^{\lceil\log_2(m^2)\rceil}\).
+Replacing \(f\) by the essential infimum on each final cell costs at
+most \(1/m\) in norm, since
+\(\sum wr^2\le m^{-2}\sum r\le m^{-2}\).
+Rounding the values down to multiples of \(1/m\) and applying
+\(v\mapsto 1/m+(1-2/m)v\) costs at most another \(2/m\).
+The resulting tables take values in \([1/m,1-1/m]\) on the value
+grid of denominator \(m^2\).
+
+There are \(K\le\exp(C_0m)\) distinct tables for an absolute \(C_0\).
+Indeed a binary tree with \(l\) leaves has a preorder description
+of \(2l-1\) bits marking leaves and splits, and the nondecreasing
+sequences of \(l\) rounded values have at most
+\(\binom{m+l}{l}\) possibilities. Here \(l=O(m)\).
+
+\emph{Separating the nodes and means.}
+Number the tables \(1,\ldots,K\) and put
+\(S=Q(K+1)\), \(D=(K+1)S m^2\).
+Move every interior jump of the \(j\)-th table to the right by \(j/S\).
+All jumps now lie at distinct locations on the grid of denominator
+\(S\). The shifts stay below \(1/Q\), and their \(L^2\) cost per
+table is at most \(1/\sqrt Q\le1/m\) by summing the jump heights.
+The means now belong to \((Sm^2)^{-1}\mathbb Z\).
+Add \(j/D\) to all values in table \(j\). They remain in \([0,1]\).
+The means are separated by at least \(1/D\), since in units of \(1/D\)
+they have distinct residues modulo \(K+1\).
+The total approximation error so far is at most \(5/m\).
+
+\emph{Four legal anchors.}
+Use \eqref{plane} on the full \(S\)-cell grid, assigning unused
+interior nodes to any one table. The construction only requires
+contact at all actual jumps. Take \(L=2\) and \(C=8SD^2\).
+At each interior node \(t(1-t)\ge1/(2S)\) and \(0\le g_i(t)\le1\).
+Consequently \(a_t\ge D^2\), which suffices for every inequality in
+Lemma~\ref{finite}. Let \(v_0,v_1,v_2\) be the slopes obtained from
+parameters \((0,0),(1,0),(0,1)\), respectively. Their largest
+supremum norm \(M\) is \(O(SC)\) since node heights are \(O(C)\).
+In particular, \(\log(1+M)=O(m)\).
+
+On each grid cell let \(q\) take the value of its midpoint and put
+\(\tau=1/[4S(1+M)]\). Use
+\[
+             q,\qquad (1-\tau)q+\tau v_i\quad(0\le i\le2).
+\]
+The last three differ from \(q\) by at most \(1/(4S)\), so they are
+increasing and take values in \([0,1]\). At target mean \(x\),
+the input \(F'_{x,x^2}\) has coefficients
+\((1-x-x^2,x,x^2)\) on the \(v_i\). Divide those coefficients by
+\(\tau\) for the last three anchors and use \(1-1/\tau\) on the
+first. This realizes the same input with sum of absolute weights at
+most \(4/\tau\le\exp(C_1m)\). Take \(m=\lceil5/\varepsilon\rceil\)
+and use zero weights on any extra anchors.
+\end{proof}
+
+For a library of profiles, the choice of admissible references,
+their reuse across tolerances and the available coefficient range
+all affect the interpretation of a small width. For example, the
+last construction has only four anchors, yet each may contain an
+exponentially fine grid. The width in \eqref{width} counts neither
+these grid cells nor the precision required to combine them.
+
+\par\medskip\noindent\makebox[\linewidth]{\parbox{.81\linewidth}{\centering\small\hyphenpenalty=10000\relax AI disclosure. Codex assisted with lean 4 computation checks, literature searches and manuscript Paraphrasing.}}\par
+\begin{thebibliography}{9}
+
+\bibitem{DMP}
+G.~Dusson, C.~Marcati and M.~Penka.
+\emph{On the convergence of greedy algorithms in one-dimensional
+Wasserstein space}. Preprint (2026).
+\href{https://arxiv.org/abs/2611.27086v1}{arXiv:2611.27086v1}.
+
+\bibitem{GW}
+F.~Gao and J.~A.~Wellner.
+Entropy estimate for high-dimensional monotonic functions.
+\emph{Journal of Multivariate Analysis} \textbf{98} (2007), 1751--1764.
+\href{https://doi.org/10.1016/j.jmva.2006.09.003}{doi:10.1016/j.jmva.2006.09.003}.
+\href{https://arxiv.org/abs/math/0512641}{Preprint}.
+
+\bibitem{NS}
+L.~Natile and G.~Savar\'e.
+A Wasserstein approach to the one-dimensional sticky particle system.
+\emph{SIAM Journal on Mathematical Analysis} \textbf{41} (2009), 1340--1365.
+\href{https://doi.org/10.1137/090750809}{doi:10.1137/090750809}.
+
+\bibitem{PB}
+M.~Pegoraro and M.~Beraha.
+\href{https://jmlr.org/papers/v23/21-0059.html}{Projected methods in
+1-D Wasserstein spaces}.
+\emph{Journal of Machine Learning Research} \textbf{23} (37) (2022), 1--59.
+
+\bibitem{PW}
+G.~Petrova and P.~Wojtaszczyk.
+Lipschitz widths.
+\emph{Constructive Approximation} \textbf{57} (2023), 759--805.
+\href{https://doi.org/10.1007/s00365-022-09576-3}{doi:10.1007/s00365-022-09576-3}.
+\href{https://arxiv.org/abs/2111.01341}{Preprint}.
+
+\bibitem{TVS}
+F.~Tornabene, M.~Veneroni and G.~Savar\'e.
+Generalized Wasserstein barycenters.
+\emph{Applied Mathematics \& Optimization} \textbf{92} (2025), article 68.
+\href{https://doi.org/10.1007/s00245-025-10351-6}{doi:10.1007/s00245-025-10351-6}.
+
+\end{thebibliography}
+\end{document}

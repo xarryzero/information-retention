@@ -1,0 +1,615 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=23.5mm,right=23.5mm,top=22mm,bottom=23.5mm]{geometry}
+\ifdefined\XeTeXversion\else\usepackage[T1]{fontenc}\usepackage{lmodern}\fi
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\author{\NoteAuthor}
+\date{}
+\IfFileExists{mathtools.sty}{\usepackage{mathtools}}{}
+
+\definecolor{NoteInk}{RGB}{21,52,80}
+\definecolor{NoteLink}{RGB}{15,74,108}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NoteLink,citecolor=NoteLink,urlcolor=NoteLink,
+  pdfauthor={Kaizhe Zhang and Mingkang Zhao},pdftitle={How small can a compact set containing every finite pattern be? Sharp packing and Hausdorff dimensions for a fixed number of points},pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{2.7em}
+\setlength{\parindent}{1.35em}
+\setlength{\footskip}{26pt}
+\clubpenalty=7500
+\widowpenalty=7500
+\displaywidowpenalty=5000
+\raggedbottom
+\AddToHook{env/thebibliography/begin}{\small\raggedright}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.85ex \@plus -.7ex \@minus -.2ex}{1.25ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{NoteInk}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2.3ex \@plus -.55ex \@minus -.2ex}{.9ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries\color{NoteInk}}}
+\renewcommand{\@maketitle}{%
+  \newpage\begingroup\centering
+  {\fontsize{17.4}{21.4}\selectfont\bfseries\color{NoteInk}\@title\par}
+  \vspace{10pt}\@author\par
+  \vspace{6pt}{\color{NoteInk}\hrule height .5pt}\endgroup}
+\makeatother
+\renewenvironment{abstract}{\par\vspace{10pt}\begingroup\small\noindent
+  \textbf{\textcolor{NoteInk}{Abstract.}}\enspace\ignorespaces}%
+  {\par\endgroup\vspace{3pt}}
+\newcommand{\NoteAuthor}{%
+  {\large Kaizhe Zhang\textsuperscript{1,*}\quad and\quad
+   Mingkang Zhao\textsuperscript{2}\par}
+  \vspace{5pt}
+  {\fontsize{9}{11.3}\selectfont
+  \textsuperscript{1}School of Energy and Environment, City University of Hong Kong,\\
+  Tat Chee Avenue, Kowloon, Hong~Kong~SAR,~China\par
+  \vspace{2pt}
+  \textsuperscript{2}School of Physics and Astronomy, Sun Yat-sen University,\\
+  2 Daxue Road, Zhuhai 519082, Guangdong,~China\par
+  \vspace{4pt}
+  \textsuperscript{*}Correspondence \href{mailto:kaizzhang9-c@my.cityu.edu.hk}{kaizzhang9-c@my.cityu.edu.hk} (K.Z.)\qquad
+  \href{mailto:zhaomk5@mail3.sysu.edu.cn}{zhaomk5@mail3.sysu.edu.cn} (M.Z.)\par
+  K.Z. \href{https://orcid.org/0009-0007-5676-122X}{ORCID 0009-0007-5676-122X}\qquad
+  M.Z. \href{https://orcid.org/0009-0003-4485-8092}{ORCID 0009-0003-4485-8092}\par}}
+
+\title{How small can a compact set\\containing every finite pattern be?\\[3pt]
+\large Sharp packing and Hausdorff dimensions for a fixed number of points}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dH}{\dim_{\mathrm H}}
+\newcommand{\dP}{\dim_{\mathrm P}}
+\newcommand{\dB}{\overline{\dim}_{\mathrm B}}
+\newcommand{\bfx}{\mathbf x}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Can a single compact subset of the line contain a translated and rescaled
+copy of every triple in the unit interval, even if the scale must lie
+between $1$ and $1.01$? We construct such a set with Hausdorff and packing
+dimensions both equal to $1/3$. Requiring Hausdorff dimension zero raises
+the least packing dimension to $1/2$.
+More generally, for $m$ points in $\R^p$ let $a=p$ for translations and
+$a=p+1$ when positive dilations are allowed. For a compact family of
+patterns with nonempty interior, we attain the packing threshold $p-a/m$.
+At every packing cap $P$ from this threshold to $p$, the least
+Hausdorff dimension is $\max\{0,mp-a-(m-1)P\}$.
+The construction allows repeated points and open restrictions on
+the permitted transformations that depend on the input pattern.
+\end{abstract}
+
+\section{The placement problem}
+
+Suppose the positions of three features on an axis are known only
+up to a common offset and a small change in scale. A set of candidate
+locations explains these features if, after one choice of offset and
+scale, all three positions lie in the set. We ask how small a single
+set of locations can be if it must explain every triple. The choices
+may differ from one triple to the next.
+
+An answer in terms of Hausdorff dimension alone misses a distinction
+between the kinds of small sets that can do this. The reason is that
+different parts of a compact set may admit very economical covers
+at different scales. A packing dimension bound limits how much extra
+space those parts can occupy at the intervening scales. The precise covering definitions appear in Section~2.
+
+Fix integers $p\ge 1$ and $m\ge 2$. A pattern is an ordered tuple
+$\bfx=(x_1,\ldots,x_m)$ in $(\R^p)^m$. The order lets us state
+conditions involving particular points. Repetitions are allowed.
+We use either of the following parameter spaces and actions.
+\[
+\begin{array}{ccl}
+ U=\R^p & a=p & F_z(x)=z+x,\\
+ U=\R^p\times(0,\infty)&a=p+1& F_{(z,r)}(x)=z+rx .
+\end{array}
+\]
+The second action, called a positive homothety here, uses a common
+positive scale in every coordinate.
+It involves no rotation or reflection.
+
+Let $X\subset(\R^p)^m$ be nonempty and compact.
+Let $G$ be relatively open in $X\times U$, and suppose that
+for every $\bfx\in X$ there is a $u$ with $(\bfx,u)\in G$.
+A compact set $E\subset\R^p$ \emph{admits the placements} if
+\begin{equation}\label{eq:place}
+ \text{for every }\bfx\in X\text{ there is a }u\in U
+ \text{ with }(\bfx,u)\in G
+ \text{ and }F_u(x_i)\in E\quad(1\le i\le m).
+\end{equation}
+For example, one may require the scale to lie in a prescribed open
+interval and each image to lie in a specified open region. The joint
+openness assumption lets one keep an allowed parameter under small
+changes in both the pattern and the parameter.
+
+\begin{theorem}\label{th:main}
+Suppose $X$ has nonempty interior in $(\R^p)^m$ and $0\le P\le p$.
+There is a compact $E$ satisfying \eqref{eq:place} and $\dP E\le P$
+if and only if
+\[
+                      P\ge p-\frac{a}{m}.
+\]
+For each $1\le k\le m$ write $h_k(P)=\max\{0,kp-a-(k-1)P\}$.
+For every feasible cap,
+\begin{equation}\label{eq:trade}
+ \min\{\dH E : E\text{ is compact and satisfies \eqref{eq:place}},
+                 \ \dP E\le P\}
+       = h_m(P).
+\end{equation}
+A minimizer may be chosen with $\dP E=P$.
+For translations alone the same statements hold with upper box
+dimension in place of packing dimension.
+\end{theorem}
+
+In particular, at $P=p-a/m$ one can take $\dH E=\dP E=P$.
+The construction of the upper bounds works for every nonempty
+compact $X$. The converse only needs $\dH X=mp$.
+
+For triples on the line take $X=[0,1]^3$ and leave the offset free.
+The distinction between exact and adjustable scale is visible in the table.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Allowed scale & Least $P$ & Least $\dH E$ at cap $P$
+ & Least $P$ if $\dH E=0$ \\
+\midrule
+$r=1$ & $2/3$ & $2-2P$ & $1$ \\
+$1<r<1.01$ & $1/3$ & $\max\{0,1-2P\}$ & $1/2$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Even an arbitrarily short nonempty open scale interval gives the
+second line. It permits an extra adjustment at every sufficiently
+fine scale. The size of the allowed interval affects the start of
+the construction.
+
+\subsection*{Prior results and the role of the endpoint}
+
+Shmerkin and Suomala \cite[Corollaries 5.9 and 5.11]{SS} obtained
+existence results above both thresholds by fractal percolation. Above the homothety threshold their random set contains
+copies of all $m$-point sets almost surely on survival. Their
+translation result gives positive probability for compact families
+in the half-open unit cube away from the diagonals. Their
+Proposition 5.12 gives the deterministic packing lower bounds.
+We construct deterministic compact sets at equality, with a prescribed
+range of admissible placements, and determine the tradeoff
+\eqref{eq:trade}. We make no assertion about percolation at criticality.
+
+The common-intersection approach to small sets on the line goes
+back to Davies, Marstrand and Taylor \cite{DMT}. See also the
+account in \cite[pp.~2--3 of the preprint]{MY}.
+Keleti, Nagy and Shmerkin \cite[Proposition 3.1 and its proof]{KNS}
+use successively finer grids to study common intersections of affine
+images of a set of Hausdorff dimension zero. Molter and Yavicoli
+\cite[Section 3]{MY} study more general families and Hausdorff gauges.
+On the line, M\'ath\'e's digit construction \cite[Theorem 2.1]{M}
+already yields a compact set of Hausdorff dimension zero containing
+positive homothetic copies of all finite sets. Indeed, for $m$ points
+one can first translate and shrink them into an interval with $m$
+common initial zero digits in his expansion. Every subsequent digit
+position $n$ uses at most $m\le n+1$ values. His theorem then places
+the points by a translation. These statements alone do not give the
+least packing dimension for a fixed $m$.
+
+In finite cyclic groups Alon, Bukh and Sudakov
+\cite[Theorem 2.1]{ABS} assign different digit blocks to different
+points, with unequal size allowances, so that a single translation
+puts each point in its assigned set. Oscillating digit densities are
+also used to realize dimensions of Cartesian products
+\cite[Section 2]{WWW}. A related duality for two possibly different
+additive complements is studied in \cite[Theorems 1.7 and 1.8]{KM}.
+Here we must place all the points in the same compact set. In the
+homothety case we use the scale parameter to control one extra
+coordinate of a second point. The chosen pair of points can change
+with the scale of the grid. A separate compactness argument is needed
+when these points approach one another.
+
+\section{The dimension obstruction}
+
+We use the maximum norm and closed coordinate cubes.
+For bounded $B$ let $N(B,t)$ be the least number of cubes of side
+$t$ covering $B$. Write
+\[
+ \dB B=\limsup_{t\downarrow0}\frac{\log N(B,t)}{-\log t}.
+\]
+We use the countable-cover description of packing dimension
+\[
+ \dP E = \inf_{E\subset\bigcup_j B_j}\ \sup_j \dB B_j,
+\]
+with bounded covering sets. Hausdorff dimension is the infimum
+of the exponents $s$ for which covers by arbitrarily small cubes
+can have arbitrarily small sum of $s$th powers of side lengths.
+In particular $\dH E\le\dP E$, and both dimensions are countably
+stable. Upper box dimension is stable under finite unions.
+
+The needed lower bound follows from the classical product inequality
+of Tricot \cite{Tricot}. We give the covering argument to indicate why
+one factor can be measured in Hausdorff dimension.
+Suppose $E$ satisfies \eqref{eq:place} and put $h=\dH E$, $q=\dP E$.
+The inverse map
+\[
+ (y_1,\ldots,y_m,u)\ \longmapsto\
+ (F_u^{-1}(y_1),\ldots,F_u^{-1}(y_m))
+\]
+is Lipschitz on $E^m$ times any bounded closed parameter box on
+which $r$ stays positive in the dilation case. Countably many
+such boxes suffice. The union of the images covers $X$.
+
+Fix $t>h$ and $q'>q$. Cover $E$ by countably many bounded sets
+of upper box dimension less than $q'$. Choose one such set for
+each of the last $m-1$ factors, and fix a parameter box.
+Cover the first $E$ by cubes with sufficiently small side lengths
+$\delta_j$ and with $\sum_j\delta_j^t$ as small as desired.
+For the $j$th cube, the remaining factors and parameters can be
+covered at the same scale with at most
+$C\delta_j^{-(m-1)q'-a}$ cubes. Thus the image of this product
+has dimension at most $t+(m-1)q'+a$. Taking the countable union
+and then the two infima gives
+\begin{equation}\label{eq:lower}
+                   mp\le h+(m-1)q+a .
+\end{equation}
+Since $h\le q$, both necessary bounds follow.
+
+\section{Placing nearby patterns}
+
+We first work near a pattern with $k$ distinct locations.
+On a family having a fixed equality relation among the $m$ entries,
+keep one representative for each location. We now write the
+representatives as $x_1,\ldots,x_k$.
+
+\begin{lemma}\label{lem:local}
+Let $P\ge p-a/m$ with $P\le p$. Fix $2\le k\le m$, distinct
+locations $x_1^0,\ldots,x_k^0$, and a parameter $u_0\in U$.
+Given arbitrary neighborhoods of $u_0$ and of the $k$ points
+$F_{u_0}(x_i^0)$, there are compact sets $E_i$ in the respective
+point neighborhoods with
+\[
+                  \dB E_i\le P,\qquad \dH E_i\le h_k(P).
+\]
+Every sufficiently nearby $k$-tuple can be placed in these sets,
+entry by entry, with one parameter in the given parameter
+neighborhood. For translations the distinctness assumption can
+be dropped.
+\end{lemma}
+
+\begin{proof}
+At each step choose one index $i$ and prescribe a small increment
+$v\in\R^p$ of its image. For translations take $\Delta z=v$.
+For dilations also choose $j\ne i$ and prescribe an increment $w$
+of one coordinate $\ell$ of the image of $x_j$. Choose $\ell$ for
+each ordered pair so that $|x^0_{j,\ell}-x^0_{i,\ell}|$ is maximal.
+The simultaneous correction is
+\begin{equation}\label{eq:correct}
+ \Delta r=\frac{w-v_\ell}{x_{j,\ell}-x_{i,\ell}},\qquad
+ \Delta z=v-x_i\Delta r .
+\end{equation}
+The denominators are bounded away from zero in a small neighborhood
+of the starting tuple. There is a constant $C\ge1$ bounding the
+motion of the parameter and of \emph{every} image by $C$ times the
+largest prescribed coordinate increment in absolute value.
+We need this bound only in this neighborhood.
+
+\paragraph{Successive corrections.}
+Choose $R_0>0$ small, and put
+\[
+ R_n=2^{-n-3}R_{n-1}\quad(n\ge1),\qquad
+ W_N=\sum_{n=1}^N(n+3).
+\]
+Choose $0<\lambda\le 1/(2C)$. At step $n$ round each selected
+coordinate of its current image to a nearest point of
+$\lambda R_{n-1}\Z$. The motion of any parameter or image is
+at most $R_{n-1}/4$. The parameters converge, and the motion after
+step $n$ is at most $\sum_{j\ge n}R_j/4<R_n$.
+Choose fixed closed cubes about the starting images inside their
+given neighborhoods. By first shrinking the input neighborhood and
+then choosing $R_0$ small, all the images stay in those cubes and all
+parameters stay in a closed ball inside their given neighborhood
+in $U$.
+
+The schedule of indices is fixed in advance. Define $E_i$ as the
+intersection of the $i$th closed cube with the closed conditions
+\[
+           \dist(y_\ell,\lambda R_{n-1}\Z)\le R_n
+\]
+for every step and coordinate assigned to $i$. Every limiting image
+belongs to its prescribed $E_i$. These compact sets are the same
+for the whole input neighborhood, although the rounding choices
+can depend on the input.
+
+\paragraph{Counting covers.}
+Let $b_{ni}$ be the number of selected coordinates at point $i$ in
+step $n$, so $\sum_i b_{ni}=a$. Define
+\[
+ A_i(N)=W_N^{-1}\sum_{n=1}^N(n+3)b_{ni}.
+\]
+In a cube of side $R_{n-1}$, each selected coordinate meets at most
+$O_\lambda(1)$ admissible intervals of length $2R_n$. An unselected
+coordinate needs at most $2R_{n-1}/R_n$ intervals of length $R_n$.
+Starting with a finite cover at scale $R_0$ gives
+\[
+ \log_2 N(E_i,R_N)\le C_0+C_1N+W_N\bigl(p-A_i(N)\bigr).
+\]
+Here $-\log_2 R_N=W_N-\log_2 R_0$,
+$N/W_N\to0$ and $W_{N+1}/W_N\to1$. For an intermediate
+scale use the cover at the next smaller scale. For Hausdorff
+dimension it suffices to use a subsequence of efficient covers.
+Consequently
+\begin{equation}\label{eq:counts}
+ \dB E_i\le p-\liminf_N A_i(N),\qquad
+ \dH E_i\le p-\limsup_N A_i(N).
+\end{equation}
+The favorable subsequence may be different for each $i$.
+
+\paragraph{Allocating the coordinates.}
+We want to keep the average number of selected coordinates at
+each point above $p-P$ in the limit. From time to time we want
+this average as high as possible at one chosen point.
+Set
+\[
+ \beta=\max\left\{p-P,\frac{a-p}{k-1}\right\},
+ \qquad \gamma=a-(k-1)\beta .
+\]
+We have $0\le\beta\le a/k\le\gamma\le p$.
+Indeed $p-P\le a/m\le a/k$, and $a\le kp$ for $k\ge2$.
+For each $i$, the target vector having entry $\gamma$ at $i$ and
+$\beta$ elsewhere is a convex combination of legal one-step vectors.
+
+To see this last assertion consider the polytope
+$\{b\in[0,p]^k:\sum_j b_j=a\}$. If two coordinates are strictly
+between their bounds, increase one and decrease the other equally
+until one reaches a bound. Making the opposite change as far as
+possible expresses the original point as a convex combination of
+two points each with fewer interior coordinates. After iteration
+each vector has at most one interior coordinate. For $a=p$ the
+resulting vectors put $p$ on one point. For $a=p+1$ they put $p$
+on one point and $1$ on a different point, including the case $p=1$.
+All are available in the correction step.
+
+We spell out how to realize the target averages with the weights
+$n+3$. Start at $N_1=16$ and let $N_{l+1}=N_l^2$. The initial
+$16$ steps are arbitrary. On the block $N_l<n\le N_{l+1}$ choose
+the favored index cyclically among the $k$ indices. In a period
+of length $t_l=\lfloor\sqrt{N_l}\rfloor$, use the legal vectors in
+proportions approximating their convex coefficients for this target.
+Rounding the counts down and distributing the remaining places
+changes each average by $O_{p,k}(1/t_l)$. Repeat the period and
+truncate it at the block end.
+
+For any prefix ending at $N$ in this block the unweighted partial
+sums of deviations from the period mean are $O_{p,k}(t_l)$.
+Summation by parts bounds their weighted sum by $O_{p,k}(Nt_l)$,
+since the successive weights increase by one. If $A(N)$ denotes the
+vector of averages and $b^*$ the current target, then
+\[
+ A(N)=\frac{W_{N_l}}{W_N}A(N_l)
+      +\left(1-\frac{W_{N_l}}{W_N}\right)b^*
+      + O_{p,k}\left(\frac1{t_l}+\frac{t_l}{N}\right).
+\]
+The error tends to zero uniformly within the block. At its end the
+first weight tends to zero. Thus all limit points have each coordinate
+in $[\beta,\gamma]$, and each coordinate approaches both endpoints
+along block ends. This remains true if the endpoints coincide.
+Equation \eqref{eq:counts} now gives
+\[
+ \dB E_i\le p-\beta\le P,\qquad
+ \dH E_i\le p-\gamma
+       =\max\{0,kp-a-(k-1)P\}.
+\]
+This proves the lemma.
+\end{proof}
+
+For example, with three points on the line and an adjustable scale,
+each step can prescribe two of the three positions. Sharing the
+unused position equally gives the critical dimension $1/3$.
+For Hausdorff dimension zero at packing cap $1/2$, favor one
+position for a long block by prescribing it at every step and
+alternating the other two. Each position eventually gets arbitrarily
+long blocks of this kind, long even relative to the preceding history.
+
+\section{Keeping the union compact}
+
+For translations, apply Lemma~\ref{lem:local} with $k=m$ at each
+$\bfx\in X$, even when entries repeat. Choose an allowed parameter
+and product neighborhoods contained in $G$, shrinking the pattern
+neighborhood as necessary. Compactness gives a finite subcover.
+Taking the union of all corresponding point sets proves the upper
+bounds, even for upper box dimension.
+
+For positive dilations the denominator in \eqref{eq:correct} need
+not stay away from zero as two points coalesce. Taking a countable
+union of local sets and then closing it could increase the dimension.
+We arrange for all additional limits to be included at an earlier
+stage.
+
+Let $X_k$ consist of the patterns in $X$ with at most $k$ distinct
+locations, and set $X_0=\varnothing$. Each $X_k$ is compact, since
+it is a finite union of closed sets specified by equalities.
+Because $U$ is open, $G$ is relatively open in $X\times\R^a$.
+In that space put
+\[
+ c(\bfx,u)=\min\{1,\dist((\bfx,u),G^c)\},
+\]
+taking $c=1$ if the complement is empty. This function is
+$1$-Lipschitz. There are constants $\eps_0>0$ and $C_0\ge1$ and
+a finite list of parameters such that for every $\bfx\in X$ some
+listed $u$ has $c(\bfx,u)\ge\eps_0$ and $\|u\|\le C_0$.
+Indeed, keep one allowed parameter fixed in a neighborhood of
+each pattern, retain half its positive margin, and take a finite
+subcover.
+
+Starting from $E^{(0)}=\varnothing$, build increasing compact
+sets $E^{(k)}$ so that every $\bfx\in X_k$ admits a placement in
+$E^{(k)}$ with
+\begin{equation}\label{eq:margin}
+       c(\bfx,u)\ge\eps_k=4^{-k}\eps_0,\qquad
+       \|u\|\le C_k=C_0+k .
+\end{equation}
+The points added at a stage will form a countable union of compact
+sets with upper box dimension at most $P$ and Hausdorff dimension
+at most $h_m(P)$. For $k\ge2$ this follows locally from
+Lemma~\ref{lem:local}, since $h_k(P)\le h_m(P)$ by $P\le p$.
+For $k=1$, near a tuple of identical entries keep $r$ fixed and
+adjust $z$ by $r(x_1^0-x_1)$. The output is a single fixed point
+and a finite cover suffices.
+
+At stage $k$ there is nothing to add if $X_k=X_{k-1}$.
+If $X_{k-1}=\varnothing$, cover $X_k$ by finitely many local
+neighborhoods using the list above. For this and the subsequent
+covers we work separately with each partition of the $m$ entries
+into $k$ equality classes. On a compact family with exactly $k$
+distinct entries each such part is closed, since a limit retaining
+$k$ locations cannot merge two classes. Thus the representative
+points used in the lemma suffice.
+
+In the remaining case decompose $X_k\setminus X_{k-1}$ into compact
+layers
+\[
+ L_l=\{\bfx\in X_k:2^{-l-1}\le\dist(\bfx,X_{k-1})\le2^{-l}\}.
+\]
+Only integers $l$ above a fixed lower bound are needed.
+For $2^{-l}>\eps_{k-1}/2$ there are only finitely many layers.
+Use the finite list and sufficiently small neighborhoods on each
+to preserve \eqref{eq:margin}.
+
+For a closer layer fix a center $\bfx^0\in L_l$ and choose a nearest
+$\bfx'\in X_{k-1}$. Start with a parameter $u_0$ supplied by the
+preceding stage at $\bfx'$. We have
+\[
+ c(\bfx^0,u_0)\ge\eps_{k-1}-2^{-l}\ge2\eps_k,\qquad
+ \dist(F_{u_0}(x_i^0),E^{(k-1)})\le C_{k-1}2^{-l}.
+\]
+The second bound follows because the scale is at most $C_{k-1}$.
+Shrink the input and parameter neighborhoods to ensure
+\eqref{eq:margin}. In the local lemma take each output neighborhood
+of radius at most $2^{-l}$. This ensures that \emph{every point} in
+the new compact sets lies within $(1+C_{k-1})2^{-l}$ of $E^{(k-1)}$.
+Choose a finite subcover for each equality partition in each layer.
+
+Take the union of the preceding set and all these new compact sets.
+A sequence drawn from the old set and only finitely many layers has a convergent
+subsequence in the union. A sequence from layers with $l\to\infty$
+has distance tending to zero from the preceding compact set and
+therefore has a subsequence converging to a point of that set.
+This proves compactness and completes the induction. Countable
+stability gives $\dP E^{(m)}\le P$ and $\dH E^{(m)}\le h_m(P)$.
+Together with \eqref{eq:lower} this proves the minimum in
+Theorem~\ref{th:main}.
+
+\section{Exact dimensions and the size of a copy}
+
+To finish the assertion about exact packing dimension, we may
+add a compact set of Hausdorff dimension zero with packing and
+upper box dimensions both $P$. Here is a direct construction.
+The case $P=0$ needs only one point. Otherwise choose integers
+$b_n\in\{0,\ldots,p\}$ whose averages have lower limit zero and
+upper limit $P$. Alternate blocks of zeros with blocks whose $j$th
+entry is $\lfloor jP\rfloor-\lfloor(j-1)P\rfloor$, restarting $j$
+at one in each such block. Take each block length at least the
+square of the total preceding length, starting with two entries.
+At the ends of the two kinds of blocks the averages tend to $0$
+and $P$, and no prefix of an active block has average greater
+than $P$.
+
+In $[0,1]^p$ take all vectors given by binary expansions in which
+the $n$th digit is free in the first $b_n$ coordinates and zero
+in the others. This is a compact set $K$, as a continuous image
+of the allowed digit sequences. At depth $n$ there are exactly
+$2^{b_1+\cdots+b_n}$ prefixes. Their cubes cover $K$, and taking
+zero tails gives that many distinct points on the grid of mesh
+$2^{-n}$. Each cube of side $2^{-n}$ covers at most $2^p$ of these
+points. Hence $\dH K=0$ and $\dB K=P$. The same upper box
+dimension holds after fixing any allowed finite prefix.
+
+If $\dP K<P$, cover $K$ by countably many sets of upper box dimension
+strictly below $P$. Intersect them with $K$ and take closures, which
+do not increase the covering numbers for closed cubes. By the Baire
+category theorem one closed piece contains a nonempty relatively open
+part of $K$. Such a part contains all extensions of some finite prefix,
+a contradiction. Thus $\dP K=P$. Adjoining $K$ does not disturb
+the placements and completes the proof of Theorem~\ref{th:main}.
+
+\begin{corollary}
+For every $0<r_0<r_1$ there is a compact set $E\subset\R^p$
+of Hausdorff and packing dimensions $p-(p+1)/m$ which contains
+a copy $z+r\{x_1,\ldots,x_m\}$, with $r_0<r<r_1$, for every
+tuple in the unit cube. The same $E$ contains some positive
+homothetic copy of every $m$-point subset of $\R^p$.
+\end{corollary}
+
+\begin{proof}
+Apply the theorem to $X=([0,1]^p)^m$ with the given open scale
+restriction. Translate and shrink any finite input of size $m$
+into the unit cube before applying this conclusion. The composed
+scale is positive and may fall outside the original interval.
+\end{proof}
+
+The fixed bound on the number of points matters. For example, if
+a compact set admits translates of every finite subset of the unit
+cube, the compact sets $E-x$ indexed by all points $x$ of the cube
+have the finite intersection property. A common point gives a
+translate of the entire cube inside $E$. The low-dimensional
+translation examples therefore depend on $m$.
+
+\par\medskip\noindent\makebox[\linewidth]{\parbox{.81\linewidth}{\centering\small\hyphenpenalty=10000\relax AI disclosure. Codex assisted with lean 4 computation checks, literature searches and manuscript Paraphrasing.}}\par
+\begin{thebibliography}{10}
+
+\bibitem{ABS}
+N.~Alon, B.~Bukh and B.~Sudakov,
+\href{https://arxiv.org/abs/0711.1604v2}{Discrete Kakeya-type problems and small bases},
+arXiv:0711.1604v2 (2008), Section~2.
+
+\bibitem{DMT}
+R.~O.~Davies, J.~M.~Marstrand and S.~J.~Taylor,
+\href{https://doi.org/10.4064/cm-7-2-237-243}{On the intersections of transforms of linear sets},
+\emph{Colloq. Math.} \textbf{7} (1960), 237--243.
+
+\bibitem{KM}
+T.~Keleti and A.~M\'ath\'e,
+\href{https://arxiv.org/abs/2203.15731v3}{Equivalences between different forms
+of the Kakeya conjecture and duality of Hausdorff and packing dimensions
+for additive complements},
+arXiv:2203.15731v3 (2023), Section~1.3.
+
+\bibitem{KNS}
+T.~Keleti, D.~T.~Nagy and P.~Shmerkin,
+\href{https://doi.org/10.1007/s11854-018-0021-3}{Squares and their centers},
+\emph{J. Anal. Math.} \textbf{134} (2018), 643--669.
+We refer to the grid construction in
+\href{https://arxiv.org/pdf/1408.1029v2}{arXiv:1408.1029v2}, pp.~4--6.
+
+\bibitem{M}
+A.~M\'ath\'e,
+\href{https://doi.org/10.4064/fm213-3-2}{Covering the real line with translates of a zero-dimensional compact set},
+\emph{Fund. Math.} \textbf{213} (2011), 213--220.
+
+\bibitem{MY}
+U.~Molter and A.~Yavicoli,
+\href{https://doi.org/10.1017/S0305004118000567}{Small sets containing any pattern},
+\emph{Math. Proc. Cambridge Philos. Soc.} \textbf{168} (2020), 57--73.
+\href{https://arxiv.org/pdf/1610.03804v3}{Preprint}.
+
+\bibitem{SS}
+P.~Shmerkin and V.~Suomala,
+\href{https://doi.org/10.1353/ajm.2020.0024}{Patterns in random fractals},
+\emph{Amer. J. Math.} \textbf{142} (2020), 683--749.
+Numbering follows
+\href{https://arxiv.org/pdf/1703.09553}{arXiv:1703.09553}, pp.~35--39.
+
+\bibitem{Tricot}
+C.~Tricot, Jr.,
+\href{https://doi.org/10.1017/S0305004100059119}{Two definitions of fractional dimension},
+\emph{Math. Proc. Cambridge Philos. Soc.} \textbf{91} (1982), 57--74.
+
+\bibitem{WWW}
+C.~Wei, S.~Wen and Z.~Wen,
+\href{https://arxiv.org/abs/1501.01713}{Remarks on dimensions of Cartesian product sets},
+arXiv:1501.01713 (2015).
+
+\end{thebibliography}
+\end{document}

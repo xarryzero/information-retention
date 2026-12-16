@@ -1,0 +1,718 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=23.5mm,right=23.5mm,top=22mm,bottom=23.5mm]{geometry}
+\ifdefined\XeTeXversion\else\usepackage[T1]{fontenc}\usepackage{lmodern}\fi
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm}
+\IfFileExists{mathtools.sty}{\usepackage{mathtools}}{}
+
+\definecolor{NoteInk}{RGB}{21,52,80}
+\definecolor{NoteLink}{RGB}{15,74,108}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NoteLink,citecolor=NoteLink,urlcolor=NoteLink,
+  pdfauthor={Kaizhe Zhang and Mingkang Zhao},pdftitle={How much of a spectral line can fit the data? Power laws for a fixed instrument at small measurement error},pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{2.7em}
+\setlength{\parindent}{1.35em}
+\setlength{\footskip}{26pt}
+\clubpenalty=7500
+\widowpenalty=7500
+\displaywidowpenalty=5000
+\raggedbottom
+\AddToHook{env/thebibliography/begin}{\small\raggedright}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.85ex \@plus -.7ex \@minus -.2ex}{1.25ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{NoteInk}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2.3ex \@plus -.55ex \@minus -.2ex}{.9ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries\color{NoteInk}}}
+\renewcommand{\@maketitle}{%
+  \newpage\begingroup\centering
+  {\fontsize{17.4}{21.4}\selectfont\bfseries\color{NoteInk}\@title\par}
+  \vspace{10pt}\@author\par
+  \vspace{6pt}{\color{NoteInk}\hrule height .5pt}\endgroup}
+\makeatother
+\renewenvironment{abstract}{\par\vspace{10pt}\begingroup\small\noindent
+  \textbf{\textcolor{NoteInk}{Abstract.}}\enspace\ignorespaces}%
+  {\par\endgroup\vspace{3pt}}
+\newcommand{\NoteAuthor}{%
+  {\large Kaizhe Zhang\textsuperscript{1,*}\quad and\quad
+   Mingkang Zhao\textsuperscript{2}\par}
+  \vspace{5pt}
+  {\fontsize{9}{11.3}\selectfont
+  \textsuperscript{1}School of Energy and Environment, City University of Hong Kong,\\
+  Tat Chee Avenue, Kowloon, Hong~Kong~SAR,~China\par
+  \vspace{2pt}
+  \textsuperscript{2}School of Physics and Astronomy, Sun Yat-sen University,\\
+  2 Daxue Road, Zhuhai 519082, Guangdong,~China\par
+  \vspace{4pt}
+  \textsuperscript{*}Correspondence \href{mailto:kaizzhang9-c@my.cityu.edu.hk}{kaizzhang9-c@my.cityu.edu.hk} (K.Z.)\qquad
+  \href{mailto:zhaomk5@mail3.sysu.edu.cn}{zhaomk5@mail3.sysu.edu.cn} (M.Z.)\par
+  K.Z. \href{https://orcid.org/0009-0007-5676-122X}{ORCID 0009-0007-5676-122X}\qquad
+  M.Z. \href{https://orcid.org/0009-0003-4485-8092}{ORCID 0009-0003-4485-8092}\par}}
+
+\title{How much of a spectral line can fit the data?\\[3pt]
+\large Power laws for a fixed instrument at small measurement error}
+\author{\NoteAuthor}
+\date{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Cq}{\mathcal C}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\cone}{cone}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\intr}{int}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+An instrument reports finitely many averages of a nonnegative spectrum
+of total mass one. How much can a small measurement error increase the
+largest compatible fraction of a specified line or template?
+We fix the responses, the reference spectrum and the template,
+assuming its maximal fraction at zero error is below one.
+Take a linear combination of channel responses and a constant.
+Suppose it is nonnegative over the full energy range, vanishes on
+the exact residual spectrum and has finitely many zeros, all
+interior minima with positive definite Hessians.
+If a linear certificate attains the exact upper bound, the increase
+is asymptotically linear. Otherwise it is asymptotic to
+\(C\eta^{1-2^{-L}}\) at error scale \(\eta\), with \(0<C<\infty\).
+A finite recursion gives \(L\) from response values and first
+derivatives at the contacts. The coefficient can also depend on responses far from the
+contacts. Polynomial examples realize every \(L\ge1\) with a single
+prescribed line.
+\end{abstract}
+
+\section{One spectrum, two possible lines}
+
+Suppose the exact readings determine a spectrum concentrated at
+relative energy zero. A small error might allow a second line. How fast must
+the largest possible intensity of that line go to zero as the readings
+improve? Even the power of the error can depend on which energy we ask
+about. In Section~\ref{sec:examples} we give a single three-channel
+instrument for which the largest fractions at energies one and two
+are asymptotic, respectively, to
+\[
+                 \sqrt{\eta}
+         \qquad\text{and}\qquad
+                 \frac{\sqrt{2}}{3^{3/4}}\,\eta^{3/4}.
+\]
+Both calculations use the same reference spectrum and allow an
+absolute error of \(\eta\) in each channel. The remaining intensity can be
+distributed anywhere in the energy range.
+
+Let \(S\) be a compact metric space, for instance an energy interval.
+Let \(f:S\to\R^d\) be continuous and put \(P=(1,f)\), with values
+written as columns. Write \(\sigma P=\int_S P\,d\sigma\) for a finite
+measure. Fix probability measures \(\mu,\rho\) on \(S\), with
+\(s=\mu P\) and \(t=\rho P\). The data are the readings of \(\mu\).
+The proposed component has shape \(\rho\), possibly a single line
+\(\delta_x\) of unit mass at \(x\).
+Let \(D\subset\R^d\) be compact and convex, with zero in its interior.
+It need not be symmetric. Our quantity is
+\begin{equation}\label{eq:T}
+ T(\eta)=\max\{\lambda\ge0:\ s+(0,y)=\lambda t+\sigma P,\
+                    \sigma\ge0,\ y\in\eta D\},\qquad \eta\ge0 .
+\end{equation}
+Here \(\sigma\) is any finite nonnegative Borel measure. The first coordinate enforces \(\sigma(S)=1-\lambda\) exactly.
+Thus \(\lambda\rho+\sigma\) is a possible spectrum. By convention the error
+is the alternative reading minus the reference reading. This choice
+matters for asymmetric errors. Only \(\eta\) varies.
+
+Write \(\theta=T(0)\) and \(b=s-\theta t\). We assume \(\theta<1\),
+since otherwise \(T\) is constant. The vector \(b\) is the reading of
+an exact residual spectrum. Neither this spectrum nor the supporting
+linear functional used below needs to be unique. We allow redundant
+channels.
+
+\paragraph{Related results.}
+For a point mass and exact data this is the maximal mass problem
+for truncated moments. Di Dio and Schm\"udgen
+\cite[Proposition 75, Theorem 80 and Example 81 in the preprint]{DS}
+give the dual formula for closed pointed moment cones, characterize
+attainment by zeros of nonnegative functions and exhibit failure of
+attainment. They also explain the issue with \cite[Theorem 24]{S}.
+For positive super-resolution, Eftekhari et al.~\cite[Lemma 16 in the preprint]{ET}
+use a certificate to control
+mass away from the support and a weighted error near it.
+In conic feasibility, Louren\c{c}o
+\cite[Theorems 23, 35 and 37 in the preprint]{Lo} studies how error
+bounds compose along successive reductions of a cone.
+
+Here the question is the change in a particular maximal fraction.
+A mass of order \(m\) close to a quadratic minimum can have a first
+moment of order \(\sqrt{m\eta}\). This can permit a new mass of that
+order at another zero. Starting with \(m\) of order one gives the
+successive powers \(1/2,3/4,7/8,\ldots\). We identify which of these
+steps are possible and which one the template needs. We also give a
+matching construction that determines the first coefficient.
+
+\section{Linear certificates and the slope at zero}
+
+For a nonempty compact convex set \(A\) let \(h_A(a)=\max_{x\in A} ax\),
+with \(a\) a row vector. The moment cone
+\(\K=\cone\{P(x):x\in S\}\) consists of all finite nonnegative
+combinations. It is closed since the convex hull of \(P(S)\) is
+compact and has first coordinate one. Indeed affine dependence reduces
+any convex combination to at most \(d+1\) points, and integrals of \(P\)
+against probabilities are limits of such combinations.
+Consequently the maximum in \eqref{eq:T} is attained. Mixing feasible
+solutions shows that \(T\) is concave. It is nondecreasing and right
+continuous at zero, the latter by compactness.
+
+\begin{proposition}\label{pr:slope}
+For \(g=(g_0,a)\) ranging over rows with \(gP\ge0\) on \(S\) and
+\(gt=1\), one has
+\begin{equation}\label{eq:dual}
+                   T(\eta)=\inf_g\{gs+\eta h_D(a)\}.
+\end{equation}
+The infimum is attained for every \(\eta>0\).
+At zero it is attained exactly when \(T'_+(0)<\infty\), in which case
+\[
+                T'_+(0)=\min_{g:\,gb=0} h_D(a)>0
+\]
+with the same restrictions on \(g\).
+\end{proposition}
+
+\begin{proof}
+Applying \(g\) to \eqref{eq:T} proves the upper bound. For any
+\(\lambda>T(\eta)\), the compact convex set
+\(s-\lambda t+(0,\eta D)\) misses \(\K\). Strict separation from the
+cone gives a row \(g\) nonnegative on \(\K\) with
+\(gs-\lambda gt+\eta h_D(a)<0\). Since \(gs\ge0\), one has \(gt>0\)
+and can normalize. Let \(\lambda\) decrease to \(T(\eta)\).
+
+For \(\eta>0\) bounded objective values bound \(\|a\|\), since \(D\)
+contains a ball about zero. Normalization fixes \(g_0\) given \(a\).
+This proves attainment. An exact certificate, meaning a feasible row
+with \(gb=0\), bounds the right slope by \(h_D(a)\). Conversely, a
+minimizer \(g_\eta=(g_{0,\eta},a_\eta)\) satisfies
+\[
+             h_D(a_\eta)\le [T(\eta)-\theta]/\eta .
+\]
+If the right slope is finite, a subsequential limit is an exact
+certificate and gives the minimum stated. Zero slope would imply
+\(a=0\), hence \(g_0=1\) and \(\theta=1\).
+\end{proof}
+
+\section{Which contacts can supply the template?}\label{sec:layers}
+
+Assume there exists a nonzero row \(w_0\) such that
+\begin{equation}\label{eq:contact}
+  w_0P\ge0\ \text{on }S,\qquad w_0b=0,\qquad
+  \{x:w_0P(x)=0\}=\{z_1,\ldots,z_n\}.
+\end{equation}
+At each zero assume there is a chart onto an open neighborhood of
+zero in \(\R^{r_i}\), taking \(z_i\) to zero. In these coordinates
+\(P\) is \(C^2\) and the Hessian of \(w_0P\) at zero is positive
+definite. Isolated points may have \(r_i=0\).
+Write \(P^{[i]}(x)\) for the response in the chart,
+\(P_i=P^{[i]}(0)\) and \(A_i=DP^{[i]}(0)\).
+The open neighborhoods allow motion in both signs of every direction.
+We call the zeros contacts.
+
+If \(w_0t>0\), normalization gives an exact certificate. Henceforth
+suppose \(w_0t=0\). Then \(w_0s=0\). Both \(\mu,\rho\) and every
+exact residual spectrum are supported on the listed zeros.
+
+\paragraph{The initial set.}
+Write \(K_0=\cone\{P_i:1\le i\le n\}\). Let \(B_0=I_0\) be the
+indices that can have a positive coefficient in some nonnegative
+representation of \(b\) by the \(P_i\). Average finitely many such
+representations to make all these coefficients positive at once. Set
+\(V_0=\spn\{P_i:i\in I_0\}\). For every \(v\in V_0\), \(b\pm\epsilon v\)
+lie in \(K_0\) for small enough \(\epsilon>0\). Thus \(t\notin V_0\)
+by maximality of \(\theta\). Also
+\(-P_j\in V_0+K_0\) exactly for \(j\in I_0\). Indeed if
+\(-P_j=v+c\) with \(v\in V_0,\ c\in K_0\), then
+\(b=(b+\epsilon v)+\epsilon(P_j+c)\).
+
+\paragraph{The recursion.}
+In each step allow the derivative columns of the preceding layer.
+A contact joins the cumulative set when its response can be
+cancelled using these directions, previous directions and nonnegative
+amounts of the contact responses. For \(\ell\ge1\), set
+\begin{equation}\label{eq:steps}
+\begin{aligned}
+ W_\ell&=V_{\ell-1}+\sum_{i\in B_{\ell-1}}\im A_i,
+ & G_\ell&=W_\ell+K_0,\\
+ I_\ell&=\{i:-P_i\in G_\ell\},
+ & B_\ell&=I_\ell\setminus I_{\ell-1},\\
+ V_\ell&=G_\ell\cap(-G_\ell)
+        =W_\ell+\spn\{P_i:i\in B_\ell\}.
+\end{aligned}
+\end{equation}
+For the last equality, add representations of \(v\) and \(-v\)
+in \(G_\ell\). Every generator with a positive coefficient in the
+resulting relation can itself be reversed modulo \(W_\ell\).
+The same argument gives \(V_0\) as the linear part of \(V_0+K_0\).
+The \(I_\ell\) increase. Stop at the first \(B_{p+1}=\varnothing\)
+and put
+\[
+                  I=I_p,\qquad U=V_{p+1}=W_{p+1}.
+\]
+This last step retains derivatives of the last nonempty layer.
+Given the contacts and their data, these tests are finite linear programs.
+
+\begin{theorem}\label{th:layers}
+Under \eqref{eq:contact} and the chart assumptions, with \(w_0t=0\),
+there is no exact certificate if and only if \(t\in U\).
+In this case let \(L\) be the first index with \(t\in V_L\).
+Then \(1\le L\le p\), and \(L\) is the last layer needed to include
+all contacts carrying positive template mass. Put \(\beta_0=0\) and
+\(\beta_\ell=(1+\beta_{\ell-1})/2=1-2^{-\ell}\).
+As \(\eta\downarrow0\),
+\begin{equation}\label{eq:main}
+ T(\eta)=\theta+C_D\eta^{\beta_L}+o(\eta^{\beta_L}),\qquad
+ 0<C_D<\infty .
+\end{equation}
+The coefficient is the maximum in \eqref{eq:program} below.
+\end{theorem}
+
+\paragraph{Proof of the certificate test.}
+If \(gP\ge0\) and \(gb=0\), the positive representation of \(b\)
+gives \(gP_i=0\) on \(I_0\). At every such minimum \(gA_i=0\).
+Thus \(g\) vanishes on \(W_1\), is nonnegative on \(G_1\) and
+vanishes on \(V_1\). Repetition gives \(gU=0\), so normalization
+is impossible when \(t\in U\).
+
+For each \(0\le j\le p\) there is a row \(q_j\) vanishing on \(V_j\)
+and strictly positive on all \(P_i\) outside \(I_j\).
+Indeed, in the quotient by \(V_j\) the remaining generators have
+convex hull disjoint from zero, since a positive relation would make
+each participating generator reversible. Separate from zero, or take
+the zero row if none remain. Likewise take a row \(q\) vanishing on
+\(U\) and positive on \(P_i\) outside \(I\). For sufficiently large \(M\),
+\begin{equation}\label{eq:w}
+                             w=q+Mw_0
+\end{equation}
+is nonnegative on \(P(S)\), with zeros exactly at the \(z_i\) for
+\(i\in I\) and positive definite Hessians there. Indeed \(qP_i=qA_i=0\)
+on \(I\), so \(qP^{[i]}(x)=O(\|x\|^2)\) there. At the other original
+zeros \(qP\) is strictly positive, and on the remaining compact region
+\(w_0P\) has a positive lower bound. Both \(q\) and \(w_0\) annihilate
+\(U\), the latter by \eqref{eq:steps} and \(w_0A_i=0\) at all contacts.
+
+Consequently \(t\in U\) precisely when the template uses only \(I\).
+Otherwise \(wt>0\) and \(wb=0\), giving an exact certificate.
+Similarly \(q_j\) shows that \(t\in V_j\) exactly when all template
+mass lies on \(I_j\). This proves the claimed description of \(L\).
+We prove \eqref{eq:main} next.
+
+\section{The coefficient and the role of the full response}
+
+Suppose \(t\in U\). To keep only reading errors that cannot be
+cancelled to first order, pass to \(E=\R^{1+d}/U\), with quotient
+map \(\pi\). Define
+\[
+ \Cq=\overline{\cone\{\pi P(x):x\in S\}},\qquad
+ D_*=\pi(\{0\}\times D),\qquad
+ Q_i(u)=\tfrac12\pi D^2P^{[i]}(0)[u,u]\quad(i\in I).
+\]
+Since \(\pi P_i=\pi A_i=0\), the vector \(Q_i(u)\) belongs to \(\Cq\)
+by dividing \(\pi P^{[i]}(\epsilon u)\) by \(\epsilon^2\) and passing
+to the limit. The row \(w\) in \eqref{eq:w} descends to \(E\), is
+nonnegative on \(\Cq\) and makes every \(wQ_i\) positive definite.
+In fact \(\|\pi P(x)\|\le c\,wP(x)\) for a constant \(c\), by the
+same local quadratic bounds and compactness. Also \(\pi\) maps the
+zero-mass hyperplane \(\{0\}\times\R^d\) onto \(E\), since \(U\)
+contains a \(P_i\) of first coordinate one. Hence \(D_*\) contains
+a neighborhood of zero in \(E\).
+
+Let \(M_i\ge0\) for \(i\in I_L\) represent scaled masses, and let
+\(u_i\in\R^{r_i}\) for \(i\in I_{L-1}\) represent scaled first
+moments of position. Define \(C_D\) as the largest \(h\ge0\) satisfying
+\begin{equation}\label{eq:program}
+\begin{aligned}
+ \sum_{i\in B_0}M_iP_i &= b,\\
+ \sum_{i\in B_\ell}M_iP_i+\sum_{i\in B_{\ell-1}} A_i u_i
+            +\one_{\{\ell=L\}}ht &\in V_{\ell-1}
+                                 &&(1\le\ell\le L),\\
+ \sum_{i\in I_{L-1}} Q_i(u_i)/M_i &\in D_*-\Cq .
+\end{aligned}
+\end{equation}
+When \(M_i=0\), the corresponding \(u_i\), if present, must be zero
+and its cost is defined as zero.
+In the last line \(D_*-\Cq=\{z-c:z\in D_*,\,c\in\Cq\}\).
+It allows additional positive spectrum anywhere in \(S\) to bring
+the local quadratic contribution into the error body. Thus the
+finite tests for \(L\) do not in general suffice to compute \(C_D\).
+In particular the quotient uses \(U\) from the entire recursion,
+even when \(L<p\).
+
+\paragraph{Existence and bounds.}
+Let \(\Cq^*\) be the rows nonnegative on \(\Cq\). The last line is
+equivalent, by separation of a compact set plus a closed cone, to
+\begin{equation}\label{eq:polar}
+         \sum_{i\in I_{L-1}}\frac{\xi Q_i(u_i)}{M_i}
+                    \le h_{D_*}(\xi) \qquad(\xi\in\Cq^*).
+\end{equation}
+Each scalar quadratic form here is positive semidefinite.
+For positive mass its quotient is convex in the mass and first
+moment, by Jensen's inequality with weights proportional to the masses.
+The zero convention preserves convexity. The constraint for \(w\)
+gives \(\|u_i\|\le c_1\sqrt{M_i}\), so in a limit with \(M_i\to0\)
+the first moment vanishes and discarding that term can only decrease
+the left sides. This proves closedness. The initial masses sum to
+\(1-\theta\). Applying \(q_{\ell-1}\) to the middle line of \eqref{eq:program} successively
+bounds all new masses by the preceding first moments, and finally
+bounds \(h\) since \(q_{L-1}t>0\). The feasible set is compact.
+
+\paragraph{Strictly feasible approximations.}
+For each nonempty \(B_\ell\) with \(\ell\ge1\) there are positive
+numbers \(c_i\), \(i\in B_\ell\), with
+\(\sum_{i\in B_\ell} c_iP_i\in W_\ell\).
+Indeed, for each new \(i\), write \(-P_i\in W_\ell+K_0\) and move
+\(P_i\) to the other side to obtain a nonnegative relation modulo
+\(W_\ell\). Every participating index lies in \(I_\ell\). Drop the
+previous indices, already in \(W_\ell\), and sum the relations.
+
+Start with a strictly positive representation on \(B_0\).
+Use these positive relations at each new layer. At the last one
+first represent \(-ht\) modulo \(W_L\) by a signed combination of
+the \(P_i\) on \(B_L\), possible for any \(h>0\) since \(t\in V_L\).
+Add a large multiple of the relation to make all coefficients positive.
+The definition of \(W_\ell\) now supplies the first moments in
+\eqref{eq:program}, each used at just one step. Multiply the masses
+on \(B_\ell\) and first moments on \(B_{\ell-1}\) by
+\(a^{\beta_\ell}\), and \(h\) by \(a^{\beta_L}\). The quadratic sum
+is multiplied by \(a\), since \(2\beta_\ell-\beta_{\ell-1}=1\).
+Small \(a>0\) puts it in the interior of \(D_*-\Cq\).
+This proves \(C_D>0\). Mixing this point with a maximizer approximates
+\(C_D\) with all masses positive and the last constraint interior.
+Indeed convexity in \eqref{eq:polar} puts the new cost below the
+mixture of costs by an element of \(\Cq\), and subtraction of that
+element preserves interior membership.
+
+\section{Proof of the power law}\label{sec:proof}
+
+\subsection*{An upper bound for every residual spectrum}
+
+Take an optimizer in \eqref{eq:T} and set \(\delta=T(\eta)-\theta\).
+Since \(w\) annihilates \(s\) and \(t\), we have
+\(\int wP\,d\sigma=w(0,y)=O(\eta)\).
+In small disjoint chart balls around the contacts in \(I\), let
+\(m_i,v_i\) be the mass and the integral of the local coordinate
+against \(\sigma\). By \eqref{eq:w}, the mass outside these balls
+and the sum of the local second moments are \(O(\eta)\).
+Cauchy--Schwarz and a first-order expansion with quadratic remainder give
+\begin{equation}\label{eq:local}
+ \|v_i\|\le c_2\sqrt{\eta m_i},\qquad
+ b=\delta t+\sum_{i\in I}(m_iP_i+A_i v_i)+O(\eta).
+\end{equation}
+
+Put \(I_{-1}=\varnothing\). Suppose the masses outside \(I_{\ell-2}\)
+among the indices in \(I\) are \(O(\eta^{\beta_{\ell-1}})\).
+This holds for \(\ell=1\) since \(\beta_0=0\).
+Apply \(q_{\ell-1}\) to \eqref{eq:local}. Derivatives from
+\(I_{\ell-2}\) are annihilated, and the remaining first moments
+are \(O(\eta^{\beta_\ell})\). All mass terms and the term in
+\(\delta\) have nonnegative coefficients. Thus
+\[
+ \sum_{i\in I\setminus I_{\ell-1}} m_i=O(\eta^{\beta_\ell})
+       \quad(1\le\ell\le p),\qquad
+ \delta=O(\eta^{\beta_L}),
+\]
+the last bound using \(q_{L-1}t>0\). The induction continues after
+\(L\) even though the coefficient of \(\delta\) then vanishes.
+
+Along a subsequence of any sequence \(\eta\downarrow0\), write
+\[
+ \frac{m_i}{\eta^{\beta_j}}\longrightarrow M_i,\qquad
+ \frac{v_i}{\eta^{\beta_{j+1}}}\longrightarrow u_i
+       \quad(i\in B_j),\qquad
+ \frac{\delta}{\eta^{\beta_L}}\longrightarrow h .
+\]
+First take the limit in \eqref{eq:local}. Then reduce it modulo
+\(V_{\ell-1}\) and divide by \(\eta^{\beta_\ell}\) for
+\(1\le\ell\le L\). Earlier masses and all derivatives up to layer
+\(\ell-2\) disappear in the quotient. Later contributions and
+\(O(\eta)\) vanish after division. This proves the first two lines
+of \eqref{eq:program}.
+
+Fix \(\xi\in\Cq^*\). In smaller balls of radius \(r\) use
+\[
+ \xi\pi P^{[i]}(x)\ \ge\ \xi Q_i(x)-\epsilon_r\|x\|^2,\qquad
+                            \epsilon_r\longrightarrow0 .
+\]
+Elsewhere \(\xi\pi P\ge0\). For fixed \(r\), using the smaller balls
+changes the masses and first moments by \(O_r(\eta)\), leaving the
+scaled limits unchanged. For mass \(m>0\) and first moment \(v\)
+in the smaller ball, Jensen's inequality bounds the integral of
+\(\xi Q_i\) below by \(m\,\xi Q_i(v/m)=\xi Q_i(v)/m\).
+Sum over \(I_{L-1}\) where \(M_i>0\) and divide by \(\eta\).
+The second moment remainder costs at most \(c_3\epsilon_r\).
+Since \(\pi(\sigma P)=\pi(0,y)\) and \(2\beta_{j+1}-\beta_j=1\),
+taking the subsequence limit and then \(r\downarrow0\) proves
+\eqref{eq:polar}. A vanishing \(M_i\) forces \(u_i=0\) by
+\eqref{eq:local}. We conclude that \(h\le C_D\).
+
+\subsection*{Realizing the coefficient by positive spectra}
+
+Fix a strictly feasible approximation as above, with \(h\) as close
+to \(C_D\) as desired. If \(p>L\), extend the middle equations of
+\eqref{eq:program} through \(p\), inserting no further template term.
+Use a small positive multiple of each new positive relation and its
+corresponding first moments. The denominators on the preceding layer
+are already positive. We may therefore make each added cost small
+enough, successively, to keep
+\[
+              e=\sum_{i\in I_{p-1}}Q_i(u_i)/M_i
+                             \in\intr(D_*-\Cq).
+\]
+Including these layers ensures we have all the derivative columns
+needed to correct the readings.
+
+\paragraph{A finite additional spectrum.}
+There are \(z\in\intr D\) and a finite positive atomic measure
+\(\omega\), possibly zero, such that
+\begin{equation}\label{eq:remote}
+                       e+\pi(\omega P)=\pi(0,z).
+\end{equation}
+Indeed choose \(\gamma>1\) with \(\gamma e=\pi(0,z_0)-c\) for
+\(z_0\in D,\ c\in\Cq\). Then \(z_0/\gamma\in\intr D\).
+Approximate \(c/\gamma\) by a finite conic sum of projected responses.
+Lift the small difference through a linear right inverse of
+\(y\mapsto\pi(0,y)\) and add it to \(z_0/\gamma\), staying in
+\(\intr D\). This proves \eqref{eq:remote} even if the original
+projected cone is not closed.
+
+\paragraph{Matching the linear terms.}
+At layer \(\ell\), cancel the vector on the left of the middle line
+of \eqref{eq:program} by signed corrections from
+\[
+ V_{\ell-1}=\spn\{P_i:i\in I_{\ell-1}\}
+                   +\sum_{i\in I_{\ell-2}}\im A_i .
+\]
+Multiply this corrected equation by \(\eta^{\beta_\ell}\), sum over
+\(1\le\ell\le p\) and include the initial representation of \(b\).
+The resulting mass and first moment coefficients satisfy
+\begin{equation}\label{eq:lin}
+              \sum_{i\in I}(m_iP_i+A_i v_i)=b-h\eta^{\beta_L}t .
+\end{equation}
+For \(i\in B_j\) we have \(m_i=(M_i+o(1))\eta^{\beta_j}\) and, if
+\(j<p\), \(v_i=(u_i+o(1))\eta^{\beta_{j+1}}\). Set \(v_i=0\)
+on \(B_p\) for now. Indeed, every correction above uses a strictly
+higher power than the initial term in the coefficient it adjusts.
+In particular \(m_i/\eta\to\infty\) and \(x_i=v_i/m_i\to0\).
+
+\paragraph{Exact normalization.}
+Place mass \(m_i\) at chart coordinate \(x_i\), and add
+\(\eta\omega\). Write the resulting vector and its target as
+\[
+ F(m,v)=\sum_{i\in I}m_iP^{[i]}(v_i/m_i)+\eta\,\omega P,\qquad
+ Y=b-h\eta^{\beta_L}t+\eta(0,z).
+\]
+Then \(F-Y=O(\eta)\) since \(m_i\|x_i\|^2=O(\eta)\).
+After projection, the quadratic terms in \(F\) sum to
+\(\eta e+o(\eta)\), by the scaling of \(m_i,v_i\).
+Thus \eqref{eq:remote} gives \(\pi(F-Y)=o(\eta)\).
+The total mass may still be wrong.
+
+Choose a linear projection \(R\) onto \(U\) whose kernel lies in the
+zero-mass hyperplane. Such a complement exists since \(U\) contains
+a vector of mass one. We correct \(RF\) to \(RY\) by changing all
+mass and first moment variables by \(O(\eta)\), now including the
+first moments on \(B_p\). On every ball of radius \(K\eta\) about
+the present variables, with \(K\) fixed, masses stay positive and
+the ratios \(v_i/m_i\) tend uniformly to zero. The derivative blocks
+of \(F\) are
+\[
+ P^{[i]}(x_i)-DP^{[i]}(x_i)x_i,\qquad DP^{[i]}(x_i).
+\]
+They converge uniformly to \(P_i,A_i\), which together span \(U\).
+Let \(J\) be a right inverse on \(U\) of this limiting linear map.
+Writing \(a=(m,v)\), solve for \(v'\in U\) by the iteration
+\[
+              v'\ \longmapsto\ v'+RY-RF(a+Jv').
+\]
+Its derivative is \(o(1)\) uniformly for \(\|v'\|\le K\eta\),
+and its value at zero is \(O(\eta)\). Choose \(K\) large enough to
+bound that value by \(K\eta/2\). For small \(\eta\) the map is a
+contraction into the ball and has a fixed point. Since
+\(\pi DF=o(1)\) there, this correction changes \(\pi F\) by \(o(\eta)\).
+
+The remaining difference \(F-Y\) lies in \(\ker R\), where \(\pi\)
+is injective with bounded inverse onto \(E\). It therefore has zero
+first coordinate and norm \(o(\eta)\). The actual error in the
+readings is \(\eta z+o(\eta)\in\eta D\), as \(z\) is interior.
+We have realized \(\lambda=\theta+h\eta^{\beta_L}\) with a positive
+residual spectrum. Letting \(h\) tend to \(C_D\) proves
+Theorem~\ref{th:layers}. In particular the exponent and coefficient
+are independent of the initial qualifying row \(w_0\), since the
+positive finite leading term is unique.
+
+\section{Consequences for bounds and required error}
+
+In the setting of Theorem~\ref{th:layers} with \(t\in U\), put \(\beta=\beta_L\).
+For every choice of minimizing row in \eqref{eq:dual} at \(\eta>0\),
+\[
+ h_D(a_\eta)\sim \beta C_D\eta^{\beta-1},\qquad
+ g_\eta s-\theta\sim(1-\beta)C_D\eta^\beta .
+\]
+Indeed the affine function supplied by this row touches \(T\) from
+above at \(\eta\). Its slope lies between the two secant slopes
+from \(\eta\) to \((1\pm c)\eta\), \(0<c<1\). Divide by
+\(C_D\eta^{\beta-1}\), let \(\eta\downarrow0\) and then \(c\downarrow0\).
+Subtraction gives the second equivalent.
+
+For \(0<\delta\le1-\theta\), let \(d_D(\delta)\) be the least error
+scale at which the prescribed fraction \(\theta+\delta\) is possible.
+It is finite since \(D\) contains a ball about zero, and the minimum
+is attained by compactness. We have
+\[
+ d_D(\delta)\le\eta\quad\Longleftrightarrow\quad
+ T(\eta)\ge\theta+\delta ,
+\]
+since excess template mass may be returned to the residual.
+Thus \(d_D(\delta)\sim(\delta/C_D)^{1/\beta}\) as \(\delta\downarrow0\),
+by bounding the increase in \eqref{eq:main} above and below with
+coefficients \(C_D\pm\epsilon\). The same argument applies with
+\(\beta=1,\ C_D=T'_+(0)\) in Proposition~\ref{pr:slope}.
+This inversion uses the increase above the exact endpoint, with
+the same data and error body throughout.
+
+\section{Examples and limits of the result}\label{sec:examples}
+
+\subsection*{A fixed instrument with many different powers}
+
+Each new layer strictly increases \(\dim V_\ell\), since
+\(P_i\in V_{\ell-1}\) would already imply \(i\in I_{\ell-1}\).
+Now \(V_0\ne0\) and \(U\subset\ker w_0\), so \(L\le d-1\).
+On an interval with polynomial readings of maximum degree \(k\),
+there must be at least \(L+1\) distinct interior double zeros of
+the nonnegative polynomial \(w_0P\). Hence \(k\ge2L+2\).
+
+Fix an integer \(J\ge1\). On \([-1,J+1]\) put
+\[
+             F(x)=\prod_{i=0}^J(x-i),\qquad W(x)=F(x)^2 .
+\]
+Index the contacts from zero. Use the vector polynomial
+\(p=(p_0,\ldots,p_J)\) of degree at most \(2J+1\) determined by
+\[
+ p(i)=e_i,\qquad p'(i)=|F'(i)|(e_i-e_{i+1})\quad(i<J),
+ \qquad p(J)=e_J,\quad p'(J)=0 ,
+\]
+where \(e_i\) are the coordinate vectors.
+These interpolation conditions are square and homogeneous solutions
+would be divisible by \(F^2\). Uniqueness also gives
+\(\sum_i p_i=1\). Take \(f=(p_1,\ldots,p_J,W)\).
+Including the mass gives equivalent coordinates \((p,W)\).
+There are \(J+1\) independent readings modulo constants, by evaluating
+at the integers and then away from them. Affine rescaling of each
+reading can make all channels strictly positive on the interval,
+provided one transforms the error body accordingly.
+
+Choose \(1\le j\le J\), \(\rho=\delta_j\) and
+\(\mu=B\delta_0+(1-B)\delta_j\), \(0<B\le1\).
+The zero reading of \(W\) confines any exact spectrum to \(0,\ldots,J\),
+and \(p\) then fixes all masses. Thus \(\theta=1-B\), with residual
+\(B\delta_0\). In coordinate \(|F'(i)|(x-i)\), the derivative at \(i<J\)
+has \(p\)-part \(e_i-e_{i+1}\) and zero \(W\)-part. Starting at
+\(B_0=\{0\}\), the recursion gives \(B_i=\{i\}\) for \(1\le i\le J\).
+Indeed at each step the new derivative adds the next coordinate
+direction, and every later coordinate still has only a nonnegative
+coefficient. Thus \(L=j\), even though the recursion runs to \(J\).
+The quotient records just \(W\), with \(Q_i(u)=u^2\) and
+\(\Cq=[0,\infty)\).
+
+Let \(a=\max_{y\in D} y_W\). Program \eqref{eq:program} becomes
+\[
+ M_0=B,\qquad M_{i+1}=u_i\ (0\le i<j-1),\qquad
+ M_j+h=u_{j-1},\qquad
+ \sum_{i=0}^{j-1} u_i^2/M_i\le a .
+\]
+At the maximum take \(M_j=0\). With \(c_i=u_i^2/M_i\), substitution
+gives \(u_{j-1}=B^{2^{-j}}\prod_{i=0}^{j-1}c_i^{2^{i-j}}\).
+The weighted arithmetic--geometric mean inequality allocates \(c_i\)
+in proportion to \(2^i\), so
+\[
+        C_D=B^{2^{-j}}
+            \prod_{i=0}^{j-1}
+                \left(\frac{2^i a}{2^j-1}\right)^{2^{i-j}} .
+\]
+Taking \(j=J\) realizes both dimension and degree bounds.
+For \(J=2\) the three channels can be written explicitly as
+\[
+ \begin{aligned}
+  p_1(x)&=x(x-2)^2(x^2+2x-1)/2,\\
+  p_2(x)&=x^2(x-1)(-7x^2+26x-23)/4,\\
+  W(x)&=x^2(x-1)^2(x-2)^2 .
+ \end{aligned}
+\]
+Taking \(B=1\), \(D=[-1,1]^3\) and \(j=1,2\) gives the two answers
+in the introduction for the same reference \(\delta_0\).
+
+In this family just two successive supporting hyperplanes suffice to
+isolate the residual ray from the original moment cone. First \(W=0\)
+selects the cone on \(0,\ldots,J\). Within it \(\sum_{i=1}^J p_i=0\)
+selects the ray at zero. One step cannot suffice, since such a row
+would be positive at \(j\) and would give an exact certificate.
+Thus this number of steps stays fixed while the template layer varies.
+
+\subsection*{Why the coefficient can depend on distant energies}
+
+Use the example with \(J=j=B=1\), so \(p_1(x)=-3x^3+5x^2-x\).
+For each \(c\in\{1,-1\}\) add a channel on \([-1,2]\) and use the same
+error box \(D=[-1,1]^3\) for both instruments. Set
+\[
+ f_c=(p_1,W,\kappa_c W),\qquad
+ \kappa_c(x)=2-(2-c)\max(0,-1-2x).
+\]
+They agree on a neighborhood of both contacts. The last two
+coordinates give the quotient and the local cost is \((q,2q)\)
+with \(q=u_0^2\). Again \(h\le u_0\), with equality possible.
+The cone of additional responses is generated by \((1,2)\) and
+\((1,c)\), since \(\kappa_c\) ranges between \(c\) and 2 and both
+end values occur where \(W>0\).
+
+For \(c=1\) the second cost coordinate can only increase, so the
+largest \(q\) is \(1/2\). For \(c=-1\) the sum of the two added
+coordinates is nonnegative, forcing \(3q\le2\). At \(q=2/3\) one
+can add \((1,-1)/3\) to reach \((1,1)\). The two coefficients are
+therefore \(1/\sqrt{2}\) and \(\sqrt{2/3}\) at the same exponent
+\(1/2\). A small amount of spectrum far from either contact can
+change the first coefficient.
+
+The assumptions concern the exact residual and a global nonnegative
+response. An endpoint minimum need not annihilate its derivative,
+and a flatter minimum need not control a second moment. The proof
+does not assign the powers above to such contacts. The error body
+describes tolerated changes in expected readings. Converting it to
+a confidence statement would require an observation model.
+
+\par\medskip\noindent\makebox[\linewidth]{\parbox{.81\linewidth}{\centering\small\hyphenpenalty=10000\relax AI disclosure. Codex assisted with lean 4 computation checks, literature searches and manuscript Paraphrasing.}}\par
+\begin{thebibliography}{9}
+
+\bibitem{DS}
+P.~J. di Dio and K.~Schm\"udgen.
+The multidimensional truncated moment problem: the moment cone.
+\emph{J. Math. Anal. Appl.} \textbf{511} (2022), 126066.
+\href{https://doi.org/10.1016/j.jmaa.2022.126066}{doi:10.1016/j.jmaa.2022.126066}.
+\href{https://arxiv.org/abs/1809.00584}{Preprint}.
+
+\bibitem{S}
+K.~Schm\"udgen.
+\href{https://mfat.imath.kiev.ua/article/?id=783}{The multi-dimensional
+truncated moment problem: maximal masses}.
+\emph{Methods Funct. Anal. Topology} \textbf{21} (2015), 266--281.
+
+\bibitem{ET}
+A.~Eftekhari, J.~Tanner, A.~Thompson, B.~Toader and H.~Tyagi.
+Sparse non-negative super-resolution --- simplified and stabilised.
+\emph{Appl. Comput. Harmon. Anal.} \textbf{50} (2021), 216--280.
+\href{https://doi.org/10.1016/j.acha.2019.08.004}{doi:10.1016/j.acha.2019.08.004}.
+\href{https://arxiv.org/abs/1804.01490}{Preprint}.
+
+\bibitem{Lo}
+B.~F. Louren\c{c}o.
+Amenable cones: error bounds without constraint qualifications.
+\emph{Math. Program.} \textbf{186} (2021), 1--48.
+\href{https://doi.org/10.1007/s10107-019-01439-3}{doi:10.1007/s10107-019-01439-3}.
+\href{https://arxiv.org/abs/1712.06221}{Preprint}.
+
+\end{thebibliography}
+\end{document}

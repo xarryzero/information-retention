@@ -1,0 +1,548 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=23.5mm,right=23.5mm,top=22mm,bottom=23.5mm]{geometry}
+\ifdefined\XeTeXversion\else\usepackage[T1]{fontenc}\usepackage{lmodern}\fi
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ID}{\mathrm{ID}}
+\newcommand{\KL}[2]{D(#1\Vert #2)}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ddoi}[1]{\href{https://doi.org/#1}{\texttt{#1}}}
+
+\definecolor{NoteInk}{RGB}{21,52,80}
+\definecolor{NoteLink}{RGB}{15,74,108}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NoteLink,citecolor=NoteLink,urlcolor=NoteLink,
+  pdfauthor={Kaizhe Zhang and Mingkang Zhao},pdftitle={One logarithm suffices for information distillation with a fixed input alphabet},pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{2.7em}
+\setlength{\parindent}{1.35em}
+\setlength{\footskip}{26pt}
+\clubpenalty=7500
+\widowpenalty=7500
+\displaywidowpenalty=5000
+\raggedbottom
+\AddToHook{env/thebibliography/begin}{\small\raggedright}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.85ex \@plus -.7ex \@minus -.2ex}{1.25ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{NoteInk}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2.3ex \@plus -.55ex \@minus -.2ex}{.9ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries\color{NoteInk}}}
+\renewcommand{\@maketitle}{%
+  \newpage\begingroup\centering
+  {\fontsize{17.4}{21.4}\selectfont\bfseries\color{NoteInk}\@title\par}
+  \vspace{10pt}\@author\par
+  \vspace{6pt}{\color{NoteInk}\hrule height .5pt}\endgroup}
+\makeatother
+\renewenvironment{abstract}{\par\vspace{10pt}\begingroup\small\noindent
+  \textbf{\textcolor{NoteInk}{Abstract.}}\enspace\ignorespaces}%
+  {\par\endgroup\vspace{3pt}}
+\newcommand{\NoteAuthor}{%
+  {\large Kaizhe Zhang\textsuperscript{1,*}\quad and\quad
+   Mingkang Zhao\textsuperscript{2}\par}
+  \vspace{5pt}
+  {\fontsize{9}{11.3}\selectfont
+  \textsuperscript{1}School of Energy and Environment, City University of Hong Kong,\\
+  Tat Chee Avenue, Kowloon, Hong~Kong~SAR,~China\par
+  \vspace{2pt}
+  \textsuperscript{2}School of Physics and Astronomy, Sun Yat-sen University,\\
+  2 Daxue Road, Zhuhai 519082, Guangdong,~China\par
+  \vspace{4pt}
+  \textsuperscript{*}Correspondence \href{mailto:kaizzhang9-c@my.cityu.edu.hk}{kaizzhang9-c@my.cityu.edu.hk} (K.Z.)\qquad
+  \href{mailto:zhaomk5@mail3.sysu.edu.cn}{zhaomk5@mail3.sysu.edu.cn} (M.Z.)\par
+  K.Z. \href{https://orcid.org/0009-0007-5676-122X}{ORCID 0009-0007-5676-122X}\qquad
+  M.Z. \href{https://orcid.org/0009-0003-4485-8092}{ORCID 0009-0003-4485-8092}\par}}
+
+\title{One logarithm suffices for information distillation\\
+with a fixed input alphabet}
+\author{\NoteAuthor}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How many labels must a detector report to retain a prescribed fraction
+of the information in one reading about a hidden class?
+For every fixed number \(K\ge 2\) of classes, if the mutual information
+is at least \(\beta\) nats, the worst-case number of labels needed to
+retain a fraction \(1-\varepsilon\) is of order
+\(\varepsilon^{-(K-1)/2}\log(1/\beta)\) as \(\beta\) decreases to zero,
+uniformly for \(0<\varepsilon\le 1/2\).
+This contradicts Conjecture~1 of Bhatt, Nazer, Ordentlich and Polyanskiy
+for every \(K>2\). The quantizer uses one scale for the distance between
+the square roots of the posterior and the prior. A matching finite
+example spreads the information almost equally over geometrically
+separated distances, with variation in all \(K-1\) directions at each
+distance.
+\end{abstract}
+
+\section{A reading, a class and a label}
+
+Suppose that three source classes are equally likely. A detector has
+four possible readings. Each shifts probability between the first two
+classes, leaving the third unchanged. Write
+\[
+ p_\pm(r)=(1/3\pm r,\,1/3\mp r,\,1/3).
+\]
+The reading gives the sign and the size \(r\) of the shift.
+The two signs are equally likely at each size.
+The table specifies the whole experiment by giving the distribution
+of the reading and the class probabilities conditional on it.
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+Shift size \(r\) & Probability of this size & Possible posteriors\\
+\midrule
+\(1/64\) & \(64/65\) & \(p_+(1/64),\ p_-(1/64)\)\\
+\(1/8\)  & \(1/65\)  & \(p_+(1/8),\ p_-(1/8)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Averaging over signs restores the prior at both sizes, so a label
+reporting only the size carries zero information about the class.
+Yet the larger shifts, seen just once in 65 readings on average,
+supply about half the information. With natural logarithms, put
+\[
+ g(r)=(1/3+r)\log(1+3r)+(1/3-r)\log(1-3r).
+\]
+\rightskip=0pt plus .7em\relax The full information is \(J=[64g(1/64)+g(1/8)]/65\), and the larger
+shifts contribute \(g(1/8)/(65J)\simeq 0.506\) of it. A sign label
+alone retains \(g(9/520)/J\simeq 0.616\), since the mean shift size
+is \(9/520\). These are values for the two specified rules.
+
+The example illustrates why small mutual information can be hard to
+preserve. A shift eight times larger can carry about 64 times as much
+information per occurrence. There can be many such scales. How much
+detail do we need at each one, and how many scales must we describe?
+
+\subsection*{The question and the result}
+
+Let \(X\) have \(K\) possible values, let \(Y\) be an observation on
+an arbitrary measurable space, and let \(f\) be a measurable map into
+\(\{1,\dots,M\}\). The joint law is known when \(f\) is chosen.
+Write \(J=I(X;Y)\) and define, as in \cite{bnop},
+\[
+ \ID_M(K,\beta)
+   =\inf_{P_{XY}\,:\,J\ge\beta}\ \max_f I(X;f(Y)).
+\]
+We measure information in nats. Changing from bits to nats multiplies
+\(\beta\) and the information values by \(\log 2\), leaving fractions
+unchanged. The budget counts distinct labels, so a fixed-length binary
+record uses \(\lceil\log_2 M\rceil\) bits.
+
+Put \(d=K-1\) and \(B=\log(1/\beta)\). The notation \(\asymp_K\)
+means upper and lower bounds by positive constant multiples depending
+only on \(K\).
+
+\begin{theorem}\label{thm:main}
+For each fixed \(K\ge 2\), for all sufficiently small \(\beta>0\)
+and all integers \(M\ge 2\) simultaneously,
+\begin{align}
+ \frac{\ID_M(K,\beta)}{\beta}
+     &\asymp_K \min\{1,(M-1)/B\}, \label{eq:retained}\\
+ 1-\frac{\ID_M(K,\beta)}{\beta}
+     &\asymp_K \min\{1,(B/M)^{2/d}\}. \label{eq:lost}
+\end{align}
+For every law with \(J\ge\beta\), the lower bound in
+\eqref{eq:retained} holds for \(\max_f I(X;f(Y))/J\), and the upper
+bound in \eqref{eq:lost} holds for \(1-\max_f I(X;f(Y))/J\).
+For each pair \((\beta,M)\), a single finite experiment with
+\(J=\beta\), uniform prior and all posterior coordinates at least
+\(1/(2K)\) gives both converse bounds.
+\end{theorem}
+
+Equation~\eqref{eq:retained} gives the order of the retained fraction
+already implicit in \cite[Theorems 1 and 2]{bnop}. When \(M/B\)
+is large, it leaves the distance to full retention undetermined.
+Equation~\eqref{eq:lost} measures that distance.
+
+Bhatt et al.\ \cite[Conjecture 1, equation (7)]{bnop} proposed that for
+each \(K>2\) some fixed \(\eta\in((K-2)/(K-1),1)\) and \(c>0\) would give
+\(\ID_M(K,\beta)<\eta\beta\) whenever \(\beta\) is sufficiently small
+and \(M<cB^{K-1}\). We first give an explicit quantizer which rules out
+this conclusion. The converse will then show that for every fixed
+\(0<\eta<1\) the required budget has order \(B\).
+
+\subsection*{Relation to other bounds}
+
+Tal \cite{tal} and Kartowsky and Tal \cite{kt} obtained the exponent
+\(2/d\) for the worst \emph{additive} loss over discrete channels.
+Adler, Tang and Polyanskiy \cite[Section VII]{atp} relate this problem
+to quantizing probability vectors under mean relative entropy.
+An additive guarantee \(C_K M^{-2/d}\) alone would require a budget
+of order \(\beta^{-d/2}\) to certify a fixed relative accuracy at
+\(J=\beta\). In binary testing, Kazemi, Pensia and Jog
+\cite[Theorem 4 and the discussion following it]{kpj} give a related
+reverse data processing bound for pairs of distributions and discuss
+binary input priors.
+
+There is also a geometric precedent. Har-Peled and Mazumdar \cite{hm}
+use grids with geometrically increasing spacing for Euclidean
+clustering. Bhattacharya, Freund and Jaiswal \cite[Theorem 1]{bfj}
+study how many centers reduce the squared error of a finite data set
+to a prescribed fraction. Their bounds involve the logarithm of the
+sample size. Here even a continuous observation is allowed. The lower
+bound on information sets the smallest scale, and the loss estimate
+must remain valid when a posterior coordinate vanishes.
+
+\section{A construction with one scale per reading}
+
+Let \(\pi\) denote the prior and \(P=P(Y)\) the posterior vector.
+For general \(Y\) we may take \(P_i\) to be the Radon--Nikodym
+derivative of \(\Pr(X=i,Y\in\cdot)\) with respect to the law of \(Y\),
+choosing a probability vector on the exceptional null set.
+Use \(\KL{p}{q}=\sum_i p_i\log(p_i/q_i)\), with zero summands for
+\(p_i=0\) and value \(+\infty\) if \(p_i>0\) and \(q_i=0\) for some \(i\).
+For \(U=f(Y)\), let \(\bar P_U=\E[P\mid U]\).
+Expanding the logarithms and conditioning on \(U\) gives
+\begin{equation}\label{eq:loss}
+ J=\E\KL{P}{\pi},\qquad
+ J-I(X;U)=\E\KL{P}{\bar P_U}.
+\end{equation}
+Replacing \(\bar P_U\) on the right by any assigned vector \(q_U\)
+increases that expectation by \(\E\KL{\bar P_U}{q_U}\).
+
+In particular, the maximum in the definition exists. Minimize
+\(\E\min_{\ell\le M}\KL{P}{q_\ell}\) over the product of \(M\)
+closed probability simplices. This nonnegative objective is lower
+semicontinuous by Fatou's lemma and finite somewhere, for instance at
+\(q_\ell=\pi\). At a minimizing tuple assign each posterior to its
+first minimizing index. This is measurable. Replacing the assigned
+vectors by the conditional means cannot increase the loss, while any
+labeling with its means has loss at least the minimum just taken.
+
+Set \(Z=\sqrt P\), \(z_*=\sqrt\pi\) coordinate by coordinate, and
+\(R=\norm{Z-z_*}_2\). Both vectors are nonnegative unit vectors.
+Applying \(-\log u\ge 1-u\) to \(u=\sqrt{\pi_i/P_i}\) on the positive
+coordinates of \(P\) gives
+\begin{equation}\label{eq:radius}
+ R^2=2-2\sum_i\sqrt{P_i\pi_i}\le \KL{P}{\pi},
+ \qquad \E R^2\le J,\qquad R\le\sqrt 2 .
+\end{equation}
+A coordinate with \(\pi_i=0\) is zero almost surely.
+
+\begin{lemma}\label{lem:cell}
+If all the square-root vectors in one cell lie in a Euclidean ball
+of radius \(s\), the mean relative entropy to the cell's posterior
+mean, conditional on the cell, is at most \(2Ks^2\).
+\end{lemma}
+
+\begin{proof}
+For a random variable \(T\) with \(0\le a\le T\le b\) we use
+\begin{equation}\label{eq:range}
+ \E\left[T^2\log\frac{T^2}{\E T^2}\right]\le \tfrac12(b-a)^2,
+\end{equation}
+interpreting a zero mean as zero loss. This follows from the classical
+two-point logarithmic Sobolev inequality
+\cite[Lemma 4.1]{cm}. We include a proof in the appendix.
+Apply \eqref{eq:range} to each \(T=\sqrt{P_i}\) under the conditional
+law. Each range has length at most \(2s\), and summation gives the claim.
+\end{proof}
+
+\begin{proposition}\label{prop:budget}
+For \(0<\beta<1\), \(0<\varepsilon<1\) and \(J\ge\beta\), a deterministic
+quantizer retains at least \((1-\varepsilon)J\) with at most
+\begin{equation}\label{eq:budget}
+ K\left(1+\left\lceil\log_2\sqrt{2/\beta}\right\rceil\right)
+ \left(1+\frac{2\sqrt{10}\,K}{\sqrt{\varepsilon}}\right)^d
+\end{equation}
+labels.
+\end{proposition}
+
+\begin{proof}
+Give the inner region \(R\le\sqrt\beta\) scale \(L=\sqrt\beta\).
+For \(j=1,\dots,\lceil\log_2\sqrt{2/\beta}\rceil\), give the region
+\(L/2<R\le L\) scale \(L=2^j\sqrt\beta\). Within each region cover
+the possible \(Z\)'s by balls of radius \(s=\delta L\), where
+\(0<\delta<1\).
+
+To count these balls, split the region according to the largest coordinate
+of \(Z\), breaking ties by the smallest index. On a given piece delete
+that coordinate. The remaining \(d\) coordinates \(u\) satisfy
+\(\norm{u}_2^2\le 1-1/K\), and their distance to the projection of
+\(z_*\) is at most \(L\). The deleted coordinate is
+\(\sqrt{1-\norm{u}_2^2}\), whose gradient has norm at most
+\(\sqrt{K-1}\) on this convex domain. Thus the inverse projection
+is \(\sqrt K\)-Lipschitz. In the projected piece choose a maximal
+set of points separated by more than \(s/\sqrt K\). Balls about them
+of radius \(s/(2\sqrt K)\) are disjoint and lie in a ball of radius
+\(L+s/(2\sqrt K)\). Volume comparison bounds the number by
+\((1+2\sqrt K/\delta)^d\). Maximality gives the required cover after
+lifting, and assigning the first covering ball gives measurable cells.
+
+With the scale \(L\) treated as a function of the reading, we have
+\(L^2\le\beta+4R^2\). By Lemma~\ref{lem:cell} and
+\eqref{eq:loss}--\eqref{eq:radius},
+\[
+ J-I(X;U)\le 2K\delta^2\E L^2
+ \le 2K\delta^2(\beta+4J)\le 10K\delta^2J .
+\]
+Taking \(\delta=\sqrt{\varepsilon/(10K)}\) gives \eqref{eq:budget}.
+\end{proof}
+
+The scale alone would lose the sign in the opening example.
+The small balls resolve the direction and the position within the
+chosen scale. Crucially, the number of balls per scale is independent
+of \(\beta\). For \(K>2\) and the proposed \(\eta\), take
+\(\varepsilon=(1-\eta)/2\). The ceiling of \eqref{eq:budget} is
+\(O_{K,\eta}(B)=o(B^{K-1})\) and guarantees strictly more than
+\(\eta\beta\). This proves the contradiction to the conjecture.
+
+\section{One finite experiment giving both converse bounds}
+
+We now construct a law that makes the number of scales and the cost
+within each scale matter simultaneously. All constants in this section
+may depend on \(K\), and none depend on \(M\) or \(\beta\).
+
+\subsection*{Probability mass at each distance}
+
+Take \(\pi=(1/K,\dots,1/K)\) and identify \(\R^d\) isometrically with
+the zero-sum subspace of \(\R^K\). We write \(\pi+v\) for the resulting
+perturbation of the prior. Fix \(h=1/(4K)\). If
+\(\norm{v}_2,\norm{w}_2\le 2h\), then \(\pi+v\) and \(\pi+w\) have all
+coordinates in \([1/(2K),3/(2K)]\) and
+\begin{equation}\label{eq:quad}
+ \tfrac K3\norm{v-w}_2^2
+ \le \KL{\pi+v}{\pi+w}
+ \le K\norm{v-w}_2^2 .
+\end{equation}
+Indeed, relative entropy is the remainder after subtracting the
+first-order Taylor polynomial of \(\sum_i p_i\log p_i\) at \(\pi+w\).
+Its Hessian along the segment has diagonal entries between \(2K/3\)
+and \(2K\) and zero off-diagonal entries.
+
+Let \(r_j=h8^{-j}\), taking \(j=0,\dots,n-1\) for exactly the radii
+with \(r_j\ge\sqrt\beta\). Then
+\(n=1+\lfloor\log_8(h/\sqrt\beta)\rfloor\asymp_K B\) for sufficiently
+small \(\beta\). Choose
+\[
+ a=\frac{1}{8\sqrt d},\qquad
+ m=\left\lceil 8(M+1)^{1/d}\right\rceil .
+\]
+In each of the two cubes \(\pm e_1+[-a,a]^d\), subdivide each edge into
+\(m\) equal parts and take the \(m^d\) subcube centers. Here \(e_1\)
+is the first coordinate unit vector in \(\R^d\).
+Let \(T\) be uniform on the \(2m^d\) points. Reflection symmetry gives
+\(\E T=0\), and every point satisfies
+\(7/8\le\norm{T}_2\le 9/8\).
+
+On layer \(j\) let \(V\) have law \(r_jT\). Write
+\[
+ F_j=\E\KL{\pi+r_jT}{\pi},\qquad
+ A=\frac{\beta}{\sum_{j=0}^{n-1} F_j/r_j^2}.
+\]
+By \eqref{eq:quad}, \(F_j\asymp_K r_j^2\) and \(A\asymp_K\beta/n\).
+Give layer \(j\) probability \(A/r_j^2\), and put the remaining mass
+at \(V=0\). This is feasible since
+\[
+ \sum_{j=0}^{n-1}\frac{A}{r_j^2}
+   \le \frac{64A}{63r_{n-1}^2}
+   \le \frac{64A}{63\beta}=O_K(1/n)<1
+\]
+for all sufficiently small \(\beta\), uniformly in \(M\).
+Finally set \(Y=V\) and draw \(X\) conditionally with probabilities
+\(\pi+V\). Then \(\E V=0\) gives the stated prior, and the definition
+of \(A\) gives \(J=\sum_j AF_j/r_j^2=\beta\) exactly.
+
+\subsection*{How much can one label retain?}
+
+Consider a cell \(C\) of positive probability \(p_C\). For every
+\(s>0\), separate layers with \(r_j\le s\) from those with \(r_j>s\).
+Even if the cell takes all the mass of the latter layers,
+\[
+ \norm{\E[V\mathbf 1_C]}_2
+ \le \frac98\left(s p_C+\sum_{r_j>s}\frac{A}{r_j}\right)
+ \le \frac98\left(s p_C+\frac{8A}{7s}\right).
+\]
+With \(s=\sqrt{A/p_C}\) the squared norm is at most a constant times
+\(A p_C\). The cell contributes
+\[
+ p_C\KL{\pi+\E[V\mid C]}{\pi}
+ \le K\,\frac{\norm{\E[V\mathbf 1_C]}_2^2}{p_C}
+ \le C_K A
+\]
+to the retained information by \eqref{eq:quad}.
+Summing over cells gives \(I(X;U)\le C_K M\beta/n\).
+Together with \(I(X;U)\le\beta\) and \(M\le 2(M-1)\), this gives the
+upper bound in \eqref{eq:retained}.
+
+\subsection*{How much must many labels still lose?}
+
+For each used label \(\ell\), write its posterior as \(\pi+w_\ell\).
+Let \(m_j\) count those \(w_\ell\) with
+\(r_j/2\le\norm{w_\ell}_2\le 2r_j\). These annuli are disjoint, so
+\(\sum_jm_j\le M\). Every other center is at least \(3r_j/8\) from
+every point on layer \(j\).
+
+In the coordinates of \(T\), take balls of radius
+\(\rho_j=(a/8)(m_j+1)^{-1/d}\) around the \(m_j\) rescaled centers.
+The grid spacing along each axis is \(2a/m\), so any one ball contains
+at most \((1+m\rho_j/a)^d\) points of each cube. The covered fraction
+of the layer is at most
+\[
+ m_j(1/m+\rho_j/a)^d
+ \le \frac{m_j}{m_j+1}\,4^{-d}\le 4^{-d}.
+\]
+All uncovered points have distance at least \(r_j\rho_j\) from
+\emph{every} center in the original coordinates, since \(\rho_j<3/8\).
+Thus even the nearest assignment has conditional mean squared error
+at least \((1-4^{-d})r_j^2\rho_j^2\). Multiplying by the layer
+probabilities, using \eqref{eq:loss} and \eqref{eq:quad}, and applying
+convexity of \(x\mapsto(1+x)^{-2/d}\) gives
+\begin{align*}
+ J-I(X;U)
+ &\ge c_K A\sum_{j=0}^{n-1}(1+m_j)^{-2/d}\\
+ &\ge c_K A n(1+M/n)^{-2/d}\\
+ &\ge c'_K\beta\min\{1,(B/M)^{2/d}\}.
+\end{align*}
+The grid was fixed before the labeling. The resulting finite law
+therefore proves the lower bound in \eqref{eq:lost} against every
+\(M\)-label rule.
+
+\section{Completing the bounds and reading the budget}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+It remains to show the guarantees for every law. For small \(\beta\)
+the ceiling of \eqref{eq:budget} is at most
+\(C_K B\varepsilon^{-d/2}\). When \(M>C_K B\), choose
+\(\varepsilon=(C_KB/M)^{2/d}\). For smaller budgets use the trivial
+bound of one on the loss fraction. This gives the upper bound in
+\eqref{eq:lost}.
+
+For \eqref{eq:retained} use Proposition~\ref{prop:budget} at
+\(\varepsilon=1/2\). Its \(N\le C'_K B\) nonempty cells retain at least
+\(J/2\). If \(M<N\), keep the \(M-1\) cells with the largest contributions
+\(p_C\KL{\E[P\mid C]}{\pi}\) and merge the rest, as in
+\cite[Proposition 1 and Corollary 1]{bnop}. The retained cells alone
+contribute at least \((M-1)J/(2N)\). This proves the lower bound.
+Both guarantees have been proved relative to each law's \(J\), so
+taking the infimum for \(J\ge\beta\) gives the stated conclusions.
+\end{proof}
+
+For a fixed target fraction \(\eta\) in \((0,1)\),
+Proposition~\ref{prop:budget} and \eqref{eq:retained} give the matching
+upper and lower orders \(\log(1/\beta)\). More precisely, let
+\(M_*(K,\beta,\varepsilon)\) be the smallest budget for which
+\(\ID_M(K,\beta)\ge(1-\varepsilon)\beta\). For \(0<\varepsilon\le 1/2\),
+\[
+ M_*(K,\beta,\varepsilon)\asymp_K
+      \varepsilon^{-d/2}\log(1/\beta).
+\]
+Indeed, when \(\varepsilon\) is smaller than the lower comparison
+constant in \eqref{eq:lost}, invert that inequality. For larger
+\(\varepsilon\le 1/2\), retaining half already costs order \(B\)
+by \eqref{eq:retained}. Proposition~\ref{prop:budget} supplies the
+upper bound throughout, even for the stricter requirement of retaining
+\((1-\varepsilon)J\) for each law.
+
+For three source classes the near-lossless budget thus scales as
+\(B/\varepsilon\). With five classes it scales as \(B/\varepsilon^2\).
+The dimension affects the accuracy cost within a scale. In both cases
+the number of scales grows as a single logarithm. The constants may
+depend on the class count, and the rule needs access to the posterior
+map. The theorem gives no guarantee for a table fixed before the
+observation law is specified.
+
+\appendix
+\section{The entropy bound for a cell}\label{app:entropy}
+
+Here is a direct verification of \eqref{eq:range}. At a fixed mean of
+\(T^2\), replacing \(T^2\) by a variable on the endpoints \(a^2,b^2\)
+with the same mean can only increase \(\E[T^2\log T^2]\), by the chord
+bound for the convex function \(u\log u\). Denote the probabilities of
+\(b^2,a^2\) by \(p,q\). Degenerate laws give zero. For \(p,q>0\) put
+\[
+ c=pq\,\frac{\log(q/p)}{q-p},
+\]
+using \(c=1/2\) when \(p=q\). The two-point bound is \(c(b-a)^2\).
+
+To see this, assume \(a>0\) and \(p\ne q\), and set \(x=b/a\).
+After dividing by \(a^2\) the required difference is
+\[
+ F(x)=c(x-1)^2-px^2\log x^2+(px^2+q)\log(px^2+q).
+\]
+On \(x>0\) one has
+\[
+ F'(x)=2c(x-1)-2px\log\frac{x^2}{px^2+q},\qquad
+ F'''(x)=\frac{4pq(px^2-q)}{x(px^2+q)^2}.
+\]
+At both \(1\) and \(q/p\), \(F\) and \(F'\) vanish. There \(F''\)
+equals, respectively,
+\(2pq[\log(q/p)/(q-p)-2]\) and
+\(2p^2[\log(q/p)/(q-p)-2]\), both positive since the average of \(1/u\)
+between \(p\) and \(q\) strictly exceeds its value at their midpoint.
+Thus both points are strict local minima. Rolle's theorem gives a
+third zero of \(F'\) between them. There can be no fourth, since
+\(F'''\) has only one zero. Consequently \(F\ge0\) throughout.
+Continuity gives the cases \(a=0\) and \(p=q\).
+
+Finally, by symmetry take \(t=q/p\ge1\). For \(t>1\),
+\(c=t\log t/(t^2-1)\le 1/2\) because
+\(\log t\le(t-t^{-1})/2\), as follows by differentiation.
+This proves \eqref{eq:range}, including cells intersecting the boundary
+of the simplex.
+
+\par\medskip\noindent\makebox[\linewidth]{\parbox{.81\linewidth}{\centering\small\hyphenpenalty=10000\relax AI disclosure. Codex assisted with lean 4 computation checks, literature searches and manuscript Paraphrasing.}}\par
+\begin{thebibliography}{9}
+
+\bibitem{bnop}
+A. Bhatt, B. Nazer, O. Ordentlich and Y. Polyanskiy.
+Information-distilling quantizers.
+\emph{IEEE Transactions on Information Theory} \textbf{67} (2021),
+2472--2487. \ddoi{10.1109/TIT.2021.3059338}.
+\href{https://arxiv.org/abs/1812.03031v2}{Author version, arXiv:1812.03031v2}.
+
+\bibitem{tal}
+I. Tal. On the construction of polar codes for channels with moderate
+input alphabet sizes.
+\emph{IEEE Transactions on Information Theory} \textbf{63} (2017),
+1425--1433. \ddoi{10.1109/TIT.2017.2649464}.
+
+\bibitem{kt}
+A. Kartowsky and I. Tal. Greedy-merge degrading has optimal power-law.
+\emph{IEEE Transactions on Information Theory} \textbf{65} (2019),
+917--934. \ddoi{10.1109/TIT.2018.2879802}.
+
+\bibitem{atp}
+A. Adler, J. Tang and Y. Polyanskiy.
+Efficient representation of large-alphabet probability distributions.
+\emph{IEEE Journal on Selected Areas in Information Theory}
+\textbf{3} (2022), 651--663. \ddoi{10.1109/JSAIT.2023.3234502}.
+
+\bibitem{kpj}
+H. Kazemi, A. Pensia and V. Jog.
+The sample complexity of distributed simple binary hypothesis testing
+under information constraints.
+\emph{IEEE Transactions on Information Theory} (2026).
+\ddoi{10.1109/TIT.2026.3740318}.
+\href{https://arxiv.org/abs/2506.13686v2}{Author version, arXiv:2506.13686v2}.
+
+\bibitem{hm}
+S. Har-Peled and S. Mazumdar.
+On coresets for \(k\)-means and \(k\)-median clustering.
+\emph{Proceedings of the 36th ACM Symposium on Theory of Computing}
+(2004), 291--300. \ddoi{10.1145/1007352.1007400}.
+\href{https://arxiv.org/abs/1810.12826}{Author version, arXiv:1810.12826}.
+
+\bibitem{bfj}
+A. Bhattacharya, Y. Freund and R. Jaiswal.
+On the \(k\)-means/median cost function.
+\emph{Information Processing Letters} \textbf{177} (2022), 106252.
+\ddoi{10.1016/j.ipl.2022.106252}.
+
+\bibitem{cm}
+D. Chafa\"i and F. Malrieu.
+On fine properties of mixtures with respect to concentration of measure
+and Sobolev type inequalities.
+\emph{Annales de l'Institut Henri Poincar\'e, Probabilit\'es et Statistiques}
+\textbf{46} (2010), 72--96. \ddoi{10.1214/08-AIHP309}.
+
+\end{thebibliography}
+\end{document}

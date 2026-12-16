@@ -1,0 +1,717 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=23.5mm,right=23.5mm,top=22mm,bottom=23.5mm]{geometry}
+\ifdefined\XeTeXversion\else\usepackage[T1]{fontenc}\usepackage{lmodern}\fi
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cN}{\mathcal N}
+\IfFileExists{mathtools.sty}{\usepackage{mathtools}}{}
+
+\definecolor{NoteInk}{RGB}{21,52,80}
+\definecolor{NoteLink}{RGB}{15,74,108}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NoteLink,citecolor=NoteLink,urlcolor=NoteLink,
+  pdfauthor={Kaizhe Zhang and Mingkang Zhao},pdftitle={Optimal testing after sample replacements Why trim both tails, and when do ties matter?},pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{2.7em}
+\setlength{\parindent}{1.35em}
+\setlength{\footskip}{26pt}
+\clubpenalty=7500
+\widowpenalty=7500
+\displaywidowpenalty=5000
+\raggedbottom
+\AddToHook{env/thebibliography/begin}{\small\raggedright}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.85ex \@plus -.7ex \@minus -.2ex}{1.25ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{NoteInk}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2.3ex \@plus -.55ex \@minus -.2ex}{.9ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries\color{NoteInk}}}
+\renewcommand{\@maketitle}{%
+  \newpage\begingroup\centering
+  {\fontsize{17.4}{21.4}\selectfont\bfseries\color{NoteInk}\@title\par}
+  \vspace{10pt}\@author\par
+  \vspace{6pt}{\color{NoteInk}\hrule height .5pt}\endgroup}
+\makeatother
+\renewenvironment{abstract}{\par\vspace{10pt}\begingroup\small\noindent
+  \textbf{\textcolor{NoteInk}{Abstract.}}\enspace\ignorespaces}%
+  {\par\endgroup\vspace{3pt}}
+\newcommand{\NoteAuthor}{%
+  {\large Kaizhe Zhang\textsuperscript{1,*}\quad and\quad
+   Mingkang Zhao\textsuperscript{2}\par}
+  \vspace{5pt}
+  {\fontsize{9}{11.3}\selectfont
+  \textsuperscript{1}School of Energy and Environment, City University of Hong Kong,\\
+  Tat Chee Avenue, Kowloon, Hong~Kong~SAR,~China\par
+  \vspace{2pt}
+  \textsuperscript{2}School of Physics and Astronomy, Sun Yat-sen University,\\
+  2 Daxue Road, Zhuhai 519082, Guangdong,~China\par
+  \vspace{4pt}
+  \textsuperscript{*}Correspondence \href{mailto:kaizzhang9-c@my.cityu.edu.hk}{kaizzhang9-c@my.cityu.edu.hk} (K.Z.)\qquad
+  \href{mailto:zhaomk5@mail3.sysu.edu.cn}{zhaomk5@mail3.sysu.edu.cn} (M.Z.)\par
+  K.Z. \href{https://orcid.org/0009-0007-5676-122X}{ORCID 0009-0007-5676-122X}\qquad
+  M.Z. \href{https://orcid.org/0009-0003-4485-8092}{ORCID 0009-0003-4485-8092}\par}}
+
+\title{Optimal testing after sample replacements\\
+Why trim both tails, and when do ties matter?}
+\author{\NoteAuthor}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Two specified laws generate independent samples. After seeing the full
+sample, an adversary can replace up to \(k\) readings under the null or
+\(\ell\) under the alternative. We determine the best guaranteed power
+at each false-alarm level. On a finite alphabet it suffices to sort by
+the individual likelihood ratios, discard the \(\ell\) lowest and \(k\)
+highest, and use an increasing function of the retained list. A
+rearrangement of the rejection probabilities proves this reduction for
+all randomized tests. Finite ordered partitions extend the value formula
+to general observation laws. Suppose the total variation distance
+\(\Delta\) lies in \((0,1)\) and the total allowance is
+\(n\Delta-d\sqrt n+o(\sqrt n)\) for a fixed real \(d\).
+At each fixed false-alarm level in \((0,1)\), optimal power converges
+to that of increasing rules on the Gaussian limits of one or two
+count statistics. A second count can help even though the observations it adds have identical
+probability under the two hypotheses.
+\end{abstract}
+
+\section{Which readings can we trust?}
+
+Consider an instrument that reports one of three labels on each trial.
+The probabilities of the high and low labels are interchanged between
+two proposed models, while the middle label has the same probability
+in both. If some reports may be corrupted, it is natural to discard
+extreme readings. How many should be discarded at each end? Is it safe
+to ignore the middle label when deciding between the models?
+
+Suppose the clean vector has law \(P^n\) under the null and \(Q^n\)
+under the alternative. The single-reading laws \(P,Q\) are on a common standard Borel space.
+An editor can inspect the entire vector before choosing at most \(k\)
+positions under \(P\), or at most \(\ell\) under \(Q\), and replacing
+their values arbitrarily. The editor knows the hypothesis and the test.
+A measurable test \(\phi\) assigns each reported vector a rejection
+probability in \([0,1]\). The final random draw is private to the tester.
+
+Let \(s(\phi)\) be the supremum of the null rejection probability over
+the allowed edits and \(p(\phi)\) the infimum under the alternative.
+We allow measurable randomized edit kernels supported on the respective
+Hamming balls, so these definitions require no measurable maximizer.
+For \(0<\alpha<1\) put
+\[
+ \beta_n(\alpha;k,\ell)=\sup_{s(\phi)\le\alpha}p(\phi),
+ \qquad r=k+\ell.
+\]
+An increasing function below means nondecreasing in every coordinate.
+An upper set contains every larger vector whenever it contains a vector.
+Use the score
+\[
+ \nu=(P+Q)/2,\qquad D=dQ/d\nu,\qquad dP/d\nu=2-D.
+\]
+The order of \(D\in[0,2]\) is the order of the likelihood ratio
+\(D/(2-D)\), including an infinite value. Choose any measurable version
+with this range. All null sets common to the two clean laws can be
+assigned a fixed occupied label when using a finite partition.
+
+\paragraph{Related results.}
+Mo, Hespanha and Sinopoli \cite[Theorems 2--6]{mo} characterize robust
+decision regions and analyze a detector that drops the same number of
+large and small log likelihood ratios and sums the middle. They obtain
+an error exponent result for a fixed number of attacks. Delgosha,
+Hassani and Pedarsani \cite[eqs.~(12)--(13)]{dhp} also trim before
+summing in a sparse attack model. Vallinayagam, Pensia and Jog
+\cite[Section 7]{vpj} compare sample complexities for adaptive and
+oblivious contamination. Our question concerns the full size--power
+curve at specified sample sizes and replacement budgets. We optimize
+over increasing functions of the whole retained list. The sum of that
+list is just one possible statistic.
+
+The dependence on \(k+\ell\) has a simple explanation. Two clean vectors
+admit a common report exactly when their Hamming distance is at most
+\(r\), since the differing positions can be divided between the two
+budgets. On a finite alphabet, for any \(\lambda>0\),
+\begin{equation}\label{eq:graph}
+ \sup_\phi\{p(\phi)-\lambda s(\phi)\}
+   =\max_R\{Q^n(R)-\lambda P^n(N_r(R))\},
+\end{equation}
+where \(N_r(R)\) is the Hamming \(r\)-neighborhood of a set of alternative
+clean vectors. Indeed, let \(u(x)\) and \(v(y)\) be the largest and
+smallest test values obtainable from null vector \(x\) and alternative
+vector \(y\), respectively. A common report forces \(u(x)\ge v(y)\).
+Integrating the level sets of \(v\) gives the upper bound. For the
+reverse, reject on all reports reachable from \(R\).
+
+At \(\lambda=1\), \eqref{eq:graph} is the minimum probability of more
+than \(r\) mismatches over couplings of the two clean laws. To see this,
+send flow from alternative vertices of capacities \(Q^n\) to null
+vertices of capacities \(P^n\) along the common-report edges. The
+minimum cut is one minus the right side of \eqref{eq:graph}, and a
+maximum flow can be completed to a coupling by pairing its residual
+masses. This is the finite graph version of the connection between
+adversarial risk and transport \cite{pydi}. Tondi, Merhav and Barni
+\cite[Theorem 4]{tondi} also obtain an addition of distortion budgets
+for a metric in their exponent problem. Our first result identifies the
+actual ordered data on which to base the decision.
+
+\section{An exact reduction at a fixed sample size}
+
+Assume first that the alphabet is finite. A likelihood level groups all
+letters having the same score \(D\). For \(r<n\) put \(h=n-r\). Let
+\(P_h^+\) be the law of the largest \(h\) clean levels from \(n\) draws
+under \(P\), and \(Q_h^-\) the law of the smallest \(h\) from \(n\)
+draws under \(Q\). Both lists are kept in increasing order.
+
+\begin{theorem}\label{th:finite}
+If \(r\ge n\), then \(\beta_n(\alpha;k,\ell)=\alpha\). Otherwise, on a
+finite alphabet,
+\begin{equation}\label{eq:finite}
+ \beta_n(\alpha;k,\ell)
+ =\max_{\substack{0\le\psi\le1,\ \psi\ \mathrm{increasing}\\
+                  \E_{P_h^+}\psi\le\alpha}}\E_{Q_h^-}\psi .
+\end{equation}
+To apply the test, sort the \emph{reported} levels and remove the
+\(\ell\) smallest and \(k\) largest, counting repetitions. Apply \(\psi\)
+to the middle \(h\). On a standard Borel space the supremum over these
+increasing middle-list rules equals the unrestricted value. In both
+cases the value depends on \(k,\ell\) only through \(r\).
+\end{theorem}
+
+\subsection{Rearrangement in one coordinate}
+
+For now let all letter probabilities be positive. Fix one coordinate.
+With all other reported coordinates held fixed, write \(f\) for the
+section of the test as a function of this coordinate. Partition
+\([0,1]\) into consecutive intervals \(I_j\) of lengths \(P(D=D_j)\),
+ordered by increasing distinct levels \(D_j\). Let \(f^\uparrow\) be
+the increasing quantile function of the random value \(f(X)\) under
+\(X\sim P\). For every letter with level \(D_j\) define
+\[
+ (Rf)(x)=\frac{1}{|I_j|}\int_{I_j} f^\uparrow(t)\,dt.
+\]
+We will use three properties of this rearrangement. They are
+\begin{equation}\label{eq:R}
+ \E_P Rf=\E_P f,\qquad
+ \E_Q Rf\ge\E_Q f,\qquad
+ f\le g\ \Longrightarrow\ Rf\le Rg.
+\end{equation}
+The first follows from the distribution of the quantile, and the third
+from ordering the quantiles. For the second, put \(Q(x)/P(x)\) on
+its corresponding interval. At each height \(t\), the integral of
+this increasing step function over mass \(P\{f>t\}\) is maximized by
+placing the mass at the right end. Integrate in \(t\) to get the
+inequality, since averaging within each interval preserves its weighted
+integral. Also \(R\) preserves constants and keeps values in the closed
+interval from \(\min f\) to \(\max f\).
+
+\begin{lemma}\label{lem:rearrange}
+Applying \(R\) to every section in one coordinate cannot increase size
+or decrease guaranteed power. This holds for any fixed nonempty family
+of allowed sets of editable positions on either side.
+\end{lemma}
+\begin{proof}
+Hold all other \emph{clean} inputs fixed. The null envelope \(u\) in the
+remaining clean coordinate is the maximum of sections \(f_j\) obtained by
+editing other positions alone, together with constants \(\max f_j\) for
+choices permitting replacement of this coordinate too. When sections
+are rearranged, each surviving \(Rf_j\) is at most \(Ru\) by order
+preservation. Each new constant \(\max Rf_j\) is at most the old constant,
+which in turn is bounded by \(Ru\) because constants are preserved.
+Thus the new upper envelope is at most \(Ru\). The alternative envelope
+\(v\) is a minimum, with constants \(\min f_j\), so its new value is
+at least \(Rv\). Apply \eqref{eq:R} to \(u,v\) and integrate over the
+other clean inputs. Independence gives the required conditional laws.
+\end{proof}
+
+\subsection{Why the two ends can be dropped}
+
+\begin{proof}[Proof of Theorem~\ref{th:finite}]
+If \(r\ge n\), the editors can give the same output law. For example,
+under \(P\) replace the first \(\min(k,n)\) entries by fresh draws from
+\(Q\). Under \(Q\) replace all remaining positions by fresh draws from
+\(P\). The constant rule \(\alpha\) then attains the upper bound.
+
+Otherwise, apply Lemma~\ref{lem:rearrange} in succession. Monotonicity
+and equality on tied levels from previous coordinates persist by the
+order property of \(R\). Average over all coordinate permutations.
+The two problems are permutation invariant, size is convex and
+guaranteed power is concave. We now have a symmetric increasing test
+on levels.
+
+Under \(P\) its largest value is obtained by replacing the \(k\) lowest
+entries by the highest level. Under \(Q\) its smallest value is obtained
+by replacing the \(\ell\) highest entries by the lowest level. These choices
+simultaneously maximize or minimize the count above every cut, and hence
+every sorted entry. The middle positions \(\ell+1,\ldots,n-k\) of these
+two lists have exactly the laws \(P_h^+,Q_h^-\). Define \(\psi\) on a
+middle list by evaluating the symmetric test after padding it with
+\(\ell\) lowest and \(k\) highest levels. On the worst null list this
+can only decrease the value, and on the worst alternative list it can
+only increase it. Conversely any increasing middle-list test has the
+two indicated expectations under the extreme edits. The feasible vectors of
+rejection probabilities form a closed subset of a finite-dimensional
+unit cube, which gives the maximum in \eqref{eq:finite}.
+
+Letters null under both laws can be mapped to any occupied letter.
+Restricting an editor to occupied letters gives one inequality, and
+this mapping realizes the reverse. For other zero probabilities mix
+each law with the same fraction \(\eta>0\) of \(\nu\). This changes \(D\)
+to \((1-\eta)D+\eta\), preserving its order and ties. For fixed \(n\)
+the product laws converge in total variation as \(\eta\downarrow0\).
+This controls both risks uniformly since applying any fixed edit kernel
+contracts total variation. For any original test, extract a converging
+subsequence of its improved middle-list rules to obtain the same
+improvement under the original laws.
+
+Finally partition \([0,2]\) into ordered intervals of mesh at most
+\(\delta\), dropping empty cells and assigning their scores monotonically
+to occupied labels. Tests on the resulting labels are available to the
+full experiment. For the other direction replace the two densities
+relative to \(\nu\) by their cell averages. Each clean product law changes
+by at most \(\varepsilon=n\delta/2\) in total variation, by telescoping.
+Under the averaged laws we may use the same conditional distribution
+inside each occupied cell, namely the restriction of \(\nu\) normalized
+to mass one. This also fixes a version for a cell null on one side.
+Average a full test over independent draws
+from these common conditional laws at the reported labels. Every
+label edit can be implemented on the original space by choosing the
+positions using only the clean labels and drawing replacements within
+the new cells. Untouched entries have the required conditional laws.
+Hence, starting from a full test of size at most \(\alpha\) and power
+\(p\), the label test has size at most \(\alpha+\varepsilon\) and power
+at least \(p-\varepsilon\). Multiply it by
+\(\alpha/(\alpha+\varepsilon)\) and apply the finite reduction.
+As \(\delta\downarrow0\) the values converge. Ordered binning commutes
+with sorting and trimming, which proves the claim.
+\end{proof}
+
+\subsection{A three-label calculation at 800 observations}
+
+Let the labels be \(A,C,B\) in decreasing likelihood order and take
+\[
+ P=(.01,.81,.18),\qquad Q=(.18,.81,.01),\qquad
+ n=800,\quad k=\ell=68 .
+\]
+After trimming, let \(x,z\) be the counts of \(A,B\) in the \(h=664\)
+retained reports. A test increases with \(x\) and decreases with \(z\).
+At size \(0.05\) one optimal rule uses the region
+\[
+ R=\{x\ge13,\ x>z\}
+\]
+most of the time. With probability about \(0.00670\) it uses the
+complement of the reflection of \(R\) across \(x=z\). The random choice
+is made after the report is fixed. The power is between
+\(0.336922594236\) and \(0.336922594237\).
+
+Here are reproducible integer calculations establishing this finite
+example. The general theorems do not require the calculation.
+Under \(P_h^+\) the counts are
+\((\min(h,N_A),(N_B-r)_+)\), where \(N_A,N_B\) are clean counts.
+Under \(Q_h^-\) the distribution is transposed. Write \(D_0=100^{800}\)
+and let \(p_{xz}\) denote \(D_0\) times the null probability.
+For \(0\le x<h\) the nonzero entries are
+\[
+ p_{xz}=\binom{n}{x}\binom{n-x}{r+z}18^{r+z}81^{h-x-z}
+ \quad(1\le z\le h-x),\qquad
+ p_{x0}=\binom{n}{x}99^{n-x}-\sum_{z=1}^{h-x}p_{xz}.
+\]
+Assign the remaining mass to \((h,0)\) and set all other entries to
+zero on the square \(0\le x,z\le h\). Put
+\(p_R=\sum_R p_{xz}/D_0\), \(q_R=\sum_R p_{zx}/D_0\).
+
+Any increasing rejection region extends to the square by taking its
+upward closure. Each row \(x\) then consists of a prefix \(0\le z<j\),
+whose length is nondecreasing in \(x\). Thus the greatest power minus
+size, in integer units, is found by maximizing over all admissible last
+prefix lengths at each step. The following loop gives all checks, using
+zero-based indices and inclusive upper bounds.
+\begin{verbatim}
+H[0..h+1] = 0
+for x = 0..h:
+    best = H[0]
+    row = 0
+    for j = 0..h+1:
+        best = max(best,H[j])
+        if j > 0: row = row + p[j-1,x] - p[x,j-1]
+        H[j] = best + row
+\end{verbatim}
+The running maximum uses the previous row's entries before overwriting
+them. Direct integer evaluation yields
+\begin{align*}
+ \max_j H[j]&=D_0(q_R-p_R),\\
+ \left\lfloor10^{12}(p_R,q_R,q_R-p_R)\right\rfloor
+    &=(45834775364,332757369601,286922594236),
+\end{align*}
+with componentwise floors. The same upper bound on power minus size
+holds for every randomized increasing test by integrating its upper
+level sets. Reflection followed by complementation gives size
+\(1-q_R\) and power \(1-p_R\), hence the same difference. As
+\(p_R<.05<1-q_R\), the exact weight on this second rule is
+\((.05-p_R)/(1-p_R-q_R)\), giving the stated optimal power.
+
+\section{The critical number of replacements}
+
+Define
+\[
+\begin{gathered}
+ A=\{D>1\},\quad C=\{D=1\},\\
+ a=P(A),\quad b=Q(A),\quad c=P(C)=Q(C),\quad
+ \Delta=b-a=\|Q-P\|_{\TV},
+\end{gathered}
+\]
+where total variation is the supremum of the probability gap over
+events. In the example \(\Delta=.17\) and \(r=n\Delta\).
+The scale \(n\Delta\) follows from two simple comparisons. Couple the
+clean samples by independently matching the common part of the two
+laws at each position. The mismatch count has law
+\(\operatorname{Bin}(n,\Delta)\). Whenever it is at most \(r\), divide
+the mismatches to produce a common report. Conditional distributions
+given the respective clean samples realize legal edits. Thus
+\(\beta_n\le\alpha+\Pr\{\operatorname{Bin}(n,\Delta)>r\}\).
+Conversely the count on \(A\) is increased by at most \(k\) under
+\(P\) and decreased by at most \(\ell\) under \(Q\). If
+\((n\Delta-r)/\sqrt n\to+\infty\), a cut halfway between \(na+k\) and \(nb-\ell\)
+has both errors tending to zero by the variance bound for a binomial.
+If \((r-n\Delta)/\sqrt n\to+\infty\), the coupling and the constant test give
+\(\beta_n\to\alpha\).
+
+For the transition itself, assume \(0<\Delta<1\) and
+\begin{equation}\label{eq:critical}
+ r_n=k_n+\ell_n=n\Delta-d\sqrt n+o(\sqrt n),\qquad d\in\R.
+\end{equation}
+Use \(T_1=A\) and, when \(c>0\), \(T_2=A\cup C\). Write \(\ind\)
+for a vector of ones of the corresponding dimension. Define
+\[
+ \Sigma_t=\begin{pmatrix}
+ t(1-t)&t(1-t-c)\\
+ t(1-t-c)&(t+c)(1-t-c)
+ \end{pmatrix},\qquad
+ X\sim\cN(0,\Sigma_a),\qquad Y\sim\cN(d\ind,\Sigma_b).
+\]
+When \(c=0\) keep only the first coordinate and its variance.
+
+\begin{theorem}\label{th:limit}
+At every \(0<\alpha<1\), for any two clean laws as above,
+\begin{equation}\label{eq:limit}
+ \lim_{n\to\infty}\beta_n(\alpha;k_n,\ell_n)
+ =\cB(\alpha)
+ :=\sup_{\substack{0\le f\le1,\ f\ \mathrm{increasing\ and\ Borel}\\
+                   \E f(X)\le\alpha}}\E f(Y).
+\end{equation}
+Increasing tests on the reported counts of the \(T_j\) suffice in the
+limit. If \(c=0\) and \(0<a<b<1\), \(\cB\) is the upper concave envelope
+of the curve
+\[
+ u\longmapsto
+ \Phi\left(\frac{d+\sqrt{a(1-a)}\,\Phi^{-1}(u)}
+                 {\sqrt{b(1-b)}}\right),\qquad 0<u<1,
+\]
+including endpoints \((0,0),(1,1)\), where \(\Phi\) is the standard
+normal distribution function.
+\end{theorem}
+
+For finite alphabets, Yu's central limit theorem for Strassen's transport
+problem \cite[Theorem 6]{yu} already gives a Gaussian transport
+comparison for the equal-weight value in \eqref{eq:graph}, with its
+one-sided bounds and equality at continuity points. Take the cost of a
+mismatch to be one and the scaled displacement there to be \(-d\).
+Our goal is to describe all false-alarm levels using observable counts,
+including for continuous observations and singular Gaussian limits.
+
+\subsection{Two uniform comparisons}
+
+Let \(K_H(S)\) count members of a set \(S\) in a clean sample from \(H\).
+Writing \(t_j=P(T_j)\), set
+\[
+ X_{n,j}=\frac{K_P(T_j)-nt_j}{\sqrt n},\qquad
+ Y_{n,j}=\frac{K_Q(T_j)-r_n-nt_j}{\sqrt n}.
+\]
+Each cut has gap \(\Delta\). The multivariate central limit theorem
+gives \(X_n\Rightarrow X,\ Y_n\Rightarrow Y\), with covariance as
+displayed since the events are nested. Weak convergence alone does
+not justify testing by a different discontinuous rule for each \(n\).
+
+\begin{lemma}\label{lem:move}
+For any \(\epsilon_n\downarrow0\) and increasing Borel tests \(f_n\),
+there are increasing Borel tests \(g_n\) such that
+\[
+ \E g_n(X)\le\E f_n(X_n-\epsilon_n\ind)+o(1),\qquad
+ \E g_n(Y)\ge\E f_n(Y_n+\epsilon_n\ind)-o(1).
+\]
+For any fixed increasing Borel test \(f\) there are increasing Borel
+tests \(h_n\) such that
+\(\E h_n(X_n)\le\E f(X)+o(1)\) and
+\(\E h_n(Y_n)\ge\E f(Y)-o(1)\).
+\end{lemma}
+\begin{proof}
+By the representation theorem for weak convergence on Euclidean space,
+couple each sequence separately to its limit with maximum coordinate
+error at most \(\delta_n\downarrow0\) except with probability \(o(1)\).
+For \(c>0\), \(\det\Sigma_t=tc(1-t-c)\). Thus each law has a density
+in its nonconstant coordinates. No coordinate is constant for both
+laws since their event probabilities differ by \(\Delta\in(0,1)\).
+Translation in the random coordinates by a vanishing vector changes
+the law by \(o(1)\) in total variation, by continuity of translations
+in \(L^1\).
+
+For \(\eta=\delta_n+\epsilon_n\) choose \(v\) with entry \(-\eta\)
+where \(X\) is constant, \(+\eta\) where \(Y\) is constant, and zero
+elsewhere. Set \(g_n(z)=f_n(z+v)\). The laws of \(X+v\) and
+\(X-\eta\ind\) differ by \(o(1)\) in total variation, as do those of
+\(Y+v\) and \(Y+\eta\ind\). Monotonicity on the successful couplings
+now gives the first assertions. For the converse choose \(v\) in the
+same way with \(\eta=\delta_n\) and set \(h_n(z)=f(z+v)\).
+On successful couplings \(X_n+v\le X+\delta_n\ind+v\) and
+\(Y_n+v\ge Y-\delta_n\ind+v\). These latter translations vanish
+identically on the corresponding constant coordinates, giving the
+claims by the same argument.
+\end{proof}
+
+\begin{lemma}\label{lem:nest}
+For a finite nested family of sets \(S\) contained in a set of
+\(H\)-probability \(p\),
+\[
+ \E\max_S|K_H(S)-nH(S)|\le4\sqrt{np}.
+\]
+\end{lemma}
+\begin{proof}
+Replace the means by the counts of an independent sample using Jensen's
+inequality. Independently swap the two readings in each pair with
+probability \(1/2\). The joint law is unchanged, and these swaps multiply
+the indicator differences by independent random signs. Separate the
+two signed sums by the triangle inequality. Conditional on either
+sample, the sums over nested sets occur among partial sums of signs
+ordered by first inclusion. The \(L^2\) martingale maximal inequality
+bounds the expected maximum absolute value by twice the square root
+of the number in the containing set. Take expectations, use Jensen's
+inequality and add the two bounds.
+\end{proof}
+
+\subsection{Reduction of all other likelihood cuts}
+
+\begin{proof}[Proof of Theorem~\ref{th:limit}]
+For the lower bound subtract \(nt_j+k_n\) from each reported count and
+divide by \(\sqrt n\). This vector is at most \(X_n\) under the null
+and at least \(Y_n\) under the alternative. Use \(h_n\) from
+Lemma~\ref{lem:move} for a feasible Gaussian test, scaling down by a
+factor tending to one if needed to enforce size \(\alpha>0\).
+
+For the upper bound use the finite partitions of
+Theorem~\ref{th:finite} with mesh \(o(1/n)\). Isolate the tie \(C\)
+and keep the two signs separate. The power loss is \(o(1)\). Each
+upper cut \(S\) of this ordered alphabet is either contained in \(A\)
+or contains \(A\cup C\), up to common null sets. Define
+\[
+ D_S=\Delta-[Q(S)-P(S)]
+     =\int_{S\triangle A} 2|D-1|\,d\nu .
+\]
+The sorted list in \eqref{eq:finite} is determined by its counts above
+all cuts, and the order on the list is exactly the order on these
+counts. At cut \(S\) the two effective counts are
+\[
+ \min(h,K_P(S)),\qquad \max(0,K_Q(S)-r_n),\qquad h=n-r_n .
+\]
+Extend any increasing test of this count vector to all real vectors by
+taking the greatest value at feasible vectors below its argument, or
+zero if there are none.
+
+Call a cut near if \(D_S\le n^{-1/4}\). Assign \(j=1\) to cuts contained
+in \(A\), \(j=2\) to cuts containing \(A\cup C\), using only \(j=1\)
+when \(c=0\). Uniformly for near cuts, \(\nu(S\triangle T_j)\to0\).
+Indeed, these differences exclude the tie. The part on which
+\(2|D-1|\ge\delta\) has measure at most \(n^{-1/4}/\delta\), and
+\(\nu\{0<2|D-1|<\delta\}\to0\) as \(\delta\downarrow0\).
+On each side the differences are nested, so their union has vanishing
+mass under both \(P,Q\). Lemma~\ref{lem:nest} gives, for \(H=P,Q\),
+\[
+ \max_{S\ \mathrm{near}}
+ \left|K_H(S)-nH(S)-K_H(T_j)+nH(T_j)\right|
+ =o_{\mathbb P}(\sqrt n).
+\]
+
+Given a real vector \(z\) with one or two coordinates, form at every
+cut a value \(L_S(z)\) and clip it to \([0,h]\). We use
+\[
+ L_S(z)=
+ \begin{cases}
+ nP(S)+\sqrt n\,z_j & S\ \text{near},\\
+ nP(S)-nD_S/2 & \text{otherwise}.
+ \end{cases}
+\]
+Composing this vector with the extended test gives an increasing
+Borel test \(f_n(z)\). For some \(\epsilon_n\downarrow0\), with
+probability tending to one the null effective counts dominate the
+clipped vector at \(X_n-\epsilon_n\ind\). The alternative effective
+counts are bounded above by the clipped vector at
+\(Y_n+\epsilon_n\ind\) with probability tending to one.
+
+For near cuts these assertions follow from the preceding uniform bound,
+since on the alternative side the mean difference contributes the
+additional term \(-nD_S\le0\). For other cuts \(nD_S>n^{3/4}\),
+whereas the maximum centered count error is \(O_{\mathbb P}(\sqrt n)\)
+by Lemma~\ref{lem:nest} with \(p=1\), and \(n\Delta-r_n=O(\sqrt n)\).
+Clipping preserves both inequalities. Lemma~\ref{lem:move} now gives a
+Gaussian test of size at most \(\alpha+o(1)\) and power at least the
+original power minus \(o(1)\). Scaling down as before gives the upper
+bound. In one nondegenerate dimension upper sets are threshold rays
+up to null sets. Integrating level sets gives mixtures of thresholds,
+whose two normal tail probabilities yield the stated concave envelope.
+\end{proof}
+
+\section{How the neutral category helps}
+
+Take \(P=(a,c,b)\) and \(Q=(b,c,a)\) on \(A,C,B\), with
+\(0<a<b\), \(c=1-a-b>0\), and take \(d=0\) in \eqref{eq:critical}.
+This includes the proportions of the finite example. The count on
+\(C\) by itself has identical distributions under the two clean laws.
+Its fluctuation changes how many opportunities remain for observing
+\(A\) rather than \(B\).
+
+Write \(P_G,Q_G\) for the laws of \(X,Y\) in this example and \(p,q\)
+for their densities. Inverting the covariance matrices gives
+\[
+ p(x,y)=\frac{\exp[-(x^2/a+(y-x)^2/c+y^2/b)/2]}{2\pi\sqrt{abc}},
+ \qquad q(x,y)=p(-y,-x).
+\]
+In particular \(\log(q/p)=(1/a-1/b)(x^2-y^2)/2\). The unconstrained
+likelihood test would use two opposite sectors. Here rejection must
+increase in both coordinates.
+
+\begin{theorem}\label{th:sym}
+For \(\lambda\ge1\) set \(K=2\log\lambda/(1/a-1/b)\).
+There is a unique \(s_\lambda>\sqrt K\) satisfying
+\[
+ \int_{-\sqrt{s_\lambda^2-K}}^\infty
+       [q(s_\lambda,y)-\lambda p(s_\lambda,y)]\,dy=0.
+\]
+Among all increasing tests, the region
+\[
+ R_\lambda=\{x\ge s_\lambda,\ y\ge-\sqrt{x^2-K}\}
+\]
+maximizes power minus \(\lambda\) times size. For \(0<\lambda<1\) use
+the complement of the image of \(R_{1/\lambda}\) under
+\(T(x,y)=(-y,-x)\).
+\end{theorem}
+\begin{proof}
+It suffices to optimize over upper sets by integrating the level sets
+of a randomized test. For \(\lambda\ge1\), remove \(R\cap TR\) from
+an upper set \(R\). Its contribution is nonpositive since \(T\) exchanges
+the laws and preserves the intersection. The remainder is upper, as
+\(TR\) is lower. It lies in \(x+y\ge0\), since for \(x+y<0\) the
+reflected point is larger in both coordinates.
+
+On this half-plane positive density difference requires \(x>\sqrt K\).
+Fix such an \(x\) and put \(L=\sqrt{x^2-K}\). For \(y\ge-x\), the
+difference \(q-\lambda p\) is positive just on \((-L,L)\).
+An optimal upper ray on this vertical line is therefore either empty
+or \(y\ge-L\). To decide which, divide the two tail integrals by the
+common boundary value \(q(x,-L)=\lambda p(x,-L)\). With \(u=y+L\)
+the resulting integrals are
+\[
+ I_j=\int_0^\infty e^{(x/c+w_jL)u-w_ju^2/2}\,du,\qquad
+ w_P=1/b+1/c,\qquad w_Q=1/a+1/c .
+\]
+Write \(z_j=\sqrt{w_j}L+x/(c\sqrt{w_j})\) and
+\(H(z)=\log(e^{z^2/2}\Phi(z))\). Completing the square gives
+\begin{align*}
+ \log(I_Q/I_P)&=\tfrac12\log(w_P/w_Q)+H(z_Q)-H(z_P),\\
+ z_Q-z_P&=(\sqrt{w_Q}-\sqrt{w_P})
+             \left(L-\frac{x}{c\sqrt{w_Q w_P}}\right).
+\end{align*}
+Up to a constant \(H\) is the log moment generating function of the
+absolute value of a standard normal variable. Its derivative is a
+positive tilted mean and its second derivative a positive variance.
+Both \(z_j\) increase. Their difference increases from a nonpositive
+value to infinity since \(L'=x/L\ge1\) and \(c\sqrt{w_Qw_P}>1\).
+While \(z_Q\le z_P\) the log ratio is negative. Thereafter strict
+increase and convexity of \(H\) make the log ratio strictly increasing
+to infinity. There is exactly one switch. The chosen rays form an
+upper set because \(-L\) decreases with \(x\). For smaller positive
+\(\lambda\), reflection and complementation transform the objective
+into \(1-\lambda\) plus \(\lambda\) times the objective at \(1/\lambda\).
+\end{proof}
+
+At \(\lambda=1\), put \(R_*=R_1=\{x\ge s_1,\ x+y\ge0\}\) and
+\(p_*=P_G(R_*)\), \(q_*=Q_G(R_*)\).
+The reflected complement has the same advantage and contains \(R_*\)
+up to null sets. By mixing the two rules,
+\begin{equation}\label{eq:segment}
+ \cB(\alpha)=\alpha+q_*-p_*,\qquad p_*\le\alpha\le 1-q_* .
+\end{equation}
+To quantify the gain from the second count, put \(u=a(1-a)\), \(v=b(1-b)>u\).
+The greatest power minus size among increasing rules using only \(x\)
+is attained by \(x\ge t\) for some \(t>0\). Indeed the difference of
+normal tail probabilities is positive at every positive threshold,
+nonpositive at nonpositive thresholds and tends to zero at infinity.
+Intersect the maximizing ray with \(x+y\ge0\). This remains upper and
+removes a set of positive area on which \(x>0\), \(y<-x\), hence
+\(q-p<0\). It strictly improves the advantage. Thus on the interval
+in \eqref{eq:segment} the one-count increasing rules fall strictly
+short of the optimum.
+
+Even a threshold on a nonnegative linear combination of the two
+Gaussian coordinates cannot close this gap. For weights \(s,t\ge0\)
+the variance pair is
+\[
+ s^2u+2st\,ab+t^2v,\qquad s^2v+2st\,ab+t^2u .
+\]
+Unless both weights vanish, their ratio in either direction is at most
+\(v/u\). For centered normals the greatest half-line probability
+difference increases with the ratio of the larger variance to the
+smaller one. To check this, scale the smaller variance to one and
+maximize the difference over positive thresholds, using reflection
+for negative thresholds. Hence the first-coordinate maximum bounds
+all these thresholds and their mixtures. The useful decision in
+\eqref{eq:segment} has two comparisons, one on the rare labels and
+another that accounts for the neutral count.
+
+\par\medskip\noindent\makebox[\linewidth]{\parbox{.81\linewidth}{\centering\small\hyphenpenalty=10000\relax AI disclosure. Codex assisted with lean 4 computation checks, literature searches and manuscript Paraphrasing.}}\par
+\begin{thebibliography}{9}
+\bibitem{mo}
+Y.~Mo, J.~P.~Hespanha and B.~Sinopoli.
+\href{https://doi.org/10.1109/TSP.2013.2284145}{Resilient detection in
+the presence of integrity attacks}.
+\emph{IEEE Transactions on Signal Processing} \textbf{62} (2014), 31--43.
+\href{https://yilinmo.github.io/public/papers/j2011securedetection.pdf\#page=7}{Author manuscript, Theorem~5}.
+
+\bibitem{dhp}
+P.~Delgosha, H.~Hassani and R.~Pedarsani.
+\href{https://arxiv.org/pdf/2203.04855\#page=6}{Binary classification
+under \(\ell_0\) attacks for general noise distribution}.
+arXiv:2203.04855 (2022).
+
+\bibitem{vpj}
+S.~Vallinayagam, A.~Pensia and V.~Jog.
+\href{https://arxiv.org/pdf/2605.24741\#page=37}{On the sample
+complexity of robust binary hypothesis testing}.
+arXiv:2605.24741 (2026).
+
+\bibitem{pydi}
+M.~S.~Pydi and V.~Jog.
+\href{https://proceedings.mlr.press/v119/pydi20a.html}{Adversarial risk
+via optimal transport and optimal couplings}.
+\emph{Proceedings of Machine Learning Research} \textbf{119} (2020),
+7814--7823.
+
+\bibitem{tondi}
+B.~Tondi, N.~Merhav and M.~Barni.
+\href{https://doi.org/10.3390/e21010023}{Detection games under fully
+active adversaries}. \emph{Entropy} \textbf{21} (2019), 23.
+\href{https://arxiv.org/pdf/1802.02850\#page=16}{Preprint, Theorem~4}.
+
+\bibitem{yu}
+L.~Yu.
+\href{https://doi.org/10.1214/22-AIHP1258}{Asymptotics for Strassen's
+optimal transport problem}.
+\emph{Annales de l'Institut Henri Poincar\'e, Probabilit\'es et
+Statistiques} \textbf{59} (2023), 1745--1777.
+\href{https://arxiv.org/pdf/1912.02051\#page=10}{Preprint, Theorem~6}.
+\end{thebibliography}
+\end{document}

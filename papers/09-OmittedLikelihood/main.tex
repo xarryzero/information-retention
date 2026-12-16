@@ -1,0 +1,569 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=23.5mm,right=23.5mm,top=22mm,bottom=23.5mm]{geometry}
+\ifdefined\XeTeXversion\else\usepackage[T1]{fontenc}\usepackage{lmodern}\fi
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\definecolor{deepblue}{RGB}{23,66,105}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\fr}[1]{\{#1\}}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\osc}{osc}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\IfFileExists{mathtools.sty}{\usepackage{mathtools}}{}
+
+\definecolor{NoteInk}{RGB}{21,52,80}
+\definecolor{NoteLink}{RGB}{15,74,108}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NoteLink,citecolor=NoteLink,urlcolor=NoteLink,
+  pdfauthor={Kaizhe Zhang and Mingkang Zhao},pdftitle={What a detection threshold reveals about an omitted likelihood correction},pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{2.7em}
+\setlength{\parindent}{1.35em}
+\setlength{\footskip}{26pt}
+\clubpenalty=7500
+\widowpenalty=7500
+\displaywidowpenalty=5000
+\raggedbottom
+\AddToHook{env/thebibliography/begin}{\small\raggedright}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.85ex \@plus -.7ex \@minus -.2ex}{1.25ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{NoteInk}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2.3ex \@plus -.55ex \@minus -.2ex}{.9ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries\color{NoteInk}}}
+\renewcommand{\@maketitle}{%
+  \newpage\begingroup\centering
+  {\fontsize{17.4}{21.4}\selectfont\bfseries\color{NoteInk}\@title\par}
+  \vspace{10pt}\@author\par
+  \vspace{6pt}{\color{NoteInk}\hrule height .5pt}\endgroup}
+\makeatother
+\renewenvironment{abstract}{\par\vspace{10pt}\begingroup\small\noindent
+  \textbf{\textcolor{NoteInk}{Abstract.}}\enspace\ignorespaces}%
+  {\par\endgroup\vspace{3pt}}
+\newcommand{\NoteAuthor}{%
+  {\large Kaizhe Zhang\textsuperscript{1,*}\quad and\quad
+   Mingkang Zhao\textsuperscript{2}\par}
+  \vspace{5pt}
+  {\fontsize{9}{11.3}\selectfont
+  \textsuperscript{1}School of Energy and Environment, City University of Hong Kong,\\
+  Tat Chee Avenue, Kowloon, Hong~Kong~SAR,~China\par
+  \vspace{2pt}
+  \textsuperscript{2}School of Physics and Astronomy, Sun Yat-sen University,\\
+  2 Daxue Road, Zhuhai 519082, Guangdong,~China\par
+  \vspace{4pt}
+  \textsuperscript{*}Correspondence \href{mailto:kaizzhang9-c@my.cityu.edu.hk}{kaizzhang9-c@my.cityu.edu.hk} (K.Z.)\qquad
+  \href{mailto:zhaomk5@mail3.sysu.edu.cn}{zhaomk5@mail3.sysu.edu.cn} (M.Z.)\par
+  K.Z. \href{https://orcid.org/0009-0007-5676-122X}{ORCID 0009-0007-5676-122X}\qquad
+  M.Z. \href{https://orcid.org/0009-0003-4485-8092}{ORCID 0009-0003-4485-8092}\par}}
+
+\title{What a detection threshold reveals about\\an omitted likelihood correction}
+\author{\NoteAuthor}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+An integer counter can leave many records tied at a detection threshold.
+How much power would a small extra measurement buy at the same false-alarm
+probability? In a Poisson experiment the leading gain, as we vary the fraction
+of ties accepted for detection, is the value of rounding a random variable
+to integers subject to a mean constraint. We characterize all resulting
+curves. They are concave, have equal nonnegative endpoint values and lose
+at most one unit of slope. The full curve determines exactly the variance
+of the discarded correction and its distribution modulo one. We give a
+constructive inverse, a sharp stability inequality and the exact range of
+the gain at a specified fraction or averaged over all fractions when only
+the variance is known.
+\end{abstract}
+
+\section{One threshold, two measurements}
+
+Imagine a counter whose smaller readings favour a signal. A test at a
+prescribed false-alarm probability may flag every record below a threshold
+and only a fraction $\rho$ of those exactly at it. Suppose the full record
+also contains a correction $X$ to the log likelihood, measured in units of
+one counter step. It could help to select the most promising ties. A large
+enough correction can also move records across the threshold from either
+side.
+
+Consider two centred corrections. The first takes the two values
+$\pm1/4$ with equal probability. The second is zero most of the time but
+takes each of $\pm1$ with probability $1/32$. Each has variance $1/16$.
+In the limit in Section~\ref{sec:power}, the second correction gives a
+larger gain at $\rho=1/20$. At $\rho=1/2$ the first gives four times the gain. The fraction
+$\rho$ here is a probability \emph{conditional on the threshold count}.
+The overall false-alarm probability includes every count below it.
+
+The object that explains this reversal is defined for any real random
+variable $X$ with $\E X=0$ and $D=\E X^2<\infty$. For $0\le\rho\le1$ put
+\begin{equation}\label{eq:g}
+ g_X(\rho)=\sup_{\substack{N\in\Z\ {\rm a.s.}\\
+                            \E N=\rho,\ \E N^2<\infty}}
+ \E\left[NX-\frac{N(N-1)}2\right].
+\end{equation}
+We optimize over joint laws with the given marginal of $X$, so ties
+can be split at random. The integer $N$ represents how many consecutive
+count levels to add to a threshold rule, with negative values for levels
+to remove. The mean constraint keeps the total accepted mass in balance
+when neighbouring levels have the same mass. Section~\ref{sec:power}
+makes this interpretation precise.
+
+Expanding a square gives the equivalent rounding problem
+\begin{equation}\label{eq:square}
+ 2g_X(\rho)=D+\rho(1-\rho)-\inf_N \E(X+\rho-N)^2.
+\end{equation}
+Only the overall mean is prescribed. Requiring $\E[N\mid X]=X+\rho$
+would impose a separate constraint at each value of $X$.
+
+\paragraph{Related work.}
+For a finite list with integer sum, optimal rounding by the largest
+fractional parts is classical. Cont and Heidari
+\cite[Proposition~3.2]{cont} characterize all such optima.
+Janson \cite[Theorems~2.1 and~2.3]{janson} studies moments of a continuous
+variable rounded after a prescribed shift. In testing, Hipp
+\cite[pp.~67--74]{hipp} analyses lattice effects in higher-order power
+expansions for conditional tests. Our comparison fixes two probability
+laws and varies the information available to the test. Its mathematical
+ingredients include integrated quantiles \cite[Theorems~3 and~4]{gb}
+and a quantile shift also used in circular transport \cite{lcot}.
+The question here is which \emph{entire curves} can arise from the
+mean constraint in \eqref{eq:square}, what they identify, and how far
+apart their values can be at a fixed variance.
+
+\section{Which curves occur?}\label{sec:image}
+
+Write $\fr{x}=x-\lfloor x\rfloor$ for the fractional part, including
+when $x$ is negative. We call the law of $\fr{X}$ the law modulo one.
+
+\begin{theorem}[Range and recovery]\label{th:range}
+A function $g$ on $[0,1]$ occurs as $g_X$ if and only if it is continuous
+and concave, with finite one-sided endpoint derivatives satisfying
+\begin{equation}\label{eq:shape}
+ g(0)=g(1)\ge0,\qquad g'_+(0)-g'_-(1)\le1.
+\end{equation}
+Every such curve has a bounded realization. For $U$ uniform on $(0,1)$,
+\begin{equation}\label{eq:inverse}
+ \Var X=2g_X(0)+\int_0^1 g_X'(u)^2\,du,\qquad
+ \fr{X}\ \overset{d}{=}\ \fr{g_X'(U)} .
+\end{equation}
+Two centred corrections give the same curve exactly when they have
+the same variance and the same law modulo one.
+\end{theorem}
+
+The central step is to put the fractional parts in a unit interval whose
+location enforces mean zero. This can require splitting an atom across
+the two endpoints.
+
+\begin{lemma}[A centred representative]\label{lem:lift}
+For any random variable $R$ in $[0,1)$ there is a centred $Y$ with
+$\fr{Y}=R$ almost surely and values in a closed interval of length one.
+Its law is unique among centred representatives supported in such an
+interval. It minimizes the expectation of every finite convex function
+among all integrable centred variables with the given law modulo one,
+and uniquely minimizes the variance in distribution.
+\end{lemma}
+\begin{proof}
+Put $m=\E R$. Subtract one from the largest fraction $m$ of the
+values of $R$. More precisely choose $c\in[0,1]$ with
+$\Pr(R>c)\le m\le\Pr(R\ge c)$. Include all $R>c$ and enough of $R=c$
+in an event $B$ of probability $m$, using independent randomness.
+Then $Y=R-\ind_B$ has mean zero and lies in $[c-1,c]$.
+
+For a convex function subtract the affine function interpolating its
+values at $c-1$ and $c$. The difference is nonpositive inside the
+interval and nonnegative outside it. In each residue class it is
+therefore minimized on the interval, including a possible tie between
+the endpoints. Integrating and restoring the common affine expectation
+proves the comparison. For the square the comparison is strict at
+every point outside the interval. Equality thus fixes the distribution
+in its interior and the total mass of the two endpoints. The zero mean
+fixes their split. Any other centred representative in a unit interval
+would satisfy the same minimizing property by the chord argument, so
+it has this same law.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:range}]
+Take $R=\fr{X}$ in Lemma~\ref{lem:lift}. Now $L=X-Y$ is an integer
+with mean zero. In \eqref{eq:square} replace $N$ by $L+M$. This gives
+\begin{equation}\label{eq:vertical}
+ g_X(\rho)=\frac{D-w}{2}+g_Y(\rho),\qquad w=\E Y^2.
+\end{equation}
+Indeed, any admissible $N$ gives an admissible $M=N-L$. Conversely one
+can draw $M$ conditionally on $Y$ using any prescribed joint law of
+$(Y,M)$, then take $N=L+M$. The squared errors agree pointwise.
+This step needs no independence between $L$ and $Y$.
+
+Let $q$ be a decreasing quantile of $Y$, so $q(U)$ has its law. We claim
+\begin{equation}\label{eq:quant}
+ g_Y(\rho)=\int_0^\rho q(u)\,du .
+\end{equation}
+For $0<\rho<1$ choose $b=q(\rho)$ in the supporting interval. The
+pointwise expression $m(y-b)-m(m-1)/2$ for $m\in\Z$ has successive
+increments $y-b-m$ from $m$ to $m+1$. Since $|y-b|\le1$, a maximizing
+choice is $1$ above $b$ and $0$ below it, with either allowed at $b$.
+Taking $Y=q(U)$ and $M=\ind_{\{U<\rho\}}$ attains this maximum and
+has the required mean. Adding back $b\rho$ proves \eqref{eq:quant}.
+At $\rho=0,1$ use respectively the upper and lower endpoints for $b$.
+This also proves that the extrema in \eqref{eq:g} and \eqref{eq:square}
+are attained.
+
+Equations \eqref{eq:vertical} and \eqref{eq:quant} show that $g_X$ is
+concave and continuous. Its endpoints equal $(D-w)/2\ge0$, and the drop
+in slope is the essential range width of $Y$, at most one. Its derivative
+equals $q$ almost everywhere. This yields \eqref{eq:inverse}. Conversely,
+the law modulo one fixes $Y$ in distribution by Lemma~\ref{lem:lift},
+so together with $D$ it fixes $g_X$.
+
+Finally take any $g$ satisfying the stated conditions and put
+$Y=g'_+(U)$. The finite endpoint slopes make $g$ Lipschitz. Hence
+$\E Y=g(1)-g(0)=0$, and \eqref{eq:shape} confines $Y$ to a unit interval.
+Equation \eqref{eq:quant} gives $g_Y=g-g(0)$. Independently add an
+integer $L$ with mean zero and variance $2g(0)$. For example, give
+each of $\pm a$ mass $g(0)/a^2$ for a positive integer $a$ with
+$a^2\ge2g(0)$ and put the remaining mass at zero. Equation
+\eqref{eq:vertical} gives $g_{Y+L}=g$.
+\end{proof}
+
+\paragraph{Connection with a circular quantile.}
+Let $Q$ be the increasing quantile of $R=\fr{X}$ extended by
+$Q(u+1)=Q(u)+1$. Moving the top fraction $m=\E R$ down by one
+places it first in the increasing ordering. Thus $Q(u-m)$ is the
+increasing quantile of $Y$ for almost every $0<u<1$.
+With $u=x+1/2$ the displacement $Q(u-m)-x$ is precisely the periodic
+quantile displacement of D\'iaz Mart\'in et al.\ \cite[Eq.~(19)]{lcot}.
+Here we use this ordering to recover a centred real variable. All
+squared differences of slopes below are taken on the real line.
+
+\section{Prices and stability}\label{sec:price}
+
+A scalar threshold price links the rounding problem to a test. Put
+$f(y)=\fr{y}(1-\fr{y})$ and define
+\begin{align}
+ A(y)&=\max_{a\in\Z}\{ay-a(a-1)/2\}
+       =\tfrac12\big(y^2+y+f(y)\big),\label{eq:A}\\
+ F_X(t)&=\E A(t+X)
+       =\tfrac12\big(D+t^2+t+\E f(t+X)\big).\label{eq:F}
+\end{align}
+Indeed, the increments in the maximand in \eqref{eq:A} are $y-a$.
+The maximizing integers run from $\lceil y\rceil$ to $1+\lfloor y\rfloor$.
+Substitution gives the formula, including integer ties.
+
+\begin{lemma}[Price formula]\label{lem:dual}
+Extend \eqref{eq:g} to all real $\rho$. Then
+\begin{equation}\label{eq:dual}
+ g_X(\rho)=\min_{t\in\R}\{F_X(t)-\rho t\},\qquad
+ F_X(t)=\max_{\rho\in\R}\{g_X(\rho)+\rho t\}.
+\end{equation}
+At any minimizing $t$, the optimal $N$ are exactly the choices of
+mean $\rho$ satisfying
+$\lceil X+t\rceil\le N\le1+\lfloor X+t\rfloor$ almost surely.
+\end{lemma}
+\begin{proof}
+The pointwise maximum in \eqref{eq:A} gives $g_X(\rho)\le F_X(t)-\rho t$.
+The right side is convex and tends to infinity at both ends.
+The left and right derivatives of $F_X$ are $\E\lceil X+t\rceil$
+and $1+\E\lfloor X+t\rfloor$. Differentiation from each side under
+the expectation is valid since the local slopes are bounded by
+$|X|+|t|+2$. At a minimum these derivatives bracket $\rho$.
+Randomization between the two pointwise maximizers therefore gives
+mean $\rho$ and realizes equality. Equality requires pointwise
+optimality. Conversely at any fixed $t$ the choice $N=\lceil X+t\rceil$
+achieves equality for $\rho=\E N$, proving the second formula.
+\end{proof}
+
+\begin{proposition}[Two stability estimates]\label{prop:stability}
+For centred square-integrable $X,Z$, write $h=g_X-g_Z$ on $[0,1]$ and
+$\osc h=\max h-\min h$. Then
+\begin{equation}\label{eq:stability}
+ |\Var X-\Var Z|\le2\|h\|_\infty,\qquad
+ \int_0^1 |g_X'(u)-g_Z'(u)|^2\,du\le\osc h .
+\end{equation}
+Both constants are sharp.
+\end{proposition}
+\begin{proof}
+Formula \eqref{eq:F} gives $F_X(t+1)=F_X(t)+t+1$, and \eqref{eq:dual}
+then gives $g_X(\rho+1)=g_X(\rho)-\rho$. Thus the two differences
+$F_X-F_Z$ and $h$ are periodic. An upper bound for either difference
+is an upper bound for the other by \eqref{eq:dual}. The same holds
+for lower bounds. They therefore have identical maxima and identical
+minima. By periodicity of $f$ the integral of $F_X-F_Z$ over $[0,1]$
+is $(\Var X-\Var Z)/2$, proving the first assertion. Equality holds
+for an integer-valued $X$ and $Z=0$ by \eqref{eq:vertical}.
+
+For the slope estimate put $k=h-h(0)$. It vanishes at both endpoints.
+The decreasing slopes of $g_X,g_Z$ give positive measures
+$\mu_X=-g_X''$ and $\mu_Z=-g_Z''$ on $(0,1)$ in the distributional
+sense, each of mass at most one by \eqref{eq:shape}. Integration by
+parts for slopes of bounded variation yields
+\[
+ \int_0^1 |h'|^2=\int_{(0,1)} k\,d(\mu_X-\mu_Z)
+ \le \max k-\min k .
+\]
+Here $\min k\le0\le\max k$. For equiprobable $X=\pm1/2$ and $Z=0$,
+\eqref{eq:quant} gives $h(\rho)=\min(\rho,1-\rho)/2$ and both sides
+are $1/4$.
+\end{proof}
+
+The second estimate controls the mean square separation of the centred
+representatives when their quantiles are read at the same uniform rank.
+It does not bound the separation of arbitrary unwrapped corrections.
+For example, equiprobable $\pm1$ and the variable with mass $1/8$ at
+each of $\pm2$ and mass $3/4$ at zero both give the constant curve
+$1/2$.
+
+\section{How the gain arises in a Poisson experiment}\label{sec:power}
+
+For each positive integer $n$, under the null law $P_n$ take a
+Poisson count $K$ of mean $n$ and an independent bounded correction
+$X$ of mean zero with fixed law. Define the alternative $Q_n$ by
+\begin{equation}\label{eq:model}
+ \frac{dQ_n}{dP_n}=\ell_n \exp\{H_n(X+n-K)\},\qquad
+ H_n=n^{-1/2},
+\end{equation}
+where $\ell_n$ normalizes the density. The count alone has mean
+$n e^{-H_n}$ under $Q_n$. Thus the signal depresses the count by
+roughly one null standard deviation, and increasing $X$ by one
+offsets the change in log likelihood caused by one extra count.
+
+At size $\alpha_n(\rho)=P_n(K<n)+\rho P_n(K=n)$ let $V_n(\rho)$ be
+the largest power using $(K,X)$ and $V_n^K(\rho)$ the largest power
+using only $K$. In both cases a test is a measurable rejection
+probability in $[0,1]$ with null expectation at most $\alpha_n(\rho)$.
+
+\begin{theorem}[Power gained by retaining the correction]\label{th:power}
+In \eqref{eq:model},
+\[
+ \sup_{0\le\rho\le1}
+ \left|\frac{V_n(\rho)-V_n^K(\rho)}{H_n Q_n(K=n)}
+              -g_X(\rho)\right|\longrightarrow0.
+\]
+Consequently all curves in Theorem~\ref{th:range} occur in this
+experiment with a suitable bounded auxiliary measurement.
+\end{theorem}
+\begin{proof}
+Suppress the subscript $n$. The likelihood ratio conditional on $K$
+is strictly decreasing in $K$, so the optimal count test is
+$T=\ind_{\{K<n\}}+\rho\ind_{\{K=n\}}$. Write $q_j=\ind_{\{j<0\}}+
+\rho\ind_{\{j=0\}}$ and $L_q(y)=y_+-qy$, where $y_+=\max(y,0)$.
+
+For likelihood ratio $R$ the maximal power at size $\alpha$ equals
+$\min_{\lambda\ge0}\{\lambda\alpha+\E_P(R-\lambda)_+\}$.
+The expression bounds every test by pointwise maximization.
+Taking a likelihood threshold that spends size $\alpha$, with
+randomization at equality, attains the bound. This is the standard
+binary risk duality \cite[Theorem~21]{reid}.
+
+Put $p=P(K=n)$ and use $\lambda=\ell e^{-Ht}$. Subtract
+$\E_Q T=V^K$ from the price objective and divide by $H\ell p$.
+Since $\E_P T=\alpha$, the result is
+\begin{equation}\label{eq:BH}
+ B_n(t,\rho)=\sum_{j\in\Z}\frac{P(K=n+j)}{p}\,
+ \E_P L_{q_j}\left(e^{-Ht}\frac{e^{H(t+X-j)}-1}{H}\right).
+\end{equation}
+For $|t|\le2$ and $|X|\le M$, terms with $|j|>M+2$ vanish.
+For each remaining $j$ the Poisson mass ratio tends to one by the
+factorial formula. The argument of $L_{q_j}$ tends uniformly to
+$t+X-j$. These functions have Lipschitz constant at most one, so
+convergence is uniform also in $\rho$. For real $y$,
+\[
+ \sum_{j\in\Z}\big((y-j)_+-(y-j)\ind_{\{j<0\}}\big)=A(y).
+\]
+Both sides vanish at zero and have slope $a+1$ on $(a,a+1)$
+for every integer $a$. Thus $B_n$ converges uniformly on this rectangle
+to $F_X(t)-\rho t$ by $\E X=0$.
+
+At $t=\pm2$ the limiting objective is at least $D/2+1$, whereas at
+zero it is at most $D/2+1/8$. For large $n$ the corresponding strict
+comparison holds for every $\rho$. The finite objective is convex in
+$\lambda$. Hence its minimum over all $\lambda\ge0$ lies between the
+two endpoint prices, even though we used $t$ to parametrize them.
+The limiting minimum also lies in $[-2,2]$ by convexity in $t$.
+Taking minima and using Lemma~\ref{lem:dual} proves the result with
+denominator $H\ell p$. Finally $Q(K=n)/(\ell p)=\E_P e^{HX}\to1$.
+\end{proof}
+
+\paragraph{Reading the opening example.}
+The two normalized gains follow immediately from
+\eqref{eq:vertical}--\eqref{eq:quant}. The second correction is
+integer-valued, so its centred representative is zero.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Correction & $g_X(\rho)$ & $g_X(1/20)$ & $g_X(1/2)$\\
+\midrule
+Equal mass at $\pm1/4$ & $\min(\rho,1-\rho)/4$ & $1/80$ & $1/8$\\
+Mass $1/32$ at each of $\pm1$, rest at zero & $1/32$ & $1/32$ & $1/32$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first correction can change the ordering only within a count level.
+For the second, a record one count above threshold with correction $+1$
+outranks a record at threshold with correction $-1$. Useful exchanges
+survive even at the endpoints of the sweep.
+
+\section{What the variance alone can guarantee}
+
+The following bounds apply to every centred square-integrable correction.
+The Poisson interpretation in Theorem~\ref{th:power} uses bounded
+corrections. All the extremizers we need can be chosen bounded.
+
+\begin{theorem}[A prescribed threshold fraction]\label{th:bounds}
+Let $v=\rho(1-\rho)$ and $r=\min(\rho,1-\rho)$. At variance $D$,
+\begin{align}
+ g_X(\rho)&\le
+ \begin{cases}
+ \sqrt{Dv}, &D\le v,\\
+ (D+v)/2, &D\ge v,
+ \end{cases}\label{eq:upper}\\
+ g_X(\rho)&\ge
+ \begin{cases}
+ r(1-\sqrt{1-4D})/2, &D\le 1/4-r^2,\\
+ \big[D-(1/2-r)^2\big]/2, &D\ge 1/4-r^2.
+ \end{cases}\label{eq:lower}
+\end{align}
+At each fixed $(D,\rho)$ both bounds are attained, possibly by different
+laws. The extremizing laws may depend on $\rho$.
+\end{theorem}
+\begin{proof}
+For the upper bound write $s=\Var N$. Since $N(N-1)\ge0$, we have
+$s\ge v$. Cauchy--Schwarz bounds the objective in \eqref{eq:g} by
+$\sqrt{Ds}-(s-v)/2$, maximized at $s=\max(D,v)$.
+When $D\le v$ and $v>0$, take a Bernoulli $N$ of mean $\rho$ and
+$X=\sqrt{D/v}(N-\rho)$. When $D\ge v$, take $X=N-\rho$ with
+$\Var N=D$. Such an $N$ exists because an integer law with prescribed
+mean $a$ can have any variance at least $f(a)$. The law on the adjacent
+integers has variance $f(a)$, and a law on $\pm b$ of the same mean has
+variance $b^2-a^2$ for any integer $b>|a|$. Mixing the two laws fills
+the interval of variances between these values.
+
+For the lower bound, replacing $(X,N)$ by $(-X,1-N)$ in \eqref{eq:g}
+reflects the curve about $\rho=1/2$. Take $\rho=r$. Since $A\ge0$
+and $f\ge0$, we have
+\[
+ F_X(t)-rt\ \ge\ \max\left\{-rt,\,
+                  \frac{D+t^2+(1-2r)t}{2}\right\}.
+\]
+In minimizing this bound we may take $-1/2\le t\le0$. For $t>0$
+the quadratic alone is at least the value of the maximum at zero.
+For $t<-1/2$ neither term is smaller than at $-1/2$.
+With $x=-t$ the two terms become
+\[
+ rx,\qquad p(x)=\tfrac12\big[D+x^2-(1-2r)x\big].
+\]
+The parabola decreases to its minimum at $x_0=1/2-r$. The line is
+nondecreasing and $p(x)-rx=(D-x(1-x))/2$. If
+$D\le x_0(1-x_0)=1/4-r^2$, the first intersection is at
+$x=(1-\sqrt{1-4D})/2\le x_0$ and minimizes the maximum.
+Otherwise the minimum occurs at $x=x_0$. These are the values
+in \eqref{eq:lower} by \eqref{eq:dual}.
+
+In both cases the selected $x$ satisfies $D\ge x(1-x)$ and $p(x)\ge rx$.
+Choose an integer $M$ of mean $-x$ and variance $D$ as above and set
+$X=M+x$. At $t=-x$ we have $f(t+X)=0$, so the price in
+\eqref{eq:dual} equals the minimizing value $p(x)$. This proves
+attainment.
+\end{proof}
+
+\begin{proposition}[A uniform sweep]\label{prop:average}
+For $X'$ an independent copy of $X$,
+\begin{align}
+ \overline g_X:=\int_0^1 g_X(\rho)\,d\rho
+    &=\frac D2+\frac14\E f(X-X'),\label{eq:average}\\
+ \frac D2\le\overline g_X&\le
+ \begin{cases}
+ \sqrt{D/12},&D\le1/12,\\
+ D/2+1/24,&D\ge1/12.
+ \end{cases}\label{eq:avgsharp}
+\end{align}
+Both endpoints are attainable at each variance.
+\end{proposition}
+\begin{proof}
+Use $Y,w,q$ from \eqref{eq:vertical}--\eqref{eq:quant}, and take
+an independent copy $Y'$. Integration over $0<u<v<1$ gives
+$\E|Y-Y'|=2\int_0^1(1-2u)q(u)\,du$. Consequently
+\[
+ \overline g_X
+ =\frac{D-w}{2}+\int_0^1(1/2-u)q(u)\,du
+ =\frac{D-w}{2}+\frac14\E|Y-Y'|.
+\]
+Since $|Y-Y'|\le1$, the function $f$ on this difference is
+$|Y-Y'|-(Y-Y')^2$. Its expectation equals $\E f(X-X')$ by
+periodicity. This proves \eqref{eq:average} and the lower bound,
+which holds with equality for centred integer laws of variance $D$.
+
+By Cauchy--Schwarz the integral against $1/2-u$ is at most
+$\sqrt{w/12}$. This is the classical sharp bound for Gini's mean
+difference \cite[Theorem~2.6]{binh}. Maximizing
+$(D-w)/2+\sqrt{w/12}$ over $0\le w\le D$ gives $w=\min(D,1/12)$.
+For this $w$ choose $Y$ uniform on $[-\sqrt{3w},\sqrt{3w}]$, with
+$Y=0$ if $w=0$. The interval has length at most one and the decreasing
+quantile is proportional to $1/2-u$. Adding independent centred
+integer noise of variance $D-w$ completes the construction.
+\end{proof}
+
+Every value between either pair of bounds is attainable as well. Mix
+the two corresponding extremizing laws, both centred with the same
+variance. In \eqref{eq:F} the mixture weight enters linearly and its
+coefficient is uniformly bounded because $0\le f\le1/4$.
+Thus taking the minimum in \eqref{eq:dual} gives continuity in the
+weight, uniformly over $\rho$, which also gives continuity of the average.
+
+\paragraph{Scope.}
+A uniform sweep averages over a single threshold mass. For a specific
+false-alarm requirement the relevant point is the corresponding
+fraction of that mass. The reconstruction uses the whole limiting
+curve, and equal curves can conceal different tails on the real line.
+The model holds the two hypotheses fixed while changing which parts of
+the record are retained. A change in photon selection or an unknown
+background would require a separate analysis of the resulting laws.
+
+\par\medskip\noindent\makebox[\linewidth]{\parbox{.81\linewidth}{\centering\small\hyphenpenalty=10000\relax AI disclosure. Codex assisted with lean 4 computation checks, literature searches and manuscript Paraphrasing.}}\par
+\begin{thebibliography}{9}
+
+\bibitem{cont}
+R.~Cont and M.~Heidari.
+\href{https://arxiv.org/abs/1501.00014v3}{Optimal rounding under integer constraints}.
+arXiv:1501.00014v3 (2026).
+
+\bibitem{janson}
+S.~Janson.
+\href{https://doi.org/10.1214/009117906000000232}{Rounding of continuous random variables and oscillatory asymptotics}.
+\emph{Annals of Probability} \textbf{34} (2006), 1807--1826.
+
+\bibitem{hipp}
+C.~Hipp.
+\href{https://doi.org/10.1016/0047-259X(83)90006-4}{Third-order efficiency
+of conditional tests in exponential models: the lattice case}.
+\emph{Journal of Multivariate Analysis} \textbf{13} (1983), 67--108.
+
+\bibitem{gb}
+A.~A.~Gushchin and D.~A.~Borzykh.
+\href{https://doi.org/10.15559/17-VMSTA88}{Integrated quantile functions:
+properties and applications}.
+\emph{Modern Stochastics: Theory and Applications}
+\textbf{4} (2017), 285--314.
+
+\bibitem{lcot}
+R.~D\'iaz Mart\'in, I.~Medri, Y.~Bai, X.~Liu, K.~Yan, G.~K.~Rohde and S.~Kolouri.
+\href{https://proceedings.iclr.cc/paper_files/paper/2024/file/1baf53ac5c85ab5046bc7541dc3eb14a-Paper-Conference.pdf}{LCOT: Linear circular optimal transport}.
+\emph{International Conference on Learning Representations} (2024).
+
+\bibitem{reid}
+M.~D.~Reid and R.~C.~Williamson.
+\href{https://www.jmlr.org/papers/volume12/reid11a/reid11a.pdf}{Information,
+divergence and risk for binary experiments}.
+\emph{Journal of Machine Learning Research} \textbf{12} (2011), 731--817.
+
+\bibitem{binh}
+P.~X.~Binh.
+\href{https://math.ac.vn/uploads/files/11_V36N3Acta_10_27_B3.pdf}{On the Gini mean difference}.
+\emph{Acta Mathematica Vietnamica} \textbf{36} (2011), 685--694.
+
+\end{thebibliography}
+\end{document}

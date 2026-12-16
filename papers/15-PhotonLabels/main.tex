@@ -1,0 +1,804 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=23.5mm,right=23.5mm,top=22mm,bottom=23.5mm]{geometry}
+\ifdefined\XeTeXversion\else\usepackage[T1]{fontenc}\usepackage{lmodern}\fi
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\TV}{d_{\mathrm{TV}}}
+\newcommand{\ri}{\operatorname{ri}}
+\IfFileExists{mathtools.sty}{\usepackage{mathtools}}{}
+
+\definecolor{NoteInk}{RGB}{21,52,80}
+\definecolor{NoteLink}{RGB}{15,74,108}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NoteLink,citecolor=NoteLink,urlcolor=NoteLink,
+  pdfauthor={Kaizhe Zhang and Mingkang Zhao},pdftitle={Reconstructing photon counts from compressed labels under a uniform Fisher information bound},pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{2.7em}
+\setlength{\parindent}{1.35em}
+\setlength{\footskip}{26pt}
+\clubpenalty=7500
+\widowpenalty=7500
+\displaywidowpenalty=5000
+\raggedbottom
+\AddToHook{env/thebibliography/begin}{\small\raggedright}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.85ex \@plus -.7ex \@minus -.2ex}{1.25ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{NoteInk}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2.3ex \@plus -.55ex \@minus -.2ex}{.9ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries\color{NoteInk}}}
+\renewcommand{\@maketitle}{%
+  \newpage\begingroup\centering
+  {\fontsize{17.4}{21.4}\selectfont\bfseries\color{NoteInk}\@title\par}
+  \vspace{10pt}\@author\par
+  \vspace{6pt}{\color{NoteInk}\hrule height .5pt}\endgroup}
+\makeatother
+\renewenvironment{abstract}{\par\vspace{10pt}\begingroup\small\noindent
+  \textbf{\textcolor{NoteInk}{Abstract.}}\enspace\ignorespaces}%
+  {\par\endgroup\vspace{3pt}}
+\newcommand{\NoteAuthor}{%
+  {\large Kaizhe Zhang\textsuperscript{1,*}\quad and\quad
+   Mingkang Zhao\textsuperscript{2}\par}
+  \vspace{5pt}
+  {\fontsize{9}{11.3}\selectfont
+  \textsuperscript{1}School of Energy and Environment, City University of Hong Kong,\\
+  Tat Chee Avenue, Kowloon, Hong~Kong~SAR,~China\par
+  \vspace{2pt}
+  \textsuperscript{2}School of Physics and Astronomy, Sun Yat-sen University,\\
+  2 Daxue Road, Zhuhai 519082, Guangdong,~China\par
+  \vspace{4pt}
+  \textsuperscript{*}Correspondence \href{mailto:kaizzhang9-c@my.cityu.edu.hk}{kaizzhang9-c@my.cityu.edu.hk} (K.Z.)\qquad
+  \href{mailto:zhaomk5@mail3.sysu.edu.cn}{zhaomk5@mail3.sysu.edu.cn} (M.Z.)\par
+  K.Z. \href{https://orcid.org/0009-0007-5676-122X}{ORCID 0009-0007-5676-122X}\qquad
+  M.Z. \href{https://orcid.org/0009-0003-4485-8092}{ORCID 0009-0003-4485-8092}\par}}
+
+\title{Reconstructing photon counts from compressed labels\\
+under a uniform Fisher information bound}
+\author{\NoteAuthor}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For each photon an instrument reports a label or remains silent.
+Can the observer simulate the original counts while keeping the reported
+labels? Suppose the possible Poisson mean vectors form a compact convex set
+of affine dimension \(d\). If the labels retain a fraction \(\tau>0\) of
+Fisher information in every direction at every relative interior point,
+a single decoder has worst-case joint Kullback--Leibler divergence at most
+\(d\log(1/\tau)\) at any known exposure. It draws one spectrum from a
+posterior and uses it to complete the entire record. A contraction of
+the parameter set bounds prediction error even at zero intensities.
+We also give a sharper bound for a fixed number of independent draws from one spectrum
+and a bound for several instruments that meet the information requirement
+only in aggregate.
+\end{abstract}
+
+\section{What can a compressed record support?}
+
+Suppose a detector records photons in a line channel and a background
+channel. It then sends only their sum. Knowing the line intensity would
+make the split easy to simulate, but the line intensity is just what the
+observer hopes to learn. A useful reconstruction must work without it.
+It should also respect the sum that was actually received.
+
+We ask for a randomized completion whose \emph{joint distribution} with
+the report is close to the true joint distribution. The aim is to reuse
+analyses designed for the original counts. There is no requirement to
+guess the particular missing label of each photon correctly. We measure
+error by relative entropy, using natural logarithms,
+\[
+ \KL(P\|Q)=\sum_z P(z)\log\frac{P(z)}{Q(z)}.
+\]
+Zero numerator terms vanish and positive mass divided by zero gives
+infinite divergence. If \(Y\) is the report, \(A\) the missing detail
+and \(R(\cdot\mid Y)\) a decoder, the chain rule gives
+\begin{equation}\label{eq:loss}
+ \KL(P_\theta^{Y,A}\|Q_\theta R)
+ =\E_\theta\KL\bigl(P_\theta^{A\mid Y}\|R(\cdot\mid Y)\bigr),
+ \qquad Q_\theta=P_\theta^Y .
+\end{equation}
+Thus the loss averages over reports drawn under the true spectrum
+\(\theta\). We seek a bound valid for every \(\theta\) with the same \(R\).
+
+\paragraph{Relation to earlier work.}
+Conditional prediction under this loss has a long history. Komaki
+\cite[Theorem~2]{latent} treats minimax prediction of finite observations
+that may depend on one another. A particular case here is uniform random
+thinning with retention probability \(\tau\). The missing counts are
+then independent Poisson observations at a second exposure. For \(d\)
+freely varying positive intensities, Li and Komaki
+\cite[Theorem~3]{likomaki} give a Jeffreys predictive bound below
+\(0.52d\log(1/\tau)\) for this case when \(0<\tau<1\).
+General relabeling can leave both an unknown split of recorded counts
+and an unknown number of missing photons.
+
+Our hypothesis uses the relative Fisher metric of Yamaguchi and Nozawa
+\cite[Definition~1.1]{yn}, with \(\tau\) equal to their squared factor.
+For a randomized channel one can include its random output in the full
+record and then project onto that output. Fisher information alone can
+be misleading outside the model class considered here
+\cite[Theorem~7 and the surrounding example]{pollard}.
+For comparison, Gao et al.\ \cite[Theorem~1.5]{gao} bound recovery of
+one state relative to a specified reference using an absolute drop in
+a chi-squared divergence. Our question concerns a relative information
+bound throughout a convex family. We derive an absolute prediction
+bound for the whole record, uniform in exposure, without choosing a
+spectrum at which the decoder must be exact.
+
+\section{The Poisson experiment}
+
+Use affine coordinates \(\theta\) on the set of possible mean vectors.
+Write \(\Theta\subset\mathbb R^d\) for the compact convex parameter set in
+these coordinates, with nonempty interior in its affine hull, and
+\(u_\theta=(u_{\theta x})_x\) for the corresponding nonnegative affine
+vector of expected counts. The coordinate map is one-to-one and the
+affine dimension is \(d\). An input cell \(x\) may specify an energy bin,
+pixel and observing interval together. The input cells and output labels
+form finite sets.
+Exposure is already included in \(u_\theta\).
+
+The fine counts \(X_x\) are independent with laws \(\Pois(u_{\theta x})\).
+For each photon in cell \(x\), independently of all other photons, the
+instrument reports label \(y\) with probability \(T_{yx}\), or loses the
+photon with probability \(r_x=1-\sum_yT_{yx}\ge0\). The nonnegative
+matrix \(T\) is known and fixed. Write \(A_{xy}\) for the numbers routed
+from \(x\) to \(y\), and \(A_{x\partial}\) for the missing counts.
+Poisson splitting gives independent cells with means \(T_{yx}u_{\theta x}\)
+and \(r_xu_{\theta x}\). Indeed, let \(\mathcal Y_\partial\) include the
+missing label and set \(T_{\partial x}=r_x\) in the next display only.
+The generating function for row \(x\) is
+\[
+ \E_\theta\left[\left(\sum_{y\in\mathcal Y_\partial}T_{yx}z_y\right)^{X_x}\right]
+ =\prod_{y\in\mathcal Y_\partial}\exp\{u_{\theta x}T_{yx}(z_y-1)\}.
+\]
+The reported totals \(Y_y=\sum_x A_{xy}\) are independent Poisson counts
+with mean vector \(v_\theta=Tu_\theta\). The row sums of \(A\), including
+the missing column, give \(X\).
+
+For any nonnegative affine vector \(a_\theta\), delete coordinates that
+vanish identically. The remaining coordinates are positive on
+\(\ri\Theta\), the relative interior. For a direction \(h\) in the
+affine hull define
+\[
+ F_a(\theta)[h]=\sum_j \frac{(\partial_h a_{\theta j})^2}{a_{\theta j}} .
+\]
+This is the variance of the directional score for independent Poisson
+counts. It also gives the Fisher information for one categorical draw
+when \(a_\theta\) is a probability vector. Assume
+\begin{equation}\label{eq:fisher}
+ F_v(\theta)[h]\ \ge\ \tau F_u(\theta)[h]
+ \qquad(\theta\in\ri\Theta,\ \text{all }h),\qquad 0<\tau\le1 .
+\end{equation}
+Checking one fitted spectrum or one contrast between spectra does not
+establish \eqref{eq:fisher}.
+
+\begin{theorem}\label{thm:main}
+Assume \eqref{eq:fisher}. Let \(\lambda\) be uniform probability with respect to relative volume
+on \(\Theta\), with the point mass convention if \(d=0\). Mix the true
+joint laws over \(\lambda\), denoting mixture laws by bars. Then
+\[
+ R_\lambda(\cdot\mid Y)=\overline P^{A\mid Y},
+ \qquad
+ \sup_{\theta\in\Theta}\KL(P_\theta^{Y,A}\|Q_\theta R_\lambda)
+ \le d\log(1/\tau).
+\]
+The same bound holds after reducing \(A\) to \(X\). It holds for
+each known positive exposure, with the decoder using that exposure.
+\end{theorem}
+
+Here is how to use the decoder. On an impossible report define it
+arbitrarily. Given \(Y\), draw a single parameter
+\(b\) with density proportional to
+\[
+  \prod_y e^{-v_{by}}v_{by}^{Y_y}
+\]
+relative to \(\lambda\). For each observed label \(y\), allocate its
+\(Y_y\) photons among the fine cells with probabilities
+\(T_{yx}u_{bx}/v_{by}\). Independently draw the missing counts with
+means \(r_xu_{bx}\). These draws are independent conditional on \(b,Y\).
+Use the same draw of \(b\) throughout. Integrating over \(b\) then gives
+the conditional distribution in the theorem. Substituting one posterior
+mean for the random \(b\) would generally change that distribution.
+Multiplying all intensities by a known exposure factor multiplies both
+sides of \eqref{eq:fisher} by that factor and leaves \(d\) unchanged.
+
+\subsection{An example and a limit on what can be guaranteed}
+
+Consider the opening example. Let \(X_1\sim\Pois(\mu)\) and
+\(X_2\sim\Pois(c)\) be independent with known background \(c>0\).
+Only \(Y=X_1+X_2\) is sent. On an interval \(0<\mu_-\le\mu\le\mu_+\)
+with distinct endpoints, the information ratio is
+\[
+ \frac{1/(\mu+c)}{1/\mu}=\frac{\mu}{\mu+c}\ge
+ \frac{\mu_-}{\mu_-+c}=\tau .
+\]
+The decoder draws \(b\) on the interval with density proportional to
+\(e^{-b}(b+c)^Y\), then draws \(X_1\) from a binomial law with \(Y\)
+trials and success probability \(b/(b+c)\). It sets \(X_2=Y-X_1\).
+The joint divergence is at most \(\log(1+c/\mu_-)\).
+
+More generally, write \(L\) for a joint divergence bound. Marginalization
+and Pinsker's inequality show that the simulated fine counts have
+total variation error at most \(\min\{1,\sqrt{L/2}\}\), where
+\(\TV(P,Q)=\sup_B|P(B)-Q(B)|\). This also bounds the change in risk for
+every decision with loss in \([0,1]\), by integrating over level sets.
+In the language of comparison of experiments, the report can be
+generated exactly from the original counts, and the bound controls
+the reverse deficiency, the least worst-case total variation error
+of simulating those counts from the report.
+For a binary test the actual and simulated rejection probabilities \(p,q\)
+satisfy \(\operatorname{kl}(p\|q)\le L\) by data processing, where
+\(\operatorname{kl}\) is Bernoulli relative entropy. For example, suppose
+the original size is at most \(a\le0.05\) and power at least \(b\ge0.80\).
+The targets \(0.05,0.80\) are guaranteed after decoding if
+\[
+ L\le\min\{\operatorname{kl}(a\|0.05),\operatorname{kl}(b\|0.80)\}.
+\]
+This follows because the binary divergence increases as either argument
+moves farther from the other on its own side.
+
+A margin can be essential. Set \(\mu_-=-\log(0.95)\) and
+\(\mu_+=-\log(0.20)\), and test the lower endpoint against the upper.
+Rejecting when \(X_1>0\) has size \(0.05\) and power \(0.80\).
+The likelihood ratio increases strictly with \(X_1\). A cutoff strictly
+between its values at zero and one makes this rule the unique
+most powerful rule at that size, since every departure loses strictly
+in the corresponding weighted difference of power and size.
+A test using \(Y\) alone cannot implement this rule. The same \(Y=1\)
+arises with positive probability at both \((X_1,X_2)=(0,1)\) and
+\((1,0)\). The maximum power on \(Y\) is attained by a randomized
+likelihood ratio test and is therefore strictly below \(0.80\).
+This holds for every \(c>0\), however close \(\tau\) is to one.
+
+\section{Two ingredients for reconstruction}
+
+\subsection{Integrating the information along a spectral mixture}
+
+For nonnegative vectors, which may have different totals, put
+\[
+ \DD(a\|b)=\sum_j\left(a_j\log\frac{a_j}{b_j}-a_j+b_j\right),
+ \qquad
+ \chi^2(a,b)=\sum_j\frac{(a_j-b_j)^2}{b_j}.
+\]
+A common zero contributes zero. A zero denominator under positive
+mass gives infinity. The first expression equals relative entropy
+between the corresponding product Poisson laws, and becomes ordinary
+relative entropy for probability vectors. The inequality
+\(\log z\le z-1\) gives \(\DD\le\chi^2\). For probability vectors,
+Jensen's inequality gives the sharper \(\DD\le\log(1+\chi^2)\)
+by averaging \(\log(a_j/b_j)\) with weights \(a_j\).
+
+For a pair \(\theta,b\) write \(D_P=\DD(u_\theta\|u_b)\) and
+\(D_Q=\DD(v_\theta\|v_b)\). For interior parameters, setting
+\(h=\theta-b\) gives
+\[
+ D_P=\int_0^1(1-t)F_u(b+th)[h]\,dt .
+\]
+Indeed the divergence along this segment has value and first derivative
+zero at \(t=0\), and its second derivative is the integrand's Fisher
+factor. Affinity of the means is used here. Thus
+\(\tau D_P\le D_Q\le D_P\), the upper bound coming from the channel.
+For boundary parameters mix both with the same interior point in the
+same vanishing proportion. Common zero coordinates then agree, and each
+other term converges to its stated value, possibly infinite. The reverse
+implication follows by taking second derivatives on short segments.
+The same Fisher assumption also gives
+\[
+ \chi^2(v_\theta,v_b)\ge\tau\chi^2(u_\theta,u_b)
+\]
+by using \(F_v(b)[\theta-b]\) and \(F_u(b)[\theta-b]\) at interior \(b\).
+For categorical channels on the full simplex the corresponding
+comparisons with an erasure channel are instances of the less noisy
+order \cite[Proposition~1 and Theorem~1]{makur}.
+
+Suppose that a fraction \(s\) of the exposure is observed in full and
+the rest through the channel. Define
+\[
+ D_s=sD_P+(1-s)D_Q,\qquad w_s=\tau+(1-\tau)s .
+\]
+At pairs with finite divergences the cost of replacing compressed by
+complete data obeys
+\begin{equation}\label{eq:gap}
+ 0\le G(\theta,b):=D_P-D_Q
+ \le (1-\tau)D_P\le\frac{1-\tau}{w_s}D_s .
+\end{equation}
+The next step is to bound \(D_s\) when the comparison point \(b\)
+comes from the data.
+
+\subsection{A prediction bound from relative volume}
+
+We include categorical readings alongside Poisson counts so the same
+argument can handle fixed photon totals and several instruments.
+
+\begin{lemma}\label{lem:volume}
+On the same compact convex parameter set, observe categorical readings
+\(Z_i\) with probability vectors \(p_{i,\theta}\) and Poisson counts \(N_j\)
+with mean vector \(a_\theta\). These finitely many variables are mutually
+independent. All coordinates are nonnegative affine functions, and either
+block may be empty. Let \(b\) be the posterior mean of the parameter under
+uniform relative volume, and \(b_{-i}\) its value after omitting
+reading \(Z_i\). For every \(\theta\),
+\begin{equation}\label{eq:volume}
+ \sum_i \E_\theta\chi^2(p_{i,\theta},p_{i,b_{-i}})
+       +\E_\theta\chi^2(a_\theta,a_b)\le d .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Delete outcomes with identically zero probability or mean. For a fixed
+record \(z=(z_i,n_j)\) use the likelihood
+\[
+ L_z(v)=\prod_i p_{i,v}(z_i)\prod_j e^{-a_{vj}}a_{vj}^{n_j}.
+\]
+It is positive on the relative interior. Its integral against \(\lambda\)
+is positive, and all posterior means used here are interior. A supporting
+hyperplane at a boundary mean would force the whole posterior onto
+that plane. For \(0\le t<1\) contract the parameter set toward the
+true \(\theta\). The image lies inside the original set, so
+\[
+ (1-t)^d\int_\Theta L_z((1-t)v+t\theta)\,d\lambda(v)
+ \le \int_\Theta L_z(v)\,d\lambda(v).
+\]
+Differentiate from the right at zero, where equality holds.
+All factors are smooth on this compact domain. Differentiate the
+product directly so that vanishing factors at the boundary cause
+no division by zero. After division by the original integral, the
+factor for \(Z_i\) contributes
+\[
+ p_{i,\theta}(z_i)\frac{\int L_{z\setminus i}\,d\lambda}
+                          {\int L_z\,d\lambda}-1
+ =\frac{p_{i,\theta}(z_i)}{p_{i,b_{-i}}(z_i)}-1
+\]
+by affinity. Each power in the Poisson likelihood gives \(n_j\)
+such contributions. Write \(b_j^-\) for the posterior mean with
+one count removed from cell \(j\), keeping the exposure fixed.
+Differentiating the exponential factors as well gives
+\begin{equation}\label{eq:point}
+ \sum_i\left(\frac{p_{i,\theta}(z_i)}{p_{i,b_{-i}}(z_i)}-1\right)
+ +\sum_j\left[
+ n_j\left(\frac{a_{\theta j}}{a_{b_j^-,j}}-1\right)
+ -a_{\theta j}+a_{b,j}\right]\le d .
+\end{equation}
+The term multiplied by \(n_j\) is omitted when \(n_j=0\).
+
+Take expectations. Each omitted categorical reading is independent
+of its predictor, so its contribution is the indicated chi-squared
+risk. For counts, shifting the index of one Poisson mass gives
+\(\E_\theta[N_j f(N-e_j)]=a_{\theta j}\E_\theta f(N)\)
+for nonnegative \(f\), also conditional on the other readings.
+Thus the \(j\)th term averages to
+\(\E_\theta[a_{\theta j}^2/a_{b,j}-2a_{\theta j}+a_{b,j}]\).
+The negative terms in \eqref{eq:point} are integrable, and the
+nonnegative ratios can first be summed by monotone convergence.
+This proves \eqref{eq:volume}.
+\end{proof}
+
+For \(k+1\) independent readings with common probability vector
+\(p_\theta\), symmetry gives the prediction inequality
+\begin{equation}\label{eq:predict}
+ \E_\theta\chi^2(p_\theta,p_{b_k})\le\frac d{k+1},
+ \qquad
+ \E_\theta\DD(p_\theta\|p_{b_k})
+ \le\log\left(1+\frac d{k+1}\right),
+\end{equation}
+where \(b_k\) uses \(k\) readings. On the full simplex this is Laplace
+prediction, whose expected log loss bound is classical
+\cite[eqs.~(1.3)--(1.4)]{mourtada}. At a vertex of the full simplex
+on \(d+1\) categories the predicted mass on the true category is
+\((k+1)/(k+d+1)\), giving equality in both bounds. For mixtures of
+\(M\) given densities, Compton et al.\ \cite[Corollary~3]{compton}
+give an expected relative entropy bound of order \(M/k\), along with
+separate high-probability results. Here the bound uses affine dimension
+and holds for the specified volume predictor on any compact convex
+family in a finite alphabet. The simultaneous bound \eqref{eq:volume}
+also covers different probability vectors and Poisson means with shared
+parameters.
+
+\section{Proof of the Poisson bound}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Write \(P_\theta\) for the law of \(X\). Given \(X\), the allocation
+into \(A,Y\) is independent of \(\theta\), and \(X\) can be recovered
+from \(A\). Hence the divergence of the full joint law from its mixture
+is \(\KL(P_\theta\|\overline P)\). Factoring the joint densities first
+by \(Y\) and then by the conditional allocations gives
+\begin{equation}\label{eq:red}
+ \KL(P_\theta^{Y,A}\|Q_\theta R_\lambda)
+ =\KL(P_\theta\|\overline P)-\KL(Q_\theta\|\overline Q).
+\end{equation}
+When both divergences are finite, this difference is exact.
+We verify finiteness below. To evaluate the difference, split the exposure
+into two independent parts. Let \(P_{s,\theta}\) be the product Poisson law with vector
+\((s u_\theta,(1-s)v_\theta)\) and define
+\[
+ J(s)=\KL(P_{s,\theta}\|\overline P_s),\qquad
+ b_s=\E_\lambda[\theta\mid\text{counts in both parts}].
+\]
+The expectation in the definition of \(b_s\) uses the mixed model.
+The expectation below uses the fixed true parameter. We claim that
+\begin{equation}\label{eq:path}
+ J'(s)=\E_\theta\bigl[\DD(u_\theta\|u_{b_s})
+                            -\DD(v_\theta\|v_{b_s})\bigr],
+ \qquad 0<s<1 .
+\end{equation}
+
+The identity is a form of the Poisson prediction and estimation
+relations in Atar and Weissman \cite[Theorem~4.2]{atar} and
+Komaki \cite[Lemma~1, eqs.~(4)--(5)]{duration}.
+Here one exposure increases as the other decreases. We give details
+because the spectra can have exact zeros.
+
+Vary just one block of means \(c a_\theta\) and hold the other
+block fixed. For an observed vector \(z\), let \(\ell_c(z)\) be the log
+ratio of its true mass to its mixture mass, and \(b=b(z)\) the posterior
+mean. Cancel the common factorials and powers of \(c\).
+On the support of the true law,
+\[
+ \partial_c\ell_c(z)=\sum_j(a_{b,j}-a_{\theta j}),\qquad
+ \ell_c(z+e_j)-\ell_c(z)=\log\frac{a_{\theta j}}{a_{b,j}}
+       \quad(a_{\theta j}>0).
+\]
+In the second identity the extra count multiplies the integrated
+likelihood by \(a_{b,j}\) after the same cancellations, and \(e_j\)
+adds one count in this block. Differentiating the Poisson masses and
+shifting each affected index gives
+\[
+ \frac{d}{dc}\E_\theta\ell_c(Z)=
+ \E_\theta\partial_c\ell_c(Z)+
+ \sum_{j:a_{\theta j}>0}a_{\theta j}
+ \E_\theta[\ell_c(Z+e_j)-\ell_c(Z)]
+ =\E_\theta\DD(a_\theta\|a_b).
+\]
+Zero coordinates of the true mean still contribute to the first term.
+
+To justify these operations, choose a ball of positive relative
+volume inside \(\Theta\) where each active coordinate of both vectors
+is bounded below by a positive constant. The vectors are bounded above
+on \(\Theta\). After the cancellations, integration on the ball bounds
+the mixture likelihood below by \(\exp[-C(1+\sum_j z_j)]\), counting
+both blocks. The true likelihood has a similar lower bound on its
+support for fixed \(\theta\), and both have exponential upper bounds.
+Thus \(|\ell_c|\) and the needed differences grow at most linearly
+in the total count, uniformly for the two exposure fractions in
+\([0,1]\). The Poisson series has a summable factorial majorant even
+after multiplication by any fixed polynomial in the counts.
+This gives finite divergences, termwise differentiation on compact
+interior intervals, and continuity at the endpoints by taking limits
+in the cancelled expressions on the surviving support. The two
+partial derivatives along the path now give \eqref{eq:path}.
+
+At each \(s\), apply \eqref{eq:gap} with \(b=b_s\). The quantity \(D_s\)
+is precisely the intensity divergence for the two blocks together.
+Lemma~\ref{lem:volume} and \(\DD\le\chi^2\) give \(\E_\theta D_s\le d\).
+Consequently
+\[
+ J(1)-J(0)
+ \le d\int_0^1\frac{1-\tau}{\tau+(1-\tau)s}\,ds
+ =d\log(1/\tau).
+\]
+The endpoint difference is exactly \eqref{eq:red}. Forgetting the
+allocation while retaining the fine counts cannot increase the loss.
+\end{proof}
+
+\section{A fixed number of photons}
+
+If the raw number \(n\) is fixed in advance, absence of a report at
+a given position can itself be recorded. Model that absence as an
+ordinary output symbol. Each photon has affine probability vector
+\(p_\theta\). Apply the column-stochastic matrix \(T\) independently
+to each photon, producing a label with law \(q_\theta=Tp_\theta\).
+
+\begin{theorem}\label{thm:fixed}
+For \(n\ge1\) independent identically distributed photons suppose
+\(F_q\ge\tau F_p\) throughout the relative interior in every direction.
+Let \(X^n,Y^n\) be the fine and reported sequences and \(Q_\theta^n\)
+the law of \(Y^n\). The decoder \(R_\lambda\) given by the conditional law
+of \(X^n\) given \(Y^n\) under the uniform volume mixture satisfies
+\[
+ \sup_\theta\KL(P_\theta^{Y^n,X^n}\|Q_\theta^n R_\lambda)
+ \le n\int_\tau^1\log\left(1+\frac{d}{nw}\right)\,dw .
+\]
+This is at most \(d\log(1/\tau)\) for \(\tau>0\). The integral bound
+also holds at \(\tau=0\) as an improper integral.
+\end{theorem}
+
+\begin{proof}
+Attach independent uniform priorities in \([0,1]\) to the positions.
+Reveal the fine categories in increasing priority order. For the current
+position, form the posterior mean \(b\) from the fine categories at earlier
+positions and the labels at later ones. Omit the current label. The
+labels of earlier positions add no parameter information once their
+fine categories are known. Given the current label \(y\), the conditional
+probability of its fine category \(x\) under the mixture is
+\[
+             \frac{T_{yx}p_b(x)}{q_b(y)} .
+\]
+This follows by integrating the likelihood with the factor for \(x,y\)
+and dividing by the integral with the factor for \(y\). The two factors
+are affine. Multiplication of the successive conditional probabilities
+gives precisely the mixture decoder, for every order.
+
+Condition on the current priority \(s\). Under the true joint law
+the other \(n-1\) positions, recording which type was used, are
+independent draws from the probability vector
+\[
+ W_{s,\theta}=(s p_\theta,(1-s)q_\theta).
+\]
+The factors \(s,1-s\) cancel in the posterior mean.
+The current observation is independent of this training sample.
+By the chain rule the expected contribution of this position is
+\(\E_\theta G(\theta,b)\), with \(D_P,D_Q\) now the single-photon
+divergences. The chain rule takes this expectation under the true
+earlier categories, so no assumption about the distribution of
+simulated categories is needed. To see the difference \(G\) directly, subtract the divergence
+of the labels from that of the fine categories and labels. The conditional
+channel is the same under both parameters, so the latter divergence
+equals that of the fine categories. By the comparisons above,
+\[
+ G(\theta,b)\le(1-\tau)\log(1+\chi^2(p_\theta,p_b)),
+ \qquad
+ w_s\chi^2(p_\theta,p_b)\le\chi^2(W_{s,\theta},W_{s,b}).
+\]
+For \(0<s<1\), equation~\eqref{eq:predict} and Jensen's inequality
+bound the expected contribution by
+\((1-\tau)\log(1+d/(nw_s))\). Integrate over \(s\) and add the
+\(n\) positions. The change of variable \(w=w_s\) gives the result
+for \(\tau<1\). At \(\tau=1\) all contributions vanish.
+Finally \(\log(1+x)\le x\) gives the simpler bound.
+\end{proof}
+
+For identically distributed photons, an observer who receives only
+label counts can first put them in a uniform random order, then
+apply the decoder and sum the fine categories. This works because
+every ordering with those multiplicities has the same probability.
+The same argument need not work if the photon positions refer to
+different instruments.
+
+\section{Instruments with a common parameter}
+
+Suppose that some instruments contribute many informative readings
+while others reveal little. A guarantee for their \emph{sum} of Fisher
+matrices cannot in general be applied separately at different fitted
+spectra. We give the extension because this distinction matters when
+the same source is observed through different responses.
+
+Let the fine record consist of finitely many independent categorical
+readings with possibly different affine probability rows \(p_{i,\theta}\)
+and an independent Poisson block with affine means \(u_\theta\). Either
+part may be empty. Conditional on the fine data, apply the fixed channels
+independently to each position and photon. The output parameters are
+\(q_{i,\theta}=T_i p_{i,\theta}\) and \(v_\theta=Tu_\theta\). Keep all positions,
+using visible blanks as needed. Poisson losses can still be invisible.
+Use affine dimension \(d\) of the joint vector of fine probabilities
+and means. In particular, when conditioning on instrument totals,
+affinity of the normalized rows must be checked separately.
+
+\begin{theorem}\label{thm:pool}
+Suppose at every relative interior point and in every direction
+\[
+ F_v+\sum_iF_{q_i}\ \ge\ \tau\left(F_u+\sum_i F_{p_i}\right),
+ \qquad 0<\tau\le1 .
+\]
+There exists a decoder keeping all reports with worst-case joint
+relative entropy at most \(4d\log(1/\tau)\).
+\end{theorem}
+
+We first need a predictor that uses only part of an experiment but
+estimates the means of \emph{all} positions at one common parameter.
+
+\begin{lemma}\label{lem:half}
+In Lemma~\ref{lem:volume}, use mutually independent coins, independent
+of the data, to retain each categorical position and each Poisson point
+with probability \(\beta\in(0,1)\). Disclose the retained set \(S\) of
+categorical positions. Some estimator \(b\) based on the retained data satisfies
+\[
+ \sup_\theta\E_\theta\left[
+ \sum_i\DD(p_{i,\theta}\|p_{i,b})+\DD(a_\theta\|a_b)\right]
+ \le d/\beta .
+\]
+\end{lemma}
+
+\begin{proof}
+Take an arbitrary finitely supported prior. For each term the posterior
+mean of the parameter minimizes posterior expected loss. In fact,
+replacing this mean by another parameter adds the divergence from
+the posterior mean vector to the new vector, by expanding \(\DD\)
+and using affinity. Thus all terms have a common minimizer.
+Write \(B_i\) for the minimum average risk for row \(i\) conditional
+on omitting it, averaging over the remaining random choices.
+Including row \(i\) cannot increase this risk since one can ignore it.
+Write \(B_0\) for the minimum average risk for \(a_\theta\) using
+the retained data. The minimum average total risk is at most
+\(B_0+\sum_i B_i\).
+
+For each realized \(S\), apply Lemma~\ref{lem:volume} to the rows
+in \(S\) and the Poisson block of means \(\beta a_\theta\).
+Use \(\DD\le\chi^2\). The prior-optimal risks for these prediction
+tasks are no greater than those of the volume predictor.
+Conditionally on \(i\in S\), the set \(S\setminus\{i\}\) has the
+same distribution as \(S\) conditional on \(i\notin S\).
+The Poisson divergence is homogeneous of degree one. Averaging the
+leave-one-out bound therefore gives
+\(\beta\sum_i B_i+\beta B_0\le d\).
+
+To pass to one estimator for every parameter, regard an estimator as
+a table with one entry in \(\Theta\) per training record. This is a
+compact convex countable product. Each parameter's risk is convex
+and lower semicontinuous on this product by convexity in the second
+vector and Fatou's lemma. For finitely many parameters the finite
+vectors of upper bounds on attainable risks form a nonempty closed
+convex upper set. An interior constant estimator gives nonemptiness,
+and a convergent subsequence of tables gives closedness.
+If the constant vector \(d/\beta\) lay outside, strict separation
+would give nonnegative weights, normalized to a prior, contradicting
+the average bound just proved. If any weight is zero, a prior-optimal
+table can first be mixed by an arbitrarily small amount with the
+interior constant table. This makes every risk finite and increases
+the weighted risk by arbitrarily little by convexity. Finally,
+compactness and the finite intersection property give a single
+estimator meeting all constraints.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pool}]
+Use a positive integer \(m\). Assign every categorical position
+and every reported photon independently to one of \(m\) stages,
+uniformly, and also to one of two halves by an independent fair coin.
+In the true experiment give missing Poisson points independent
+assignments of the same kind. These auxiliary splits of the reports
+can be generated by the decoder, since they do not depend on the
+unknown parameter. Complete the stages in order.
+
+After \(l\) stages put \(s=l/m\). Use the completed fine data from
+those stages and the remaining reports. For prediction, ignore exact
+stage numbers and retain just whether a position is complete.
+Under the true law the training rows have probabilities
+\((s p_{i,\theta},(1-s)q_{i,\theta})\), and the training Poisson
+means are \((s u_\theta,(1-s)v_\theta)\).
+In each half use Lemma~\ref{lem:half} with \(\beta=1/2\) for this
+experiment. Each estimate \(b\) has
+\(\E_\theta D_s(\theta,b)\le2d\), where \(D_P,D_Q\) in
+\eqref{eq:gap} now sum the divergences of all original and reported
+blocks. The aggregate Fisher inequality gives \eqref{eq:gap} for
+these sums by the same segment integration. Finite \(D_s\) implies
+finite \(D_P\), including for boundary estimates.
+
+At the next stage use each half's estimate to complete the opposite half.
+Use the conditional probabilities of Theorem~\ref{thm:fixed} and the splitting
+law of Theorem~\ref{thm:main}, scaling missing means by \(1/(2m)\).
+For an observed label with zero denominator use any compatible allocation.
+This case is null under the true law since \(s<1\) and \(D_s<\infty\) imply
+\(D_Q<\infty\). Given reports, assignments and earlier completions, draw
+current completions independently. The true conditional law also factors.
+
+Let \(H\) be the random set of categorical positions in the first
+half, and \(b_H\) the first estimate. Write \(G_i\) and \(G_0\)
+for the fine minus reported divergences of a single row and of the
+whole Poisson block, respectively. Each is nonnegative by data
+processing. The expected contribution to the chain rule from
+completing the second half of the next stage is
+\[
+ \frac1m\E_\theta\left[\sum_{i\notin H}G_i(\theta,b_H)
+                      +\tfrac12G_0(\theta,b_H)\right].
+\]
+Indeed for \(i\notin H\) its stage assignment has probability \(1/m\)
+of being next and is independent of the first half's training data.
+Averaging the conditional divergence over its report gives \(G_i\).
+The Poisson portion has fraction \(1/(2m)\) of the full exposure,
+independent of the first half, so homogeneity gives its term.
+All these expectations use the true prefix, as in the fixed-count proof.
+
+Adding the omitted nonnegative terms bounds this expression by
+\(m^{-1}\E_\theta G(\theta,b_H)\), hence by
+\(2d(1-\tau)/(m w_s)\). The other half contributes the same bound.
+Forgetting the assignments cannot increase relative entropy.
+Summing the two bounds over \(l=0,\ldots,m-1\) gives a Riemann sum
+converging to \(4d\log(1/\tau)\).
+
+For completeness the limiting bound is attained by a kernel.
+After forgetting the splits, reports and completions have countable
+alphabets. Take a common diagonal subsequence along which every
+conditional mass converges. Each row of the limit has mass at most
+one. Complete any deficit on a compatible completion, defining the
+kernel arbitrarily on impossible reports. For any fixed true parameter,
+the true conditional entropy averaged over reports is finite, since
+the joint record has finitely many categorical and finite-mean Poisson
+coordinates. The cross entropy is a sum of nonnegative terms.
+Fatou's lemma bounds it at the limit by the lower limit of the cross
+entropies, and adding mass can only reduce it. Subtracting the fixed
+conditional entropy proves the claim for the same kernel at every
+parameter.
+\end{proof}
+
+\section{What the bound requires}
+
+The information comparison must hold along the line segments used
+in the proof. A scientific hypothesis may occupy just part of the
+model if the comparison is checked on a common compact convex family
+containing it. The decoder uses the full report at the end of a
+known exposure. Adaptive channels or exposure choices require a
+separate analysis. The bound permits one to discard the labels after
+decoding, but requiring an exact joint fit at a specified reference
+would be stronger. Wherever that reference gives a report positive
+probability, it would force the decoder to use the reference conditional
+law. The volume decoder is free to learn from the report instead.
+
+\par\medskip\noindent\makebox[\linewidth]{\parbox{.81\linewidth}{\centering\small\hyphenpenalty=10000\relax AI disclosure. Codex assisted with lean 4 computation checks, literature searches and manuscript Paraphrasing.}}\par
+
+\begin{thebibliography}{10}
+\small
+\raggedright
+
+\bibitem{latent}
+F. Komaki.
+\href{https://doi.org/10.1016/j.jspi.2011.06.009}{Bayesian predictive
+densities based on latent information priors}.
+\emph{Journal of Statistical Planning and Inference}.
+\href{https://arxiv.org/pdf/1009.5072v1}{Public version}, Theorem~2.
+
+\bibitem{likomaki}
+X. Li and F. Komaki.
+\href{https://arxiv.org/pdf/2209.14618v4}{Improved nearly minimax
+prediction for independent Poisson processes under Kullback--Leibler loss}.
+arXiv:2209.14618v4, 2026, Theorem~3.
+
+\bibitem{yn}
+K. Yamaguchi and H. Nozawa.
+\href{https://doi.org/10.1007/s41884-024-00160-1}{On statistics which
+are almost sufficient from the viewpoint of the Fisher metrics}.
+\emph{Information Geometry} \textbf{7} (2024), 543--553.
+\href{https://arxiv.org/pdf/2305.04199v2}{Public version}, Definition~1.1.
+
+\bibitem{pollard}
+D. Pollard.
+\href{https://arxiv.org/pdf/1107.3797v2}{A note on insufficiency and the
+preservation of Fisher information}. arXiv:1107.3797v2, 2012.
+
+\bibitem{gao}
+L. Gao, H. Li, I. Marvian and C. Rouz\'e.
+\href{https://arxiv.org/pdf/2302.02341v1}{Sufficient statistic and
+recoverability via quantum Fisher information metrics}.
+arXiv:2302.02341v1, 2023, Theorem~1.5.
+
+\bibitem{makur}
+A. Makur and Y. Polyanskiy.
+\href{https://doi.org/10.1109/TIT.2018.2839743}{Comparison of channels:
+criteria for domination by a symmetric channel}.
+\emph{IEEE Transactions on Information Theory}.
+\href{https://arxiv.org/pdf/1609.06877v3}{Public version}, Proposition~1
+and Theorem~1.
+
+\bibitem{mourtada}
+J. Mourtada.
+\href{https://doi.org/10.4171/MSL/55}{Estimation of discrete distributions
+in relative entropy, and the deviations of the missing mass}.
+\emph{Mathematical Statistics and Learning} \textbf{9} (2026), 69--144.
+
+\bibitem{compton}
+S. Compton, G. Lugosi, J. Mourtada, J. Qian and N. Zhivotovskiy.
+\href{https://arxiv.org/pdf/2602.16142v2}{Ratio covers of convex sets
+and optimal mixture density estimation}.
+arXiv:2602.16142v2, 2026, Corollary~3.
+
+\bibitem{atar}
+R. Atar and T. Weissman.
+\href{https://arxiv.org/pdf/1101.0302v1}{Mutual information, relative
+entropy, and estimation in the Poisson channel}.
+arXiv:1101.0302v1, Theorem~4.2.
+
+\bibitem{duration}
+F. Komaki.
+\href{https://doi.org/10.1016/j.jmva.2015.06.008}{Simultaneous prediction
+for independent Poisson processes with different durations}.
+\emph{Journal of Multivariate Analysis}.
+\href{https://arxiv.org/pdf/1401.8080v2}{Public version}, Lemma~1.
+
+\end{thebibliography}
+\end{document}

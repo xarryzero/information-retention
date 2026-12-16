@@ -1,0 +1,914 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=23.5mm,right=23.5mm,top=22mm,bottom=23.5mm]{geometry}
+\ifdefined\XeTeXversion\else\usepackage[T1]{fontenc}\usepackage{lmodern}\fi
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\doiurl}[1]{\href{https://doi.org/#1}{\texttt{#1}}}
+
+\definecolor{NoteInk}{RGB}{21,52,80}
+\definecolor{NoteLink}{RGB}{15,74,108}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NoteLink,citecolor=NoteLink,urlcolor=NoteLink,
+  pdfauthor={Kaizhe Zhang and Mingkang Zhao},pdftitle={One bit per arrival when the final count is unknown},pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{2.7em}
+\setlength{\parindent}{1.35em}
+\setlength{\footskip}{26pt}
+\clubpenalty=7500
+\widowpenalty=7500
+\displaywidowpenalty=5000
+\raggedbottom
+\AddToHook{env/thebibliography/begin}{\small\raggedright}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.85ex \@plus -.7ex \@minus -.2ex}{1.25ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{NoteInk}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2.3ex \@plus -.55ex \@minus -.2ex}{.9ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries\color{NoteInk}}}
+\renewcommand{\@maketitle}{%
+  \newpage\begingroup\centering
+  {\fontsize{17.4}{21.4}\selectfont\bfseries\color{NoteInk}\@title\par}
+  \vspace{10pt}\@author\par
+  \vspace{6pt}{\color{NoteInk}\hrule height .5pt}\endgroup}
+\makeatother
+\renewenvironment{abstract}{\par\vspace{10pt}\begingroup\small\noindent
+  \textbf{\textcolor{NoteInk}{Abstract.}}\enspace\ignorespaces}%
+  {\par\endgroup\vspace{3pt}}
+\newcommand{\NoteAuthor}{%
+  {\large Kaizhe Zhang\textsuperscript{1,*}\quad and\quad
+   Mingkang Zhao\textsuperscript{2}\par}
+  \vspace{5pt}
+  {\fontsize{9}{11.3}\selectfont
+  \textsuperscript{1}School of Energy and Environment, City University of Hong Kong,\\
+  Tat Chee Avenue, Kowloon, Hong~Kong~SAR,~China\par
+  \vspace{2pt}
+  \textsuperscript{2}School of Physics and Astronomy, Sun Yat-sen University,\\
+  2 Daxue Road, Zhuhai 519082, Guangdong,~China\par
+  \vspace{4pt}
+  \textsuperscript{*}Correspondence \href{mailto:kaizzhang9-c@my.cityu.edu.hk}{kaizzhang9-c@my.cityu.edu.hk} (K.Z.)\qquad
+  \href{mailto:zhaomk5@mail3.sysu.edu.cn}{zhaomk5@mail3.sysu.edu.cn} (M.Z.)\par
+  K.Z. \href{https://orcid.org/0009-0007-5676-122X}{ORCID 0009-0007-5676-122X}\qquad
+  M.Z. \href{https://orcid.org/0009-0003-4485-8092}{ORCID 0009-0003-4485-8092}\par}}
+
+\title{One bit per arrival\\when the final count is unknown}
+\author{\NoteAuthor}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A detector sees one of three marks at each arrival and immediately
+sends one bit. The same first message must serve both a record that
+ends there and a record with many arrivals still to come.
+We examine two consequences for testing at a fixed false alarm rate.
+For a common Poisson clock and a neutral middle mark, the clock
+strictly improves power at every positive exposure precisely when the
+extreme evidence is asymmetric and four log likelihood increments
+have no common lattice spacing. In a separate experiment a source
+count and three control rates share an unknown calibration. We give
+the exact private memory and shared randomness needed to match
+full-record power at a specified size. Ten calibration points already
+force the resource lower bounds.
+\end{abstract}
+
+\section{What can the encoder use?}
+
+A detector distinguishes low, middle and high pulses, but can store
+only one bit per pulse. Should it flag high pulses or flag everything
+above low? If this pulse is the last, a natural choice is the split
+that best resolves the current decision. With more pulses to come,
+a different split may prepare a better decision later.
+
+In both experiments below, an encoder must report immediately, sees
+the arrival index and all previously sent bits, and cannot revise a
+bit. A receiver makes one randomized decision at the end. The two
+experiments ask different questions about how the encoder copes
+with the unknown length.
+\begin{itemize}
+\item If arrival times themselves carry no evidence about the
+hypothesis, can they still help choose the next binary split?
+\item If controls calibrate an independent source count, can the
+encoder replace a remembered mark by a random seed shared with
+the receiver?
+\end{itemize}
+Both questions concern the power attainable at a given exposure.
+We give separate models, since in the second one every control mark
+is ancillary for the hypothesis at fixed calibration, while its
+distribution depends on that calibration.
+
+The distinction between policies that use elapsed time and those
+that use only the discrete history is familiar in continuous-time
+control \cite{rabe,fearn}. In testing, Nitinawarat, Atia and
+Veeravalli \cite[Proposition 1]{nav} show that a fixed action
+suffices for the optimal binary error exponent under their
+fixed-sample assumptions. Tay \cite{tay} studies error exponents
+for several feedback architectures. Here we compare exact powers
+with the same feedback in both arms of the clock comparison.
+For the control problem, public and private coins have precedents
+in distributed inference \cite{act,achst}. Our criterion is equality
+with a full-record test at one prescribed pair of errors.
+
+\section{A clock with the same law under both hypotheses}
+
+Arrivals follow a rate-one Poisson process up to time \(T>0\).
+The marks are independent of the clock and independent across
+arrivals. On low, middle and high, their alternative and null laws are
+\begin{equation}\label{eq:marks}
+ P=(1-p-\tau,\tau,p),\qquad Q=(1-q-\tau,\tau,q),
+ \qquad 0<q<p<1-\tau,\quad \tau>0 .
+\end{equation}
+A table maps a mark to a bit and is chosen before that mark is seen.
+The encoder keeps no private record of past marks. Independent public
+randomness is available, and the receiver sees the full calendar and
+all bits. We compare three versions of the encoder.
+\begin{itemize}
+\item \(O\) knows the index and earlier bits.
+\item \(C\) also sees the arrival times through the current arrival.
+\item \(F\) knows the final count from the start. Conditional on
+this count the calendar can be simulated from public randomness.
+\end{itemize}
+Write \(\Pi_i(T,\alpha)\) for the supremum of power with false alarm
+probability at most \(\alpha\) under information rule \(i\).
+
+It suffices to use \(A\), which flags high, and \(B\), which flags
+middle or high. The remaining nonconstant split, up to bit reversal,
+isolates the middle mark. Its bit can be generated by a public coin
+independently of the hypothesis. One can ignore the real bit at that
+step and use the simulated one in subsequent decisions. Randomized
+tables can be implemented by public draws of deterministic tables,
+with the receiver free to ignore the draw. For \(A\) the changes in
+log likelihood ratio for bits \(1,0\) are \(a,-b\), and for \(B\)
+they are \(c,-d\), where
+\begin{equation}\label{eq:steps}
+ e^a=\frac p q,\quad e^{-b}=\frac{1-p}{1-q},\quad
+ e^c=\frac{p+\tau}{q+\tau},\quad
+ e^{-d}=\frac{1-p-\tau}{1-q-\tau}.
+\end{equation}
+Thus \(a>c>0\), \(d>b>0\). Call the steps arithmetic if
+\(a,b,c,d\in h\mathbb Z\) for some \(h>0\).
+The extremes are symmetric when \(a=d\), equivalently
+\(p+q+\tau=1\), in which case \(b=c\).
+
+\begin{theorem}\label{th:clock}
+Fix \(0<\alpha<1\). The inequality
+\(\Pi_C(T,\alpha)>\Pi_O(T,\alpha)\) holds for every \(T>0\)
+if and only if \(a\ne d\) and the steps are nonarithmetic.
+Under these conditions
+\[
+ \Pi_O(T,\alpha)<\Pi_C(T,\alpha)<\Pi_F(T,\alpha)
+ \qquad(T>0).
+\]
+Otherwise \(\Pi_O(T,\alpha)=\Pi_C(T,\alpha)\) for all sufficiently
+small \(T>0\).
+\end{theorem}
+
+For example, \(p=1/2,\ q=1/4,\ \tau=5/12\) gives \(d=2a=2\log 2\)
+but \(b=\log(3/2)\) is incommensurable with \(a\) by prime
+factorization. Both gains are strict. Checking only the two extreme
+increments would miss this example.
+
+\subsection{A test for equality of optimal values}
+
+For \(\lambda>0\), let \(H_i(T,\lambda)\) be the supremum of power
+minus \(\lambda\) times size. Write \(s\) for the running likelihood
+ratio divided by \(\lambda\), \(z=\log s\) and \(x=s/(1+s)\).
+The normalized reward of a continuation test of power \(u\) and size
+\(v\) is \(xu-(1-x)v\). Its terminal maximum is \(g(x)=(2x-1)_+\).
+If \(p_{ij},q_{ij}\) are the probabilities of bit \(j\) under \(P,Q\)
+for table \(i\), set
+\[
+ K_i f(x)=\sum_{j=0}^1 k_{ij} f(xp_{ij}/k_{ij}),\qquad
+ k_{ij}=xp_{ij}+(1-x)q_{ij},\qquad
+ Hf=\max\{K_Af,K_Bf\}.
+\]
+Conditional on both bits from two independent marks, either order
+gives the same posterior and joint weight. Hence \(K_AK_B=K_BK_A\).
+
+For the clock-informed encoder let \(V_t(x)\) be its normalized
+value before waiting up to \(t\). Conditioning on the first arrival
+gives
+\begin{equation}\label{eq:flow}
+ V_t=e^{-t}g+\int_0^t e^{u-t}HV_u\,du,\qquad
+ V'_t=HV_t-V_t,\qquad V_0=g .
+\end{equation}
+The maximum operator is nonexpansive in the uniform norm.
+Iteration of the integral equation, or truncation to finitely many
+arrivals with error bounded by the Poisson tail, gives its unique
+continuous solution. Choosing the first maximizing action at each
+arrival is measurable and attains the value by the same truncation.
+The initial value multiplied by \(1+\lambda\) at \(x=1/(1+\lambda)\)
+is \(H_C(T,\lambda)\). For \(O\) a price optimum also exists. Fix
+terminal decisions at their likelihood optima and take a diagonal
+subsequence of deterministic trees on finite bit strings. Convergence
+on every bounded length and the common Poisson tail give attainment.
+Public mixtures cannot raise a linear objective.
+
+\begin{lemma}\label{lem:equality}
+Equality \(H_O=H_C\) at fixed \(T,\lambda>0\) is equivalent to the
+existence of an ordinal tree whose table at every reachable history
+maximizes \(K_i V_t\) for every \(0<t<T\).
+Equality \(H_C=H_F\) there implies the existence of a single ordinal
+tree optimal at every fixed final count for this price. Such a tree
+gives equality of all three prices at every exposure for this
+\(\lambda\).
+\end{lemma}
+
+\begin{proof}
+If an ordinal optimum makes a strictly inferior choice at one history
+and one remaining time, it does so on an open time interval by
+continuity. All outcomes of \(A,B\) have positive probability, and
+each arrival index has positive time density in the interior. Switching
+there to a clock optimum gives a strict improvement. Conversely, a tree
+maximizing throughout attains \eqref{eq:flow}.
+
+If \(C\) attains \(F\), then for each \(n\) almost every calendar of
+length \(n\) induces an optimal tree for that count, since no calendar
+can beat the count-specific optimum. To make these trees consistent,
+draw an infinite sequence whose \(j\)th time is independently uniform
+in \((T(1-2^{1-j}),T(1-2^{-j}))\), \(j\ge1\). Each finite prefix
+is absolutely continuous with respect to the ordered calendar law
+at its length. All countably many optimality conditions therefore
+hold simultaneously for some sequence. Freeze this sequence in the
+causal rule. Its choices agree on shared prefixes, and the terminal
+likelihood decision needs no future time. This gives the stated
+ordinal tree. Averaging over the count proves the last assertion.
+\end{proof}
+
+To pass from prices to powers, public mixing makes the set of
+attainable size and power pairs convex. Taking its closure preserves
+the supremum at every interior size, since a small excess in size
+can be removed by mixing with never rejecting. The supporting line
+of the concave power curve therefore gives
+\begin{equation}\label{eq:dual}
+ \Pi_i(T,\alpha)=\min_{\lambda\ge0}
+                 \{\lambda\alpha+H_i(T,\lambda)\}.
+\end{equation}
+The minimum is finite and positive in price. Indeed the objective
+grows at infinity, while price zero gives one. Even full data cannot
+have power arbitrarily close to one at size \(\alpha<1\), by mutual
+absolute continuity of the two laws. Thus strict price inequalities
+at every \(\lambda>0\) give strict power inequalities by taking the
+larger experiment's minimizing price.
+
+\subsection{How a table preference moves}
+
+Let \(D_t=(K_A-K_B)V_t\), writing \(D_t(z)\) when the argument
+is given in log odds. Write \(w_\pm=\max\{\pm w,0\}\).
+In \(K_AHV_t\) use \(HV_t=K_BV_t+(D_t)_+\), and in \(K_BHV_t\)
+use \(HV_t=K_AV_t+(D_t)_-\). Commutation cancels the common term,
+giving
+\begin{equation}\label{eq:D}
+ D'_t=K_A(D_t)_+-K_B(D_t)_--D_t .
+\end{equation}
+At \(s<1\) we have
+\((1+s)D_0=(ps-q)_+-((p+\tau)s-q-\tau)_+\).
+At \(s>1\) use the gain from accepting on a zero bit, which gives
+\((1+s)D_0=(1-q-(1-p)s)_+-(1-q-\tau-(1-p-\tau)s)_+\).
+Hence
+\[
+ D_0>0\ \text{on }(-a,0),\qquad
+ D_0<0\ \text{on }(0,d),\qquad D_0=0\ \text{elsewhere}
+\]
+in log odds. Near zero \(D_0=\tau(1-2x)\). At zero the only
+possible contributions to \eqref{eq:D} come from a zero of \(A\)
+and a one of \(B\). Substitution gives
+\begin{equation}\label{eq:deriv}
+ D'_0(0)=\frac{p-q}{2}
+ \big[(1-p-q)_+-(1-p-q-2\tau)_+-\tau\big].
+\end{equation}
+This derivative vanishes exactly when \(a=d\).
+Otherwise, at any \(T>0\) there is an open interval arbitrarily close
+to zero where two remaining times in \((0,T)\) give opposite strict
+preferences. First choose a small time with the derivative's sign
+at zero. Then use continuity on the side with opposite initial
+preference, and choose a still smaller positive time.
+
+\begin{lemma}\label{lem:force}
+For any sufficiently small \(\eta>0\) and all sufficiently small
+\(t>0\), \(D_t\ge0\) on \(z\le-\eta\) and \(D_t\le0\) on
+\(z\ge\eta\). At a fixed \(z<0\) the sign is strictly positive
+for small positive times except possibly at \(-ka\), \(k=1,2,\dots\).
+These exceptions disappear if \(b/a\) is not an integer.
+On the positive side the analogous exceptions are \(kd\) and
+disappear if \(c/d\) is not an integer.
+\end{lemma}
+
+\begin{proof}
+Take \(\eta<\min(a-c,d-b)\). The initial strict signs on the compact
+intervals \([-c-\eta,-\eta]\) and \([\eta,b+\eta]\) persist for short
+times. Farther left both successors of \(B\) are at most \(-\eta\).
+By the integral form of \eqref{eq:D}, the supremum of the negative
+part on \(z\le-\eta\) is bounded by its own time integral. It vanishes
+by Gronwall's inequality. Use the positive part and \(A\) on the right.
+
+From a negative point other than \(-ka\), repeated additions of \(a\)
+reach \((-a,0)\). Before entry every position is below \(-a\), so
+the negative source in \eqref{eq:D} vanishes for small times.
+The positive successor has positive weight, and integration propagates
+strictness back along this finite path. From \(-ka\), the other
+\(A\) successor \(-ka-b\) is nonexceptional if \(b/a\) is not integral.
+The same argument with the signs and tables exchanged proves the
+positive-side assertion.
+\end{proof}
+
+\subsection{Reaching a disagreement}
+
+\begin{proof}[Proof of Theorem~\ref{th:clock}]
+Assume \(a\ne d\) and nonarithmetic steps. If prices agree for
+\(O,C\), Lemmas~\ref{lem:equality} and \ref{lem:force} force \(A\)
+at each nonexceptional negative position and \(B\) at each
+nonexceptional positive one. We show that a finite word of possible
+bits reaches the disagreement interval from \eqref{eq:deriv}, chosen
+inside \((-d,a)\).
+
+If \(a/d\) is irrational, take \(+a\) below zero and \(-d\) above it
+where forced. This enters \([-d,a]\) and implements an irrational
+rotation by \(a\) modulo \(a+d\). Its forward orbit is dense.
+Indeed the pigeonhole principle gives a nonzero step modulo the
+period arbitrarily close to zero in one of the two directions, and
+its successive multiples form an arbitrarily fine net.
+
+If \(-ka\) intervenes, take \(+a\) while \(A\) is used until zero
+or the first choice of \(B\), say at \(-\ell a\). There take
+\(-d\) and then \(\ell\) steps \(+a\) to reach \(-d\), with no
+new negative exception by irrationality. From \(kd\) similarly
+take \(-d\) until zero or the first \(A\), then take \(+a\) and
+enough \(-d\) steps to reach \(a\). At zero take \(+a\) or \(-d\)
+according to the table. Starting from either \(a\) or \(-d\), the
+rotation cannot meet zero or an exceptional point again, as this
+would equate positive integer multiples of \(a\) and \(d\).
+
+If \(a=mh,\ d=nh\) for coprime integers \(m,n>0\), at least one of
+\(b/h,c/h\) is irrational. In the first case \(A\) is forced at
+every negative position. Take zeros until negative and then keep
+taking zeros, moving by \(-b\). These residues are dense modulo
+\(h\). Choose a nonzero residue represented in the target interval.
+From here \(+a\) below zero and \(-d\) above zero encounter no
+exceptions. Inside \([-d,a)\) this rotation visits all \(m+n\)
+positions of that residue, including a target point. If \(c/h\)
+is irrational, use ones to generate the residues on the positive
+side. This proves reachability in all cases.
+
+An ordinal maximizer cannot satisfy two opposite preferences.
+Lemma~\ref{lem:equality} now rules out both price equalities and
+\eqref{eq:dual} gives the strict power chain.
+
+Conversely, in the symmetric case \(x\mapsto1-x\) exchanges
+the tables after bit reversal. Both kernels preserve the affine
+function \(2x-1=g(x)-g(1-x)\). Uniqueness in \eqref{eq:flow}
+therefore gives \(V_t(x)-V_t(1-x)=2x-1\), so \(D_t\) is odd in
+\(z\). Each \(K_iHV_u\) is the supremum of affine rewards of
+slope in \([0,2]\). Their difference is \(2\)-Lipschitz in \(x\)
+and vanishes at \(1/2\). Integrating \eqref{eq:flow} gives
+\[
+ |e^tD_t-D_0|\le 2(e^t-1)|x-1/2|.
+\]
+Near \(z=0\) compare this with \(D_0=\tau(1-2x)\) for
+\(e^t-1<\tau\). Away from zero use Lemma~\ref{lem:force}.
+Thus a single rule, \(A\) below zero and \(B\) above, is optimal
+at all starting positions for sufficiently short exposures.
+
+For arithmetic steps at price one the reachable positions lie in
+\(h\mathbb Z\). Lemma~\ref{lem:force} applies uniformly off zero,
+and the sign at zero is fixed for short times by \eqref{eq:deriv}
+or symmetry. Again \(O,C\) agree at price one. On the empty record
+both decisions tie at this price. For small enough \(T\) we have
+\(1-e^{-T}\le\alpha\le e^{-T}\), so randomization on this record
+attains size \(\alpha\) regardless of decisions on nonempty records.
+The common price then gives equal powers.
+\end{proof}
+
+\subsection{A symmetric example with delayed gain}
+
+A short interval of equality can end. Take
+\((p,q,\tau)=(1/2,3/7,1/14)\), so \(e^a=7/6\), \(e^b=8/7\),
+\(a=d\), \(b=c\), and \(b/a\) is irrational.
+For all positive prices \(O,C\) agree at short exposures.
+We show that the clock helps at every positive price for \(T\ge1/2\),
+and advance disclosure of the count helps at every \(T>0\).
+
+Call the sign rule in the preceding proof greedy, choosing \(B\)
+at zero. In unnormalized odds units write
+\[
+ {\cal K}_i f(s)=\sum_j q_{ij} f(sp_{ij}/q_{ij}),\quad
+ W_0(s)=(s-1)_+,\quad
+ W_{n+1}(s)=
+ \begin{cases}
+ {\cal K}_A W_n(s),&s<1,\\
+ {\cal K}_B W_n(s),&s\ge1 .
+ \end{cases}
+\]
+These are the greedy returns for \(n\) remaining marks with an
+optimal final test. By reflection and induction
+\(W_n(s)=s-1+sW_n(1/s)\). Thus the two branches meet at one, and
+any tie choice there has the same greedy return. On each affine
+piece the slope of \({\cal K}_i W_n\) is a power in \([0,1]\), since
+the tree and terminal decisions are fixed there. Continuity then
+gives \(|d_n(s)|\le|1-s|\) for \(d_n=({\cal K}_A-{\cal K}_B)W_n\).
+
+If \(O,C\) agree, their ordinal optimizer must be greedy at every
+nonzero reached position by Lemma~\ref{lem:force}. Repeated zeros
+take the odds below one, where steps \(-b\) give dense residues
+modulo \(a\). Subsequent steps \(+a\) can therefore reach every
+open subinterval of \((-b,0)\) in log odds. With greedy continuation,
+the difference in return between the two current actions is
+\(e^{-t}\sum_{n\ge0}d_n(s)t^n/n!\). At \(s=48/49\) the first
+three pairs \(({\cal K}_A W_n,{\cal K}_B W_n)\) from the recursion are
+\[
+ (3/49,41/686),\qquad
+ (45/686,671/9604),\qquad (33/343,230/2401).
+\]
+After division by \(1-s\) and removal of \(e^{-t}\), the quadratic
+sum is \(1/14-41t/196+t^2/98\). At \(t=1/2\) it equals \(-3/98\)
+and the absolute tail is at most
+\((1/2)^3/[3!(1-1/8)]=1/42\).
+The sign is strictly negative on a neighborhood, including times
+just below \(1/2\). There \(B\) followed by the greedy rule improves
+on \(A\) followed by that rule. The neighborhood is reachable, so
+the required ordinal optimizer cannot exist. Equality for \(C,F\)
+at any exposure would imply \(O,C\) equality at every exposure at
+that price by Lemma~\ref{lem:equality}. This proves the claims, and
+\eqref{eq:dual} gives the corresponding power comparisons.
+
+\section{Calibrating a source with one bit per control event}
+
+We now change the model. No arrival times are available to either
+party. The encoder sees a stream of control marks. The receiver
+also gets an independent source count \(X\), unavailable to the
+encoder. Conditional on a fixed calibration \((x,y)\), let the
+three independent Poisson control counts have means
+\[
+ (x,y,x+y),\qquad .005\le x,y\le .015.
+\]
+Their total \(N\) has mean \(S=2x+2y\). Conditional on \(N=n\)
+the ordered marks are independent with probabilities
+\((x,y,x+y)/S\). The source is Poisson with mean \(a\) under
+the null and \(a+\Delta\) under the alternative, where
+\begin{equation}\label{eq:design}
+ a=\log(99/95)-.74x-1.75y,\qquad
+ \Delta=\log(19/4),\qquad L=1.26x+.25y,\qquad C=.99 .
+\end{equation}
+Symbols in this section are local to the calibration problem.
+All decimals are exact. Since \(.04<\log(99/95)<.043\),
+\(0<a<\log(20/19)\). Each hypothesis may choose its own calibration,
+held fixed for the entire exposure. Both sets of mean vectors are
+positive, compact and convex.
+
+The final length is unknown to the encoder. There are no deletions,
+extra messages or feedback from the source. Prior bits and the index
+are freely available. A public seed is drawn once before observation
+and revealed to both parties. Fresh private coins are independent
+draws at each step. Private memory means retained information beyond
+the public seed, index and earlier bits. All coins are independent
+of the data. The receiver may always randomize.
+
+\begin{theorem}\label{th:controls}
+The maximum worst-case power at uniform size \(.05\) is \(.80\)
+with full observations. To attain it with one bit per control event
+the following minima hold.
+\begin{enumerate}
+\item With fresh coins and no shared seed, exactly two private
+states are needed.
+\item With fresh coins and no private memory, one shared fair bit
+suffices and no shared randomness fails.
+\item With no private memory and deterministic encoding given
+the seed and earlier bits, exactly three seed outcomes are needed.
+The three schedules can be periodic and ignore earlier bits.
+\end{enumerate}
+Independent public tables fixed in advance, even with different laws
+at different positions, cannot attain the target. Neither can
+mixtures of sequences of independent identically distributed tables.
+The conclusions still hold if each hypothesis has just the same
+ten possible calibrations
+\begin{equation}\label{eq:ten}
+ {\cal D}=\{(1/200+i/300,1/200+j/300):
+             i,j\in\mathbb Z_{\ge0},\ i+j\le3\}.
+\end{equation}
+\end{theorem}
+
+\subsection{What equality requires}
+
+Use acceptance to mean retaining the null. Let \(u(w)\) be the
+conditional acceptance probability given \(X=0\) and ordered control
+word \(w\), averaged over all coins. With \(r=(x,y,x+y)\), define
+\[
+ P_n(x,y)=\sum_{|w|=n}u(w)\prod_{j=1}^n r_{w_j},
+ \qquad G(x,y)=\sum_{n\ge0}\frac{P_n(x,y)}{n!}.
+\]
+The empty word is included. The null probability of acceptance with
+\(X=0\) is \(e^{-a-S}G\). Representing probabilities by nonnegative
+polynomials is also common in Bernoulli simulation \cite{np}.
+Here the length is imposed by the experiment.
+
+Fix the same calibration under both hypotheses. Their likelihood
+ratio is \(e^{-\Delta}(1+\Delta/a)^X\). Write \(B\) for the null
+acceptance probability and \(B_+\) for its portion on \(X>0\).
+Alternative acceptance is at least
+\(e^{-\Delta}(B+\Delta B_+/a)\). Thus \(B\ge.95\) limits power to
+\(.80\), since \(.95e^{-\Delta}=.20\).
+If power is at least \(.80-\epsilon\), we also have
+\(B\le .95+e^\Delta\epsilon\) and
+\(B_+\le(a/\Delta)e^\Delta\epsilon\). Substituting for
+\(B-B_+\) and using \(.95e^{a+S}=Ce^L\) gives
+\begin{equation}\label{eq:near}
+ -\frac a\Delta e^{a+S+\Delta}\epsilon
+ \le G-Ce^L\le e^{a+S+\Delta}\epsilon .
+\end{equation}
+At equality \(X>0\) must always trigger rejection, and on the full
+box \(G=Ce^L\). Both series are entire by domination with
+\(\exp(2|x|+2|y|)\). Equality on the open box, applied one variable
+at a time, gives equality of the homogeneous terms
+\begin{equation}\label{eq:target}
+ P_n=CL^n\qquad(n\ge0).
+\end{equation}
+Conversely these identities and rejection when \(X>0\) give both
+target probabilities at every calibration.
+
+A single event cannot contribute \(L\) as a weighted sum of the three
+rates with weights in \([0,1]\). At the formal argument \((1,-1)\)
+the left side would be \(1.01\) and the weighted sum at most one.
+But \(CL\) is feasible. This small difference allows completed blocks
+to contribute \(L^2\) or \(L^3\), leaving the factor \(C\) for the
+unfinished block.
+
+\subsection{Three ways to attain the target}
+
+In all protocols reject when \(X>0\). Given \(X=0\), accept if all
+blocks pass, including the remainder. A pass probability assigned
+to a pattern multiplies its polynomial in the rates. Polynomials
+of disjoint blocks multiply conditional on the shared seed, as seen
+by summing over their words. The receiver may multiply the probabilities
+and make one terminal draw.
+
+\paragraph{One private bit.}
+Use pairs. At the first mark send a provisional pass bit with
+probabilities \((.9999,0,.2475)\) on marks \(1,2,3\).
+Remember only whether the mark was \(1\). If a second mark arrives
+replace the provisional bit by a pass bit with probabilities
+\[
+ (.98885,0,.59875)\ \text{if the first mark was 1},\qquad
+ (0,.03125,0)\ \text{otherwise}.
+\]
+The receiver ignores a replaced bit. An unfinished pair contributes
+\(.9999x+.2475(x+y)=CL\), and a completed pair contributes
+\[
+ x(1.5876x+.59875y)+(x+2y)\,.03125y=L^2 .
+\]
+At even lengths, including zero, multiply acceptance by \(C\).
+This proves \eqref{eq:target} and also attains the full-data bound,
+since full observations can simulate the protocol.
+
+\paragraph{One draw from three periodic schedules.}
+Let \(A\) now isolate mark 1 as positive and \(B\) isolate mark 2
+as negative. Their positive and negative output forms are
+\[
+ A=(x,O),\qquad B=(M,y),\qquad O=x+2y,\quad M=2x+y .
+\]
+Draw \(AAB,ABA,BAA\) with probabilities \(.4,.3525,.2475\)
+respectively, then repeat the selected period for the whole run.
+Read each completed triple in \(A,A,B\) order, preserving the order
+of the two \(A\)'s. Assign the following pass probabilities and zero
+to all other patterns.
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+Ordered forms & \(x^2M\) & \(xOM\) & \(xOy\) & \(O^2M\)\\
+\midrule
+Probability & \(11697083/12000000\) & \(129149/6000000\)
+ & \(6859/93750\) & \(1/256\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+In a mixed \(A,A\) pattern the \(x\) comes first. Expanding the
+weighted sum gives \(L^3\) for each seed. Thus the same seed can be
+reused and only the remainder needs averaging over it.
+\begin{itemize}
+\item An empty remainder passes with probability \(C\).
+\item For one event pass a positive bit with probability
+\(.7524/.7525\) on \(A\) and one on \(B\), giving
+\(.7524x+.2475M=CL\).
+\item For two events the desired sum is
+\(C(.3901x^2+.59875xM+.03125Oy)=CL^2\).
+On \(AA\) pass \(x^2\) with probability \(C\cdot.3901/.4\).
+On either mixed prefix order the bits as \(AB\) and pass \(xM,Oy\)
+with respective probabilities \(C\cdot.59875/.6,C\cdot.03125/.6\).
+\end{itemize}
+All unlisted patterns here and below fail.
+
+\paragraph{One shared fair bit with fresh coins.}
+Let \(T_t\) send positive on mark 1, negative on mark 2 and positive
+with probability \(t\) on mark 3. Its output forms are
+\[
+ P_t^+=(1+t)x+ty,\qquad P_t^-=(1-t)x+(2-t)y .
+\]
+The shared fair bit chooses the first two tables of every triple
+as either \((T_u,A)\) or \((A,T_v)\), with \(u=.495,\ v=.65\).
+For readability write \(R_t=P_t^+\) and \(S_t=P_t^-\).
+The encoder sorts its two previous bits into \(A,T_t\) order.
+The third bit is the pass decision. After \(++\) its mark-dependent
+probabilities are \((a_t,0,b_t)\), after \(+-\) they are
+\((0,c_t,0)\), and after \(--\) they are \((0,d_t,0)\).
+The following entries give the polynomial identity
+\[
+ xR_t[a_t x+b_t(x+y)]+x S_t c_t y+O S_t d_t y=L^3
+\]
+by matching the four coefficients from \(x^3\) through \(y^3\).
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+ & \(t=.495\) & \(t=.65\)\\
+\midrule
+\(a_t\)&\(35955550854199/35999600000000\)&\(11656413559/11880000000\)\\
+\(b_t\)&\(12213503225801/35999600000000\)&\(2746293641/11880000000\)\\
+\(c_t\)&\(1321748025401/35999600000000\)&\(652312321/11880000000\)\\
+\(d_t\)&\(25/4816\)&\(5/864\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Again the empty remainder contributes \(C\). For one event pass a
+positive bit with probability one in the first schedule and \(.9998\)
+in the second, giving \((R_u+.9998x)/2=CL\).
+For two events use
+\[
+ f=\frac{1700457}{1715000},\qquad
+ g=\frac{32117349}{9800000000},\qquad
+ h=\frac{2746404243}{68600000000}.
+\]
+Pass two positives with probability \(f\) in either schedule.
+Only in the first schedule also pass the patterns \(OR_u\) and
+\(OS_u\) with probabilities \(g,h\). Indeed
+\[
+ [fx(R_u+R_v)+gOR_u+hOS_u]/2=CL^2 .
+\]
+Each completed triple contributes \(L^3\) separately for either
+seed. All displayed probabilities lie in \([0,1]\), and no hidden
+state has to persist between events.
+
+\subsection{Why fewer resources fail}
+
+Write \(P_1=Ux+Vy,\ P_2=Dx^2+Exy+Fy^2\). The target coefficients
+from \eqref{eq:target} are
+\begin{equation}\label{eq:coeff}
+ (U_*,V_*)=(1.2474,.2475),\qquad
+ (D_*,E_*,F_*)=(1.571724,.6237,.061875).
+\end{equation}
+Let \(\delta\Phi\) be the deviation of a linear functional \(\Phi\)
+from its target. To cover the ten-point version too we allow the
+small tolerances proved in the appendix.
+
+\paragraph{No private memory and no shared seed.}
+Allow
+\[
+\begin{gathered}
+ |\delta U|,|\delta V|<.00001,\quad
+ |\delta E|<.0038,\quad |\delta F|<.0019,\\
+ |\delta P_2(1,-1)|<.0032,\quad
+ |\delta P_2(1,-5.04)|<.0406 .
+\end{gathered}
+\]
+Orient the first bit so its two forms are \(P=bx+cy,\ Q=S-P\),
+where \(0\le b-c\le1\). This holds because mark 3 contributes equally
+to the two coefficients. If the receiver accepts at length one with
+probabilities \(\theta,\nu\), then \(P_1=\theta P+\nu Q\), and
+\[
+ (\theta-\nu)(b-c)=U-V>.99988 .
+\]
+Thus \(\theta>.99988,\ \nu<.00012\). From
+\(\theta b\le U\le\theta b+2\nu\) and the analogous inequalities
+for \(c,V\) we obtain \(c>0\) and \(5.03<r=b/c<5.05\).
+At length two the first table is unchanged, so
+\[
+ P_2=P H+Q J,\qquad
+ H=h_1x+h_2y+h_3(x+y),\quad J=j_1x+j_2y+j_3(x+y)
+\]
+for some \(h_i,j_i\in[0,1]\). Given the first bit and second mark,
+the remaining acceptance probability cannot depend on the first
+mark or the first private draw. This is the step using both
+resource restrictions.
+
+At \((1,-r)\) the first form vanishes. The target \(CL^2\) has
+a double root at \(y=-5.04\) when \(x=1\). The tolerances give
+\[
+ |P_2(1,-r)|
+ <.0406+.01(.0038+10.1\cdot.0019)+C(.25\cdot.01)^2<.041 .
+\]
+Since \(Q(1,-r)=-2(r-1)\), we have
+\(J(1,-1)\ge J(1,-r)>-.041/[2(r-1)]\).
+Also \(H(1,-1)\le1\). Hence
+\[
+ P_2(1,-1)=(b-c)[H(1,-1)-J(1,-1)]
+ \le 1+\frac{.041}{2(r-1)}<1.006 .
+\]
+The target gives \(C(1.01)^2=1.009899\), forcing a value above
+\(1.006699\). Negative arguments here are evaluations of coefficient
+polynomials only. This proves the first two lower bounds.
+
+\paragraph{Deterministic encoding with at most two seed outcomes.}
+For this and the independent-table argument allow
+\begin{equation}\label{eq:tol}
+ |\delta U|,|\delta V|<.00008,\qquad
+ |\delta(D-E)|<.0097,\qquad
+ |\delta(D-E/2)|<.0057 .
+\end{equation}
+Besides \(A,B\), possible deterministic tables up to reversal have
+forms \((x+y,x+y)\) and \((S,0)\). Each gives \(U-V=0\) at length
+one. Put \(p=\Pr(\text{first table is }B)\) and
+\(\delta_0=1-(U-V)<.00026\). This deficit is nonnegative. For
+\(A\) with terminal acceptance probabilities \(f,g\), the conditional
+deficit is \(1-f+g\) and the contribution to \(V\) is \(2g\).
+For \(B\) with probabilities \(h,j\) these are \(1-h+j\) and \(h+j\).
+The other tables have deficit one and \(V\) between zero and two.
+Averaging gives
+\begin{equation}\label{eq:first}
+ -\delta_0\le V-p\le 2\delta_0,\qquad .2469\le p\le .24784 .
+\end{equation}
+With at most two seed values one must start with \(B\) and the
+other with \(A\), since otherwise \(U-V\le p\).
+
+After the first bit a new deterministic table may be selected.
+For a product of two output forms, \(D-2E\) is nonpositive if the
+first form is \(O,M\) or \(y\). For first form \(x\) it can be
+positive only if the second table is \(A\). But
+\[
+ D-2E=3(D-E)-2(D-E/2)>.283824 .
+\]
+Thus the sole seed starting with \(A\) must follow a positive bit
+with \(A\). Its conditional \(D-E/2\) is then at most one, since
+the \(O\) branch has no positive contribution. For the seed starting
+with \(B\), the \(y\) branch contributes no positive term, and the
+\(M\) branch gives at most \(2\) with \(B\), \(3/2\) with \(A\),
+and one with either other table. These bounds sum all positive
+pattern contributions and hence allow arbitrary receiver coins.
+Now \(D-E/2\le1+p\le1.24784\), whereas \eqref{eq:tol} and
+\eqref{eq:coeff} require \(D-E/2>1.254174\).
+
+\paragraph{Independent public tables.}
+When choices are fixed before observing, the two uninformative
+tables may be replaced by \(A\) with the bit ignored and simulated
+at the receiver. This replacement preserves independence.
+For a specified pair add the positive contributions of its four
+possible output products. The maxima are
+\[
+ \begin{array}{c|ccc}
+ &AA&AB\text{ or }BA&BB\\ \hline
+ D-E &1&1&0\\
+ D-E/2 &1&3/2&2
+ \end{array}
+\]
+as follows by expanding \((x,O)\) and \((M,y)\). For example only
+\(xM\) contributes positively for \(AB\). If \(p'\) is the probability
+of \(B\) at position two, \eqref{eq:tol} forces
+\[
+ \Pr(BB)<.061676,\qquad (p+p')/2>.254174 .
+\]
+Independence contradicts this since
+\(pp'\ge.2469(2\cdot.254174-.24784)>.061676\) by \eqref{eq:first}.
+For a mixture of identically and independently drawn tables,
+Jensen's inequality gives \(\Pr(BB)\ge[(p+p')/2]^2>.061676\).
+This proves the remaining lower bounds subject to the tolerances.
+
+\section{Interpreting the comparisons}
+
+The timing result depends on how the table preference changes with
+time remaining and which odds can be reached by a finite sequence
+of bits. A strictly positive gain can come from extremely rare
+records. The calibration result depends instead on whether a single
+first table can support all the required terminal probabilities.
+The shared seed correlates choices across the run, while a private
+state lets a later bit depend directly on an earlier mark.
+The two examples use different mark laws and different access to
+time. Neither supplies a general exchange rate between memory,
+clocks and shared randomness.
+
+\appendix
+\section{Why ten calibration points suffice}\label{app:ten}
+
+The finite set \({\cal D}\) does not by itself imply the polynomial
+identities \eqref{eq:target}. We bound the effects of all omitted
+orders. Write \(W=G-Ce^L\). For size at most \(.05\) and power at
+least \(.80-\epsilon\) throughout \({\cal D}\), \eqref{eq:near} gives
+\[
+ -.2\epsilon\le W\le5.1\epsilon .
+\]
+Here \(\Delta>1.5\), \(a<.043\) and
+\(e^{a+S}\le(99/95)e^{1.51\cdot.015}<1.07\).
+Both series have nonnegative coefficients bounded by those of
+\(e^{2x+2y}\). Hence the absolute coefficient of \(x^iy^j\) in
+\(W\) is at most \(2^{i+j}/(i!j!)\).
+
+For \(\Phi=\ell_0U+\ell_1V+q_0D+q_1E+q_2F\) take weights \(w_{ab}\)
+on \({\cal D}\) such that \(M_{ij}=\sum_{(a,b)\in{\cal D}}w_{ab}a^ib^j\)
+satisfies
+\[
+ M_{ij}=
+ \begin{cases}
+ \ell_j&i+j=1,\\
+ 2q_j&i+j=2,\\
+ 0&i+j=0\text{ or }3 .
+ \end{cases}
+\]
+The factor two accounts for \(P_2/2!\). A polynomial of degree at most
+three vanishing on the grid is zero on the bottom row by its four
+roots. Divide out that row's linear factor and repeat on successive
+rows. This proves invertibility of the ten rational equations.
+
+Let \(B=\sum |w_{ab}|\). The weights sum to zero, so centering the
+range for \(W\) gives
+\begin{align}
+ |\delta\Phi|&\le 2.65B\epsilon+R,\label{eq:cert}\\
+ R&=\sum_{4\le i+j\le12}|M_{ij}|\frac{2^{i+j}}{i!j!}
+    +\frac{B\cdot .06^{13}}{13!(1-.06/14)} .\nonumber
+\end{align}
+The last term uses \(S\le.06\) and a geometric majorant starting at
+degree thirteen. The table gives upper bounds rounded outwards.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+\(\Phi\)&\(B\)& \(R\) at most & \(2.65 B\epsilon+R\) at most\\
+\midrule
+\multicolumn{4}{c}{\(\epsilon=5\cdot10^{-10}\)}\\
+\(U\) or \(V\)&23600&.000008638&.000039908\\
+\(D-E\)&4770000&.003348845&.009669095\\
+\(D-E/2\)&2880000&.001843352&.005659352\\
+\midrule
+\multicolumn{4}{c}{\(\epsilon=10^{-11}\)}\\
+\(U\) or \(V\)&23600&.000008638&.000009264\\
+\(P_2(1,-1)\)&3060000&.003099829&.003180919\\
+\(P_2(1,-5.04)\)&63734688&.038795741&.040484710\\
+\(E\)&6480000&.003597861&.003769581\\
+\(F\)&3240000&.001798931&.001884791\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For a direct way to reproduce every entry without a linear solver,
+put \(u=300x-3/2,\ v=300y-3/2\), and \(w=3-u-v\).
+For the grid point indexed by \(i,j\) the polynomial
+\[
+ B_{ij}(x,y)=
+ \binom{u}{i}\binom{v}{j}\binom{w}{3-i-j}
+\]
+is one there and zero at the other nine points, since the three
+nonnegative integer arguments on the grid sum to three.
+Here \(\binom{u}{i}=u(u-1)\cdots(u-i+1)/i!\).
+The weight of the point is the sum of the coefficients of
+\(x,y,x^2,xy,y^2\) in \(B_{ij}\) multiplied respectively by
+\(\ell_0,\ell_1,2q_0,2q_1,2q_2\). Substitute these weights into
+\eqref{eq:cert}. The two parts of the table give the tolerances for
+the public-table and private-memory arguments respectively, completing
+Theorem~\ref{th:controls}. The small shortfalls certify strict loss
+in this example. Their magnitude depends on the chosen calibration.
+
+\par\medskip\noindent\makebox[\linewidth]{\parbox{.81\linewidth}{\centering\small\hyphenpenalty=10000\relax AI disclosure. Codex assisted with lean 4 computation checks, literature searches and manuscript Paraphrasing.}}\par
+\begin{thebibliography}{9}
+\bibitem{rabe}
+M. Rabe and S. Schewe.
+Optimal time-abstract schedulers for CTMDPs and Markov games.
+\emph{Electronic Proceedings in Theoretical Computer Science}
+\textbf{28} (2010), 144--158. \doiurl{10.4204/EPTCS.28.10}.
+
+\bibitem{fearn}
+J. Fearnley, M. Rabe, S. Schewe and L. Zhang.
+Efficient approximation of optimal control for continuous-time
+Markov games. \emph{LIPIcs} \textbf{13} (2011), 399--410.
+\doiurl{10.4230/LIPIcs.FSTTCS.2011.399}.
+
+\bibitem{nav}
+S. Nitinawarat, G. K. Atia and V. V. Veeravalli.
+Controlled sensing for multihypothesis testing.
+\emph{IEEE Transactions on Automatic Control} \textbf{58} (2013),
+2451--2464. \doiurl{10.1109/TAC.2013.2261188}.
+
+\bibitem{tay}
+W. P. Tay. The value of feedback in decentralized detection.
+\emph{IEEE Transactions on Information Theory} \textbf{58} (2012),
+7226--7239. \doiurl{10.1109/TIT.2012.2211331}.
+
+\bibitem{act}
+J. Acharya, C. Canonne and H. Tyagi.
+\href{https://proceedings.mlr.press/v97/acharya19a.html}
+{Communication-constrained inference and the role of shared randomness}.
+\emph{Proceedings of Machine Learning Research} \textbf{97} (2019),
+30--39.
+
+\bibitem{achst}
+J. Acharya, C. L. Canonne, Y. Han, Z. Sun and H. Tyagi.
+\href{https://proceedings.mlr.press/v125/acharya20a.html}
+{Domain compression and its application to randomness-optimal
+distributed goodness-of-fit}.
+\emph{Proceedings of Machine Learning Research} \textbf{125} (2020),
+3--40.
+
+\bibitem{np}
+\c{S}. Nacu and Y. Peres.
+Fast simulation of new coins from old.
+\emph{Annals of Applied Probability} \textbf{15} (2005), 93--115.
+\doiurl{10.1214/105051604000000549}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,676 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=23.5mm,right=23.5mm,top=22mm,bottom=23.5mm]{geometry}
+\ifdefined\XeTeXversion\else\usepackage[T1]{fontenc}\usepackage{lmodern}\fi
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+
+\definecolor{NoteInk}{RGB}{21,52,80}
+\definecolor{NoteLink}{RGB}{15,74,108}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NoteLink,citecolor=NoteLink,urlcolor=NoteLink,
+  pdfauthor={Kaizhe Zhang and Mingkang Zhao},pdftitle={How much exposure do matched likelihood cumulants predict? A pair of Poisson experiments with different detection limits},pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{2.7em}
+\setlength{\parindent}{1.35em}
+\setlength{\footskip}{26pt}
+\clubpenalty=7500
+\widowpenalty=7500
+\displaywidowpenalty=5000
+\raggedbottom
+\AddToHook{env/thebibliography/begin}{\small\raggedright}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.85ex \@plus -.7ex \@minus -.2ex}{1.25ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{NoteInk}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2.3ex \@plus -.55ex \@minus -.2ex}{.9ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries\color{NoteInk}}}
+\renewcommand{\@maketitle}{%
+  \newpage\begingroup\centering
+  {\fontsize{17.4}{21.4}\selectfont\bfseries\color{NoteInk}\@title\par}
+  \vspace{10pt}\@author\par
+  \vspace{6pt}{\color{NoteInk}\hrule height .5pt}\endgroup}
+\makeatother
+\renewenvironment{abstract}{\par\vspace{10pt}\begingroup\small\noindent
+  \textbf{\textcolor{NoteInk}{Abstract.}}\enspace\ignorespaces}%
+  {\par\endgroup\vspace{3pt}}
+\newcommand{\NoteAuthor}{%
+  {\large Kaizhe Zhang\textsuperscript{1,*}\quad and\quad
+   Mingkang Zhao\textsuperscript{2}\par}
+  \vspace{5pt}
+  {\fontsize{9}{11.3}\selectfont
+  \textsuperscript{1}School of Energy and Environment, City University of Hong Kong,\\
+  Tat Chee Avenue, Kowloon, Hong~Kong~SAR,~China\par
+  \vspace{2pt}
+  \textsuperscript{2}School of Physics and Astronomy, Sun Yat-sen University,\\
+  2 Daxue Road, Zhuhai 519082, Guangdong,~China\par
+  \vspace{4pt}
+  \textsuperscript{*}Correspondence \href{mailto:kaizzhang9-c@my.cityu.edu.hk}{kaizzhang9-c@my.cityu.edu.hk} (K.Z.)\qquad
+  \href{mailto:zhaomk5@mail3.sysu.edu.cn}{zhaomk5@mail3.sysu.edu.cn} (M.Z.)\par
+  K.Z. \href{https://orcid.org/0009-0007-5676-122X}{ORCID 0009-0007-5676-122X}\qquad
+  M.Z. \href{https://orcid.org/0009-0003-4485-8092}{ORCID 0009-0003-4485-8092}\par}}
+
+\title{How much exposure do matched\\likelihood cumulants predict?\\[3pt]
+\large A pair of Poisson experiments with different detection limits}
+\author{\NoteAuthor}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+An exposure calculation for two candidate spectra may use the total photon
+rate and a few cumulants of the log likelihood ratio under each spectrum.
+We construct two experiments with strictly positive rates that agree
+exactly on those data through any prescribed finite order and on the
+largest contribution of a single photon. We compute the leading
+difference between the exposures required by the most powerful tests
+at fixed error probabilities. It depends on where the limiting decision
+threshold falls relative to a lattice of possible log likelihoods.
+The effect survives randomization at the threshold. In a finite example
+matching three cumulants under each hypothesis, one detector design
+reaches $80\%$ power at $5\%$ size and the other falls short.
+\end{abstract}
+
+\section{A question for exposure planning}
+
+Suppose a photon counter records the channel of each event.
+Two specified spectra predict different rates in each channel.
+A planner wants to know how long to observe before the data can
+distinguish them at given error probabilities. If the photons are
+individually weak evidence, the mean and variance of their combined
+log likelihood ratio suggest a normal approximation. Adding skewness
+and higher cumulants is a natural way to refine it.
+
+Which features would still be missing if all these inputs were known
+\emph{exactly}? We compare two designs, each with its own optimal
+test using all its channel counts. The examples are synthetic. No
+assumption that one design can be obtained by pooling the other
+is made. In one design the possible log likelihoods are regularly
+spaced. In the other they can be dense on the line. Both laws can be
+discrete. What matters is the spacing of attainable values around
+the likelihood threshold.
+
+There are several precedents for the tools used here. Hipp
+\cite{hipp} studied power through order $n^{-1}$ for conditional
+tests at contiguous alternatives in lattice exponential families.
+Kolassa and McCullagh \cite{km} treated continuity corrections in
+lattice Edgeworth series. Dolgopyat and Hafouta \cite{dh} isolate
+resonant frequencies in local expansions for bounded integer-valued
+arrays. In binary testing, the trade-off between the two errors has
+been studied via cumulants \cite{zheng} and via the characteristic
+function of the log likelihood ratio \cite{zhu}. Su et al.~\cite[Theorem~2.1]{su} show that a full curve of R\'enyi divergences
+can determine the testing trade-off when finite at some order above
+one. A finite list of derivatives contains much less information.
+The question here
+is an inverse one. Among positive Poisson experiments with exactly
+the same finite summaries, how far apart can the required exposures
+be? We construct a pair, compute its exposure difference and show
+that the ordering can reverse. We make no claim of an extremum over
+all such pairs.
+
+\section{The experiment and the exposure difference}
+
+Let $Q$ be the null and $P$ the alternative. At exposure $T>0$ the
+observations are independent Poisson counts, with means $T$ times
+the respective channel rates. Write $L=\log(dP_T/dQ_T)$, and define
+the per-unit cumulant generating function $K$ by
+\[
+             \E_{Q_T} e^{sL}=\exp\{T K(s)\}.
+\]
+We use its explicit Poisson expression for complex $s$. The first $m$
+derivatives at zero are the first $m$ cumulants of $L$ under $Q$
+per unit exposure. The corresponding derivatives at one give the
+cumulants under $P$, since $\E_{P_T}e^{sL}=\E_{Q_T}e^{(s+1)L}$.
+We refer to these as the endpoint cumulants. In particular,
+both directed relative entropies are specified by the first derivatives.
+
+A test $\psi$ gives the probability of rejecting $Q$ at each record.
+For fixed $0<\alpha,\beta<1/2$ define
+\[
+ \Pi(T)=\sup_{0\le\psi\le1,\ \E_{Q_T}\psi\le\alpha}\E_{P_T}\psi,
+ \qquad T_*=\inf\{T>0:\Pi(T)\ge1-\beta\}.
+\]
+Here $\alpha$ limits false detections and $\beta$ limits misses.
+Write $\Phi$ for the standard normal distribution function,
+$z_\alpha=\Phi^{-1}(1-\alpha)$, $z_\beta=\Phi^{-1}(1-\beta)$ and set
+\[
+ V=(z_\alpha+z_\beta)^2,\qquad z_0=\sqrt V\,z_\alpha-V/2 .
+\]
+The scale $V$ puts the limiting normal experiment exactly at the target
+when $T=1$. Let $\dist(y,\Z)$ denote distance to a nearest integer.
+
+\begin{theorem}\label{th:main}
+Fix an integer $m\ge2$ and set $d=\lceil(m+2)/2\rceil$.
+For every sufficiently small $b>0$ there are two experiments with
+positive channel rates, the same number of channels and the following
+common data.
+\begin{itemize}
+\item The total rate is identical in all four laws.
+\item The largest absolute single-event log likelihood contribution is $b$.
+\item The endpoint cumulants agree through order $m$, with
+$K''(0)=K''(1)=V$.
+\end{itemize}
+In one experiment $L$ has span $h=b/d$, meaning its support lies
+in $h\Z$ and $h$ is the largest such step. In the other there is
+no positive span. Their required exposures are both $1+O(b^2)$, and
+\begin{equation}\label{eq:time}
+ T_{\rm lat}-T_{\rm irr}
+  =\frac{h^2}{V}\left[\frac16-\dist(z_0/h,\Z)^2\right]+o(b^2)
+       \qquad (b\downarrow0).
+\end{equation}
+\end{theorem}
+
+For equal errors the lattice experiment needs an additional
+$h^2/(6V)+o(b^2)$ units of exposure. For unequal errors $z_0\ne0$.
+Choosing $|z_0|/h$ successively integral or half-integral gives
+opposite signs. Any prediction based only on the listed data must
+return the same number for both experiments. Its larger absolute
+error is at least half their difference in absolute value, so no such
+prediction has uniform error $o(b^2)$. The rate in this construction
+is of order $b^{-2}$. Thus a difference that tends to zero in time
+can remain appreciable in expected photon counts.
+
+\section{Matching the summaries with positive rates}
+
+A pair of channels provides a convenient building block. For an increment
+$w>0$ and weight $c>0$, give the channels rates
+\begin{equation}\label{eq:pair}
+ \frac{c}{2w^2}(e^{w/2},e^{-w/2}) \ \text{under }P,
+ \qquad
+ \frac{c}{2w^2}(e^{-w/2},e^{w/2}) \ \text{under }Q .
+\end{equation}
+Each photon contributes $w$ or $-w$. Equal total rates cancel the
+constant part of the log likelihood. Combining independent pairs with
+labels retained gives
+\begin{equation}\label{eq:K}
+ K(s)=\sum_j \frac{c_j}{w_j^2}
+   \bigl[\cosh((s-1/2)w_j)-\cosh(w_j/2)\bigr] .
+\end{equation}
+For $\ell=0,\ldots,m$ put
+\[
+ A_\ell(w)=w^{\ell-2}
+ \begin{cases}
+ \cosh(w/2),&\ell\text{ even},\\
+ \sinh(w/2),&\ell\text{ odd}.
+ \end{cases}
+\]
+Row zero of $\sum_j c_j A_\ell(w_j)$ gives the total rate.
+Row $\ell\ge1$ gives $K^{(\ell)}(1)$, and multiplying by
+$(-1)^\ell$ gives $K^{(\ell)}(0)$. In this symmetric family the
+two endpoint lists are linked. The matching problem has only $m+1$
+rows, including the total.
+
+\begin{lemma}\label{lem:match}
+For any $V>0$ the common data and the two support requirements of
+Theorem~\ref{th:main} can be met with finitely many $w_j=br_j$,
+where $0<r_j\le1$ are fixed and all weights have strictly positive
+limits with errors $O(b^2)$.
+\end{lemma}
+\begin{proof}
+Use $m+2$ increasing numbers $r_j$. For every even index put
+$r_{2j}=j/d$. For every odd index put $r_{2j-1}$ strictly between
+$(j-1)/d$ and $j/d$. Choose two odd entries with irrational ratio.
+Thus the even entries can share a lattice while the odd entries cannot.
+
+Write $\Delta_j$ for the determinant after deleting column $j$ of
+$[A_\ell(br_i)]_{0\le\ell\le m,\ 1\le i\le m+2}$, keeping the
+other columns in order. We need all $\Delta_j$ positive.
+Multiply each column by $w^2$, where $w=br_i$ for that column.
+The coefficient of $w^{2k}$ in $w^2A_\ell(w)$ is
+\[
+       2^{\ell-2k}\frac{(2k)^{\underline{\ell}}}{(2k)!},
+\]
+where the falling factorial vanishes for $2k<\ell$ and equals
+one for $\ell=0$. The coefficient matrix for $k=0,\ldots,m$ has
+positive determinant. Factoring out the positive row and column
+constants leaves the monic falling factorial polynomials of degrees
+$0,\ldots,m$ evaluated at $0,2,\ldots,2m$, a positive Vandermonde
+determinant.
+
+By multilinearity, repeated powers in the expansion of a minor
+give zero. The first possible nonzero term uses $k=0,\ldots,m$.
+It is the preceding determinant times $b^{m(m+1)}$ times the
+positive Vandermonde product in the retained $r_i^2$.
+All higher terms have at least two more powers of $b$.
+Undoing the column scalings therefore gives
+$\Delta_j=b^{(m+1)(m-2)}(a_j+O(b^2))$ with $a_j>0$.
+
+The alternating cofactors lie in the kernel, by expansion of a
+determinant with a repeated row. Hence the odd and even indices
+separately, with weights $\Delta_j$, give equal sums in every row.
+Let $S=\sum_{j\ {\rm odd}}\Delta_j A_2(br_j)$. Use weights
+\begin{equation}\label{eq:weights}
+      c_j=\frac{9V}{10S}\Delta_j
+      \quad\text{on each respective set},\qquad
+      c_*=\frac{V}{10 A_2(b)}
+      \quad\text{at }w_*=b\text{ in both}.
+\end{equation}
+The common pair fixes the maximum jump, and row two now sums to $V$.
+Since $A_2(br_j)=1+O(b^2)$, the weight claim follows.
+An existing pair at $b$ can be combined with the added one.
+The even design contains $b/d$ and every jump is its multiple.
+The odd design retains its irrational ratio. Strictly positive rates
+give every finite count pattern positive probability.
+If necessary, split one pair into labelled proportional copies
+with weights adding to its weight. This preserves the law of $L$
+and equalizes the channel counts.
+\end{proof}
+
+\section{A finite check at the detection boundary}\label{sec:example}
+
+We first illustrate the matching construction using two rational
+grids. This part uses $m=3$ and $V=25/4$, independently of the
+normalization of $V$ in Theorem~\ref{th:main}. Set $r_j=j/6$ for
+$j=1,\ldots,5$ and retain the common pair at $b$. In units of $b/6$
+the even design has jumps of magnitudes $2,4,6$ and the odd design
+has $1,3,5,6$. Their spans are $b/3$ and $b/6$ respectively.
+Equation~\eqref{eq:weights} specifies the rates exactly in conjunction
+with \eqref{eq:pair}. At each $b$ the two designs agree in the first three
+cumulants under each hypothesis and in total rate. For example, at
+$b=0.50$ their common rate is about $117.885$ photons per time unit.
+
+\begin{proposition}\label{prop:finite}
+At size $1/20$ the two designs fall on opposite sides of $80\%$
+power in every row below. Either design can be the one that reaches
+the target. Subscripts $c,f$ refer to the coarse and fine lattices.
+The threshold $n$ is in units of $b/6$.
+\end{proposition}
+
+\begin{center}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$b$ & $T$ & $n_c$ & $n_f$ & $\rho_c$ & $\rho_f$ & $\Pi_c$ & $\Pi_f$\\
+\midrule
+0.50 & 1.000 & 12 & 12 & .507941 & .529696 & .79980980 & .80000551\\
+0.55 & 1.002 & 10 & 11 & .062639 & .617824 & .80003859 & .79992183\\
+0.60 & 1.005 & 10 & 10 & .507832 & .532253 & .79981679 & .80009860\\
+0.75 & 1.014 &  8 &  8 & .507242 & .535252 & .79976178 & .80020221\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proof}
+Here we give a finite, interval-arithmetic proof. Write $D=6L/b$. Reject when $D>n$ and with probability $\rho$
+when $D=n$. Under $Q$ the law of $D$ is its reflected law under $P$.
+With $p_{>}=P_T(D>n)$, $p_{=}=P_T(D=n)$ and corresponding
+$q_{>},q_{=}$ under $Q$, use
+\begin{equation}\label{eq:coin}
+     \rho=\frac{1/20-q_{>}}{q_{=}},\qquad
+     \Pi=p_{>}+\rho\,p_{=} .
+\end{equation}
+All the displayed coins are strictly interior. Thus each rule
+uses the entire level and is optimal by likelihood ordering, as shown in the next section.
+The coins in the table are rounded only for display.
+
+Here are details to reproduce and bound the finite calculations.
+Under $P$ write $D=X-Y$, separating the positive and negative jumps.
+The two sums are independent. For $X$ use
+$\lambda_j=T c_j e^{w_j/2}/(2w_j^2)$ for each magnitude $j$,
+and for $Y$ replace the exponent by $-w_j/2$. Use $c_*$ at $j=6$.
+For either sum its probabilities satisfy
+\[
+   a_0=\exp(-\textstyle\sum_j\lambda_j),\qquad
+   a_k=\frac{1}{k}\sum_{j\le k}j\lambda_j a_{k-j}
+   \quad (k\ge1),
+\]
+by differentiating $\exp(\sum_j\lambda_j(t^j-1))$.
+Let $a_i,b_i$ be these two lists for $X,Y$ respectively. Compute
+both lists through $900+n$. Enclosures of $p_{>}$ and $p_{=}$ are
+obtained by adding $[0,1-\sum_{i=0}^{900} b_i]$ to each of
+\[
+  \sum_{i=0}^{900} b_i\left(1-\sum_{j=0}^{i+n} a_j\right),
+    \qquad \sum_{i=0}^{900} b_i a_{i+n}.
+\]
+Exchange the lists for the two $Q$ probabilities. The added interval
+accounts for every omitted term, regardless of the other count.
+
+For precision, the following instructions suffice using integer
+arithmetic. Enclose each operation by rounding its endpoints down
+and up to multiples of $10^{-95}$. For $0\le x\le1$ evaluate
+$\sum_{j=0}^{100}x^j/j!$ by starting with $p=1$ and replacing
+$p$ by $1+xp/j$ for $j=100,\ldots,1$. Add $[0,10^{-95}]$,
+since $e/101!<10^{-95}$. Use reciprocals for negative arguments
+and sums and differences of exponentials for $\cosh,\sinh$.
+For $a_0$ divide the positive argument $\sum_j\lambda_j$ by $128$
+to bring it below one, exponentiate, square seven times and invert.
+Evaluate the five determinants by their signed permutation sums.
+The resulting lower endpoints of all determinants are positive.
+The upper endpoints for the omitted tails are below $10^{-20}$.
+Applying \eqref{eq:coin} gives errors below $10^{-6}$ for the
+displayed coins and $10^{-8}$ for the displayed powers. In the closest
+case, the fine design at $b=0.50$, the power lies between
+$0.800005505306624$ and $0.800005505306625$.
+The equality of the summaries follows from the cofactor identity,
+independently of numerical precision.
+\end{proof}
+
+A second check recovers the law of $D$ modulo $2048$ by a discrete
+Fourier transform. With representatives in $[-1024,1024)$ the
+error for any event is bounded by
+\[
+ P_T(|D|\ge1024)\le e^{-1024b/6}\E_{P_T}(e^L+e^{-L}).
+\]
+The right side follows from the exponential moment bound and is
+evaluated by \eqref{eq:K}. It is below $10^{-13}$ in these cases.
+Both methods give the same displayed powers. The second row
+shows why picking the smaller span alone is unsafe.
+
+\section{Why the threshold position matters}
+
+We prove Theorem~\ref{th:main} for the lattice and irrational
+designs in Lemma~\ref{lem:match}. We now return to
+$V=(z_\alpha+z_\beta)^2$. All estimates involving $T$ below are
+uniform for $T$ in a fixed compact interval around one contained
+in $(0,\infty)$.
+
+\subsection{A smooth comparison at fixed size}
+
+For a real log threshold $z$, define
+\[
+   G(z,T)=\alpha e^z+\E_{Q_T}(e^L-e^z)_+ .
+\]
+Every admissible test has power at most this quantity.
+Indeed, split $\E_{Q_T}(e^L\psi)$ into the contributions from
+$e^L-e^z$ and $e^z$. Choose a quantile with
+$Q_T(L>z)\le\alpha\le Q_T(L\ge z)$ and randomize on equality
+if needed. Both bounds become equalities, proving
+$\Pi(T)=\min_z G(z,T)$. This is the usual variational form of
+binary testing \cite{ef}. It works even when the threshold is an atom.
+
+We want to separate the frequencies that encode ordinary cumulants
+from those that detect a lattice. Since
+$\min(e^L,e^z)=e^{(L+z)/2} e^{-|L-z|/2}$ and the Fourier transform
+of $e^{-|x|/2}$ is $(1/4+u^2)^{-1}$, inversion gives
+\begin{equation}\label{eq:fourier}
+ \begin{split}
+   G(z,T)&=\alpha e^z+1-e^{z/2}J(z,T),\\
+   J(z,T)&=\frac{1}{2\pi}\int_\R
+     \frac{\exp\{TK(1/2+iu)-iuz\}}{1/4+u^2}\,du .
+ \end{split}
+\end{equation}
+Interchanging integration and expectation is justified by integrability
+of the transform and $\E_{Q_T}e^{L/2}\le1$.
+From \eqref{eq:K},
+\begin{equation}\label{eq:sym}
+ \begin{split}
+ K(1/2+iu)&=-H-\sum_j \frac{c_j}{b^2r_j^2}(1-\cos(br_j u)),\\
+ H&=\sum_j\frac{c_j}{b^2r_j^2}(\cosh(br_j/2)-1).
+ \end{split}
+\end{equation}
+In particular $\sum_j c_j=V+O(b^2)$ from row two, and
+$H=V/8+O(b^2)$.
+
+Let $G_0$ be the objective obtained from the irrational design
+by restricting the integral to $|u|\le\pi/b$. The same truncation
+for the lattice design changes $G_0$ by $O(b^4)$ on compact $z$
+intervals, including its first two $z$ derivatives. To verify the
+order, let $F$ be the difference of the two functions $K$.
+The values and first two derivatives agree at both zero and one.
+The values are zero because they normalize the two laws. For
+$s=1/2+iu$, Hermite interpolation therefore gives
+\[
+ F(s)=s^3(s-1)^3 F[0,0,0,1,1,1,s].
+\]
+Here the last factor is a sixth divided difference. Its bound
+is $\sup|F^{(6)}|/6!$ over the convex hull of the nodes.
+Indeed it is the integral of $F^{(6)}$ at their convex combinations
+over the unit six-simplex of volume $1/6!$ \cite[eq.~(52)]{db}.
+The formula follows by iterating the fundamental theorem of calculus
+along segments, which applies to entire functions also for complex
+nodes. More explicitly, integrating first over the split of the
+weight between the first and last nodes gives the difference of
+the two lower-order integrals divided by the difference of those
+nodes. This is the divided difference recursion, with repeated
+nodes obtained by continuity.
+
+For $0\le\Re s\le1$, each $K$ satisfies
+$|K^{(6)}(s)|\le\sum_j c_jw_j^4\cosh(w_j/2)\le b^4 V$.
+Consequently $|F(1/2+iu)|\le 2V b^4(1/4+u^2)^3/6!$.
+On the central interval the inequality
+$1-\cos v\ge2v^2/\pi^2$ for $|v|\le\pi$ gives a common upper
+bound $-c u^2$ for the two real exponents, with fixed $c>0$.
+The difference of the exponentials is thus bounded by a constant
+times $b^4(1+u^6)e^{-c u^2}$. Differentiating in $z$ at most
+twice only adds polynomial factors to an integrable bound.
+
+Let $G_N$ denote \eqref{eq:fourier} with $K_N(s)=V(s^2-s)/2$.
+Expanding \eqref{eq:sym} on the central interval gives
+\[
+ |K(1/2+iu)-K_N(1/2+iu)|\le C b^2(1+u^4).
+\]
+Both exponents before multiplication by $T$ are $O(1+u^2)$ there.
+The same Gaussian domination and the exponentially small omitted
+normal tails give $G_0=G_N+O(b^2)$ locally uniformly, also for
+the first two derivatives in $z$ and the first derivative in $T$.
+
+In the normal experiment $L$ has law $N(-TV/2,TV)$ under $Q$
+and $N(TV/2,TV)$ under $P$. Its optimal threshold and power are
+\begin{equation}\label{eq:normal}
+ z_N(T)=\sqrt{TV}\,z_\alpha-TV/2,\qquad
+ \min_z G_N(z,T)=\Phi(\sqrt{TV}-z_\alpha).
+\end{equation}
+In fact $\partial_zG_N=e^z(\alpha-Q_T^N(L>z))$.
+At the unique minimum the second derivative is $p_T(z_N(T))$,
+where $p_T$ is the $N(TV/2,TV)$ density. This follows because
+the alternative density is $e^z$ times the null density there.
+Thus $G_0$ has a unique local minimizer $z_c(T)$ in a fixed small
+neighborhood of $z_N(T)$ and $z_c-z_N=O(b^2)$ by positive curvature.
+Define $\Pi_0(T)=G_0(z_c(T),T)$.
+
+\subsection{The contributions away from frequency zero}
+
+Write $\varphi_v$ for the centered normal density of variance $v$
+and $\{x\}$ for the fractional part of $x$.
+Let $J_{\rm out}$ be the part of \eqref{eq:fourier} defining $J$
+with $|u|>\pi/b$. We show, uniformly for bounded $z$, that
+\begin{equation}\label{eq:outer}
+ J_{\rm out}(z,T)=
+ \begin{cases}
+ o(b^2),&\text{irrational design},\\[2pt]
+ e^{-TV/8}\varphi_{TV}(z)\dfrac{h^2}{2}
+    B_2(\{z/h\})+o(b^2),&\text{lattice design},
+ \end{cases}
+\end{equation}
+where $B_2(x)=x^2-x+1/6$.
+
+To see why the designs differ, put $v=bu$. Apart from $e^{-TH}$
+the magnitude of the exponential in the integral equals
+$\exp\{-T B_b(v)/b^2\}$ with
+\[
+          B_b(v)=\sum_j\frac{c_j}{r_j^2}(1-\cos(r_jv)).
+\]
+On a fixed region $\pi\le |v|\le A$ the function $B_b$ converges uniformly
+to the corresponding sum with the limiting weights. All weights
+have positive limits, so a zero of that sum requires
+$r_jv\in2\pi\Z$ for every $j$. The irrational design has none.
+The lattice design has precisely $v=2\pi d k$ for nonzero
+integers $k$ in the region. Choose $A$ away from these values.
+Outside small fixed neighborhoods of the zeros the integral is
+exponentially small.
+
+Near such a zero put $u=2\pi k/h+x$. By periodicity the real
+exponent is exactly $TK(1/2+ix)$, approaching
+$-TV/8-TVx^2/2$ for fixed $x$. The denominator divided by
+$(2\pi k/h)^2$ tends to one. The neighborhoods can be chosen
+so that this ratio is bounded below, and the cosine inequality
+above gives Gaussian domination in $x$. After taking the factor
+$e^{-2\pi i k z/h}$ outside, the error is bounded by the integral
+of the absolute difference of the remaining amplitudes, uniformly
+for bounded $z$ and the stated $T$. Hence the contribution is
+\[
+ e^{-TV/8}\varphi_{TV}(z)
+     \frac{h^2 e^{-2\pi i k z/h}}{4\pi^2 k^2}+o(b^2).
+\]
+
+Frequencies beyond the fixed region require care. Irrational
+ratios can still give very close alignments there. Both designs
+contain the added pair at $r=1$ with weight bounded below.
+On $|v-2\pi j|\le\pi$ its factor is at most
+$\exp\{-c(v-2\pi j)^2/b^2\}$ for a fixed $c>0$.
+Its integral in $v$ is $O(b)$ on each such interval. Since
+$du/(1/4+u^2)\le b\,dv/v^2$, the total contribution for $|v|>A$
+is $O(b^2/A)$ for large $A$. First let $b$ tend to zero and
+then let $A$ grow. Two integrations by parts on $[0,1]$ give
+the absolutely convergent Fourier series
+\[
+       \sum_{k\ne0}\frac{e^{2\pi i k x}}{k^2}
+                     =2\pi^2 B_2(\{x\}).
+\]
+The mean of $B_2$ is zero and its endpoint values agree.
+Summing the peak contributions proves \eqref{eq:outer}.
+
+\subsection{Optimizing the test and solving for exposure}
+
+Minimizing thresholds stay in a common compact set. Indeed
+$G\ge\alpha e^z$ and $G\ge1-(1-\alpha)e^z$, while at $z_N(T)$
+the values approach a normal minimum bounded away from one.
+The uniform approximations and uniqueness in the normal experiment
+then put all minimizers near $z_N(T)$. For the irrational design
+this gives $\Pi_{\rm irr}(T)=\Pi_0(T)+o(b^2)$.
+
+In the lattice design one can always choose a minimizing threshold
+$z\in h\Z$ by the quantile rule, including the case of no need
+for a coin. At such a threshold $B_2(\{z/h\})=1/6$, so
+\eqref{eq:outer} and the central estimate give
+\[
+      G(z,T)=G_0(z,T)-\frac{h^2}{12}p_T(z)+o(b^2)
+         \qquad(z\in h\Z)
+\]
+locally uniformly, using
+$e^{z/2-TV/8}\varphi_{TV}(z)=p_T(z)$.
+A lattice point nearest $z_c$ has smooth excess $O(b^2)$.
+Since the correction is uniformly $O(b^2)$, strict local curvature
+of $G_0$ forces every minimizing lattice threshold to be within
+$O(b)$ of $z_c$. There,
+\[
+ G_0(z,T)-\Pi_0(T)
+    =\tfrac12 p_T(z_N(T))(z-z_c(T))^2+o(b^2)
+\]
+by uniform convergence of the second derivatives and continuity
+of the limiting curvature. Minimizing the squared distance gives
+\begin{equation}\label{eq:power}
+ \Pi_{\rm lat}(T)-\Pi_{\rm irr}(T)
+  = h^2 p_T(z_N(T))
+   \left[\tfrac12\dist(z_N(T)/h,\Z)^2-\tfrac1{12}\right]+o(b^2).
+\end{equation}
+Replacing $z_c$ by $z_N$ inside the squared distance costs $O(b)$
+inside the brackets, since $z_c-z_N=O(b^2)$ and the squared
+distance is Lipschitz. This argument also covers two equidistant
+thresholds. The two terms have opposite signs. The lattice lowers
+the objective at a tie, but the nearest tie can be displaced from
+the smooth minimum.
+
+Both power functions are nondecreasing because independent
+thinning of every channel simulates any shorter exposure.
+They are continuous near one for each fixed $b$ by continuity
+of \eqref{eq:fourier} and minimization over the common compact
+set. Equivalently, one can couple nearby Poisson exposures
+by adding independent counts. The normal power in \eqref{eq:normal}
+has positive derivative at one, and both powers differ from it
+by $O(b^2)$ uniformly nearby. Thus each first crossing is at
+$1+O(b^2)$ and attains the target exactly.
+
+In this time range $z_N(T)=z_0+O(b^2)$, changing the squared
+distance in \eqref{eq:power} by $O(b)$. By strict curvature
+the local minimizer is differentiable in $T$, so
+$\Pi_0'(T)=\partial_T G_0(z_c(T),T)$. The central derivative
+estimate gives, uniformly in this shrinking time range,
+\[
+     \Pi_0'(T)=\frac{\sqrt V}{2}\varphi_1(z_\beta)+o(1),
+     \qquad p_1(z_0)=\frac{\varphi_1(z_\beta)}{\sqrt V}.
+\]
+Subtract the two target equalities, applying the mean value theorem
+only to $\Pi_0$. For some $\xi$ between the two exposures
+(or at their common value),
+\[
+ 0=\Pi_0'(\xi)(T_{\rm lat}-T_{\rm irr})
+    +h^2p_1(z_0)\left[\tfrac12\dist(z_0/h,\Z)^2-\tfrac1{12}\right]
+    +o(b^2).
+\]
+Division proves \eqref{eq:time} and completes the proof of
+Theorem~\ref{th:main}.
+
+\section{What a planning calculation can retain}
+
+The same argument explains the possibility of a reversal between
+two rational grids. For the designs in Section~\ref{sec:example},
+put $T=1$, $V=25/4$, $h=b/3$ and $z_N=\sqrt V\,z_\alpha-V/2$.
+The central terms still agree up to $O(b^4)$. Subtracting the two
+lattice contributions at spans $h$ and $h/2$ gives
+\[
+ \frac{\Pi_c-\Pi_f}{h^2p_1(z_N)}
+   =\tfrac12\dist(z_N/h,\Z)^2
+     -\tfrac18\dist(2z_N/h,\Z)^2-\tfrac1{16}+o(1).
+\]
+At size $1/20$, $z_N$ is positive since $z_\alpha>1.25$. Integral and half-integral
+$z_N/h$ give limits $-1/16$ and $1/16$ respectively. The finite
+table was computed directly, without assigning a numerical value
+to the asymptotic remainder.
+
+For a preliminary exposure estimate the normal approximation
+has a clear use in this family. For a decision close to the target,
+increasing the number of reported cumulants to another fixed order
+still leaves the ambiguity in Theorem~\ref{th:main}. In the examples
+one can resolve it by retaining the channel rates and computing the
+tail and the mass at the likelihood threshold. The comparison concerns
+two completely specified spectra in each design. It does not supply
+a common test over uncertain spectral models or a performance
+certificate for an actual instrument.
+
+\par\medskip\noindent\makebox[\linewidth]{\parbox{.81\linewidth}{\centering\small\hyphenpenalty=10000\relax AI disclosure. Codex assisted with lean 4 computation checks, literature searches and manuscript Paraphrasing.}}\par
+\begin{thebibliography}{9}
+\bibitem{hipp}
+C. Hipp.
+\href{https://doi.org/10.1016/0047-259X(83)90006-4}{Third-order
+efficiency of conditional tests in exponential models: The lattice case}.
+\emph{Journal of Multivariate Analysis} 13 (1983), 67--108.
+
+\bibitem{km}
+J. E. Kolassa and P. McCullagh.
+\href{https://doi.org/10.1214/aos/1176347637}{Edgeworth series
+for lattice distributions}.
+\emph{Annals of Statistics} 18 (1990), 981--985.
+
+\bibitem{dh}
+D. Dolgopyat and Y. Hafouta.
+\href{https://doi.org/10.1016/j.spa.2022.07.001}{Edgeworth expansions for
+independent bounded integer valued random variables}.
+\emph{Stochastic Processes and their Applications} 152 (2022), 486--532.
+
+\bibitem{zheng}
+Q. Zheng, J. Dong, Q. Long and W. Su.
+\href{https://proceedings.mlr.press/v119/zheng20a/zheng20a.pdf}{Sharp composition
+bounds for Gaussian differential privacy via Edgeworth expansion}.
+\emph{Proceedings of Machine Learning Research} 119 (2020), 11420--11435.
+
+\bibitem{zhu}
+Y. Zhu, J. Dong and Y.-X. Wang.
+\href{https://proceedings.mlr.press/v151/zhu22c/zhu22c.pdf}{Optimal accounting
+of differential privacy via characteristic function}.
+\emph{Proceedings of Machine Learning Research} 151 (2022), 4782--4817.
+
+\bibitem{su}
+B. Su, Q. Yang, Y. Su and C. Wang.
+\href{https://arxiv.org/pdf/2610.02414}{Unifying privacy accounting:
+Information equivalence and information loss}.
+arXiv:2610.02414 (2026).
+
+\bibitem{ef}
+N. Elkayam and M. Feder.
+\href{https://arxiv.org/pdf/1601.06810}{Variational formulas for the power
+of the binary hypothesis testing problem with applications}.
+arXiv:1601.06810 (2016).
+
+\bibitem{db}
+C. de Boor.
+\href{https://arxiv.org/pdf/math/0502036}{Divided differences}.
+\emph{Surveys in Approximation Theory} 1 (2005), 46--69.
+\end{thebibliography}
+\end{document}

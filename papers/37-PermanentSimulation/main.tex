@@ -1,0 +1,766 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=23.5mm,right=23.5mm,top=22mm,bottom=23.5mm]{geometry}
+\ifdefined\XeTeXversion\else\usepackage[T1]{fontenc}\usepackage{lmodern}\fi
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\newcommand{\E}{\mathbb E}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\ind}{\mathbf 1}
+\newtheorem{theorem}{Theorem}
+
+\definecolor{NoteInk}{RGB}{21,52,80}
+\definecolor{NoteLink}{RGB}{15,74,108}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NoteLink,citecolor=NoteLink,urlcolor=NoteLink,
+  pdfauthor={Kaizhe Zhang and Mingkang Zhao},pdftitle={When does exact simulation become permanent? Erased labels and a noisy sample of the same size},pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{2.7em}
+\setlength{\parindent}{1.35em}
+\setlength{\footskip}{26pt}
+\clubpenalty=7500
+\widowpenalty=7500
+\displaywidowpenalty=5000
+\raggedbottom
+\AddToHook{env/thebibliography/begin}{\small\raggedright}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.85ex \@plus -.7ex \@minus -.2ex}{1.25ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{NoteInk}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2.3ex \@plus -.55ex \@minus -.2ex}{.9ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries\color{NoteInk}}}
+\renewcommand{\@maketitle}{%
+  \newpage\begingroup\centering
+  {\fontsize{17.4}{21.4}\selectfont\bfseries\color{NoteInk}\@title\par}
+  \vspace{10pt}\@author\par
+  \vspace{6pt}{\color{NoteInk}\hrule height .5pt}\endgroup}
+\makeatother
+\renewenvironment{abstract}{\par\vspace{10pt}\begingroup\small\noindent
+  \textbf{\textcolor{NoteInk}{Abstract.}}\enspace\ignorespaces}%
+  {\par\endgroup\vspace{3pt}}
+\newcommand{\NoteAuthor}{%
+  {\large Kaizhe Zhang\textsuperscript{1,*}\quad and\quad
+   Mingkang Zhao\textsuperscript{2}\par}
+  \vspace{5pt}
+  {\fontsize{9}{11.3}\selectfont
+  \textsuperscript{1}School of Energy and Environment, City University of Hong Kong,\\
+  Tat Chee Avenue, Kowloon, Hong~Kong~SAR,~China\par
+  \vspace{2pt}
+  \textsuperscript{2}School of Physics and Astronomy, Sun Yat-sen University,\\
+  2 Daxue Road, Zhuhai 519082, Guangdong,~China\par
+  \vspace{4pt}
+  \textsuperscript{*}Correspondence \href{mailto:kaizzhang9-c@my.cityu.edu.hk}{kaizzhang9-c@my.cityu.edu.hk} (K.Z.)\qquad
+  \href{mailto:zhaomk5@mail3.sysu.edu.cn}{zhaomk5@mail3.sysu.edu.cn} (M.Z.)\par
+  K.Z. \href{https://orcid.org/0009-0007-5676-122X}{ORCID 0009-0007-5676-122X}\qquad
+  M.Z. \href{https://orcid.org/0009-0003-4485-8092}{ORCID 0009-0003-4485-8092}\par}}
+
+\title{When does exact simulation become permanent?\\[3pt]
+  \large Erased labels and a noisy sample of the same size}
+\author{\NoteAuthor}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+One instrument loses some labels. Another almost always reports a label different from the true one. Can the first instrument's record be randomized to have exactly the law of the second, for every composition of the sample? Both records must have the same length. For a symmetric response on $d\ge3$ labels, we find the largest admissible erasure probability at every length up to any fixed power of the logarithm of the inverse diagonal probability. At multiples of $d$ the records with one readable label matter as well as those with none. At a fixed fraction of the multivariate Chernoff coefficient, the length from which simulation always works is asymptotic to $d-1$ times the first feasible length. We locate the transition in each residue class and give a finite example showing why the small-diagonal condition matters.
+\end{abstract}
+
+\section{Two questions about sample size}
+
+Suppose an instrument records $k$ events. Each event has a label drawn independently from the same unknown composition $u=(u_1,\ldots,u_d)$. The instrument reports the true label or a blank. Another instrument would have reported a noisy label for every event. We want to produce a sample with the second instrument's law from the first record and independent randomness. This would let us use any subsequent analysis designed for the second instrument. The transformation must succeed for every composition, including a sample drawn from a single class.
+
+When $d=3$, the example below admits an erasure probability asymptotic to $\sqrt{3a}$ for two events and only $\sqrt{2a}$ for three, where $a$ is the chance that the second instrument reports the true label. Thus at erasure probability $\sqrt{5a/2}$ and sufficiently small $a$, two observations can reproduce two noisy observations, while three cannot reproduce three. If the target stayed at two, one could simply discard the third input. Our question changes the two lengths together.
+
+\paragraph{The experiments.}
+Fix $d\ge3$. The labels are $1,\ldots,d$. Each source label is independently erased with known probability $p$. The target consists of $k$ independent draws from $uQ$, where
+\begin{equation}\label{eq:lenmodel}
+ Q_i(i)=a,\qquad Q_i(j)=b=\frac{1-a}{d-1}\quad(j\ne i),\qquad
+ 0<a<1/d,\qquad \tau=a/b,\qquad C=db\,\tau^{1/d}.
+\end{equation}
+Here $Q_i$ is the conditional output law for true label $i$. The target nearly excludes that label when $a$ is small. There are no extra background counts. A length is \emph{feasible} if a single stochastic kernel from the observed record to the target record gives exactly the required law for all $u$. Different lengths may use different kernels. The largest feasible erasure probability $p_k(a)$ exists by compactness of the finite kernel space and continuity of the output probabilities. Zero erasure is feasible, and one can erase additional entries at random to use a kernel designed for a higher erasure probability.
+
+The scale $C$ has a simple interpretation. If $\alpha_i\ge0$ and $\sum_i\alpha_i=1$, then
+\[
+ \sum_j\prod_i Q_i(j)^{\alpha_i}=b\sum_j\tau^{\alpha_j}.
+\]
+Its minimum is $C$, attained at equal weights by convexity. This is the multivariate Chernoff coefficient. We use natural logarithms.
+
+\begin{theorem}[First success and permanent success]\label{th:lenfirst}
+Fix $0<\rho<1$, take $p=\rho C$ and put
+\[
+ L=\log(b/a),\qquad g=\log(1/\rho),\qquad v=(d-1)/2.
+\]
+For sufficiently small $a$ the first feasible length $k_{\rm first}$ and the least length $k_{\rm all}$ from which every length is feasible both exist. As $a\downarrow0$,
+\begin{align}
+ k_{\rm first}&=\frac{L/d+v\log L}{g}+O_{d,\rho}(1),\nonumber\\
+ k_{\rm all}&=\frac{(d-1)L/d+v\log L}{g}+O_{d,\rho}(1).
+ \label{eq:lenfirst}
+\end{align}
+Their ratio $k_{\rm all}/k_{\rm first}$ tends to $d-1$. Between them there are both feasible and infeasible lengths in numbers of order $L$.
+\end{theorem}
+
+Feasible lengths are closed under addition. Split the input into two fixed blocks and apply the two kernels with independent randomness. This observation will turn a bounded interval of successive feasible lengths into a guarantee for all larger lengths. To find the interval, we first determine $p_k(a)$ exactly in the relevant range.
+
+\paragraph{What is known.}
+An early example of success at two copies and failure at three is due to Leung and Smolin \cite{LS} in tensor majorization. For a pair of laws $(v_1,\mathrm{uniform})$ and a target $(v_2,\mathrm{uniform})$ on the same finite alphabet, a kernel preserving the uniform law is doubly stochastic. Thus ordinary majorization is a special case of experiment comparison, and the same observation applies to each tensor power. Mu, Pomatto, Strack and Tamuz \cite{MPST} give an eventual comparison criterion and a sample bound for generic bounded binary experiments. Verhagen, Tomamichel and Haapasalo \cite{VTH} treat large samples for finite tuples with varying supports. Here a continuum of mixtures must be handled by the same kernel, and the number of constraints needed to express this requirement grows with $k$.
+
+Up to an output permutation the boundary example $a=0$, $d=3$, $p=1/2$ occurs in Bertschinger and Rauh \cite[Example 18]{BR}. For one draw, comparison with an erasure channel is governed by the Doeblin coefficient \cite{MS}, here $\sum_j\min_iQ_i(j)=da$. For fixed rows the exponent $-\log C$ already governs classical state exclusion \cite{MNW}. The question here is how much erasure is compatible with exact simulation on the whole simplex when $a$ is small. The answer depends on the residue of the sample size modulo $d$.
+
+\section{The erasure threshold at a given length}
+\label{sec:lenmodel}
+
+\subsection*{Why every hidden histogram matters}
+
+Write $x,o,y$ for the counts of the true labels, the readable source labels and the target labels, respectively. Thus $|x|=|y|=k$, $|o|\le k$, where $|x|=\sum_i x_i$. The number of blanks is $k-|o|$. We may use histograms throughout. Conditional on observed counts, the order under either experiment is uniform and can be generated independently. A kernel on ordered source records can therefore be averaged over their order before retaining just the output histogram.
+
+Let $R_x(y)$ be the chance of target histogram $y$ from independent draws using row $Q_i$ exactly $x_i$ times. Write $e_i$ for the $i$th unit vector. For each $y$ define
+\[
+ N_y=\frac{k!}{\prod_i y_i!},\qquad M=M(y)=\max_i y_i,\qquad
+ P_i(y)=R_{k e_i}(y)=N_y b^k\tau^{y_i}.
+\]
+A kernel assigns a probability law $W_o$ on target histograms to every readable histogram. It is valid exactly when
+\begin{equation}
+ \sum_{o\le x} p^{k-|o|}(1-p)^{|o|}\binom{x}{o}W_o(y)=R_x(y)
+ \quad\text{for every }x,y,\qquad
+ \binom{x}{o}=\prod_i\binom{x_i}{o_i}.
+ \label{eq:lenpoly}
+\end{equation}
+Indeed, conditional on hidden histogram $x$, the chance of $o$ is the displayed binomial weight, with $o\le x$ understood coordinatewise. Multiply each side by $N_x\prod_i u_i^{x_i}$ and sum over $x$. The difference is homogeneous of degree $k$ in $u$. If zero on the simplex, it is zero by scaling on the positive orthant. Each coefficient must vanish, proving necessity. The same expansion proves sufficiency.
+
+For $p<1$, it suffices to allocate the rows $W_o$ with $|o|<k$ without exceeding $R_x(y)$ at any entry. At full revelation the remaining mass in row $x$ sums to $(1-p)^k$. Dividing by this number gives $W_x$.
+
+\subsection*{Two explicit sums}
+
+If $d\nmid k$, put
+\begin{equation}
+ T_k=\sum_{|y|=k}\min_i P_i(y)=\sum_{|y|=k} N_y b^k\tau^M .
+ \label{eq:lennon}
+\end{equation}
+This is the mass available to a report consisting entirely of blanks. For the $d$ pure target laws with equal priors, $T_k/d$ is also the smallest probability of naming the true input when the aim is to exclude it. For each $y$, name a least likely input.
+
+When $d\mid k$, the records with a single readable label will impose a further constraint. Call $i$ low at $y$ if $y_i\le M-2$. Define nonnegative numbers $A_i(y)$ as follows.
+\begin{itemize}
+\item If there is no low index, use $A_i(y)=P_i(y)/k$ for all $i$. This case is exactly the balanced histogram, as $d$ divides $k$.
+\item Otherwise put $A_i(y)=0$ at $y_i=M$ and $A_i(y)=P_i(y)/k$ at $y_i=M-1$. For each low $i$, choose any $j$ with $y_j=M$ and put
+\begin{equation}
+ A_i(y)=R_{(k-1)e_j+e_i}(y)
+       =N_y b^k\tau^{M-1}\frac{M+(k-M-y_i)\tau+y_i\tau^2}{k}.
+ \label{eq:lenai}
+\end{equation}
+\end{itemize}
+For the second equality, start with the pure $j$ law conditional on $y$. At the position where the input changes to $i$, an output of $j$, of $i$ or of a third type has its probability multiplied by $1/\tau$, $\tau$ or $1$, respectively. This argument gives the formula for $R_{(k-1)e_j+e_i}(y)$ whenever $i\ne j$ and $y_j=M$. Hence the choice of maximizing $j$ is immaterial. Define
+\begin{equation}
+ T_k=\sum_{|y|=k}A_i(y)\qquad(d\mid k).
+ \label{eq:lenyes}
+\end{equation}
+The sum is the same for every $i$ by permutation symmetry.
+
+\begin{theorem}[Exact erasure thresholds]\label{th:lenexact}
+For fixed $d\ge3$ and any fixed $B>0$, for all sufficiently small $a>0$ the following hold simultaneously for $1\le k\le(\log(1/a))^B$.
+\begin{align}
+      p_k(a)^k &= T_k &&(d\nmid k),\nonumber\\
+      p_k(a)^{k-1}\big(1-p_k(a)+p_k(a)/k\big)
+                          &= T_k &&(d\mid k).
+ \label{eq:lenexact}
+\end{align}
+For fixed $k$, the power of $a$ in $p_k(a)$ is
+\begin{equation}\label{eq:lenlambda}
+ \lambda_k=\frac{t}{k-r_*},\qquad
+ t=\lceil k/d\rceil,\qquad r_*=\ind_{\{d\mid k\}} .
+\end{equation}
+\end{theorem}
+
+The second left side as a function of $p$ has derivative $(k-1)p^{k-2}(1-p)$ and is strictly increasing on $[0,1]$. We prove the upper bounds and identify the available probabilities in Section~\ref{sec:lencap}. Section~\ref{sec:lencomplete} constructs all remaining rows. The leading constants and Theorem~\ref{th:lenfirst} follow in Section~\ref{sec:lenasym}.
+
+\section{Which target probabilities are already committed?}
+\label{sec:lencap}
+
+Throughout the proof $d,B$ are fixed, $a$ is small,
+and $k\le(\log(1/a))^B$. Bounds of the form
+$K(k+1)^K$ for fixed $K=K(d,B)$ are denoted by
+$\poly(k)$, with the polynomial allowed
+to change at each appearance. Any such bound times
+a fixed positive power of $a$ tends uniformly to zero.
+
+\subsection{Comparing a histogram with a pure input}
+
+In a uniform random placement of the prescribed output
+histogram $y$ opposite a fixed input word of type $x$,
+let $N$ count agreements. Then
+\begin{equation}
+        R_x(y)=N_y b^k\E\tau^N,\quad
+        \E N=\sum_i x_i y_i/k\le M,\quad
+        \min N=\ell(x,y)=\max_i (x_i+y_i-k)_+.
+ \label{eq:lenmatches}
+\end{equation}
+For a placement having $N$ agreements the probability of the
+specified output word is $b^k\tau^N$, and each position
+of input type $i$ agrees with probability $y_i/k$.
+The minimum is bounded below by $\ell(x,y)$ because at most $k-x_i$ copies of output $i$ fit outside positions with input $i$. To see
+attainment, from any placement above this bound
+decrease $N$ by a transposition. If there are diagonal
+matches of two different letters, exchange their outputs.
+If matches are all of one letter $i$, the number of
+positions with both labels different from $i$ is
+$k-x_i-y_i+N>0$. Exchange the output at such a position
+with a matched $i$. The number of matches strictly
+decreases. This proves the formula.
+
+We also need a quantitative version. For integer $j$ we have
+\begin{equation}
+   \Pr(N\le M-j)
+       \ \ge\ \frac{1}{(k+1)(1+k^2)^j}
+          \qquad(0\le j\le M,\quad \ell(x,y)\le M-j).
+ \label{eq:lenswaps}
+\end{equation}
+First $\Pr(N\ge M+1)\le M/(M+1)$ by Markov's inequality, so $\Pr(N\le M)\ge1/(M+1)$.
+Each placement counted there can reach $N\le M-j$ in
+at most $j$ such exchanges. There are at most
+$(1+k^2)^j$ predecessors per final placement since
+one can undo exchanges and include identity steps.
+All placements are equiprobable, which proves the bound.
+
+\subsection{Lengths not divisible by \texorpdfstring{$d$}{d}}
+
+We start with the upper bound in Theorem~\ref{th:lenexact}. The all-erased part $p^k W_0(y)$ is bounded by
+$\min_i P_i(y)=N_y b^k\tau^M$. Summing proves
+$p^k\le T_k$. At equality choose the all-erased part
+to be this minimum. Indeed, Jensen's inequality in
+\eqref{eq:lenmatches} gives $\E\tau^N\ge\tau^{\E N}\ge\tau^M$. Its ratio to $R_x(y)$ is one
+at a pure maximizing input, meaning $x=k e_i$ with
+$y_i=M$. At every other input $\ell(x,y)\le M-1$.
+Hence this ratio is at most
+$\poly(k)\tau$ by \eqref{eq:lenswaps}.
+We will be free to use at least half of the target
+probability on those entries.
+
+\subsection{Multiples of \texorpdfstring{$d$}{d}}
+
+For each output $y$ write
+\[
+         U_i(y)=p^{k-1}(1-p)W_{e_i}(y)
+                             +\tfrac1k p^k W_0(y).
+\]
+The combined contribution of the two least informative
+cases in \eqref{eq:lenpoly} is $\sum_i x_i U_i(y)$.
+We prove that the maximum of $\sum_i U_i(y)$ subject to
+\begin{equation}
+         U_i(y)\ge0,\qquad \sum_i x_i U_i(y)\le R_x(y)
+                                  \quad(\text{all }x)
+ \label{eq:lenlp}
+\end{equation}
+is attained at \eqref{eq:lenai} and its accompanying
+rules. We will identify entries with enough probability left for the remaining cases.
+
+First we bound this maximum. The pure inputs require $U_i\le P_i/k$. If there are
+no low indices this already proves the desired upper bound.
+Otherwise put $S=\{j:y_j=M\}$, $T=\{i:y_i\le M-2\}$.
+Each $i\in T$ and $j\in S$ give
+\[
+          U_i+(k-1)U_j\le A_i .
+\]
+Summing the resulting bounds, using $\max_{j\in S}U_j$
+for the maximum index contribution, shows that across
+$S,T$ the total is at most
+\[
+   \sum_{i\in T} A_i+
+       (|S|-(k-1)|T|)\max_{j\in S} U_j
+            \le\sum_{i\in T} A_i
+\]
+because $|S|\le d-1$, $|T|\ge1$ and $k\ge d$. All other indices use the pure
+bounds. This proves the objective upper bound.
+
+For feasibility, first consider the balanced output,
+all $y_i=M=k/d$. Here $\sum x_i A_i=N_y b^k\tau^M$.
+As before this works, with ratio at most
+$\poly(k)\tau$ at all mixed inputs.
+Otherwise $M\ge2$ and all the $A_i$ are bounded by
+$N_y b^k\tau^{M-1}$. For $\ell(x,y)\le M-2$,
+\eqref{eq:lenswaps} bounds the ratio to $R_x(y)$ of
+the proposed total by $\poly(k)\tau$.
+If $\ell\ge M-1$, there are only the following cases.
+\begin{enumerate}
+\item At a pure input $k e_j$ with $y_j=M$ or $M-1$,
+the pure constraint holds by construction.
+\item At $x=(k-1)e_j+e_i$ with $i\ne j$ and $y_j=M$,
+the constraint holds at equality for $i\in T$ by
+\eqref{eq:lenai} and $A_j=0$. Otherwise the ratio is
+at most
+\[
+        \frac{1+(k-1)\tau}{M}
+\]
+by the pure bounds and the term $M/k$ in
+\eqref{eq:lenai}, whose displayed formula for
+$R_x$ also holds for any $i\ne j$. This is below
+$2/3$ for small $a$ since $M\ge2$.
+\end{enumerate}
+If $\ell\ge M-1$ in the unbalanced case then some
+$x_j+y_j\ge k+M-1$, proving that the list is exhaustive.
+We have shown more generally that the proposed total
+leaves at least one third of $R_x$ whenever
+\begin{equation}
+ \begin{split}
+ &x=k e_j\ \Longrightarrow\ y_j\le M-2,\\
+ &x=(k-1)e_j+e_i,\ i\ne j\,
+                      \Longrightarrow\ y_j<M
+                           \quad\text{or}\quad y_i\ge M-1 .
+ \end{split}
+ \label{eq:lensafe}
+\end{equation}
+Both implications are to hold for every relevant pair of indices. For the balanced output
+the first excludes all pure inputs.
+
+Every $W_o$ has mass one, so summing the objective bound over $y$ gives
+\[
+ d\big[p^{k-1}(1-p)+p^k/k\big]\le \sum_{y,i} A_i(y)=dT_k .
+\]
+To attain equality in
+the two least informative cases, we must also split
+the maximizing table into its one-label and empty
+parts. We give the details next.
+
+\subsection{Size estimates and the empty part}
+
+With $t,r_*$ from \eqref{eq:lenlambda}, in either case
+\begin{equation}
+      \frac{(db)^k\tau^t}{\poly(k)}
+         \le T_k\le \poly(k)(db)^k\tau^t .
+ \label{eq:lenscale}
+\end{equation}
+For the lower bound use an almost balanced histogram,
+whose multinomial coefficient is maximal, hence at least
+$d^k/(k+1)^d$. In the divisible case pay an extra
+factor $k$ for the pure cap there. The upper bound follows
+by summing all multinomial coefficients. The only
+histogram with $M=t$ in the divisible case is the balanced
+one, and every other has $M-1\ge t$.
+
+Let $p$ equal the proposed root of \eqref{eq:lenexact}.
+In the divisible case a root in $(0,1/2)$ exists for
+small $a$ since the left side at $1/2$ is at least $2^{-k}$, while $T_k\le C^k<2^{-k}$ by the summand bound below. The same bound applies in the other case. Consequently
+\begin{equation}
+ p\le C,\qquad
+ p^{k-r_*}\le \poly(k)(db)^k\tau^t,\qquad
+ p\le K_d\tau^{\lambda_k}.
+ \label{eq:lenp}
+\end{equation}
+Indeed $T_k\le C^k$ in both cases since every summand
+is bounded by $N_y b^k\tau^t$. For $d\mid k$ we then have
+$p^{k-1}\le2C^k\le C^{k-1}$ once $C\le1/2$. For the last estimate use $p^{k-r_*}\le 2(db)^k\tau^t$, $db\le d/(d-1)$ and $k/(k-r_*)\le 3/2$. In the divisible case put $W_0$ entirely at
+the balanced histogram. The mass to remove from each
+$A_i$ is $p^k/k$, whereas the available amount there is
+$N_y b^k\tau^t/k$. By \eqref{eq:lenscale} and
+\eqref{eq:lenp} the ratio is at most
+$p\poly(k)=o(1)$. The nonnegative
+remainder in each $A_i$ has sum $p^{k-1}(1-p)$ at
+the root, so defines $W_{e_i}$ by normalization.
+This implements the maximum in \eqref{eq:lenlp}
+while leaving the stated slack.
+
+\section{Completing the kernel at equality}
+\label{sec:lencomplete}
+
+We prove sufficiency in Theorem~\ref{th:lenexact}. At $p$ equal to
+the proposed root we must choose the remaining partially
+revealed rows, for $r_*<r=|o|<k$. We will use
+$o(1)$ times the target mass, uniformly after summing all
+their contributions, and use no entry that has insufficient
+slack. At $k=1$ no such rows remain.
+
+\subsection{A bounded number of revealed labels}
+
+Take $r<r_0$, where $r_0=5d$.
+Set
+\[
+        U=\max\{r,\lceil(k+r)/d\rceil\},
+          \qquad \beta_r=U-r .
+\]
+Choose any output histogram $y$ with $y_i\le U-o_i$
+and sum $k$. This is possible since the capacities
+are nonnegative and sum to at least $k$. If any
+input letter has no occurrence in $o$, prescribe $U$
+copies of one such letter first, which is possible
+since $U\le k$. Thus in this case $M=U$. Use this
+deterministic output for $W_o$.
+
+For every compatible full histogram $x$,
+$x_i+y_i-k\le o_i+(k-r)+U-o_i-k=\beta_r$.
+If $x$ is pure at $i$ then $y_i\le M-r$. This avoids
+the saturated pure entries, including the divisible case
+where $r\ge2$. If $x$ has one minority letter and
+$d\mid k$, its majority letter occurs in $o$ because
+$r\ge2$. There is an unobserved type since $d\ge3$.
+Thus the majority has output count strictly below $M$.
+This verifies \eqref{eq:lensafe}.
+
+The histogram $y$ has all counts within a fixed
+distance of $k/d$. Indeed $U\le k/d+r+1$ and the
+sum is $k$. Its coefficient is at least
+$d^k/\poly(k)$ by transferring a bounded
+number of counts from a maximizing histogram.
+Use \eqref{eq:lenswaps} with $j=(M-\beta_r)_+\le r$.
+We obtain
+\begin{equation}
+         R_x(y)\ \ge\,
+               \frac{(db)^k\tau^{\beta_r}}{\poly(k)} .
+ \label{eq:lencharge}
+\end{equation}
+On the other hand \eqref{eq:lenp}, raised in its
+middle inequality to the power $(k-r)/(k-r_*)$,
+gives $p^{k-r}\le\poly(k)(db)^k
+\tau^{\lambda_k(k-r)}$. Here $db>1$.
+There is a uniform exponent gap
+\begin{equation}
+              \lambda_k(k-r)-\beta_r\ge c_d>0
+                  \qquad (r_*<r<k).
+ \label{eq:lengthgap}
+\end{equation}
+We give the details since a loss of one count changes the result.
+For $\beta_r=0$ the difference is at least $1/d$.
+Otherwise $\beta_r=\lceil(k+r)/d\rceil-r$. Also $\lambda_k\le1/2$ for the lengths $k\ge2$ considered here, by \eqref{eq:lenlambda}. For $d\mid k$
+the difference is
+$r-\lceil r/d\rceil-\lambda_k(r-1)\ge(r-1)/6$.
+Here $\lceil r/d\rceil\le (r+2)/3$.
+For $d\nmid k$ we have
+$\lceil(k+r)/d\rceil-t\le\lceil(r-1)/d\rceil$ since $k\le dt-1$.
+The difference is at least
+$r(1-\lambda_k)-\lceil(r-1)/d\rceil$, at least
+$(r-2)/6$ for $r\ge3$ and at least $1/2$ for $r=1$.
+For $r=2$ only the case where $\lceil(k+2)/d\rceil$
+exceeds $\lceil k/d\rceil$ needs attention. There
+$k=dt-1$, $t\ge2$ and $\lambda_k=t/(dt-1)\le2/5$,
+so the difference is at least $1/5$. Thus $c_d=\min(1/d,1/6)$ suffices.
+
+There are at most $\binom{k}{r}$ choices of the revealed
+positions at fixed $r$. For the bounded values in this
+subsection this is polynomial. Thus the entire contribution
+on any entry is at most $\poly(k)\tau^{c_d}$
+times its target mass, uniformly $o(1)$.
+
+\subsection{More revealed labels}
+
+Suppose now $r\ge r_0$ and $s=k-r\ge1$. Pair
+$j=\min(r,s)$ known letters with the same number of
+erasures. In each pair with known type $i$, output
+two distinct letters other than $i$, fixed in advance.
+If the two chosen outputs are $v,w$ and the missing true label is $h$, the target probability for that unordered pair is
+\[
+ Q_i(v)Q_h(w)+Q_i(w)Q_h(v)=b\big(Q_h(w)+Q_h(v)\big)\ge b^2 .
+\]
+For unused known labels use their own target laws,
+and for $l=s-j$ remaining erasures draw a histogram from the
+normalized pointwise minimum over the target histogram laws
+of all underlying words of length $l$. Generate these pieces
+independently and sum the histograms. The mass $\Omega_l$
+of the minimum before normalization satisfies
+\begin{equation}
+          \Omega_0=1,\qquad
+          \Omega_l\ge C^{l+d-1}/\poly(l)
+                                \quad(l\ge1).
+ \label{eq:lenomeg}
+\end{equation}
+Indeed choose an almost balanced histogram of length $l$.
+Its maximum is at most $(l+d-1)/d$ and its coefficient is at
+least $d^l/(l+1)^d$. By Jensen in \eqref{eq:lenmatches} its
+probability under every completion is at least
+$(db)^l\tau^{(l+d-1)/d}/(l+1)^d$, as required.
+
+We make two small restrictions if $o$ is pure or has
+only one minority letter. Write $i$ for its majority.
+Select pairs using type $i$ first. At unused known
+copies of $i$, condition their outputs to avoid $i$.
+For remaining erasures require count $i$ to be minimal
+in the common histogram. Such a minimum has probability
+at least $1/d$ by symmetry. The combined cost of these
+restrictions is at most $d(1-a)^{-k}\le 2d$.
+The restrictions ensure $y_i\le M-2$. Indeed if $s<r$
+then $y_i\le1$, while $M\ge k/d\ge5$.
+If $s\ge r$ then at least $r-1$ pairs each place
+two counts outside $i$, while at most one pair can
+contribute to $i$. Thus some other letter gains at least
+$2(r-1)/(d-1)$ copies on top of its initial count which
+was at least that of $i$. This proves the assertion.
+All possible pure or one-minority completions have the
+same majority $i$. For every other $o$ no such completion
+is possible. The slack conditions are therefore met.
+
+Fix the hidden word and an erasure pattern. Relative to the
+target law for the corresponding groups of positions, each
+deterministic pair contributes a factor at most $b^{-2}\le B_0=d^2$,
+each ordinary known label contributes one, and the remaining
+erasures contribute at most $1/\Omega_l$. The two restrictions
+above cost a further factor at most $2d$. Multiplying and
+then summing over all decompositions of the total histogram
+shows that the law constructed for this pattern is bounded
+pointwise by $2d B_0^j R_x/\Omega_l$.
+The decisions can be based only on the revealed
+histogram by choosing the pairs in a fixed label order.
+Alternatively symmetrize the positions.
+For $s\le r$, summing these bounds with the pattern probabilities
+and dropping the factors $(1-p)^r$ gives a multiplier at most
+\[
+                2d((1+B_0p)^k-1)=o(1)
+\]
+since $p\le C$ and $k$ is at most polylogarithmic.
+For $s>r$ the corresponding bound using
+\eqref{eq:lenomeg} is
+\[
+ \poly(k) C^{-(d-1)}
+       \sum_{r\ge r_0}\binom kr(B_0 C)^r
+       =o(1)
+\]
+since $p\le C$, $j=r$, $l=s-r$ and $r_0>d-1$.
+For instance bound the sum by
+$(kB_0 C)^{r_0}\exp(kB_0 C)$.
+Thus these rows jointly use $o(1)$ times $R_x(y)$, and only
+where the earlier allocation left at least a third available.
+Full revelation completes \eqref{eq:lenpoly}. This establishes
+the exact formulas in Theorem~\ref{th:lenexact}.
+
+\section{Locating all the transitions}
+\label{sec:lenasym}
+
+We first spell out sharp constants for bounded lengths.
+At fixed $k$ put $t=\lceil k/d\rceil$ and
+$b_0=1/(d-1)$. Then
+\begin{equation}
+    p_k(a)^{k-r_*}\sim a^t b_0^{k-t} H_k .
+ \label{eq:lenfixed}
+\end{equation}
+When $d\nmid k$, $H_k$ is the sum of $N_y$ over
+$|y|=k$, $M=t$. At $d\mid k$, fix letter $i$ and sum over
+$|y|=k$, $y_i\le t$, all other $y_j\le t+1$. Then
+\begin{equation}
+      H_k=\sum_y N_y\,
+                 \frac{1+t\ind_{\{y_i<t\}}}{k}.
+ \label{eq:lenconst}
+\end{equation}
+Indeed the balanced histogram has factor $1/k$.
+At $M=t+1$, indices with $y_i=t$ give $1/k$ and
+$y_i<t$ give leading factor $(t+1)/k$ by
+\eqref{eq:lenai}. Every maximum there has a low index
+somewhere since the average is $t$. Larger $M$ terms
+are lower order. This proves \eqref{eq:lenfixed} and
+\eqref{eq:lenlambda}.
+
+For $d=3$, $H_2=6$, $H_3=8$ and $b_0=1/2$. This gives $p_2\sim\sqrt{3a}$ and $p_3\sim\sqrt{2a}$ as stated in the introduction. More generally, for $d=3$ the consecutive lengths $3t-1$ and
+$3t$ have the same power $t/(3t-1)$, but
+\begin{equation}
+       \lim_{a\downarrow0}
+         \left(\frac{p_{3t}(a)}{p_{3t-1}(a)}\right)^{3t-1}
+                =\frac{3t+1}{6t}<1 .
+ \label{eq:lenthree}
+\end{equation}
+To compute the ratio, divide the sum in
+\eqref{eq:lenconst} by $(3t-1)!/(t!)^3$.
+The cases $y_i=t,t-1,t-2$ give respectively
+$1+2t/(t+1)$, $2t$, $t(t-1)/(t+1)$, whose sum is
+$3t+1$. The preceding length gives $3t$ with the same
+normalization, and the ratio of the powers of $b_0$
+contributes $1/2$.
+
+\subsection{Moving lengths}
+
+Write $h=k\bmod d$, and define the constants
+\begin{align}
+   v&=(d-1)/2,\qquad A_d=d^{d/2}(2\pi)^{-v},\nonumber\\
+   \delta_h&=\begin{cases}d-h&h>0,\\1&h=0,\end{cases}
+    & K_h&= A_d
+       \begin{cases}
+          \binom{d+\delta_h-1}{d-1}&h>0,\\[2pt]
+          \binom{2d-3}{d-1}/(d-1)&h=0 .
+       \end{cases}
+ \label{eq:lenphase}
+\end{align}
+Uniformly at growing lengths in Theorem~\ref{th:lenexact},
+\begin{equation}
+        \left(\frac{p_k(a)}C\right)^{k-r_*}
+            =K_h\,k^{-v}\tau^{\delta_h/d}
+                                      (1+O_d(1/k)).
+ \label{eq:lenuniform}
+\end{equation}
+The bound is for $k\to\infty$ as $a\downarrow0$, with $k$ in the stated range. The starting value of $a$ may depend on $B$.
+For the proof, at every histogram within bounded distance
+of $k/d$ in each coordinate, Stirling's formula gives
+\[
+               N_y=d^k A_d k^{-v}(1+O_d(1/k)).
+\]
+Only a fixed number of such histograms enter the leading
+term. The total of terms with one more power of $\tau$
+costs at most $\poly(k)\tau$ relatively,
+by bounding the sum of all multinomial coefficients by
+$d^k$ and using \eqref{eq:lenscale}. For $h>0$ count
+the nonnegative deficits $t-y_i$ summing to
+$\delta_h$. For large $k$ their number is the first
+binomial factor in \eqref{eq:lenphase}.
+
+For $h=0$ use \eqref{eq:lenconst}. The $y_i=t$ terms have a factor $1/k$, so only $y_i<t$ matters to leading order. The nonnegative
+deficits from maxima $t$ at $i$ and $t+1$ elsewhere
+sum to $d-1$, with a positive deficit at $i$.
+There are $\binom{2d-3}{d-1}$ possibilities,
+each with factor $(t+1)/k=1/d+O_d(1/k)$.
+Relative to $C^{k-1}$ an extra factor $C=db\tau^{1/d}$
+appears. Finally $b=b_0+O_d(a)$ and $p_k\le C$ so the
+factor $1-p_k+p_k/k$ has no effect to this accuracy.
+This proves \eqref{eq:lenuniform}.
+
+\subsection{Separate thresholds for the residues}
+
+Take $p=\rho C$, with $g,L,v$ as in Theorem~\ref{th:lenfirst}.
+For $h=0,\ldots,d-1$, set $r_*=\ind_{\{h=0\}}$. Let $s_h$ be
+the larger positive solution of
+\begin{equation}\label{eq:lensolve}
+ (s_h-r_*)g=\delta_h L/d+v\log s_h-\log K_h .
+\end{equation}
+For some constant $D$ and sufficiently small $a$, every positive
+length $k$ in class $h$ below $s_h-D/L$ fails, and every one
+above $s_h+D/L$ works. The exact formulas decide any remaining
+integer. The assertion holds even when the gap from $C$ varies
+so that $L^{-D_0}\le g\le g_0$ for fixed $D_0,g_0>0$, with $D$
+depending only on $d,D_0,g_0$.
+
+To prove this, consider
+\[
+ F_h(s)=(s-r_*)g-\delta_h L/d-v\log s+\log K_h.
+\]
+This function decreases to its minimum at $v/g$ and then
+increases. It tends to infinity at both ends. Uniformly for
+$g$ in the stated range, $F_h(cL/g)$ is negative by order $L$
+for a sufficiently small fixed $c>0$, and $F_h(AL/g)$ is
+positive by order $L$ for a sufficiently large fixed $A$.
+Indeed $\log(L/g)=O(\log L)$. Thus the large root exists
+and is of order $L/g$.
+
+Choose $B>D_0+2$ in Theorem~\ref{th:lenexact}. For growing
+lengths in its range, the logarithm of \eqref{eq:lenuniform} gives
+\[
+ (k-r_*)\log(p_k(a)/p)=F_h(k)+O_d(1/k).
+\]
+For $1\le k\le cL/g$ the right-hand main term is negative by
+order $L$, since $\log k\ge0$ and $c<1/d$ can be chosen.
+Bounded lengths fail as well by \eqref{eq:lenfixed} since
+$\lambda_k>1/d$ and $\rho\ge e^{-g_0}$.
+For $k\ge cL/g$ the derivative of $F_h$ is at least $g/2$ once
+$L$ is large. The error is then $O(g/L)$, proving the assertion
+outside $D/L$ of the root within this range.
+
+To remove the upper restriction on $k$, take $m=\lceil AL/g\rceil$,
+increasing $A$ if necessary. Every length $m,\ldots,2m-1$ is
+still in the proven range and lies above all the transitions.
+Any $k\ge m$ has the form $(q-1)m+(m+r)$ with $q\ge1$ and
+$0\le r<m$. Independent conversion of the blocks proves feasibility.
+No estimate on a kernel for an arbitrarily long block is needed.
+
+For fixed $\rho$, substitution in \eqref{eq:lensolve} gives
+\begin{equation}\label{eq:lenfinal}
+ s_h=r_*+
+ \frac{\delta_h L/d+v\log L+v\log(\delta_h/(dg))-\log K_h}{g}
+      +O_{d,\rho}(\log L/L).
+\end{equation}
+Indeed first $s_h=\delta_h L/(dg)+O(\log L)$, which determines
+$\log s_h$ to the required accuracy. The earliest feasible length
+is in one of the classes $h=0,d-1$ with $\delta_h=1$.
+The last failure is in class $h=1$, with $\delta_h=d-1$.
+Each class has spacing $d$, so rounding and passing from the last
+failure to the next integer cost only $O_d(1)$ in length.
+This proves \eqref{eq:lenfirst}. Between any two fixed distinct
+slopes strictly inside $(1/(dg),(d-1)/(dg))$, each complete
+cycle of $d$ successive integers at lengths between those slopes
+times $L$ contains both a success and a failure. There are order
+$L$ such cycles. This completes Theorem~\ref{th:lenfirst}.
+The ratio $d-1$ can be made arbitrarily large by first choosing
+a fixed alphabet size.
+
+\section{Why the small-diagonal condition matters}
+\label{sec:warning}
+
+The common mass in \eqref{eq:lennon} always gives an upper
+bound for $p^k$ when $d\nmid k$. It need not suffice at a
+particular nonzero $a$. Take $d=3$, $k=5$, $a=1/1000$ and
+$p=1/10$. We give a short certificate that the all-blank
+bound passes while exact simulation fails.
+
+For each $y$ assign weights $w(x,y)$ as follows, setting all
+unspecified entries to zero.
+\begin{itemize}
+\item If all coordinates of $y$ are positive, give weight one at
+each pure input $5e_i$.
+\item For a permutation of $(3,2,0)$, with indices $j,l,i$ in
+that order, give weight one at $5e_l$ and ten at $3e_j+2e_i$.
+\item Otherwise the largest coordinate $j$ has count four or
+five. Give weight ten at each of the two inputs $3e_j+2e_i$
+with $i\ne j$.
+\end{itemize}
+For each $y$ and each $i$, the sums of $w(x,y)\binom{x}{o}$ over
+$x$ are at least $3,5,10$ for $o=0,e_i,2e_i$, respectively.
+In the first case a pure input provides both nonempty bounds.
+In the second the pure input covers $l$ and the mixed input
+covers $j,i$. In the third each letter occurs at least twice
+in some input of weight ten. Multiply \eqref{eq:lenpoly}
+by $w(x,y)$ and sum. Keeping only these readable histograms
+and using $\sum_y W_o(y)=1$ gives the necessary inequality
+\begin{equation}\label{eq:warning}
+ 3p^5+15p^4(1-p)+30p^3(1-p)^2
+ \le \sum_{x,y}w(x,y) R_x(y).
+\end{equation}
+
+Here is the arithmetic, with all masses multiplied by $2000^5$.
+For a fixed word of type $x$, each ordered output having $n$
+agreements contributes $2^n\cdot999^{5-n}$ to the scaled $R_x(y)$,
+by \eqref{eq:lenmatches}. The table sums over distinct permutations
+of each listed histogram.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Sorted counts of $y$ & Contribution to scaled right side of \eqref{eq:warning}\\
+\midrule
+$(5,0,0)$ & $479\,040\,480$\\
+$(4,1,0)$ & $1\,436\,644\,317\,600$\\
+$(3,2,0)$ & $360\,237\,602\,639\,160$\\
+$(3,1,1)$ & $239\,041\,918\,080\,720$\\
+$(2,2,1)$ & $179\,998\,921\,439\,460$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The right side totals $780\,715\,565\,517\,420$, below the required
+$821\,760\,000\,000\,000$. Yet \eqref{eq:lennon} gives
+$2000^5T_5=359\,879\,640\,216$, above $2000^5 p^5=320\,000\,000\,000$.
+Thus even at this short length the records with two equal readable
+labels can impose a constraint missed by the all-blank calculation.
+The example bounds the threshold and does not require its exact
+value at this particular $a$.
+
+\par\medskip\noindent\makebox[\linewidth]{\parbox{.81\linewidth}{\centering\small\hyphenpenalty=10000\relax AI disclosure. Codex assisted with lean 4 computation checks, literature searches and manuscript Paraphrasing.}}\par
+
+\begin{thebibliography}{9}
+\bibitem{BR}
+N. Bertschinger and J. Rauh (2014).
+\href{https://arxiv.org/abs/1401.3146}{The Blackwell relation defines no lattice}.
+arXiv 1401.3146, Example 18.
+
+\bibitem{LS}
+D. W. Leung and J. A. Smolin (2001).
+\href{https://arxiv.org/abs/quant-ph/0103158}{More is not necessarily easier}.
+arXiv quant-ph/0103158.
+
+\bibitem{MS}
+A. Makur and J. Singh (2024).
+\href{https://doi.org/10.1109/TIT.2024.3367856}{Doeblin coefficients and related measures}.
+\emph{IEEE Transactions on Information Theory} \textbf{70}, 4667--4692. \href{https://arxiv.org/abs/2309.08475}{Author version}, Eq.~(1).
+
+\bibitem{MNW}
+H. K. Mishra, M. Nussbaum and M. M. Wilde (2024).
+\href{https://doi.org/10.1007/s11005-024-01821-z}{On the optimal error exponents for classical and quantum antidistinguishability}.
+\emph{Letters in Mathematical Physics} \textbf{114}, article 76. \href{https://arxiv.org/abs/2309.03723}{Author version}, Theorem 7.
+
+\bibitem{MPST}
+X. Mu, L. Pomatto, P. Strack and O. Tamuz (2021).
+\href{https://doi.org/10.3982/ECTA17548}{From Blackwell dominance in large samples to R\'enyi divergences and back again}.
+\emph{Econometrica} \textbf{89}, 475--506.
+
+\bibitem{VTH}
+F. Verhagen, M. Tomamichel and E. Haapasalo (2025).
+\href{https://doi.org/10.1109/TIT.2025.3585062}{Matrix majorization in large samples with varying support restrictions}.
+\emph{IEEE Transactions on Information Theory} \textbf{71}, 6517--6545.
+\end{thebibliography}
+\end{document}

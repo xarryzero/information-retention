@@ -1,0 +1,1445 @@
+\documentclass[a4paper,11pt]{article}
+\AtBeginDocument{
+\DeclareFontShape{OT1}{cmr}{m}{n}{<->cmr10}{}
+\DeclareFontShape{OT1}{cmr}{bx}{n}{<->cmbx10}{}
+\DeclareFontShape{OML}{cmm}{m}{it}{<->cmmi10}{}
+\DeclareFontShape{OML}{cmm}{b}{it}{<->cmmib10}{}
+\DeclareFontShape{OMS}{cmsy}{m}{n}{<->cmsy10}{}
+\DeclareFontShape{OMS}{cmsy}{b}{n}{<->cmbsy10}{}
+}
+\usepackage[left=19mm,right=19mm,top=19mm,bottom=20mm,headheight=15pt,headsep=9pt,footskip=26pt]{geometry}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,booktabs,xcolor,fancyhdr,graphicx}
+\usepackage[no-math]{fontspec}
+\usepackage{xeCJK}
+\IfFontExistsTF{Georgia}{\setmainfont{Georgia}}{\setmainfont{TeX Gyre Pagella}}
+\IfFontExistsTF{Arial}{\setsansfont{Arial}}{\setsansfont{TeX Gyre Heros}}
+\IfFontExistsTF{DengXian}{\setCJKmainfont{DengXian}[BoldFont=DengXian Bold,ItalicFont=KaiTi]\setCJKsansfont{DengXian}[BoldFont=DengXian Bold]}{\setCJKmainfont{Noto Serif CJK SC}\setCJKsansfont{Noto Sans CJK SC}}
+\definecolor{Ink}{HTML}{173047}
+\definecolor{Gold}{HTML}{A95025}
+\definecolor{Sea}{HTML}{076763}
+\definecolor{Stone}{HTML}{435F70}
+\definecolor{Rule}{HTML}{A8BFC5}
+\usepackage[unicode,colorlinks=true,linkcolor=Sea,urlcolor=Sea,pdfauthor={张楷哲、赵明康},pdftitle={哪些信息值得保留？四十五篇独立研究札记中文导读}]{hyperref}
+\newcommand{\toplabel}{研究札记}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\sffamily\small\color{Stone}张楷哲\enspace 赵明康\quad /\quad 独立研究札记}
+\rhead{\sffamily\small\color{Stone}\toplabel}
+\lfoot{\small\sffamily\color{Stone}\hyperlink{cover}{导读首页}\quad / \quad \hyperlink{c1}{记录与信息}\quad \hyperlink{c2}{观测与决策}\quad \hyperlink{c3}{结构与边界}}
+\rfoot{\small\sffamily\color{Stone}\thepage\enskip / \enskip 49}
+\renewcommand{\headrule}{\color{Rule}\hrule width\headwidth height .4pt}
+\setlength\parindent{0pt}\setlength\parskip{4pt}\setlength{\emergencystretch}{4em}
+\newcommand{\sect}[1]{\textcolor{Gold}{\sffamily\bfseries #1}}
+\newbox\onepage
+\raggedbottom
+\begin{document}
+\color{Ink}
+\thispagestyle{empty}
+\hypertarget{cover}{}\pdfbookmark[0]{从问题出发}{intro}
+{\sffamily\color{Sea}\bfseries 研究札记\enspace /\enspace 中文导读 \hfill 数学与天体物理}
+\par\vspace{3mm}{\color{Sea}\rule{\linewidth}{1.1pt}}\par
+\vspace{13mm}
+{\fontsize{34}{42}\selectfont\bfseries 哪些信息值得保留？\par}
+\vspace{3mm}
+{\fontsize{16}{24}\selectfont\color{Stone}从一幅星图到一次观测决定\quad 四十五篇独立札记\par}
+\vspace{9mm}
+{\large\bfseries 张楷哲\quad 赵明康}\par
+\vspace{13mm}
+{\fontsize{13}{22}\selectfont
+想象一幅只分四格的星图。把左边的光子数减去右边的光子数，就能检查左右是否一样亮。一天后，另一位研究者想看上下两半。假如档案里只剩第一个差值，他还能回答自己的问题吗？\par
+\vspace{3mm}
+越早决定丢掉什么，越需要说清日后还想知道什么。这里每篇札记只回答其中一种具体问题。可以按下面三条线索阅读，也可以直接点进任一标题。\par}
+\vspace{6mm}
+\newcommand{\reading}[3]{\par\vspace{2mm}{\sffamily\large\bfseries\hyperlink{c#1}{#2}}\par{\color{Stone}#3}\par}
+\reading{1}{01\quad 记录与信息}{先读第 01、02 篇，比较两种衡量信息损失的方法。}
+\reading{2}{02\quad 观测与决策}{先读第 42、43 篇，看看几何响应和实际检验之间差在哪里。}
+\reading{3}{03\quad 结构与边界}{先读第 35、36 篇，追问一个残缺的观测容得下多强的信号。}
+\vfill
+{\color{Stone}\small 这里的编号与英文稿文件夹对应。完整证明、引用和成立条件见各自英文正文。\\
+\href{https://github.com/xarryzero/information-retention}{打开英文札记目录}\quad 文中的举例区分实测资料与假想实验。}
+\par\vskip 6pt{\color{Rule}\hrule}\vskip 6pt
+{\sffamily\small \href{mailto:kaizzhang9-c@my.cityu.edu.hk}{kaizzhang9-c@my.cityu.edu.hk}\quad 香港城市大学\quad
+\href{mailto:zhaomk5@mail3.sysu.edu.cn}{zhaomk5@mail3.sysu.edu.cn}\quad 中山大学}\par
+{\fontsize{8}{10.5}\selectfont\color{Stone}AI disclosure. Codex assisted with lean 4 computation checks, literature searches and manuscript Paraphrasing.\par}
+\clearpage
+
+\renewcommand{\toplabel}{分题索引\quad 01}
+\hypertarget{c1}{}\pdfbookmark[0]{留下数据以后，还能回答哪些问题？}{contents1}
+{\sffamily\color{Gold}\bfseries 阅读线索\enspace /\enspace 01}\par\vskip 9pt
+{\fontsize{21}{28}\selectfont\bfseries 留下数据以后，还能回答哪些问题？\par}
+\vskip 4pt
+{\color{Stone}\fontsize{12}{18}\selectfont 先看两个历史问题，再读压缩与重建。每次都要先说清将来想问什么，以及允许损失多少。\par}
+\vskip 11pt
+\par\noindent{\color{Rule}\rule{\linewidth}{0.35pt}}\par\nobreak\vskip 2pt
+\noindent\makebox[.075\linewidth][l]{\sect{01}}\makebox[.85\linewidth][l]{\hyperlink{note01}{\fontsize{11.3}{16}\selectfont 每个对比量都近似正态，整份光子记录也能换成高斯数据吗？}}\hfill{\sffamily\small\color{Stone}5}\par\vskip 2pt
+
+\par\noindent{\color{Rule}\rule{\linewidth}{0.35pt}}\par\nobreak\vskip 2pt
+\noindent\makebox[.075\linewidth][l]{\sect{02}}\makebox[.85\linewidth][l]{\hyperlink{note02}{\fontsize{11.3}{16}\selectfont 光源突然熄灭，怎样选出最好的公共拟合模板？}}\hfill{\sffamily\small\color{Stone}6}\par\vskip 2pt
+
+\par\noindent{\color{Rule}\rule{\linewidth}{0.35pt}}\par\nobreak\vskip 2pt
+\noindent\makebox[.075\linewidth][l]{\sect{07}}\makebox[.85\linewidth][l]{\hyperlink{note07}{\fontsize{11.3}{16}\selectfont 长期错误率下降得一样快，当次观测仍有差别吗？}}\hfill{\sffamily\small\color{Stone}11}\par\vskip 2pt
+
+\par\noindent{\color{Rule}\rule{\linewidth}{0.35pt}}\par\nobreak\vskip 2pt
+\noindent\makebox[.075\linewidth][l]{\sect{08}}\makebox[.85\linewidth][l]{\hyperlink{note08}{\fontsize{11.3}{16}\selectfont 每个光子只发一位，探测器还要记住多少信息？}}\hfill{\sffamily\small\color{Stone}12}\par\vskip 2pt
+
+\par\noindent{\color{Rule}\rule{\linewidth}{0.35pt}}\par\nobreak\vskip 2pt
+\noindent\makebox[.075\linewidth][l]{\sect{09}}\makebox[.85\linewidth][l]{\hyperlink{note09}{\fontsize{11.3}{16}\selectfont 只存整数计数，会错过多少信号？}}\hfill{\sffamily\small\color{Stone}13}\par\vskip 2pt
+
+\par\noindent{\color{Rule}\rule{\linewidth}{0.35pt}}\par\nobreak\vskip 2pt
+\noindent\makebox[.075\linewidth][l]{\sect{10}}\makebox[.85\linewidth][l]{\hyperlink{note10}{\fontsize{11.3}{16}\selectfont 只有两张汇总表，还能看出颜色和形状的关联吗？}}\hfill{\sffamily\small\color{Stone}14}\par\vskip 2pt
+
+\par\noindent{\color{Rule}\rule{\linewidth}{0.35pt}}\par\nobreak\vskip 2pt
+\noindent\makebox[.075\linewidth][l]{\sect{11}}\makebox[.85\linewidth][l]{\hyperlink{note11}{\fontsize{11.3}{16}\selectfont 要保住九成微弱信号信息，一次读数要分几档？}}\hfill{\sffamily\small\color{Stone}15}\par\vskip 2pt
+
+\par\noindent{\color{Rule}\rule{\linewidth}{0.35pt}}\par\nobreak\vskip 2pt
+\noindent\makebox[.075\linewidth][l]{\sect{15}}\makebox[.85\linewidth][l]{\hyperlink{note15}{\fontsize{11.3}{16}\selectfont 逐枚压缩后，能否把光子计数补回来？}}\hfill{\sffamily\small\color{Stone}19}\par\vskip 2pt
+
+\par\noindent{\color{Rule}\rule{\linewidth}{0.35pt}}\par\nobreak\vskip 2pt
+\noindent\makebox[.075\linewidth][l]{\sect{22}}\makebox[.85\linewidth][l]{\hyperlink{note22}{\fontsize{11.3}{16}\selectfont 只存余数，什么时候还和保留全记录一样有用？}}\hfill{\sffamily\small\color{Stone}26}\par\vskip 2pt
+
+\par\noindent{\color{Rule}\rule{\linewidth}{0.35pt}}\par\nobreak\vskip 2pt
+\noindent\makebox[.075\linewidth][l]{\sect{25}}\makebox[.85\linewidth][l]{\hyperlink{note25}{\fontsize{11.3}{16}\selectfont 一次判别成功，能说明探测器还能用来做别的测量吗？}}\hfill{\sffamily\small\color{Stone}29}\par\vskip 2pt
+
+\par\noindent{\color{Rule}\rule{\linewidth}{0.35pt}}\par\nobreak\vskip 2pt
+\noindent\makebox[.075\linewidth][l]{\sect{26}}\makebox[.85\linewidth][l]{\hyperlink{note26}{\fontsize{11.3}{16}\selectfont 极少出现的读数，为什么能占掉一半以上的编码位置？}}\hfill{\sffamily\small\color{Stone}30}\par\vskip 2pt
+
+\par\noindent{\color{Rule}\rule{\linewidth}{0.35pt}}\par\nobreak\vskip 2pt
+\noindent\makebox[.075\linewidth][l]{\sect{27}}\makebox[.85\linewidth][l]{\hyperlink{note27}{\fontsize{11.3}{16}\selectfont 一次到达只能报一位，知道时间或记住上一枚有多大用？}}\hfill{\sffamily\small\color{Stone}31}\par\vskip 2pt
+
+\par\noindent{\color{Rule}\rule{\linewidth}{0.35pt}}\par\nobreak\vskip 2pt
+\noindent\makebox[.075\linewidth][l]{\sect{28}}\makebox[.85\linewidth][l]{\hyperlink{note28}{\fontsize{11.3}{16}\selectfont 需要多少次观测，才能完整模拟另一台仪器？}}\hfill{\sffamily\small\color{Stone}32}\par\vskip 2pt
+
+\par\noindent{\color{Rule}\rule{\linewidth}{0.35pt}}\par\nobreak\vskip 2pt
+\noindent\makebox[.075\linewidth][l]{\sect{37}}\makebox[.85\linewidth][l]{\hyperlink{note37}{\fontsize{11.3}{16}\selectfont 第一次能模拟，何时才能次次都能模拟？}}\hfill{\sffamily\small\color{Stone}41}\par\vskip 2pt
+
+\par\noindent{\color{Rule}\rule{\linewidth}{0.35pt}}\par\nobreak\vskip 2pt
+\noindent\makebox[.075\linewidth][l]{\sect{44}}\makebox[.85\linewidth][l]{\hyperlink{note44}{\fontsize{11.3}{16}\selectfont 知道怎样反解光谱，为什么还原不了原始计数？}}\hfill{\sffamily\small\color{Stone}48}\par\vskip 2pt
+
+\clearpage
+\renewcommand{\toplabel}{分题索引\quad 02}
+\hypertarget{c2}{}\pdfbookmark[0]{仪器时间有限，怎样安排观测？}{contents2}
+{\sffamily\color{Gold}\bfseries 阅读线索\enspace /\enspace 02}\par\vskip 9pt
+{\fontsize{21}{28}\selectfont\bfseries 仪器时间有限，怎样安排观测？\par}
+\vskip 4pt
+{\color{Stone}\fontsize{12}{18}\selectfont 沿着测量、保存、校准、决定这四步读。相同的曝光时间，有时只换一种记录方法就能改变结论。\par}
+\vskip 11pt
+\par\noindent{\color{Rule}\rule{\linewidth}{0.35pt}}\par\nobreak\vskip 2pt
+\noindent\makebox[.075\linewidth][l]{\sect{06}}\makebox[.85\linewidth][l]{\hyperlink{note06}{\fontsize{11.3}{16}\selectfont 一次读数能给出平均值有限的振幅上限吗？}}\hfill{\sffamily\small\color{Stone}10}\par\vskip 2pt
+
+\par\noindent{\color{Rule}\rule{\linewidth}{0.35pt}}\par\nobreak\vskip 2pt
+\noindent\makebox[.075\linewidth][l]{\sect{13}}\makebox[.85\linewidth][l]{\hyperlink{note13}{\fontsize{11.3}{16}\selectfont 区分两条曲线，究竟要测几个位置？}}\hfill{\sffamily\small\color{Stone}17}\par\vskip 2pt
+
+\par\noindent{\color{Rule}\rule{\linewidth}{0.35pt}}\par\nobreak\vskip 2pt
+\noindent\makebox[.075\linewidth][l]{\sect{19}}\makebox[.85\linewidth][l]{\hyperlink{note19}{\fontsize{11.3}{16}\selectfont 两台仪器的相位都不准，还能知道信号群体怎样漂移吗？}}\hfill{\sffamily\small\color{Stone}23}\par\vskip 2pt
+
+\par\noindent{\color{Rule}\rule{\linewidth}{0.35pt}}\par\nobreak\vskip 2pt
+\noindent\makebox[.075\linewidth][l]{\sect{23}}\makebox[.85\linewidth][l]{\hyperlink{note23}{\fontsize{11.3}{16}\selectfont 一次故障能改多列，为什么还要保留行号？}}\hfill{\sffamily\small\color{Stone}27}\par\vskip 2pt
+
+\par\noindent{\color{Rule}\rule{\linewidth}{0.35pt}}\par\nobreak\vskip 2pt
+\noindent\makebox[.075\linewidth][l]{\sect{24}}\makebox[.85\linewidth][l]{\hyperlink{note24}{\fontsize{11.3}{16}\selectfont 样本被改写后，为什么删掉两端还要保留中间档？}}\hfill{\sffamily\small\color{Stone}28}\par\vskip 2pt
+
+\par\noindent{\color{Rule}\rule{\linewidth}{0.35pt}}\par\nobreak\vskip 2pt
+\noindent\makebox[.075\linewidth][l]{\sect{30}}\makebox[.85\linewidth][l]{\hyperlink{note30}{\fontsize{11.3}{16}\selectfont 筛掉挤在一起的脉冲后，能留下多少有效事件？}}\hfill{\sffamily\small\color{Stone}34}\par\vskip 2pt
+
+\par\noindent{\color{Rule}\rule{\linewidth}{0.35pt}}\par\nobreak\vskip 2pt
+\noindent\makebox[.075\linewidth][l]{\sect{31}}\makebox[.85\linewidth][l]{\hyperlink{note31}{\fontsize{11.3}{16}\selectfont 自适应观测中，哪些信息权重可信？}}\hfill{\sffamily\small\color{Stone}35}\par\vskip 2pt
+
+\par\noindent{\color{Rule}\rule{\linewidth}{0.35pt}}\par\nobreak\vskip 2pt
+\noindent\makebox[.075\linewidth][l]{\sect{33}}\makebox[.85\linewidth][l]{\hyperlink{note33}{\fontsize{11.3}{16}\selectfont 总计数率和似然比的几个统计量，能告诉我们该观测多久吗？}}\hfill{\sffamily\small\color{Stone}37}\par\vskip 2pt
+
+\par\noindent{\color{Rule}\rule{\linewidth}{0.35pt}}\par\nobreak\vskip 2pt
+\noindent\makebox[.075\linewidth][l]{\sect{34}}\makebox[.85\linewidth][l]{\hyperlink{note34}{\fontsize{11.3}{16}\selectfont 一枚光子只报一位，观测到一半换个问题有多大用？}}\hfill{\sffamily\small\color{Stone}38}\par\vskip 2pt
+
+\par\noindent{\color{Rule}\rule{\linewidth}{0.35pt}}\par\nobreak\vskip 2pt
+\noindent\makebox[.075\linewidth][l]{\sect{39}}\makebox[.85\linewidth][l]{\hyperlink{note39}{\fontsize{11.3}{16}\selectfont 做完一次检验，平均要收集多少个光子？}}\hfill{\sffamily\small\color{Stone}43}\par\vskip 2pt
+
+\par\noindent{\color{Rule}\rule{\linewidth}{0.35pt}}\par\nobreak\vskip 2pt
+\noindent\makebox[.075\linewidth][l]{\sect{40}}\makebox[.85\linewidth][l]{\hyperlink{note40}{\fontsize{11.3}{16}\selectfont 四个候选光谱只能保留三个，合并计数会多漏掉多少真答案？}}\hfill{\sffamily\small\color{Stone}44}\par\vskip 2pt
+
+\par\noindent{\color{Rule}\rule{\linewidth}{0.35pt}}\par\nobreak\vskip 2pt
+\noindent\makebox[.075\linewidth][l]{\sect{41}}\makebox[.85\linewidth][l]{\hyperlink{note41}{\fontsize{11.3}{16}\selectfont 只读一个光子总数，多备一种滤光设置能省多少曝光？}}\hfill{\sffamily\small\color{Stone}45}\par\vskip 2pt
+
+\par\noindent{\color{Rule}\rule{\linewidth}{0.35pt}}\par\nobreak\vskip 2pt
+\noindent\makebox[.075\linewidth][l]{\sect{42}}\makebox[.85\linewidth][l]{\hyperlink{note42}{\fontsize{11.3}{16}\selectfont 两台引力波探测器怎样分配观测时刻？}}\hfill{\sffamily\small\color{Stone}46}\par\vskip 2pt
+
+\par\noindent{\color{Rule}\rule{\linewidth}{0.35pt}}\par\nobreak\vskip 2pt
+\noindent\makebox[.075\linewidth][l]{\sect{43}}\makebox[.85\linewidth][l]{\hyperlink{note43}{\fontsize{11.3}{16}\selectfont 四个读数里挑最小的一个，要付出多大代价？}}\hfill{\sffamily\small\color{Stone}47}\par\vskip 2pt
+
+\par\noindent{\color{Rule}\rule{\linewidth}{0.35pt}}\par\nobreak\vskip 2pt
+\noindent\makebox[.075\linewidth][l]{\sect{45}}\makebox[.85\linewidth][l]{\hyperlink{note45}{\fontsize{11.3}{16}\selectfont 为什么只看余数会漏掉一种判断信号的办法？}}\hfill{\sffamily\small\color{Stone}49}\par\vskip 2pt
+
+\clearpage
+\renewcommand{\toplabel}{分题索引\quad 03}
+\hypertarget{c3}{}\pdfbookmark[0]{哪些解释还能与观测同时相容？}{contents3}
+{\sffamily\color{Gold}\bfseries 阅读线索\enspace /\enspace 03}\par\vskip 9pt
+{\fontsize{21}{28}\selectfont\bfseries 哪些解释还能与观测同时相容？\par}
+\vskip 4pt
+{\color{Stone}\fontsize{12}{18}\selectfont 这组问题从曲线、谱线和事件叠加入手。一份记录往往容许许多解释，关键在于找到各自的边界。\par}
+\vskip 11pt
+\par\noindent{\color{Rule}\rule{\linewidth}{0.35pt}}\par\nobreak\vskip 2pt
+\noindent\makebox[.075\linewidth][l]{\sect{03}}\makebox[.85\linewidth][l]{\hyperlink{note03}{\fontsize{11.3}{16}\selectfont 三份参考分布能逼近多少种一维分布？}}\hfill{\sffamily\small\color{Stone}7}\par\vskip 2pt
+
+\par\noindent{\color{Rule}\rule{\linewidth}{0.35pt}}\par\nobreak\vskip 2pt
+\noindent\makebox[.075\linewidth][l]{\sect{04}}\makebox[.85\linewidth][l]{\hyperlink{note04}{\fontsize{11.3}{16}\selectfont 平滑测量能把两组谱线的差异压低到什么程度？}}\hfill{\sffamily\small\color{Stone}8}\par\vskip 2pt
+
+\par\noindent{\color{Rule}\rule{\linewidth}{0.35pt}}\par\nobreak\vskip 2pt
+\noindent\makebox[.075\linewidth][l]{\sect{05}}\makebox[.85\linewidth][l]{\hyperlink{note05}{\fontsize{11.3}{16}\selectfont 各方向被选中的平均权重相同，两次事件多常用到同一组模式？}}\hfill{\sffamily\small\color{Stone}9}\par\vskip 2pt
+
+\par\noindent{\color{Rule}\rule{\linewidth}{0.35pt}}\par\nobreak\vskip 2pt
+\noindent\makebox[.075\linewidth][l]{\sect{12}}\makebox[.85\linewidth][l]{\hyperlink{note12}{\fontsize{11.3}{16}\selectfont 按总分余数筛选，两批记录最少要差几条？}}\hfill{\sffamily\small\color{Stone}16}\par\vskip 2pt
+
+\par\noindent{\color{Rule}\rule{\linewidth}{0.35pt}}\par\nobreak\vskip 2pt
+\noindent\makebox[.075\linewidth][l]{\sect{14}}\makebox[.85\linewidth][l]{\hyperlink{note14}{\fontsize{11.3}{16}\selectfont 只有三种读数，怎样给平均值的波动定一个可靠的界？}}\hfill{\sffamily\small\color{Stone}18}\par\vskip 2pt
+
+\par\noindent{\color{Rule}\rule{\linewidth}{0.35pt}}\par\nobreak\vskip 2pt
+\noindent\makebox[.075\linewidth][l]{\sect{16}}\makebox[.85\linewidth][l]{\hyperlink{note16}{\fontsize{11.3}{16}\selectfont 看完读数再挑一组，怎样才算容易抵消？}}\hfill{\sffamily\small\color{Stone}20}\par\vskip 2pt
+
+\par\noindent{\color{Rule}\rule{\linewidth}{0.35pt}}\par\nobreak\vskip 2pt
+\noindent\makebox[.075\linewidth][l]{\sect{17}}\makebox[.85\linewidth][l]{\hyperlink{note17}{\fontsize{11.3}{16}\selectfont 端点有质量时，指数界会把小概率高估多少？}}\hfill{\sffamily\small\color{Stone}21}\par\vskip 2pt
+
+\par\noindent{\color{Rule}\rule{\linewidth}{0.35pt}}\par\nobreak\vskip 2pt
+\noindent\makebox[.075\linewidth][l]{\sect{18}}\makebox[.85\linewidth][l]{\hyperlink{note18}{\fontsize{11.3}{16}\selectfont 没有信号，还是信号恰好抵消了？}}\hfill{\sffamily\small\color{Stone}22}\par\vskip 2pt
+
+\par\noindent{\color{Rule}\rule{\linewidth}{0.35pt}}\par\nobreak\vskip 2pt
+\noindent\makebox[.075\linewidth][l]{\sect{20}}\makebox[.85\linewidth][l]{\hyperlink{note20}{\fontsize{11.3}{16}\selectfont 只知道单个光源的亮度范围，能推断总亮度有多复杂吗？}}\hfill{\sffamily\small\color{Stone}24}\par\vskip 2pt
+
+\par\noindent{\color{Rule}\rule{\linewidth}{0.35pt}}\par\nobreak\vskip 2pt
+\noindent\makebox[.075\linewidth][l]{\sect{21}}\makebox[.85\linewidth][l]{\hyperlink{note21}{\fontsize{11.3}{16}\selectfont 一个小集合，能放下多少种图样？}}\hfill{\sffamily\small\color{Stone}25}\par\vskip 2pt
+
+\par\noindent{\color{Rule}\rule{\linewidth}{0.35pt}}\par\nobreak\vskip 2pt
+\noindent\makebox[.075\linewidth][l]{\sect{29}}\makebox[.85\linewidth][l]{\hyperlink{note29}{\fontsize{11.3}{16}\selectfont 高斯展宽后，谱线移动到多远，熵的弯曲方向才可能改变？}}\hfill{\sffamily\small\color{Stone}33}\par\vskip 2pt
+
+\par\noindent{\color{Rule}\rule{\linewidth}{0.35pt}}\par\nobreak\vskip 2pt
+\noindent\makebox[.075\linewidth][l]{\sect{32}}\makebox[.85\linewidth][l]{\hyperlink{note32}{\fontsize{11.3}{16}\selectfont 把一条衰减曲线拟合到指定精度，需要几次多项式？}}\hfill{\sffamily\small\color{Stone}36}\par\vskip 2pt
+
+\par\noindent{\color{Rule}\rule{\linewidth}{0.35pt}}\par\nobreak\vskip 2pt
+\noindent\makebox[.075\linewidth][l]{\sect{35}}\makebox[.85\linewidth][l]{\hyperlink{note35}{\fontsize{11.3}{16}\selectfont 仅凭平面上的二次矩，能把一个点的亮度上限算准吗？}}\hfill{\sffamily\small\color{Stone}39}\par\vskip 2pt
+
+\par\noindent{\color{Rule}\rule{\linewidth}{0.35pt}}\par\nobreak\vskip 2pt
+\noindent\makebox[.075\linewidth][l]{\sect{36}}\makebox[.85\linewidth][l]{\hyperlink{note36}{\fontsize{11.3}{16}\selectfont 仪器读数有一点误差，最多还能容下多强的一条谱线？}}\hfill{\sffamily\small\color{Stone}40}\par\vskip 2pt
+
+\par\noindent{\color{Rule}\rule{\linewidth}{0.35pt}}\par\nobreak\vskip 2pt
+\noindent\makebox[.075\linewidth][l]{\sect{38}}\makebox[.85\linewidth][l]{\hyperlink{note38}{\fontsize{11.3}{16}\selectfont 在观测记录开始之前，至少已有多少双星并合？}}\hfill{\sffamily\small\color{Stone}42}\par\vskip 2pt
+
+\clearpage
+\renewcommand{\toplabel}{\hyperlink{c1}{记录与信息}\quad /\quad 01}
+\setbox\onepage=\vbox{\hsize=\linewidth
+\hypertarget{note01}{}\pdfbookmark[0]{01　每个对比量都近似正态，整份光子记录也能换成高斯数据吗？}{article01}
+{\sffamily\bfseries\color{Gold}研究札记\enspace 01\hfill\href{https://github.com/xarryzero/information-retention/blob/main/papers/01-LeCam1985/Note.pdf}{英文稿与证明}}\par\vskip 4pt
+{\fontsize{17.52}{24}\selectfont\bfseries 每个对比量都近似正态，整份光子记录也能换成高斯数据吗？\par}
+\vskip 3pt{\color{Sea}\hrule height .75pt}\vskip 5pt
+\fontsize{10.53}{15.58}\selectfont\setlength{\parskip}{3.9 pt}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+
+设想有一幅分成许多格的星图。我们收到了固定数量的光子，只记录每个光子落在哪一格。现在把格子分成大小相同的两组，统计两边的光子数之差。如果参考天空均匀，每个光子就在这个差值上贡献 +1 或 $-$1。光子足够多时，标准化后的差值接近正态分布。\par
+档案管理者还需要考虑，日后研究者可能选择别的分组，或者看完数据再从许多观测方案里挑一个。若把整份原始记录换成某种高斯数据，最优决策会损失多少？Le Cam 在 1985 年提出了一组看起来足以保证损失趋零的条件。这篇短文给出一个反例。\par
+\vskip 2.8pt{\color{Sea}\bfseries 从四格星图看出限制\par}\nobreak\vskip -1pt
+把星图分成四格，用三种方式比较两组计数。每行中的正号和负号表示一个光子落在相应位置时怎样记分。\par
+{\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.18}\fontsize{9.79}{13.48}\selectfont
+\noindent\begin{tabular}{@{}p{0.1900\linewidth}p{0.1806\linewidth}p{0.1806\linewidth}p{0.1806\linewidth}p{0.1806\linewidth}@{}}\toprule
+\raggedright \bfseries\color{Sea} 比较方式 & \raggedright \bfseries\color{Sea} 第 1 格 & \raggedright \bfseries\color{Sea} 第 2 格 & \raggedright \bfseries\color{Sea} 第 3 格 & \raggedright \bfseries\color{Sea} 第 4 格\tabularnewline
+\midrule
+\raggedright 甲 & \raggedright +1 & \raggedright $-$1 & \raggedright +1 & \raggedright $-$1\tabularnewline
+\raggedright 乙 & \raggedright +1 & \raggedright +1 & \raggedright $-$1 & \raggedright $-$1\tabularnewline
+\raggedright 丙 & \raggedright +1 & \raggedright $-$1 & \raggedright $-$1 & \raggedright +1\tabularnewline
+\bottomrule\end{tabular}\par}
+
+在均匀参考天空下，三种记分两两不相关，但单个光子的丙分数恰好是甲、乙之积。若一共来四个光子，把每行的总分除以 2 得到三个标准化分数。再把这三个分数相加除以 2，结果恰好是第一格光子数减 1。它永远不会低于 $-$1。给三行改变相应正负号，可同样还原其余各格。\par
+现在让光子数和格数一起增加，取 8、16、32……，始终保持参考天空下平均每格一个光子。每种指定的分组都在汇总越来越多的光子。与此同时，把全部分数按相反步骤变换回去，仍能逐格看到这条下界。\par
+\vskip 2.8pt{\color{Sea}\bfseries 为什么调高斯模型的协方差也没有用\par}\nobreak\vskip -1pt
+证明中最重要的是把两件事连起来。第一件是所有决策的最优平均收益都接近。第二件是能把原始数据和高斯数据放在同一套随机抽样里，让每个候选天空相对于参考天空的证据都接近。短文先用有限的概率分箱和平方预测误差证明这个联系。同一次配对必须适用于所有候选天空。\par
+在这套配对下，高斯证据经过反向变换，每格仍是中心高斯量。如果波动够大，它就有一定概率小于 $-$2，和最低只能到 $-$1 的真实量相差至少 1。如果刻意压低波动，它又跟不上真实计数的起伏。这个误差在每格都存在，取平均也不会消失。\par
+\vskip 2.8pt{\color{Sea}\bfseries 结论的范围\par}\nobreak\vskip -1pt
+{\hangindent=1.25em\hangafter=1\makebox[1.25em][l]{\color{Gold}\textbullet}这里的“损失”是把收益规范到 0 至 1 后，两套数据可取得的最优平均收益之差的绝对值，再对先验、收益表和可选行动取上确界。每次的行动数有限，但可以随样本量增加。\par}
+{\hangindent=1.25em\hangafter=1\makebox[1.25em][l]{\color{Gold}\textbullet}即使高斯模型可以逐次改变维数、相关性和参照态，沿光子数为 2 的幂的序列，最好的高斯替代仍有统一的正误差下界。证明没有估算实际观测中会损失几个百分点。\par}
+{\hangindent=1.25em\hangafter=1\makebox[1.25em][l]{\color{Gold}\textbullet}如果给可选行动数预先设一个固定上限，通常的同协方差高斯模型在这个例子里仍然能把最优收益误差降到零。尤其不能据此断定某个预先安排的二选一检验会失效。\par}
+{\hangindent=1.25em\hangafter=1\makebox[1.25em][l]{\color{Gold}\textbullet}这里采用 Le Cam 的高斯实验定义，要求同一参照态下的对数似然比联合高斯。允许不同假设各自任意改变正态观测的方差，可能会超出该定义。\par}
+{\hangindent=1.25em\hangafter=1\makebox[1.25em][l]{\color{Gold}\textbullet}星图是说明数学构造的例子。真实望远镜还要考虑响应、背景、曝光和可行的天空分布。本结果不评价某份天文观测档案的准确性。\par}
+原问题见 \href{https://www.numdam.org/article/AIHPB_1985__21_3_225_0.pdf\#page=15}{Le Cam 1985 年论文第 238–240 页}。这里允许自己选高斯模型。指定白噪声模型失效的早期例子见 \href{https://doi.org/10.1214/aos/1030563986}{Brown 与 Zhang 1998 年论文第 3 节}。\par
+}
+\typeout{BOOKMEASURE-01=\the\dimexpr\ht\onepage+\dp\onepage\relax}
+\box\onepage\vfill\clearpage
+\renewcommand{\toplabel}{\hyperlink{c1}{记录与信息}\quad /\quad 02}
+\setbox\onepage=\vbox{\hsize=\linewidth
+\hypertarget{note02}{}\pdfbookmark[0]{02　光源突然熄灭，怎样选出最好的公共拟合模板？}{article02}
+{\sffamily\bfseries\color{Gold}研究札记\enspace 02\hfill\href{https://github.com/xarryzero/information-retention/blob/main/papers/02-Wiener2002/Note.pdf}{英文稿与证明}}\par\vskip 4pt
+{\fontsize{19.0}{24}\selectfont\bfseries 光源突然熄灭，怎样选出最好的公共拟合模板？\par}
+\vskip 3pt{\color{Sea}\hrule height .75pt}\vskip 5pt
+\fontsize{9.53}{14.1}\selectfont\setlength{\parskip}{3.53 pt}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+
+设想把一段观测时间归一化到 $[0,1]$。一颗理想化的源从开头起保持单位亮度，到某个未知时刻 $t$ 突然熄灭。它的光变曲线就是 $g_t(x)=\mathbf 1_{[0,t]}(x)$。如果两次熄灭只差 $0.01$ 个时间单位，两条曲线只在这段时间上不同，所以它们的平方积分距离是 $0.01$，距离是 $0.1$。当 $t$ 从零走到一，整族曲线在实函数空间中描出 Wiener 螺线。\par
+\vskip 2.8pt{\color{Sea}\bfseries 要选哪几个公共模板\par}\nobreak\vskip -1pt
+先选定 $n$ 条模板，再给每个 $t$ 单独拟合 $n$ 个系数。这样得到的是一个过原点的线性空间。如果允许所有拟合另用同一条基线曲线，就得到一个可平移的仿射平面。基线本身可以随时间变化。只给整批数据减去一个常数，即使这个常数也精心优化，效果仍严格差于自由选择基线。\par
+为每个 $t$ 算出拟合后的残差平方积分，取其中最大值，再在所有允许的平面里把这个最大值压到最低。记结果为 $D$。文献中说的宽度是 $\sqrt D$。线性和仿射各自有一个 $D$。\par
+\vskip 2.8pt{\color{Sea}\bfseries 为什么要给熄灭时刻配权\par}\nobreak\vskip -1pt
+给不同的 $t$ 分配概率，用主成分分析求最小平均平方误差。在线性问题中用未中心化的二阶矩，在仿射问题中先减去加权均值曲线。两种情形下，最小平均误差都是第 $n$ 个主方向之后全部特征值的和。\par
+这个平均给出了 $D$ 的下界，因为任一平面的平均误差都不会超过它自己的最大误差。反过来，拿刚选出的主平面去检查全部时刻，得到的最大误差给出上界。若上下界相等，就同时知道没有其他平面做得更好，也知道哪一个平面达到了极限。\par
+\href{https://www.mathnet.ru/eng/mzm446}{Uskov 的 2002 年论文} 算出了自由平移的一维情形。他在\href{https://fizmathim.com/kolmogorovskie-poperechniki-geometricheskih-konfiguratsiy-i-funktsionalnyh-kompaktov-v-gilbertovyh-prostranstvah}{学位论文结论}追问，高维时能否也用区间内的普通概率密度，加上可能集中在两个端点的概率，让这两道界相等。\par
+\vskip 2.8pt{\color{Sea}\bfseries 每个正整数维数都能做到\par}\nobreak\vskip -1pt
+{\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.18}\fontsize{8.86}{12.2}\selectfont
+\noindent\begin{tabular}{@{}p{0.1447\linewidth}p{0.2452\linewidth}p{0.5513\linewidth}@{}}\toprule
+\raggedright \bfseries\color{Sea} 拟合方式 & \raggedright \bfseries\color{Sea} 最佳平面在何处达到最大误差 & \raggedright \bfseries\color{Sea} 使平均误差达到这个值的唯一概率分布\tabularnewline
+\midrule
+\raggedright 可自由选择基线 & \raggedright 全部 $0\le t\le1$ & \raggedright 在 $0$ 和 $1$ 各放概率 $2D$，其余概率连续分布在中间\tabularnewline
+\raggedright 过原点 & \raggedright $2D\le t\le1$ & \raggedright 右端 $1$ 放概率 $2D$，其余概率连续分布在 $2D$ 和 $1$ 之间，$2D$ 处没有点质量\tabularnewline
+\bottomrule\end{tabular}\par}
+
+表中的连续部分在各自支撑区间内部有严格正的解析密度。两个问题的最优平面也各自唯一。如果像经典积分界那样要求每一小段都有正概率，自由平移时最优分布仍合格。过原点时，给最优分布掺入极少量均匀抽样，平均误差能任意接近 $D$。一旦要求全区间都有抽样机会，就无法正好达到 $D$。\par
+把 $n=1$ 代入，过原点的 $D=1/(1+e^2)$，约为 $0.11920$。允许平移时，$D=1/4-M^2$，其中 $M\log((1+2M)/(1-2M))=1$ 且 $0<M<1/2$。算得约为 $0.07630$。这个仿射公式与 Uskov 已发表的结果一致。\par
+\vskip 2.8pt{\color{Sea}\bfseries 证明抓住了什么\par}\nobreak\vskip -1pt
+先允许所有抽样分布，找出让最小平均误差最大的分布。阶跃的积分结构保证，每个正特征值只有一个独立的特征方向。如果某个时刻的误差还高于平均值，就把一点概率移过去。因为领先主方向与后面的方向有严格谱隙，重新拟合后的最小平均误差也会升高，和已经取到最大值矛盾。\par
+接着看两个最难时刻之间能否完全没有抽样概率。若真有一段空隙，主方向在那段上都是常数，误差曲线就是一段向下弯的抛物线。两头都已经达到上限，中间便会越界。这样先排掉空隙，再对误差曲线作两次广义求导，便能推出内部有密度。最后交换观察角度，固定观测时刻 $x$，对熄灭时刻 $t$ 平均。这时每个位置上留下的平均残差平方几乎处处同为 $D$，从而算出端点的概率。\par
+\vskip 2.8pt{\color{Sea}\bfseries 对有限模板测试的含义\par}\nobreak\vskip -1pt
+只选有限个熄灭时刻，并且允许针对这份清单重新挑选最佳平面，得到的最坏误差总会严格低于连续问题的极限。哪怕用同样多的时刻反复优化清单，也补不上这一差距。这里讨论的是用有限样本证明所有平面的性能下限。若平面已经给定，只需在一个真正达到最大误差的时刻检查它，就能看到那个平面的最坏表现。\par
+这是一道关于理想阶跃和平方积分误差的数学问题。实际光变曲线的计数噪声、采样缺口、仪器响应和检出功效需要另外建模。文章只讨论实空间，也没有据此判断国际优先权。\par
+}
+\typeout{BOOKMEASURE-02=\the\dimexpr\ht\onepage+\dp\onepage\relax}
+\box\onepage\vfill\clearpage
+\renewcommand{\toplabel}{\hyperlink{c3}{结构与边界}\quad /\quad 03}
+\setbox\onepage=\vbox{\hsize=\linewidth
+\hypertarget{note03}{}\pdfbookmark[0]{03　三份参考分布能逼近多少种一维分布？}{article03}
+{\sffamily\bfseries\color{Gold}研究札记\enspace 03\hfill\href{https://github.com/xarryzero/information-retention/blob/main/papers/03-SignedWidths/Note.pdf}{英文稿与证明}}\par\vskip 4pt
+{\fontsize{19.0}{24}\selectfont\bfseries 三份参考分布能逼近多少种一维分布？\par}
+\vskip 3pt{\color{Sea}\hrule height .75pt}\vskip 5pt
+\fontsize{11.38}{16.84}\selectfont\setlength{\parskip}{4.21 pt}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+
+假设一张归一化的光谱只有两条谱线，能量分别记为 0 和 1。第一条线占总强度的比例为 \texttt{t}，其余都在第二条线上。把总强度从低能到高能排好，前 \texttt{t} 这一段的能量就是 0，余下是 1。这张阶梯图就是分位函数。\par
+现在想保存几张参考谱，以后只换权重就能拼出其他线强比例。权重之和为一，允许负数。这样拼出的分位函数可能会往下走，需要找一张与它均方距离最近的非递减图。最后得到的仍是一份概率分布。短文用二阶 Wasserstein 距离衡量误差，等于两张分位图之间的均方根差。\par
+\vskip 2.8pt{\color{Sea}\bfseries 参考谱从哪里选，决定了答案\par}\nobreak\vskip -1pt
+如果三张参考谱都必须是这种双线谱，最优选择是让第一条线分别占 10\%、50\%、90\%。即使用负权重，最坏误差也有 \texttt{1/$\surd$10 $\approx$ 0.316}。例如第一条线占 30\% 时，参考图在 10\% 到 50\% 之间都没有跳点。组合后再校正，这一段仍只能取常数，无法还原中间那次跳跃。\par
+如果参考分布可从整条实线上自由设计，三张就能把上述整族的误差压到任意小。更普遍地，对任何二阶矩有限、在这种距离下构成紧集的一维分布族，都有这一结论。紧性意味着给定误差时，总能先挑出有限份有代表性的样本。\par
+构造先把这些样本换成相近的阶梯图，稍微错开跳点和均值。再把每张图积成一条折线。非递减分位图对应凸折线，所以校正后的图可以从输入折线下方最高的凸曲线上读出来。用均值和均值的平方作两个参数，就能使选中样本的所有拐点恰好接触输入折线，同时把无关的节点抬高。最后证明整套输入确实可以由三张合法的参考图组合出来。\par
+\vskip 2.8pt{\color{Sea}\bfseries 可以重复使用到什么程度？\par}\nobreak\vskip -1pt
+{\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.18}\fontsize{10.58}{14.57}\selectfont
+\noindent\begin{tabular}{@{}p{0.7598\linewidth}p{0.1958\linewidth}@{}}\toprule
+\raggedright \bfseries\color{Sea} 目标和使用条件 & \raggedright \bfseries\color{Sea} 最少参考分布数\tabularnewline
+\midrule
+\raggedright 所有紧族通用的保证，允许随精度重新设计，参考分布可在整条实线上选 & \raggedright 3\tabularnewline
+\raggedright 目标为区间 [0,1] 上所有概率分布，参考分布也限在这个区间，允许随精度重选 & \raggedright 4\tabularnewline
+\raggedright 所有双线强度比例，参考分布一次选定，以后只调权重，误差允许趋于零 & \raggedright 5\tabularnewline
+\raggedright 区间 [0,1] 上所有至多有 k 个支撑点的分布，参考分布一次选定，k $\geq$ 2 & \raggedright 2k+1\tabularnewline
+\bottomrule\end{tabular}\par}
+
+表中后两行既允许在实线上选参考分布，也可以要求它们在 [0,1] 上。所有情形均在实线上计算有符号重心。若另要求重心计算时就把结果截回区间，证明中用到的均值保持性质可能消失。\par
+固定参考分布后，能无限逼近和每次都能精确还原仍有差别。即使给定可数多张参考图，每次任取有限张，也无法精确生成所有双线强度比例。原因是现有图的跳点合起来只有可数个，校正不能凭空补出所需的任意跳点。\par
+\vskip 2.8pt{\color{Sea}\bfseries 零宽度对实际存储意味着什么？\par}\nobreak\vskip -1pt
+对区间上全部分布，如果参考分布也限在该区间，数量固定为四个或更多，允许随精度重新设计，要把最坏误差压到 $\varepsilon$，权重绝对值之和所需的上限按 \texttt{exp($\Theta$(1/$\varepsilon$))} 增长。换句话说，该上限的对数与误差的倒数同阶。四张参考图本身也可能需要非常细的网格。\par
+因此，宽度为零只说明所需参考分布的张数可以很少。它没有限制每张参考图占多少存储，也没有保证权重易于表示。双线谱是帮助理解定义的数学例子，未引入仪器响应、随机观测误差或真实光谱数据。\par
+}
+\typeout{BOOKMEASURE-03=\the\dimexpr\ht\onepage+\dp\onepage\relax}
+\box\onepage\vfill\clearpage
+\renewcommand{\toplabel}{\hyperlink{c3}{结构与边界}\quad /\quad 04}
+\setbox\onepage=\vbox{\hsize=\linewidth
+\hypertarget{note04}{}\pdfbookmark[0]{04　平滑测量能把两组谱线的差异压低到什么程度？}{article04}
+{\sffamily\bfseries\color{Gold}研究札记\enspace 04\hfill\href{https://github.com/xarryzero/information-retention/blob/main/papers/04-RioInequality/Note.pdf}{英文稿与证明}}\par\vskip 4pt
+{\fontsize{19.0}{24}\selectfont\bfseries 平滑测量能把两组谱线的差异压低到什么程度？\par}
+\vskip 3pt{\color{Sea}\hrule height .75pt}\vskip 5pt
+\fontsize{12}{17.76}\selectfont\setlength{\parskip}{4.44 pt}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+
+把每条谱线的强度除以总强度，就得到落在能量轴上的概率分布。设想有两组谱线，平均能量和方差都一样。想知道它们还差多远，可以把两组强度从低能端起依次配对，将每份强度乘以它移动距离的三次方，再求和。这就是三阶运输代价。\par
+另一种办法是选一条平滑的响应曲线，比较两组谱在该曲线下的平均读数。为统一尺度，要求曲线二阶导数的变化量不超过相应能量间隔。在所有这样的曲线里，能取得的最大读数差称为三阶 Zolotarev 距离。\par
+{\bfseries 两种比较之间的最佳倍数是 32。} 两组谱只要不同，运输代价就严格小于读数差最大值的 32 倍。不过，任何小于 32 的倍数都会被某些例子超过。\par
+\vskip 2.8pt{\color{Sea}\bfseries 一个可手算的例子\par}\nobreak\vskip -1pt
+用 0 到 1 的相对能量坐标。第一组在 0、1/8、15/16 三处的强度比为 13\,:\,20\,:\,32。第二组把每条线从位置 \(x\) 移到 \(1-x\)，保留强度。它们连前四阶矩都相同。配对后，65 份强度中有 64 份只移动 1/16，剩下 1 份要移动 3/4。运输代价是 7/1040，平滑曲线给出的最大读数差是 1/3120，前者是后者的 21 倍。\par
+短文给出一族仍然每边只有三条线、均值和方差相同的例子。把谱线逐渐挤向能量区间的两端，调整各线强度，就能让倍数逼近 32。若任何一边只有两条线，即使另一边可以任意复杂，与 32 也始终有一段固定差距。\par
+\vskip 2.8pt{\color{Sea}\bfseries 一般结论与范围\par}\nobreak\vskip -1pt
+对任意整数 \(p\ge2\)，两组分布的前 \(p-1\) 阶矩相同，且绝对 \(p\) 阶矩有限时，最佳倍数为 \(4^{p-1}(p-1)!\)。要任意逼近它，每边至少要有 \(p\) 个支撑位置，两边合起来至少有 \(2p\) 个不同位置。这个数也足够。具有光滑密度的分布同样能逼近最佳倍数。\par
+Rio 已给出一般比较，并写出了二阶和三阶的相同上界。Bołbotowski 与 Bouchitté 已证明二阶常数最优且不同分布不能取等。这里统一处理实线上的整数阶和支撑点数门槛。所用读数差允许遍历整类平滑曲线，单台仪器的几条固定响应曲线未必能实现这个最大值。算例只说明数学关系，不涉及实际观测数据。\par
+}
+\typeout{BOOKMEASURE-04=\the\dimexpr\ht\onepage+\dp\onepage\relax}
+\box\onepage\vfill\clearpage
+\renewcommand{\toplabel}{\hyperlink{c3}{结构与边界}\quad /\quad 05}
+\setbox\onepage=\vbox{\hsize=\linewidth
+\hypertarget{note05}{}\pdfbookmark[0]{05　各方向被选中的平均权重相同，两次事件多常用到同一组模式？}{article05}
+{\sffamily\bfseries\color{Gold}研究札记\enspace 05\hfill\href{https://github.com/xarryzero/information-retention/blob/main/papers/05-SubspaceCollisions/Note.pdf}{英文稿与证明}}\par\vskip 4pt
+{\fontsize{16.89}{24}\selectfont\bfseries 各方向被选中的平均权重相同，两次事件多常用到同一组模式？\par}
+\vskip 3pt{\color{Sea}\hrule height .75pt}\vskip 5pt
+\fontsize{12}{17.76}\selectfont\setlength{\parskip}{4.44 pt}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+
+假设仪器有五个通道，每次只用其中两个。若十种搭配等可能，每个通道都有 40\% 的机会被用到。两次独立事件碰巧选择同一对通道的概率是 10\%。\par
+还有一种安排。让第 1、2 通道一起出现的概率为 40\%，在剩下的三个通道里任选两个，每一对出现的概率都是 20\%。每个通道的使用率仍是 40\%，两次选到同一对的概率却升到 28\%。即使允许把通道任意旋转组合成新的正交模式，只要任一单位方向投到所选平面后的平均长度平方都等于 2/5，28\% 就是上限。\par
+\vskip 2.8pt{\color{Sea}\bfseries 一般规律\par}\nobreak\vskip -1pt
+设仪器共有 d 个维度，每次激活一个 k 维子空间。要求所选子空间的正交投影矩阵取平均后等于 $(k/d)I$。若在每个选中的子空间内，信号方向均匀、总功率归一，这正好表示平均功率在各方向上一样。两次独立抽取，只有整个子空间相同才算重合。记 g 为 d 和 k 的最大公约数。可达到的最高重合概率为\par
+{\bfseries [k(d$-$k) + g\textsuperscript{2}] / d\textsuperscript{2}。}\par
+达到上限时，只会出现有限多种子空间，每一种的概率都是 g/d 的整数倍。接近上限时，各子空间的出现概率按大小排列后，也会接近某一份能达到上限的概率表。若离上限还差 $\delta$，且 $\delta$ < 3g\textsuperscript{2}/(4d\textsuperscript{2})，两份表逐项差的平方和就不超过 $\delta$。\par
+构造只需反复分组。先尽量分出完整的 k 维组，留下一组和余下的通道合在一起。若余数为 r，就在这块空间里先解决 r 维问题，再把选出的每一组换成其余坐标。每次递归维数都变小，直到恰好整除。这个过程保留了最大公约数。\par
+\vskip 2.8pt{\color{Sea}\bfseries 为什么值得区分\par}\nobreak\vskip -1pt
+在七通道、每次三维的情形，两种布局都能达到 13/49。一种把五个子空间的概率分成 3/7 和四个 1/7。另一种只用四个子空间，概率为三个 2/7 和一个 1/7，而且无法在同一套正交坐标中全部写成坐标分组。可见平均功率和重合率即使都知道，通常也不能唯一反推出信号来自哪些模式。\par
+在实数空间里，若两次信号等幅、独立，各自在所选子空间内均匀取方向，两个信号相加后很小的概率，其首项正比于上述重合率。五通道的两种例子中，阈值趋近零时，两种近抵消概率之比趋近 2.8。这个解释针对固定的信号总体和两次事件，未引入实际仪器的噪声、事件率或探测门槛。\par
+}
+\typeout{BOOKMEASURE-05=\the\dimexpr\ht\onepage+\dp\onepage\relax}
+\box\onepage\vfill\clearpage
+\renewcommand{\toplabel}{\hyperlink{c2}{观测与决策}\quad /\quad 06}
+\setbox\onepage=\vbox{\hsize=\linewidth
+\hypertarget{note06}{}\pdfbookmark[0]{06　一次读数能给出平均值有限的振幅上限吗？}{article06}
+{\sffamily\bfseries\color{Gold}研究札记\enspace 06\hfill\href{https://github.com/xarryzero/information-retention/blob/main/papers/06-UpperLimits/Note.pdf}{英文稿与证明}}\par\vskip 4pt
+{\fontsize{19.0}{24}\selectfont\bfseries 一次读数能给出平均值有限的振幅上限吗？\par}
+\vskip 3pt{\color{Sea}\hrule height .75pt}\vskip 5pt
+\fontsize{12}{17.76}\selectfont\setlength{\parskip}{4.44 pt}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+
+一台探测器只记录一次读数。设真实振幅为 $h$，每次响应的强弱用随机数 $X$ 表示，读数是 $Y=b+hX$。其中 $b$ 是未知的背景偏移，可以很大，也可以为负。背景在本次响应发生之前就已经确定。\par
+如果有 5\% 的机会完全没有响应，能否根据这个读数给出 95\% 置信上限？这里的 95\% 要对每一种振幅和背景都有效。反复做同样的实验，报出的上限低于真实振幅的概率至多是 5\%。\par
+\vskip 2.8pt{\color{Sea}\bfseries 同样有 5\% 的机会没有信号\par}\nobreak\vskip -1pt
+在其余 95\% 的情况下，考虑三种响应分布。\par
+{\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.18}\fontsize{11.16}{15.36}\selectfont
+\noindent\begin{tabular}{@{}p{0.2108\linewidth}p{0.7447\linewidth}@{}}\toprule
+\raggedright \bfseries\color{Sea} 出现信号时的响应 & \raggedright \bfseries\color{Sea} 95\% 上限能做到什么\tabularnewline
+\midrule
+\raggedright 在 1 到 2 之间均匀分布 & \raggedright 零和最小非零响应之间留有空隙。直接用读数绝对值的 40 倍，任何输入都能报出有限上限。\tabularnewline
+\raggedright 在 0 到 1 之间均匀分布 & \raggedright 独立抽一次随机数，可以让每个输入都几乎必然得到有限上限。但对几乎每个输入，任何合格方法给出的上限平均值都无穷大。\tabularnewline
+\raggedright 在 0 到 1 之间的密度为 $2x$ & \raggedright 极小响应更罕见。随机化之后每个输入上的上限平均值都可以有限。但若关心功率 $h^2$，对几乎每个输入，功率上限的平均值仍然无穷大。\tabularnewline
+\bottomrule\end{tabular}\par}
+
+后两种情形中，只按读数固定地给出一个数的规则，几乎处处都只能报告无穷大。这里“几乎处处”按读数轴上的长度判断。平均值指给定同一个读数，重复使用程序独立抽取的随机数时，所报上限的平均值。\par
+\vskip 2.8pt{\color{Sea}\bfseries 差别来自零附近\par}\nobreak\vskip -1pt
+完全没有响应时，记录的恰好是未知背景。任何一个读数都有可能是背景本身。如果在这个读数上把很大的振幅排除掉，光是完全没有响应的情况就可能用完允许的 5\% 错误概率。要给附近的极弱响应留出余地，程序就得有时报告很大的上限。极弱响应出现得越频繁，这种大数就越难避免。\par
+只看出现信号的时刻，第二种分布落在 0 到 0.1 的概率是 10\%，第三种只有 1\%。这正是后者能够得到有限平均值的原因。更一般地，在零是唯一最大点质量、其概率恰好等于允许的错误概率时，若非零响应落在零附近的概率与半径的 $\beta$ 次方成正比，那么上限可有有限的 $s$ 次矩恰好要求 $0<s<\beta$。均值对应 $s=1$，功率上限的均值对应 $s=2$。\par
+\vskip 2.8pt{\color{Sea}\bfseries 适用范围\par}\nobreak\vskip -1pt
+短文还允许一次读数包含多个分量，或只知道响应分布属于某个给定范围。它考察不同半径的小球最多可以装下多少概率，并给出判定各阶矩能否有限的积分条件。一条规则就能同时达到所有可行的阶数。\par
+这一结论控制的是任意有界范围内的读数。若读数本身可能极大，要判断整场实验的平均上限，还需要知道读数在远处的分布。辅助抽签必须独立于观测过程。文中的三种情形都是用来解释数学结论的例子，没有给具体仪器设定置信限。\par
+}
+\typeout{BOOKMEASURE-06=\the\dimexpr\ht\onepage+\dp\onepage\relax}
+\box\onepage\vfill\clearpage
+\renewcommand{\toplabel}{\hyperlink{c1}{记录与信息}\quad /\quad 07}
+\setbox\onepage=\vbox{\hsize=\linewidth
+\hypertarget{note07}{}\pdfbookmark[0]{07　长期错误率下降得一样快，当次观测仍有差别吗？}{article07}
+{\sffamily\bfseries\color{Gold}研究札记\enspace 07\hfill\href{https://github.com/xarryzero/information-retention/blob/main/papers/07-PoolingCosts/Note.pdf}{英文稿与证明}}\par\vskip 4pt
+{\fontsize{19.0}{24}\selectfont\bfseries 长期错误率下降得一样快，当次观测仍有差别吗？\par}
+\vskip 3pt{\color{Sea}\hrule height .75pt}\vskip 5pt
+\fontsize{12}{17.76}\selectfont\setlength{\parskip}{4.44 pt}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+
+仪器为了节省传输空间，常会把相邻两个能量通道的计数相加。这样做之前，一个自然的检查办法是挑出长时间观测中最难分辨的两条光谱，比较合并前后区分它们的难度。本文给出一个例子，这项检查连同一整组更细的指标都完全通过，却改变了指定曝光下能否达标的答案。\par
+\vskip 2.8pt{\color{Sea}\bfseries 看一枚光子就够的例子\par}\nobreak\vskip -1pt
+设一条信号可以从第 1 个通道移到第 3 个通道。无论它移到哪里，这两个通道的预期计数之和始终是 1.6101。只有背景时，两者合计才约 0.051。只要在这两个通道中的任意一个看到光子就报警，误报率低于 4.973\%，对全部允许信号的检出率都高于 80.013\%。\par
+如果记录仪预先把第 1 和第 2 个通道相加，看到一枚光子后就无法知道它来自哪一个。恰好在决定长期误差指数的那条光谱上，两通道的光子比例与背景相同，合并不改变这对光谱的判别能力。但信号移到另一端时，第 2 个通道中的计数反而比背景少。这时保留通道来源才有用。\par
+只要要求误报率不超过 5\%，对合并后的记录采用任何判别办法，包括按概率随机报警，能保证的检出率都低于 79.904\%。如果增加一个计数也可见的第 4 个通道，使每种光谱的预期总数都恰为 20，合并后能保证的检出率仍低于 79.977\%。这两处分界都经过有理数计算。上下界相距很小，但已经足以改变是否满足 80\% 需求的判断。\par
+\vskip 2.8pt{\color{Sea}\bfseries 合并前该检查什么\par}\nobreak\vskip -1pt
+合并前后保持不变的量包括所有介于 0 与 1 之间的阶数对应的最小 Chernoff 散度、两个方向的最小相对熵，以及长曝光时最坏误判率的指数下降速度。它们各自都对整类光谱取最小值。某一对光谱决定了这些最小值，另外一对却能限制本次观测的检出率。要核对给定曝光下的目标，可以直接给出合并前可行的报警办法，再选可能受合并影响的光谱，计算合并后任何办法都无法超过的检出率上界。\par
+文中也给出反向例子。在一段短曝光和一段误报限值范围内，合并前后的最优检出率完全相同，上述长期判别指标却全部严格下降。短曝光时多数记录为空，两种方案表现相同并不意味着它们的检出率已经足够高。\par
+\vskip 2.8pt{\color{Sea}\bfseries 适用范围\par}\nobreak\vskip -1pt
+这些是构造的独立泊松计数例子，一次曝光内真实光谱固定，各通道的预期计数严格为正。两类允许的强度集合紧且凸。在这些条件下，出现第一种差异最少需要 3 个原始通道，若每类内部的总强度固定则最少需要 4 个。总强度固定时，实际收到的光子总数仍会随机变化。例子只针对指定的合并方法，没有评判某台实际仪器，也没有排除其他压缩方法。\par
+}
+\typeout{BOOKMEASURE-07=\the\dimexpr\ht\onepage+\dp\onepage\relax}
+\box\onepage\vfill\clearpage
+\renewcommand{\toplabel}{\hyperlink{c1}{记录与信息}\quad /\quad 08}
+\setbox\onepage=\vbox{\hsize=\linewidth
+\hypertarget{note08}{}\pdfbookmark[0]{08　每个光子只发一位，探测器还要记住多少信息？}{article08}
+{\sffamily\bfseries\color{Gold}研究札记\enspace 08\hfill\href{https://github.com/xarryzero/information-retention/blob/main/papers/08-MemoryExponents/Note.pdf}{英文稿与证明}}\par\vskip 4pt
+{\fontsize{19.0}{24}\selectfont\bfseries 每个光子只发一位，探测器还要记住多少信息？\par}
+\vskip 3pt{\color{Sea}\hrule height .75pt}\vskip 5pt
+\fontsize{12}{17.76}\selectfont\setlength{\parskip}{4.44 pt}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+
+设想一台探测器把光子分成低、中、高三个能段。它每收到一个光子就必须立刻发出 0 或 1。接收端保留全部报文，探测器也能回看已经发出的内容。除此之外，探测器还能私下记住一个状态。现在给出两份候选光谱，想知道随着光子数增加，这条通信链路能否让误判概率像使用完整记录时一样快地下降。\par
+以三个能段等可能的光谱为参考。另一份光谱中，三个能段的概率比分别取下表的数值。按相对概率取以 2 为底的对数，再减去首项，就得到每枚光子给第二份光谱增加的相对分数。\par
+{\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.18}\fontsize{11.16}{15.36}\selectfont
+\noindent\begin{tabular}{@{}p{0.4059\linewidth}p{0.2058\linewidth}p{0.3294\linewidth}@{}}\toprule
+\raggedright \bfseries\color{Sea} 第二份光谱的概率比 & \raggedright \bfseries\color{Sea} 三档分数 & \raggedright \bfseries\color{Sea} 最少私有状态数\tabularnewline
+\midrule
+\raggedright 1 \,:\, 2 \,:\, 4 & \raggedright 0、1、2 & \raggedright 2\tabularnewline
+\raggedright 1 \,:\, 2 \,:\, 8 & \raggedright 0、1、3 & \raggedright 3\tabularnewline
+\raggedright 1 \,:\, 2 \,:\, 16 & \raggedright 0、1、4 & \raggedright 4\tabularnewline
+\bottomrule\end{tabular}\par}
+
+第一行只需在探测器里存一个二进制位。每次将新分数与旧余数相加，除以 2，发出商，留下余数。把发出的所有位相加再乘 2，与实际总分最多相差 1。第三行可同时跟踪其中两类光子的计数，靠报文确定当前用哪张表，私下只需记住四个位置中的一个。这里的四个状态用两个二进制位就能表示。\par
+这些数字对任意三个不同分数都有明确规律。两段间距相等时需要两个状态，一段恰好是另一段的两倍时需要三个，其余情形需要四个。对更多能段，文章给出一个会在有限步内结束的判定法。核心是把所有已经发出相同报文的情况列在一起。如果连私有状态也相同，两个不同的累计分数便无法再区分。算法检查有没有办法始终避免这种冲突。\par
+精确保留误判概率的指数，可能对校准很敏感。把第一行的 4 改成极接近 4 的另一个数，精确保留指数所需的状态可能跳到四个。不过，在各能段概率都有固定正下限时，若仍只用两个状态并重新选择编码方式，指数损失与对数分数偏差的平方同阶。偏差很小时，损失也很小。\par
+本文只比较两份指定光谱，假定给定总数后光子能段独立且分布相同，各能段都有正概率。这里的状态数只计设备私下保存的信息，读取已有报文和计算所需的资源另计。若预先知道观测何时结束以及要用哪条判决规则，最后一位还能直接传出该次判决。保存下来的报文未必足以支持日后更换门槛。以上例子是数学设计示例，没有实测数据或具体仪器的性能承诺。\par
+}
+\typeout{BOOKMEASURE-08=\the\dimexpr\ht\onepage+\dp\onepage\relax}
+\box\onepage\vfill\clearpage
+\renewcommand{\toplabel}{\hyperlink{c1}{记录与信息}\quad /\quad 09}
+\setbox\onepage=\vbox{\hsize=\linewidth
+\hypertarget{note09}{}\pdfbookmark[0]{09　只存整数计数，会错过多少信号？}{article09}
+{\sffamily\bfseries\color{Gold}研究札记\enspace 09\hfill\href{https://github.com/xarryzero/information-retention/blob/main/papers/09-OmittedLikelihood/Note.pdf}{英文稿与证明}}\par\vskip 4pt
+{\fontsize{19.0}{24}\selectfont\bfseries 只存整数计数，会错过多少信号？\par}
+\vskip 3pt{\color{Sea}\hrule height .75pt}\vskip 5pt
+\fontsize{11.64}{17.23}\selectfont\setlength{\parskip}{4.31 pt}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+
+假设一台探测器要寻找光子数突然减少的现象。计数越低，越值得发出警报。为了把误报率控制在指定水平，仪器可能需要对低于门槛的记录全部报警，对恰好等于门槛的记录只抽一部分报警。例如，门槛处抽取 5\%，指的是恰好压线的记录中有 5\% 被选中。整批记录的误报率还要算上低于门槛的部分。\par
+完整记录里还可能有一个修正量，帮助判断哪些记录更像信号。把它换算成整数计数的步长，增加一个单位恰好能抵消多计一个光子的影响。如果存储空间只够留下整数，就会失去这部分信息。短文问的是，在误报率完全相同的条件下，保留修正量能多发现多少信号。\par
+\vskip 2.8pt{\color{Sea}\bfseries 同样大小的波动，价值会颠倒\par}\nobreak\vskip -1pt
+考虑两种平均值都为零、方差都为 1/16 的修正量。\par
+{\hangindent=1.25em\hangafter=1\makebox[1.25em][l]{\color{Gold}\textbullet}甲每次取正或负四分之一步，概率各半。它能把同一计数里的记录分出高低。\par}
+{\hangindent=1.25em\hangafter=1\makebox[1.25em][l]{\color{Gold}\textbullet}乙有 15/16 的概率等于零，另外各有 1/32 的概率向上或向下移动整整一步。它偶尔能改变相邻计数之间的先后顺序。\par}
+{\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.18}\fontsize{10.83}{14.9}\selectfont
+\noindent\begin{tabular}{@{}p{0.3879\linewidth}p{0.2766\linewidth}p{0.2766\linewidth}@{}}\toprule
+\raggedright \bfseries\color{Sea} 在门槛处抽取的比例 & \raggedright \bfseries\color{Sea} 保留甲的收益 & \raggedright \bfseries\color{Sea} 保留乙的收益\tabularnewline
+\midrule
+\raggedright 5\% & \raggedright 1/80 & \raggedright 1/32\tabularnewline
+\raggedright 50\% & \raggedright 1/8 & \raggedright 1/32\tabularnewline
+\bottomrule\end{tabular}\par}
+
+第一行里乙更有用，第二行里甲的收益是乙的四倍。表中数字是把检出概率的增量除以同一标尺后得到的极限值。标尺是一个计数步长对应的对数似然变化，乘以信号存在时恰好达到门槛的概率。不能把这些分数直接当成检出率。\par
+\vskip 2.8pt{\color{Sea}\bfseries 一条曲线能读出什么\par}\nobreak\vskip -1pt
+把门槛处的抽取比例从零调到一，收益连成一条曲线。证明的关键是把修正量的小数部分放进一个长度为一的区间。先对每个数减去向下取整的结果，再把最靠上的一部分移低一个单位，让整体平均值回到零。若边界处有很多相同的数，可以随机选取其中一部分。把得到的数从大到小排列，就能读出这条收益曲线各处的斜率。\par
+所有可能的曲线都向下弯，允许直线段，两个端点等高且非负，从左到右斜率总共下降不超过一。反过来，连续曲线只要满足这些要求，就能用某种有界修正量实现。整条曲线足以恢复修正量的方差和小数部分的分布。若要知道它到底跳过了几个完整单位，还需要其他信息。例如，总是正负一步与偶尔正负两步，只要方差相同，就能留下完全相同的曲线。\par
+短文还给出固定抽取比例和在全部比例上取平均时的收益上下界。上下界都可以取到，但达到某个比例最优的分布未必在别的比例也最优。\par
+\vskip 2.8pt{\color{Sea}\bfseries 适用范围\par}\nobreak\vskip -1pt
+功效解释采用一个明确的泊松计数模型。没有信号时，辅助修正量有界、平均为零，与计数独立。两种假设下的概率规律事先给定，加入信号后平均计数下降约一个标准差。这个例子不使用实测数据。仪器若改变了光子的接收方式，或还要考虑未知背景，就需要重新检验模型。关于整数舍入的数学结论只要求修正量平均为零、方差有限。\par
+}
+\typeout{BOOKMEASURE-09=\the\dimexpr\ht\onepage+\dp\onepage\relax}
+\box\onepage\vfill\clearpage
+\renewcommand{\toplabel}{\hyperlink{c1}{记录与信息}\quad /\quad 10}
+\setbox\onepage=\vbox{\hsize=\linewidth
+\hypertarget{note10}{}\pdfbookmark[0]{10　只有两张汇总表，还能看出颜色和形状的关联吗？}{article10}
+{\sffamily\bfseries\color{Gold}研究札记\enspace 10\hfill\href{https://github.com/xarryzero/information-retention/blob/main/papers/10-HistogramPairs/Note.pdf}{英文稿与证明}}\par\vskip 4pt
+{\fontsize{19.0}{24}\selectfont\bfseries 只有两张汇总表，还能看出颜色和形状的关联吗？\par}
+\vskip 3pt{\color{Sea}\hrule height .75pt}\vskip 5pt
+\fontsize{12}{17.76}\selectfont\setlength{\parskip}{4.44 pt}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+
+一条分拣线跑完一次，系统只留下两项统计，一项按颜色分，另一项按形状分。红色约占一半，圆形也约占一半。厂里想知道，红色物件是不是更常做成圆形。\par
+考虑两种可能。第一种每八件里平均有两件又红又圆。第二种则有三件。同时调整其他三格，两种情况下红色和圆形的总体占比都恰好是一半。单看颜色表或形状表都分不出差别。两张表来自同一批物件，合起来仍有线索。第二种情况下，红色数偏多的时候，圆形数也更容易偏多。\par
+这条线索能有多大用处？假设两套比例表各自都允许很小的误差，检验必须在第一组所有可能表上把误报率控制在 5\% 以内。即使完全不看记录，抽签也能在第二组中保证 5\% 的检出率。短文计算的是，使用记录后，面对第二组里最难区分的情况，最好的判别方法能在这 5\% 上增加多少。\par
+{\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.18}\fontsize{11.16}{15.36}\selectfont
+\noindent\begin{tabular}{@{}p{0.6250\linewidth}p{0.3306\linewidth}@{}}\toprule
+\raggedright \bfseries\color{Sea} 事前掌握的情况 & \raggedright \bfseries\color{Sea} 最好能保证的额外检出率\tabularnewline
+\midrule
+\raggedright 固定收满 n 件，真实颜色和形状占比都允许变化 & \raggedright 随 n 指数下降\tabularnewline
+\raggedright 按时长 t 收集，单元到达率各自允许变化 & \raggedright 随 t 指数下降\tabularnewline
+\raggedright 按时收集，事前准确知道平均总数为 t，实际总数服从泊松分布 & \raggedright 与 1/(t$\surd$t) 同阶\tabularnewline
+\raggedright 固定件数或已知泊松平均总数，另知一整组真实占比 & \raggedright 与 1/$\surd$n 或 1/$\surd$t 同阶\tabularnewline
+\raggedright 上一行的条件下，两组真实占比都已知 & \raggedright 至少能保住某个固定的正增量\tabularnewline
+\bottomrule\end{tabular}\par}
+
+知道每次实际收了几件，和事前知道平均会收几件，作用不同。把红色数和圆形数相乘，既会算到同一件物件，也会算到两件不同物件。这两项的相对比重随实际总数改变。如果平均总数准确已知，可以事先给总数略高、略低的两种情况设定相反权重，在期望中抵消来自不同物件的干扰。额外检出率虽小，却比固定件数时下降得慢得多。\par
+这里说的“已知一组真实占比”，例如另有精确校准，知道总体中红色占多少。重复读取本批的红色总数不会提供这种校准。文中的“同阶”仅限定增量随样本量变化的速度，不能用来承诺某一批次能达到 80\% 检出率。\par
+{\bfseries 直接的设计建议是保留一次联合计数。} 在上面的例子中，只需再记下“又红又圆”的总数。只要每格准确概率或单位时长到达率与相应中心相差都小于 1/16，用 5/16 作为该格频率或单位时长计数的判断线，两类错误就都会随样本量指数下降。\par
+文稿只讨论独立抽取、各格为正、一次终点读数以及两侧各有充分小的完整邻域。即便理论上能从记录的完整概率分布反推出每一格的比例，现实中也只看到了这两张表的一次结果。分别保留许多独立批次、允许中途读表，或把一侧严格限定为颜色与形状独立，都会改变问题。\par
+}
+\typeout{BOOKMEASURE-10=\the\dimexpr\ht\onepage+\dp\onepage\relax}
+\box\onepage\vfill\clearpage
+\renewcommand{\toplabel}{\hyperlink{c1}{记录与信息}\quad /\quad 11}
+\setbox\onepage=\vbox{\hsize=\linewidth
+\hypertarget{note11}{}\pdfbookmark[0]{11　要保住九成微弱信号信息，一次读数要分几档？}{article11}
+{\sffamily\bfseries\color{Gold}研究札记\enspace 11\hfill\href{https://github.com/xarryzero/information-retention/blob/main/papers/11-InformationDistillation/Note.pdf}{英文稿与证明}}\par\vskip 4pt
+{\fontsize{19.0}{24}\selectfont\bfseries 要保住九成微弱信号信息，一次读数要分几档？\par}
+\vskip 3pt{\color{Sea}\hrule height .75pt}\vskip 5pt
+\fontsize{12}{17.76}\selectfont\setlength{\parskip}{4.44 pt}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+
+假设望远镜观测的天体可能属于三类，三类起初各有三分之一的可能。仪器每次读到一个方向和一个幅度。方向说明第一类和第二类之间，哪一类的概率要上调。幅度说明上调多少，另一类等量下调，第三类不变。\par
+设有 64/65 的读数只调整 1/64，剩下 1/65 的读数调整 1/8。无论幅度大小，两个方向各占一半。那些很少出现的大幅调整，竟贡献了总互信息的约 50.6\%。这里用互信息度量读数平均能让我们对天体类别多了解多少。\par
+如果只存幅度，两个方向一平均，各类概率就回到原来的三分之一，保住的信息为零。只存方向，能保住约 61.6\%。这个假想例子说明，稀少的强线索和常见的弱线索都可能很重要。它也说明为什么每个幅度范围内还得分辨方向。\par
+\vskip 2.8pt{\color{Sea}\bfseries 只需一套共同的尺度\par}\nobreak\vskip -1pt
+设类别数固定为 \(K\)，原始互信息至少为 \(\beta\)，用自然对数计量。分档前已经知道读数与类别的联合分布。对任意固定比例，例如 90\% 或 99\%，当 \(\beta\) 趋近于零，最坏情况下所需的档数与 \(\log(1/\beta)\) 同阶。这里的“同阶”指存在与 \(\beta\) 无关的上下两个正常数，把所需档数夹在这个表达式的两个固定倍数之间。\par
+关键是先把各类概率分别开平方，再量出观测前后两组数之间的直线距离。距离每翻一倍分一层，每层内部再细分。给所有类别共用这一套距离，就能控制不同幅度的误差。即使某类的概率极小或恰为零，证明仍然有效。\par
+若还要求损失比例 \(\varepsilon\) 逐渐缩小，在 \(0<\varepsilon\le 1/2\) 内，所需档数与下式同阶。\par
+\[\log(1/\beta)\,\varepsilon^{-(K-1)/2}.\]\par
+三类时，精度部分按 \(1/\varepsilon\) 增长。五类时，按 \(1/\varepsilon^2\) 增长。两者对弱信息的依赖都是一次对数。短文还给出一族有限实验，能让每层承载数量相近的信息，证明再聪明的分档也无法普遍降低这个量级。\par
+\vskip 2.8pt{\color{Sea}\bfseries 结论的范围\par}\nobreak\vskip -1pt
+\href{https://doi.org/10.1109/TIT.2021.3059338}{Bhatt 等人的 2021 年论文}在\href{https://arxiv.org/pdf/1812.03031v2\#page=4}{猜想 1、式 (7)}中提出，当 \(K>2\) 时，某个接近 100\% 的固定保留比例可能需要 \(\log(1/\beta)\) 的 \(K-1\) 次方那么多档。本文的统一构造排除了这一猜想。原论文关于二类问题和已有保留界的贡献仍然成立。\par
+结论计算的是单次读数可用的标签数量。若用固定长度二进制编码，\(M\) 档需 \(\lceil\log_2 M\rceil\) 位。这里允许根据已知分布设计分档，类别数固定，常数可随类别数改变。量级公式不能直接换成具体仪器的档数、检出率或所需曝光时间。\par
+}
+\typeout{BOOKMEASURE-11=\the\dimexpr\ht\onepage+\dp\onepage\relax}
+\box\onepage\vfill\clearpage
+\renewcommand{\toplabel}{\hyperlink{c3}{结构与边界}\quad /\quad 12}
+\setbox\onepage=\vbox{\hsize=\linewidth
+\hypertarget{note12}{}\pdfbookmark[0]{12　按总分余数筛选，两批记录最少要差几条？}{article12}
+{\sffamily\bfseries\color{Gold}研究札记\enspace 12\hfill\href{https://github.com/xarryzero/information-retention/blob/main/papers/12-ModularFilters/Note.pdf}{英文稿与证明}}\par\vskip 4pt
+{\fontsize{19.0}{24}\selectfont\bfseries 按总分余数筛选，两批记录最少要差几条？\par}
+\vskip 3pt{\color{Sea}\hrule height .75pt}\vskip 5pt
+\fontsize{12}{17.76}\selectfont\setlength{\parskip}{4.44 pt}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+
+设想一台探测器，每收到一次事件就记下一个整数分数。甲只看总分除以 5 余 0 的批次，乙只看余 2 的批次。读出余数就能分清这两类。可是，如果我们想比较两类样本中的每一条原始记录，它们一定相差很大吗？\par
+{\bfseries 只要筛选前各条记录相互独立，就能把两类样本配成对，使每对最多有 4 条记录不同。} 每一边单独看，整批记录出现的概率都完全符合自己的筛选规则。这种保持两边分布的配对叫作耦合。它比较的是两种抽样结果，不能保证从两边各自随手抽一批就只差 4 条。\par
+把 5 换成任意正整数 M，最好的统一保证是 M$-$1 条，当然也不会超过记录总数。两边可以按不同余数设定任意非负权重，只要都有样本能够入选。即使一边极为罕见，界也照样成立。要看到 4 为什么不能一概降到 3，只需独立抛 4 次硬币，正面得 3 分，反面得 0 分。可能的总分是 0、3、6、9、12，除以 5 余 0 只能是全反面，余 2 只能是全正面，4 个位置都得不同。\par
+\vskip 2.8pt{\color{Sea}\bfseries 怎样配对\par}\nobreak\vskip -1pt
+把两批记录并排，按随机顺序逐个查看位置，把两条记录的分数差累加，每次只记余数。走了一段又回到相同余数，这一段的总分差就是 5 的倍数。两边整段交换记录，各自的最终余数都不变。\par
+还要保证交换后不会让某些样本出现得过多。证明从每个余数的最后一次访问处分段，把闭合段内的顺序也倒过来。这样再做一遍就原样复原，原来的抽样概率也保住了。剩下的路线不重复经过任何余数，5 种余数之间最多走 4 步。拿最初的第一批与交换后的第二批配对，只有这几步对应的位置可能不同。\par
+\vskip 2.8pt{\color{Sea}\bfseries 对计数数据有什么用\par}\nobreak\vskip -1pt
+假设三个独立的泊松计数通道每次分别得 2、4、10 分，按总分除以 6 的余数筛选。因为只能余 0、2、4，实际只有 3 种余数。两张计数表可以配到各通道计数差的绝对值加起来最多为 2。同一个通道若相差两次，就已经用完这 2 次。把总分和某个阈值比较时，可以据此查看未经筛选的数据有多少集中在阈值附近。\par
+\vskip 2.8pt{\color{Sea}\bfseries 哪些条件不能省\par}\nobreak\vskip -1pt
+{\hangindent=1.25em\hangafter=1\makebox[1.25em][l]{\color{Gold}\textbullet}如果许多记录都复制自同一个随机比特，奇数条复制品的总分取奇数还是偶数，会决定整批记录的值。这时两批可能处处不同。\par}
+{\hangindent=1.25em\hangafter=1\makebox[1.25em][l]{\color{Gold}\textbullet}要实际照这个方法配对，需要能从第二种筛选下独立抽样。只凭手中一批记录，通常无法在未知概率下模拟另一种筛选。举例说，独立抛 5 次同一枚偏硬币，这次每个正面得 1 分。已知总分除以 5 余 1 时，唯一的正面在哪个位置都同样可能。已知余 0 时，全正面和全反面各占多少却取决于硬币的偏向。\par}
+{\hangindent=1.25em\hangafter=1\makebox[1.25em][l]{\color{Gold}\textbullet}正文还证明了几项同时筛选的情形。如果同时检查 r 个奇偶条件，最坏只需 r 条。更一般地，各个除数若都是同一个素数的幂，最好的统一保证是把每个除数减一后相加，再与记录总数取较小者。文中没有为所有其他组合给出精确答案。\par}
+}
+\typeout{BOOKMEASURE-12=\the\dimexpr\ht\onepage+\dp\onepage\relax}
+\box\onepage\vfill\clearpage
+\renewcommand{\toplabel}{\hyperlink{c2}{观测与决策}\quad /\quad 13}
+\setbox\onepage=\vbox{\hsize=\linewidth
+\hypertarget{note13}{}\pdfbookmark[0]{13　区分两条曲线，究竟要测几个位置？}{article13}
+{\sffamily\bfseries\color{Gold}研究札记\enspace 13\hfill\href{https://github.com/xarryzero/information-retention/blob/main/papers/13-NonlinearSettings/Note.pdf}{英文稿与证明}}\par\vskip 4pt
+{\fontsize{19.0}{24}\selectfont\bfseries 区分两条曲线，究竟要测几个位置？\par}
+\vskip 3pt{\color{Sea}\hrule height .75pt}\vskip 5pt
+\fontsize{10.5}{15.54}\selectfont\setlength{\parskip}{3.88 pt}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+
+假如一束光里有快慢两种衰减成分，能否仅靠调整亮度和衰减速度，就用一种成分解释观测结果？总测量次数有限，实验者既要选时刻，也要决定在每个时刻测几次。在同一时刻重复一百次，仍只算一个测量位置。\par
+这篇短文研究同方差下的一种设计准则。先定好测量安排，再让竞争模型重新调整参数，使它和目标曲线之间的加权平均平方误差尽可能小。实验者希望调整之后剩下的误差尽可能大，这个最优值记为 \(V\)。下文讨论的是这个误差指标。它本身不能换算成检出概率。\par
+\vskip 2.8pt{\color{Sea}\bfseries 一个三点安排解决不了的问题\par}\nobreak\vskip -1pt
+目标曲线取 \(e^{-x}+2e^{-(K+1)x}\)，竞争曲线为 \(Ae^{-tx}\)，可自由调整振幅和正衰减率。测量时刻在 0 到 1 之间。\par
+{\hangindent=1.25em\hangafter=1\makebox[1.25em][l]{\color{Gold}\textbullet}无论怎样选三个时刻、怎样分配次数，竞争曲线都能把误差压到 \(1/2\) 或更低。\par}
+{\hangindent=1.25em\hangafter=1\makebox[1.25em][l]{\color{Gold}\textbullet}当 \(K=10^{16}\) 时，在 \(0,10^{-12},10^{-8},10^{-4}\) 四个时刻按 \(1:1:2:1\) 分配次数，重新拟合后的误差仍大于 \(0.59\)。\par}
+为什么多测一个时刻会有帮助？把慢变化的共同因子除掉，目标曲线在零时刻等于 3，在后三个时刻几乎都等于 1。三个正时刻相隔很远，竞争曲线的单次衰减过渡至多能照顾其中一个。即使放弃计算这个时刻的误差，其余时刻留下的差异仍然足够大。\par
+这里用很大的速率比，目的是让读者可以手算出严格差距。这个四点方案胜过一切三点方案，文中并未断定它在所有方案中最优。进一步的结果更一般。只要两种成分的振幅固定且为正，每个有限的速率比都有有限点最优方案。随着速率比增大，最优方案至少要测的时刻数却趋向无穷。\par
+\vskip 2.8pt{\color{Sea}\bfseries 为什么数参数会少算\par}\nobreak\vskip -1pt
+先挑一条竞争曲线，再寻找两条曲线差异最大的位置，得到的是另一种优化问题。即使把这道题的最大误差压到最低，得到的 \(U\) 也可能高估实验者在重新拟合后能保证的差异。文中的一组正值、严格递增且解析的曲线只有一个可调参数，仍给出\par
+\[V=1,\qquad U=1033/1024.\]\par
+最优方案在两端各测一半。两种参数都能同样好地拟合这批测量。把它们的{\bfseries 平方误差}按 \(3/8\) 和 \(5/8\) 平均，就能证明任何测量安排都无法超过 1。这里的平均只用于证明上界。\par
+甚至当最优方案唯一、最好的拟合参数也唯一时，一个参数仍可迫使实验者使用任意预先指定数目的位置。最简单的三点例子要求在 \(0,1/2,1\) 各测三分之一。只在两端各测一半虽然也能使测量位置的平均值等于 \(1/2\)，却使平方的平均值从 \(5/12\) 变成 \(1/2\)，给了竞争曲线改进拟合的机会。\par
+\vskip 2.8pt{\color{Sea}\bfseries 什么条件下可以放心减少测量位置\par}\nobreak\vskip -1pt
+关键在于偏离最佳参数后，误差上升得有多快。假设每个最优安排都只有一个最佳拟合参数，它落在参数范围内部，误差函数也具有所需的连续导数。若在某个最优安排下，参数偏移距离为 \(s\) 时，误差至少增加 \(c s^{2r}\)（\(c>0\)，只要求在足够近处成立），则单参数问题至多需要 \(r+1\) 个位置。这个上界在最坏情形下恰好达到。文中还给出了多参数与多个最佳拟合点的精确上界。\par
+另一个可完全算清的例子展示了测量预算的代价。在指定峰宽下，最多允许一、二、三个位置时，能保留的最优误差比例依次为 \(3/5,15/17,63/65\)。要达到九成五，两个位置不够，三个已经足够。若要一丝不差地达到该例的理论最优值，则任何有限数目的位置都不够。\par
+这些结论针对允许按比例分配测量次数、竞争模型按全局最小二乘重新拟合的设计问题。实际仪器若有最小间隔、整数次数、随亮度变化的计数噪声或其他限制，需要按相应条件重新分析。\par
+}
+\typeout{BOOKMEASURE-13=\the\dimexpr\ht\onepage+\dp\onepage\relax}
+\box\onepage\vfill\clearpage
+\renewcommand{\toplabel}{\hyperlink{c3}{结构与边界}\quad /\quad 14}
+\setbox\onepage=\vbox{\hsize=\linewidth
+\hypertarget{note14}{}\pdfbookmark[0]{14　只有三种读数，怎样给平均值的波动定一个可靠的界？}{article14}
+{\sffamily\bfseries\color{Gold}研究札记\enspace 14\hfill\href{https://github.com/xarryzero/information-retention/blob/main/papers/14-ThreePointBounds/Note.pdf}{英文稿与证明}}\par\vskip 4pt
+{\fontsize{19.0}{24}\selectfont\bfseries 只有三种读数，怎样给平均值的波动定一个可靠的界？\par}
+\vskip 3pt{\color{Sea}\hrule height .75pt}\vskip 5pt
+\fontsize{12}{17.76}\selectfont\setlength{\parskip}{4.44 pt}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+
+一次测量只记录下降、持平或上升，分别记成 $-$1、0、1。即使知道三种情况各自出现的概率，直接把方差代进高斯尾界，也未必能保证上下两边都可靠。要把同一条指数界用在任意次数的独立重复测量上，先得找出它所需的最小方差参数。\par
+这篇短文研究的就是这个参数。把每种结果的概率按指数重新加权，指数为正会放大上升，为负会放大下降。对不对称的三点分布，总有一个指数恰好交换上升、下降两端的概率。它让计算最简单，但有时在到达这个位置之前，另一个负指数就已经提出了更严格的要求。\par
+\vskip 2.8pt{\color{Sea}\bfseries 两个可以手算的例子\par}\nobreak\vskip -1pt
+{\hangindent=1.25em\hangafter=1\makebox[1.25em][l]{\color{Gold}\textbullet}三种概率依次为 1/16、10/16、5/16 时，方差为 5/16，最优参数恰好也是 5/16。交换两端的公式给出约 0.3107，低于方差 0.3125。真正决定上界的是指数趋于零时的极限。\par}
+{\hangindent=1.25em\hangafter=1\makebox[1.25em][l]{\color{Gold}\textbullet}三种概率改为 1/36、19/36、16/36 时，方差约为 0.2986，交换两端给出约 0.3006。只要试一次指数 $-$log 4，就会发现所需参数已经超过 0.3017。即使先和方差比较再取较大值，仍然会低估。\par}
+\vskip 2.8pt{\color{Sea}\bfseries 短文给出的办法\par}\nobreak\vskip -1pt
+先判断重新加权后的方差随指数变化有几个峰。若有两个峰，再检查一个切线是否在整段曲线上方。这样就能找到所有可能的最优位置。需要数值求解时，正文给出只含一个目标根的区间。若三个概率都是有理数且两端不相等，整数比较就能确定用哪种情形，而且最优位置唯一。这一点尤其适合从有限频数出发核对计算。\par
+文中的对照只涉及 \href{https://arxiv.org/pdf/2510.06132v1\#page=9}{Atouani、Marchal 与 Arbel 于 2025 年 10 月 7 日公开的第一版}第 9–10 页的非对称分支。文中同时说明其对称情形和另一显式公式仍然成立。结论适用于三个等距取值、三个概率都为正的分布。用它给样本均值做尾界时需要独立同分布。它给出的是指数矩方法中的最优参数，不能据此把尾界当作精确的超限概率。\par
+}
+\typeout{BOOKMEASURE-14=\the\dimexpr\ht\onepage+\dp\onepage\relax}
+\box\onepage\vfill\clearpage
+\renewcommand{\toplabel}{\hyperlink{c1}{记录与信息}\quad /\quad 15}
+\setbox\onepage=\vbox{\hsize=\linewidth
+\hypertarget{note15}{}\pdfbookmark[0]{15　逐枚压缩后，能否把光子计数补回来？}{article15}
+{\sffamily\bfseries\color{Gold}研究札记\enspace 15\hfill\href{https://github.com/xarryzero/information-retention/blob/main/papers/15-PhotonLabels/Note.pdf}{英文稿与证明}}\par\vskip 4pt
+{\fontsize{19.0}{24}\selectfont\bfseries 逐枚压缩后，能否把光子计数补回来？\par}
+\vskip 3pt{\color{Sea}\hrule height .75pt}\vskip 5pt
+\fontsize{11.11}{16.44}\selectfont\setlength{\parskip}{4.11 pt}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+
+\vskip 2.8pt{\color{Sea}\bfseries 观测者真正想保留什么\par}\nobreak\vskip -1pt
+假设探测器有两个能道，一个记录谱线，另一个记录已知平均强度的背景。它为了节省传输量，只送回两者的总数。分析程序原本要用分开的计数。现在能否保留收到的总数，按一条不需要知道真实谱线强度的规则，随机补出两个分量，再把它们交给原来的分析程序？\par
+衡量这件事，要看重复观测时，读数和补出明细的{\bfseries 联合分布}离真实联合分布有多远。逐枚还原当时具体发生了什么，并不在这项保证之内。联合分布的误差小，才有理由把同一套重建结果用于不同的后续分析。\par
+\vskip 2.8pt{\color{Sea}\bfseries 一条定量保证\par}\nobreak\vskip -1pt
+把所有可能的原始泊松均值向量放在一起。要求这个集合紧且凸，即范围有界、边界包含在内，并且任意两份均值之间的混合也在集合内。用 \(d\) 表示描述这些均值所需的独立仿射坐标数。每枚光子按一张固定的概率表独立传送，可以改报为较粗的标签，也可以漏报。\par
+费舍尔信息衡量光谱沿某个方向轻微改变时，数据分布对这种变化有多敏感。假如在整个模型的相对内部、每个变化方向上，压缩后至少保留了原信息的 \(\tau\) 倍，且 \(\tau>0\)，就有同一个重建方法适用于所有允许的光谱。用自然对数计量，由真实联合分布到重建联合分布的相对熵至多为\par
+\[d\log(1/\tau).\]\par
+所有均值随已知曝光时间同比例放大时，这个误差上界保持不变。重建程序仍需使用实际曝光。对固定光子总数、各枚独立同分布且每个位置都有记录的情形，文中另给更细的积分界。若多台仪器只有合计信息达标，文章给出四倍的上界，此时采用另一种分步重建方法。\par
+\vskip 2.8pt{\color{Sea}\bfseries 怎样补出计数\par}\nobreak\vskip -1pt
+先在允许的均值集合内按相对体积给各处相同的初始权重，再按实际收到的标签计数更新权重。依照更新后的分布抽取{\bfseries 一份}候选光谱，用它拆分全部标签、补出漏报的光子。只抽一份的理由是同一条观测记录中的光子共享同一份未知光谱。每个光子各抽一份光谱会改变联合分布。\par
+在开头的例子中，设谱线均值为 \(\mu\)，背景均值为 \(c>0\)，收到总数 \(Y\)。若抽到的谱线均值为 \(b\)，就按二项分布从 \(Y\) 枚中抽出谱线计数，成功概率为 \(b/(b+c)\)。余下的都计入背景，原先收到的总数始终不变。\par
+证明的关键是把允许的参数集合向真实光谱轻轻收缩。收缩后的积分区域包含在原区域内，比较两者似然积分的变化，便能把总预测误差控制在 \(d\) 以内。随后逐步把观测从粗标签换成原能道，沿途累加预测误差，就得到对数形式的重建上界。计算中允许部分能道在边界上恰好没有光子。\par
+\vskip 2.8pt{\color{Sea}\bfseries 用于科学判断时要保留余量\par}\nobreak\vskip -1pt
+若 \(d=1\) 且全模型保留至少 99.9\% 的信息，按总变差换算，任何一次检验的拒绝概率变化都不超过约 2.24 个百分点。这个数字是保守的误差上界。只在某个拟合点达到 99.9\%，不能据此使用这条结论。\par
+正文还给出一个两能道例子。完整记录恰好满足 5\% 误报率和 80\% 功效。只要把独立背景并入谱线计数，背景再弱，压缩后的最优检验也会略低于原功效门槛。于是，设计时还得看原检验在两个门槛上有多少余量。这项结果针对固定的逐枚传输机制和预先确定的曝光，没有对具体卫星、真实观测或根据历史动态改表的情形作出数值承诺。\par
+}
+\typeout{BOOKMEASURE-15=\the\dimexpr\ht\onepage+\dp\onepage\relax}
+\box\onepage\vfill\clearpage
+\renewcommand{\toplabel}{\hyperlink{c3}{结构与边界}\quad /\quad 16}
+\setbox\onepage=\vbox{\hsize=\linewidth
+\hypertarget{note16}{}\pdfbookmark[0]{16　看完读数再挑一组，怎样才算容易抵消？}{article16}
+{\sffamily\bfseries\color{Gold}研究札记\enspace 16\hfill\href{https://github.com/xarryzero/information-retention/blob/main/papers/16-MatroidQuantiles/Note.pdf}{英文稿与证明}}\par\vskip 4pt
+{\fontsize{19.0}{24}\selectfont\bfseries 看完读数再挑一组，怎样才算容易抵消？\par}
+\vskip 3pt{\color{Sea}\hrule height .75pt}\vskip 5pt
+\fontsize{12}{17.76}\selectfont\setlength{\parskip}{4.44 pt}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+
+设有四次读数，每次都带着一段信号。每一段的相位各自看都在圆周上均匀分布，但彼此可能同步，也可能以别的方式关联。看完记录后，可以按规则留下两次。如果留下的能量很小，原本很强的信号也可能不显眼。想给这种现象定出一个概率门槛，首先得说清楚哪些读数能一起留下。\par
+短文先研究一个可以精确求解的模型。每份成本是一个均匀随机数的同一次幂，再乘以各自的正权重。我们知道每份成本单独的分布，允许它们以任意方式关联。给定概率 \(p\)，问最低要把门槛放到哪里，才有可能让至少 \(p\) 的记录中，某组可保留的读数总成本不超过门槛。\par
+计算只需要先安排各份读数被选中的频率。对每份读数，尽量只在它最便宜的时候使用它。先把总体平均成本压到最低，再将这时的平均成本与单份成本可能达到的最高值相比，取较大者。按原概率缩放后，这个门槛总能实现。什么时候它对每一种正权重都恰好是最低的？\par
+{\bfseries 答案由能否逐个交换决定。} 任取两组允许的读数，从第一组拿走一份第二组没有的读数，总能从第二组补一份第一组没有的读数，使新组仍然合规。这条规则在数学上称作拟阵的基交换公理。可以任选固定个数、或在各个互不重叠的小组里分别留足固定配额，都符合这条规则。即使只固定一个概率和一个至少为一的幂次，只要要求公式对所有正权重成立，交换规则就必不可少。\par
+例如，只允许保留前两次或后两次，不许拆对。取平方成本，四个权重依次为 9、1、5、5。为了压低平均值，选前一对与后一对的机会应各占一半。这样算出的门槛是 \(2.25p^2\)。如果把前一对的使用频率降到约 42.7\%，就能避开它最贵的那些情形。真正的最低门槛约为 \(1.641p^2\)。平均值最省的安排，在控制超出门槛的概率时可能吃亏。\par
+真实的相位抵消还带有圆弧几何。要求每份背景在相位揭晓前固定。在所有这类背景和相位关联中，考虑最容易抵消的情形，短文给出了两条界。当要求的概率趋近零时，最低剩余能量门槛除以 \((\pi p)^2\) 的极限就是上述平方成本模型在全体记录上的最优上界。有限概率时给出上下界。这里没有假设相位独立，也没有把背景设为可以看完相位再调整。这是条件模型中的概率结论，不能据此断言真实仪器的检出率。\par
+}
+\typeout{BOOKMEASURE-16=\the\dimexpr\ht\onepage+\dp\onepage\relax}
+\box\onepage\vfill\clearpage
+\renewcommand{\toplabel}{\hyperlink{c3}{结构与边界}\quad /\quad 17}
+\setbox\onepage=\vbox{\hsize=\linewidth
+\hypertarget{note17}{}\pdfbookmark[0]{17　端点有质量时，指数界会把小概率高估多少？}{article17}
+{\sffamily\bfseries\color{Gold}研究札记\enspace 17\hfill\href{https://github.com/xarryzero/information-retention/blob/main/papers/17-EndpointAtoms/Note.pdf}{英文稿与证明}}\par\vskip 4pt
+{\fontsize{19.0}{24}\selectfont\bfseries 端点有质量时，指数界会把小概率高估多少？\par}
+\vskip 3pt{\color{Sea}\hrule height .75pt}\vskip 5pt
+\fontsize{12}{17.76}\selectfont\setlength{\parskip}{4.44 pt}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+
+\vskip 2.8pt{\color{Sea}\bfseries 十次读数说明问题\par}\nobreak\vskip -1pt
+设想把十段等强度的信号相加。每段信号沿测量方向的投影独立地取 $+1$ 或 $-1$，两种符号机会相同。总和至少为 8，意味着允许一段是负号，符合条件的符号组合有 11 种。把阈值从 8 提高一点点，就只剩全正号这一种组合。真实概率立刻从 $11/1024$ 降为 $1/1024$。\par
+常用的 Chernoff 指数上界却随阈值连续变化。阈值从 8 的上方无限接近 8 时，上界约为真实概率的 25.8 倍。实际分析中各段权重可能不同，逐一枚举所有组合很费力。这时我们想知道，只算这个容易求的上界，究竟能把概率确定到什么程度。\par
+\vskip 2.8pt{\color{Sea}\bfseries 结论\par}\nobreak\vskip -1pt
+把每个独立分量能达到的最大值叫作上端点。假设每个分量都有至少 $\delta>0$ 的概率恰好达到自己的上端点，这种集中在单个值上的概率叫作原子。各分量都要有界，分布可以不同，上端点以下也可以有连续分布。\par
+设阈值不超过各分量最大值之和。若优化后的 Chernoff 上界记作 $e^{-J}$，总和达到或超过指定阈值的真实概率 $p$ 满足\par
+\[\frac{b_\delta e^{-J}}{1+J}\le p\le e^{-J}.\]\par
+常数 $b_\delta>0$ 只取决于端点概率下限。因此，上界与真实概率之比至多是 $(1+J)/b_\delta$。即使所有分量都只是等权的公平正负号，也不能统一把分母中的一次幂降到更低。这个最坏情形来自总和两个相邻可取值之间的阈值。\par
+\vskip 2.8pt{\color{Sea}\bfseries 证明为什么可行\par}\nobreak\vskip -1pt
+先临时改变每个分量的概率，让原本罕见的大读数更常见，并让新分布下的总和均值恰好落在阈值上。接着把一个分量换到它的最大值，比较变动前后总和是否越过阈值。因为这个最大值本身就有正的概率，比较结果可以反过来约束阈值附近的概率。最后恢复原分布，得到上面的下界。\par
+同一组随机符号如果被存成多个线性组合，存下来的数彼此可能相关。把这条结论用到每一个投影方向，仍能估计穿过给定点的各个闭半空间最少包含多少概率。这个量称为半空间深度。\par
+\vskip 2.8pt{\color{Sea}\bfseries 使用范围\par}\nobreak\vskip -1pt
+公平正负号的例子中可以取 $b_{1/2}=1/(152^2 e)$。常数很保守，真正有用的是误差随 $J$ 增长的阶数。小样本可以直接计数时，直接计算更精确。如果端点概率可以任意小，就没有同一个正常数能保证上述下界。本文也没有给出任意连续噪声的反向尾界，更没有据此估计某台仪器的实际误报率。\par
+}
+\typeout{BOOKMEASURE-17=\the\dimexpr\ht\onepage+\dp\onepage\relax}
+\box\onepage\vfill\clearpage
+\renewcommand{\toplabel}{\hyperlink{c3}{结构与边界}\quad /\quad 18}
+\setbox\onepage=\vbox{\hsize=\linewidth
+\hypertarget{note18}{}\pdfbookmark[0]{18　没有信号，还是信号恰好抵消了？}{article18}
+{\sffamily\bfseries\color{Gold}研究札记\enspace 18\hfill\href{https://github.com/xarryzero/information-retention/blob/main/papers/18-BurstCancellation/Note.pdf}{英文稿与证明}}\par\vskip 4pt
+{\fontsize{19.0}{24}\selectfont\bfseries 没有信号，还是信号恰好抵消了？\par}
+\vskip 3pt{\color{Sea}\hrule height .75pt}\vskip 5pt
+\fontsize{12}{17.76}\selectfont\setlength{\parskip}{4.44 pt}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+
+一台仪器在一段时间里记录了两个方向的净变化，最后两项读数都是零。能说这段时间没有事件发生吗？\par
+假设平均每段时间发生两次事件，次数服从泊松分布。每个事件独立地向东、西、南、北中的一个方向走一步，四个方向等可能。一次都没有发生的概率约为 13.53\%。把向东和向西各走一步、向南和向北各走若干相同步数等情形也算进来，回到原点的概率约为 21.69\%。即使能把读数测得无限精确，看到零也不能直接把它当成一次都没有发生。\par
+\vskip 2.8pt{\color{Sea}\bfseries 这个例子为什么值得证明？\par}\nobreak\vskip -1pt
+如果只知道每个方向的平均波动有多大，可以把事件变得越来越罕见、每次幅度越来越大。这样平均波动不变，回到原点的概率却可以接近 100\%。要得到有用的上限，需要再知道一点关于大事件的信息。\par
+短文先调整单位，使每个方向的方差为一，任意两个正交方向的协方差为零。再限制所有事件的幅度四次方按发生率加权后的总和。四次方让罕见的大事件占有很高的权重。即使允许一个事件同时影响许多读数，也允许叠加独立的高斯成分，在这些约束下，上面那个四向例子已经达到了二维、相应预算下任何单一读数所能占的最高概率。\par
+一般地，若有 \(d\) 个方向，四次方加权总和至多为 \(dK\)，单个读数的最大概率是\par
+\[\left[e^{-1/K}I_0(1/K)\right]^d .\]\par
+括号里的数就是两个独立的泊松计数恰好相等的概率，两个计数的均值都是 \(1/(2K)\)。要达到这个上限，除去整体旋转和平移，每个事件都必须沿一组相互垂直的轴之一走同样远，正负方向等可能，各轴的计数彼此独立。加入独立随机背景不会提高这个上限。\par
+证明把每个方向贡献的方差当作权重。用这种权重平均后，四次方约束变成了对平均步长平方的限制。数学上最关键的一步，是量出不同方向相互牵连时损失了多少回到原点的机会。这样既能算出最大概率，也能说明为什么只有正交排列才能达到它。\par
+\vskip 2.8pt{\color{Sea}\bfseries 仪器能分辨到哪一步？\par}\nobreak\vskip -1pt
+在至少二维时，如果单次跳跃取任一指定向量的概率都为零，严格落在某个点的最大概率降为 \(e^{-d/K}\)，由无事件情形实现。不过，哪怕仪器分辨率非常高，只要允许不同的事件群体把方向分布集中在几条轴的极小邻域内，最容易被读成零的概率仍可逼近上面更大的数。这里先在所有允许的群体中取最坏情形，再提高分辨率，顺序很重要。\par
+因此，想靠提高仪器精度改善最坏情况下的保证，还要知道事件方向至少分散到什么程度。这个判断针对给定的统计模型。它没有从真实天文数据中测出 \(K\)，也不把读数为零的概率换算成探测功效或观测上限。以往的点概率不等式已经能推出一维最优数值。本文最值得进一步查新的地方是多维中所有方向的方差如何共同限制抵消，以及取等时方向排列的唯一性。\par
+}
+\typeout{BOOKMEASURE-18=\the\dimexpr\ht\onepage+\dp\onepage\relax}
+\box\onepage\vfill\clearpage
+\renewcommand{\toplabel}{\hyperlink{c2}{观测与决策}\quad /\quad 19}
+\setbox\onepage=\vbox{\hsize=\linewidth
+\hypertarget{note19}{}\pdfbookmark[0]{19　两台仪器的相位都不准，还能知道信号群体怎样漂移吗？}{article19}
+{\sffamily\bfseries\color{Gold}研究札记\enspace 19\hfill\href{https://github.com/xarryzero/information-retention/blob/main/papers/19-PhaseDrift/Note.pdf}{英文稿与证明}}\par\vskip 4pt
+{\fontsize{18.8}{24}\selectfont\bfseries 两台仪器的相位都不准，还能知道信号群体怎样漂移吗？\par}
+\vskip 3pt{\color{Sea}\hrule height .75pt}\vskip 5pt
+\fontsize{12}{17.76}\selectfont\setlength{\parskip}{4.44 pt}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+
+设想许多微弱信号叠在一起，仪器每隔相同时间读一次。每个信号的频率都按自己的速度变化。先算相邻两次的相位增量，再看这个增量变了多少，就得到一次“二阶相位差”。相位绕一圈会回到原点，所以这些差值形成圆周上的分布。\par
+如果两台仪器每次都有自己的放大倍数和相位偏移，把所有信号的漂移量一起挪动相同角度，仪器就能抵消这次改动。绝对起点无法确定，分布的形状仍有可能测出。本文用两台仪器在至多四个时刻取得的四项联合统计量，先消去总功率的波动，再比较相位。这里每个事件按振幅的四次方计重。振幅加倍，权重就乘以十六，因此结论不能直接解释成事件个数的比例。\par
+\vskip 2.8pt{\color{Sea}\bfseries 为什么有时只差一次观测\par}\nobreak\vskip -1pt
+粗略地说，第几次谐波就是让角度绕圆周转几倍后，观察群体偏向哪个方向、偏向多强。若第一谐波恰好抵消，第二和第三谐波仍可能存在。连续观测五次时，能知道两者各有多强，但仪器的相位偏移可以掩盖它们的相对方向。第六次观测会增加两条相位约束，合起来恰好固定两者的相对方向。\par
+对任意谐波缺失情形，若要从已知的四阶及以下总体统计量准确恢复前 K 个谐波，除四种情况外，最少访问次数等于不超过 K 的两个最大素数之和再加一。K 为 1、2、6、10 时分别要 3、4、10、14 次。例如从第十谐波扩展到第十一谐波，需求从 14 次跃升到 19 次。原因是可测谐波的序号是两段时距的乘积，素数只能拆成一乘自身。这个下界限定在四阶信息上，更高阶数据可能继续区分。\par
+\vskip 2.8pt{\color{Sea}\bfseries 关心整体分布时\par}\nobreak\vskip -1pt
+若只想知道信号是否集中在某个较宽的范围，可以直接估计把一份分布挪成另一份所需的平均圆周距离，允许先整体旋转对齐。本文把这种距离控制在两项之和的常数倍以内。一项是观测间隔总数的倒数，另一项是不同观测对之间的加权均方根误差。即使若干谐波完全消失，结论仍成立。边界附近若聚集很多信号，估计带平滑边缘的区域占比会比直接划一条硬边界更可靠。\par
+访问次数决定哪些总体信息可见，不能保证单条短记录已经把这些量估准。若存在 R 份独立同分布的完整记录，增益保持相同，中心化观测有统一八阶矩上界，且两站共同信号在规定尺度上足够强，则在固定置信水平下，抽样误差项可做到 R 的平方根的倒数这一量级。文中只给模型内的数学保证。两台仪器必须接收同一份复信号，各自的加性干扰要彼此独立且独立于信号，还要求每个事件的初相与线性相位在给定其他参数后独立均匀。未用实测数据验证这些条件。\par
+}
+\typeout{BOOKMEASURE-19=\the\dimexpr\ht\onepage+\dp\onepage\relax}
+\box\onepage\vfill\clearpage
+\renewcommand{\toplabel}{\hyperlink{c3}{结构与边界}\quad /\quad 20}
+\setbox\onepage=\vbox{\hsize=\linewidth
+\hypertarget{note20}{}\pdfbookmark[0]{20　只知道单个光源的亮度范围，能推断总亮度有多复杂吗？}{article20}
+{\sffamily\bfseries\color{Gold}研究札记\enspace 20\hfill\href{https://github.com/xarryzero/information-retention/blob/main/papers/20-RepeatedSums/Note.pdf}{英文稿与证明}}\par\vskip 4pt
+{\fontsize{18.8}{24}\selectfont\bfseries 只知道单个光源的亮度范围，能推断总亮度有多复杂吗？\par}
+\vskip 3pt{\color{Sea}\hrule height .75pt}\vskip 5pt
+\fontsize{11.13}{16.47}\selectfont\setlength{\parskip}{4.12 pt}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+
+设一颗未分辨开的天体包含多个发光成分。每个成分的亮度都从同一份允许值集合 A 中任选，观察者只看到总和。两个成分的总亮度集合就是 A+A。这里允许两次取不同的值，也允许同一个值取两次。\par
+例如 A 只有 0 和 1 两个值。A+A 有 0、1、2 三个值。总亮度为 1 可以由一个暗成分和一个亮成分相加得到。把 A 中每个值简单乘以二，就会漏掉它。\par
+\vskip 2.8pt{\color{Sea}\bfseries 四种维数看到了什么？\par}\nobreak\vskip -1pt
+把可能的亮度都标到数轴上，再用相同宽度的小格子盖住这些点。把格子越分越细，所需格数通常越来越多。如果格宽缩小到百分之一，所需格数大致增至十倍，那么这一段的增长指数约为 1/2。这个指数可能在不同精度之间波动。长期来看，变化的下限和上限就是下盒维数与上盒维数。\par
+豪斯多夫维数允许对不同部分使用不同宽度的格子。装填维数也能从另一种分法理解。把集合分成可数多份，看各份上盒维数的上确界，再在所有分法中找它能降到多低。这两种维数有一个共同特点，往集合中添加可数多个点不会提高它们。盒维数却可能因此改变。\par
+\vskip 2.8pt{\color{Sea}\bfseries 八个数字之间有四条加法限制\par}\nobreak\vskip -1pt
+将单个成分相应的豪斯多夫、装填、下盒和上盒维数依次记为 h、r、$\ell$、u。将 m 个成分之和的四个维数记为 H、R、L、U。其中 m 是预先固定的整数，至少为 2。\par
+{\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.18}\fontsize{10.35}{14.25}\selectfont
+\noindent\begin{tabular}{@{}p{0.5031\linewidth}p{0.4524\linewidth}@{}}\toprule
+\raggedright \bfseries\color{Sea} 总亮度的维数 & \raggedright \bfseries\color{Sea} 最高不能超过\tabularnewline
+\midrule
+\raggedright 豪斯多夫维数 H & \raggedright h + (m$-$1)r\tabularnewline
+\raggedright 装填维数 R & \raggedright mr\tabularnewline
+\raggedright 下盒维数 L & \raggedright m$\ell$\tabularnewline
+\raggedright 上盒维数 U & \raggedright mu\tabularnewline
+\bottomrule\end{tabular}\par}
+
+每组内部都必须满足豪斯多夫维数最小、上盒维数最大，各值在零和空间维数之间。相加后的每一项都不能下降。满足这些基本条件和表中四条上界的任何八个数，都能找到同一个紧集 A 来实现。更一般地，A 也可以是一组多维测量值。\par
+最容易漏掉的是第一条。假设单个成分的豪斯多夫维数为 1/8，两种盒维数都是 1/2。装填维数至多为 1/2，所以两个成分相加，豪斯多夫维数再高也只能到 5/8。即使总亮度的两种盒维数都能达到 7/8，豪斯多夫维数也不能取 3/4。将 3/4 换成 5/8，这组条件就能同时实现。\par
+\vskip 2.8pt{\color{Sea}\bfseries 为什么需要同时看四种维数？\par}\nobreak\vskip -1pt
+短文末尾给出两种亮度集合。两者单独看，豪斯多夫维数都是 0，下盒维数都是 1/2，上盒维数都是 1。相加后，两种集合的下盒和上盒维数又都变成 1。但第一种集合相加后仍然只有可数多个值，第二种相加后却能填满从 0 到 1 的整个区间。它们单独看时的装填维数分别为 0 和 1。\par
+证明的办法是把二进制小数拆成许多段，在每段规定哪些位置可以自由取 0 或 1。不同的段分担不同的维数要求。再加入逐渐靠近零的有限点组，让每个观测精度都能看到足够多的格点。证明还计算了二进制加法进位引起的额外格数，确认它不会改变最终维数。\par
+结论只处理 A 和一个预先指定的 m 重和集。若不同成分有不同的允许值集合，或希望同时指定所有相加次数的维数，需要另作分析。亮度例子用于解释集合相加的含义，没有加入观测噪声、概率分布或仪器模型。\par
+}
+\typeout{BOOKMEASURE-20=\the\dimexpr\ht\onepage+\dp\onepage\relax}
+\box\onepage\vfill\clearpage
+\renewcommand{\toplabel}{\hyperlink{c3}{结构与边界}\quad /\quad 21}
+\setbox\onepage=\vbox{\hsize=\linewidth
+\hypertarget{note21}{}\pdfbookmark[0]{21　一个小集合，能放下多少种图样？}{article21}
+{\sffamily\bfseries\color{Gold}研究札记\enspace 21\hfill\href{https://github.com/xarryzero/information-retention/blob/main/papers/21-FinitePatterns/Note.pdf}{英文稿与证明}}\par\vskip 4pt
+{\fontsize{19.0}{24}\selectfont\bfseries 一个小集合，能放下多少种图样？\par}
+\vskip 3pt{\color{Sea}\hrule height .75pt}\vskip 5pt
+\fontsize{12}{17.76}\selectfont\setlength{\parskip}{4.44 pt}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+
+设想在一条数轴上看见三个峰。整个图样可以左右移动，也可以按同一比例稍微拉伸。有没有一份固定的候选位置清单，能让任何三峰图样都找到一处落脚点？这里允许清单有无穷多个位置，但它必须有界，而且包含自己的所有极限点。这就是文中的紧集。每组三个峰可以单独选一次平移和伸缩，三个峰必须一起移动。\par
+\vskip 2.8pt{\color{Sea}\bfseries 一点点伸缩余地就有影响\par}\nobreak\vskip -1pt
+考虑单位区间内任意三个位置，允许重合。用两种维数衡量候选集的大小。豪斯多夫维数允许不同部分选用不同大小的覆盖。装填维数对那些时而稀疏、时而稠密的集合更敏感。\par
+{\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.18}\fontsize{11.16}{15.36}\selectfont
+\noindent\begin{tabular}{@{}p{0.3988\linewidth}p{0.1488\linewidth}p{0.3935\linewidth}@{}}\toprule
+\raggedright \bfseries\color{Sea} 允许的变换 & \raggedright \bfseries\color{Sea} 最小装填维数 & \raggedright \bfseries\color{Sea} 若还要求豪斯多夫维数为零，最小装填维数\tabularnewline
+\midrule
+\raggedright 只许平移 & \raggedright 2/3 & \raggedright 1\tabularnewline
+\raggedright 可平移，伸缩比例严格在 1 和 1.01 之间 & \raggedright 1/3 & \raggedright 1/2\tabularnewline
+\bottomrule\end{tabular}\par}
+
+第一列数值都能精确达到，此时两种维数相等。伸缩区间可以更窄，只要仍有一段真区间可以选择。\par
+\vskip 2.8pt{\color{Sea}\bfseries 构造为什么有效\par}\nobreak\vskip -1pt
+先把候选位置放到粗网格附近，再一层层细化。只靠平移，每轮能把一个峰放到选定的格点。还有伸缩可调时，每轮可以校正两个不同的峰。每次校正都很小，后来的所有动作合起来也不会破坏之前留下的精度。\par
+想让三个位置的约束均衡，就轮流让一个位置休息。想把豪斯多夫维数压到零，就长时间优先校正其中一个位置，另外两个轮流接受校正，再换下一个位置优先。这样每个位置都会经历非常稀疏的阶段。\par
+两个峰快要重合时，细小的校正可能需要很大的伸缩。文章先解决真正重合的图样，再让接近重合的图样使用前面已经找到的放置位置附近的小块。因此把所有小块拼起来后，每个可能的新极限点都已在集合中。\par
+\vskip 2.8pt{\color{Sea}\bfseries 一般结论和边界\par}\nobreak\vskip -1pt
+固定空间维数 p 和点数 m。只许平移时令 a=p，允许平移和正伸缩时令 a=p+1。若输入图样组成紧集且在全部坐标中有内部，最低装填维数为 p$-$a/m。取任一可行的装填维数上限 P$\leq$p，最低豪斯多夫维数为 max(0,mp$-$a$-$(m$-$1)P)。\par
+已有研究给出了装填维数下界和严格超过临界值时的随机例子。这篇短文用确定性的构造达到临界值，同时求出两种维数之间的精确关系。允许的参数可以随图样变化，但必须满足文中的联合开放条件。结论只要求每个图样有一种合适的摆法，不保证任意小集合都能做到。这里固定点数，也没有给现实仪器的标定误差或观测功效作保证。\par
+}
+\typeout{BOOKMEASURE-21=\the\dimexpr\ht\onepage+\dp\onepage\relax}
+\box\onepage\vfill\clearpage
+\renewcommand{\toplabel}{\hyperlink{c1}{记录与信息}\quad /\quad 22}
+\setbox\onepage=\vbox{\hsize=\linewidth
+\hypertarget{note22}{}\pdfbookmark[0]{22　只存余数，什么时候还和保留全记录一样有用？}{article22}
+{\sffamily\bfseries\color{Gold}研究札记\enspace 22\hfill\href{https://github.com/xarryzero/information-retention/blob/main/papers/22-UniformRemainders/Note.pdf}{英文稿与证明}}\par\vskip 4pt
+{\fontsize{19.0}{24}\selectfont\bfseries 只存余数，什么时候还和保留全记录一样有用？\par}
+\vskip 3pt{\color{Sea}\hrule height .75pt}\vskip 5pt
+\fontsize{11.17}{16.53}\selectfont\setlength{\parskip}{4.13 pt}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+
+假设有人提出，探测器的读数里含有一项每次独立变化的信号，取值在 0 到 1 之间均匀分布。仪器还受背景影响，背景在不同时间可以相关，但必须和整组信号独立。我们关心的是，数据究竟能在多大把握下排除这个假说。\par
+先看小数部分。无论背景把读数整体平移多少，加上均匀信号再去掉整数，小数部分始终均匀。这能设计出一个不依赖背景细节的检验。难点在于，如果还有人能查到每条数据的整数部分，他会不会做得更好？\par
+\vskip 2.8pt{\color{Sea}\bfseries 为什么补回整数就能证明没有损失\par}\nobreak\vskip -1pt
+短文从没有该信号时的一套已知参考分布出发。给定一个小数，按参考分布中各个可能整数部分的相对概率，抽签补回整数。对参考数据，这一步恢复了正确的统计分布。对均匀小数，证明表明，只要参考密度处处为正且对数凹，例如高斯密度，补回后的读数也能由一个合规背景加独立均匀信号产生。\par
+因此，原来依赖完整记录的检验也可以利用补出的数据来做，最优的保证功效保持不变。这里的保证要求在所有允许的背景下都控制错排信号的概率。补出的数据不一定等于原来那批读数，也无法反推当时的真实背景。即使有人看完整批数据再改写有限条记录，两种存法的最优保证仍然相同。信号若在若干个等距位置上等概率取值，也有相应结论。\par
+\vskip 2.8pt{\color{Sea}\bfseries 先相减再取余，结果会有多大不同\par}\nobreak\vskip -1pt
+例子中的第二通道测量共同干扰，数值被放大了四倍。先从第一通道减掉第二通道的四分之一，再取小数，可以消去参考模型中的共同干扰。如果先把两个通道各自取小数，就不知道第二通道被丢掉的整数除以四余几，修正结果有四种可能。要在没有改写时保留所有误报水平下的最优功效，必须额外区分这四种情况。存下第二通道整数部分除以四的余数即可。\par
+若只要求一个特定的误报水平，选择可以更简单。短文给出 400 条记录的计算例子。信号存在和参考两种情形各允许事后改写最多 10 条，错误排除信号的概率上限为 5\%。\par
+{\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.18}\fontsize{10.39}{14.3}\selectfont
+\noindent\begin{tabular}{@{}p{0.4685\linewidth}p{0.4871\linewidth}@{}}\toprule
+\raggedright \bfseries\color{Sea} 每条记录的保存方式 & \raggedright \bfseries\color{Sea} 参考模型下的排除功效\tabularnewline
+\midrule
+\raggedright 两个通道分别保存精确小数 & \raggedright 任何检验的保证都低于 5.000006\%\tabularnewline
+\raggedright 先相减，再用一位记录结果离最近整数是否不超过四分之一 & \raggedright 统计这一位，至少 227 条符合时排除，保证超过 99.9941\%\tabularnewline
+\bottomrule\end{tabular}\par}
+
+一位方案用到了取余之前的两路原始数据。只有两份小数的旧档案无法事后补做这一步。以上数字是给定模型下的计算，不涉及实测仪器。\par
+\vskip 2.8pt{\color{Sea}\bfseries 当信号越来越小时\par}\nobreak\vskip -1pt
+在标准高斯参考模型下，短文进一步给出信号周期随样本增多而缩小时的极限功效。连续均匀信号和等距离散信号在没有改写时有相同的极限曲线。若允许改写，奇数个离散位置更容易隐藏信号。以文中标准化强度等于一为例，连续信号需要两侧合计约 0.637 倍样本量平方根的改写额度，才能让检验在极限中没有额外优势。三个等距位置只需要约 0.551 倍。两者比较的是同一周期，网格的首尾跨度会更短。\par
+以上结果要求每条读数的周期已知、余数精确，信号独立抽取，背景与信号独立。若背景随信号而变，或只能保存有限精度的余数，原证明不能直接套用。\par
+}
+\typeout{BOOKMEASURE-22=\the\dimexpr\ht\onepage+\dp\onepage\relax}
+\box\onepage\vfill\clearpage
+\renewcommand{\toplabel}{\hyperlink{c2}{观测与决策}\quad /\quad 23}
+\setbox\onepage=\vbox{\hsize=\linewidth
+\hypertarget{note23}{}\pdfbookmark[0]{23　一次故障能改多列，为什么还要保留行号？}{article23}
+{\sffamily\bfseries\color{Gold}研究札记\enspace 23\hfill\href{https://github.com/xarryzero/information-retention/blob/main/papers/23-RowLabels/Note.pdf}{英文稿与证明}}\par\vskip 4pt
+{\fontsize{19.0}{24}\selectfont\bfseries 一次故障能改多列，为什么还要保留行号？\par}
+\vskip 3pt{\color{Sea}\hrule height .75pt}\vskip 5pt
+\fontsize{10.94}{16.19}\selectfont\setlength{\parskip}{4.05 pt}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+
+三台仪器两两比较，每一时刻得到三个读数。一台仪器出故障，同一时刻的两份比较结果都可能出错。如果三组读数之间的相关性完全不可信，存档时还值得记下哪几个数来自同一时刻吗？\par
+值得。共同的行号能帮我们判断，要把一份记录改成另一份，至少需要多少次故障。只要保留同一行内的对应关系，整行的先后次序随意打乱也没有关系。\par
+\vskip 2.8pt{\color{Sea}\bfseries 用四行看出差别\par}\nobreak\vskip -1pt
+假设一种状态下每行原本都是 000，另一种状态下每行都是 111。一次故障允许改同一行的任意一位或两位。两边各用三次故障，就能得到下面两组记录。\par
+{\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.18}\fontsize{10.17}{14.0}\selectfont
+\noindent\begin{tabular}{@{}p{0.2204\linewidth}p{0.1730\linewidth}p{0.1730\linewidth}p{0.1730\linewidth}p{0.1730\linewidth}@{}}\toprule
+\raggedright \bfseries\color{Sea} 原本的每行 & \raggedright \bfseries\color{Sea} 第 1 行 & \raggedright \bfseries\color{Sea} 第 2 行 & \raggedright \bfseries\color{Sea} 第 3 行 & \raggedright \bfseries\color{Sea} 第 4 行\tabularnewline
+\midrule
+\raggedright 000 & \raggedright 000 & \raggedright 011 & \raggedright 101 & \raggedright 110\tabularnewline
+\raggedright 111 & \raggedright 111 & \raggedright 100 & \raggedright 010 & \raggedright 001\tabularnewline
+\bottomrule\end{tabular}\par}
+
+任取两列，00、01、10、11 在两边各出现一次。只留下所有两列表格的频数，两种状态完全分不开。若保留整行，两边要改成相同的记录，每一行合计至少用两次故障，四行就需要八次。两边各三次仍然不够。\par
+\vskip 2.8pt{\color{Sea}\bfseries 原始读数有噪声时\par}\nobreak\vskip -1pt
+把每列取到 1 的概率分别改成 5\% 和 95\%。每列内部的各次读数独立，列与列之间允许任意相关。这里用总故障次数除以总行数衡量预算，一行可以发生多次故障。\par
+{\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.18}\fontsize{10.17}{14.0}\selectfont
+\noindent\begin{tabular}{@{}p{0.5340\linewidth}p{0.4215\linewidth}@{}}\toprule
+\raggedright \bfseries\color{Sea} 存档方式 & \raggedright \bfseries\color{Sea} 两边各自能承受的临界预算\tabularnewline
+\midrule
+\raggedright 三列逐行保留 & \raggedright 每 100 行 85 次\tabularnewline
+\raggedright 分列保存，或保存全部两列的频数表 & \raggedright 每 100 行 67.5 次\tabularnewline
+\bottomrule\end{tabular}\par}
+
+这些是行数趋于无穷时的分界。预算比例严格较低时，误报与漏报都能随行数增加而迅速下降。严格较高时，无论怎样判断，都存在允许的情形使两种最坏错误率之和接近或超过一。表格中的小数不代表短样本能承受半次故障。\par
+还有一种省空间的做法。针对这个二元例子，在每列的总数以外，单独记录有多少行出现了奇数个 1，就足以恢复完整行记录的临界预算。\par
+\vskip 2.8pt{\color{Sea}\bfseries 只存相邻两列，能用中间那列把它们接起来吗？\par}\nobreak\vskip -1pt
+假如只存前两列和后两列，中间的读数是共有的。若它在两种状态下都来自连续分布，干净记录里几乎不会自然重复。有人可以故意造出重复值，但这样也会用掉故障次数。把这笔代价计入后，仍能保住完整行记录的分界。若中间列经过粗略取整，许多重复值可能本来就有。文章在每列单独都能完全认出状态的特殊情形下，给出了有限行数的精确判断办法。关键在于中间列能凑成多少对互不重叠的相同读数。\par
+\vskip 2.8pt{\color{Sea}\bfseries 适用范围\par}\nobreak\vskip -1pt
+文章给出任意指定联动范围下，保留整行和分列保存的通用公式。只存部分列组合的详细结论针对一次至多改变同一行两列的情形。行号本身可信，错误可以在看过整份表后选择，判决时允许私下随机抽签。假如时间标签也会错配，或一处故障可以持续影响多行，文中的预算需要重新分析。以上数字均来自数学例子，不是仪器实测结果。\par
+}
+\typeout{BOOKMEASURE-23=\the\dimexpr\ht\onepage+\dp\onepage\relax}
+\box\onepage\vfill\clearpage
+\renewcommand{\toplabel}{\hyperlink{c2}{观测与决策}\quad /\quad 24}
+\setbox\onepage=\vbox{\hsize=\linewidth
+\hypertarget{note24}{}\pdfbookmark[0]{24　样本被改写后，为什么删掉两端还要保留中间档？}{article24}
+{\sffamily\bfseries\color{Gold}研究札记\enspace 24\hfill\href{https://github.com/xarryzero/information-retention/blob/main/papers/24-SampleReplacement/Note.pdf}{英文稿与证明}}\par\vskip 4pt
+{\fontsize{19.0}{24}\selectfont\bfseries 样本被改写后，为什么删掉两端还要保留中间档？\par}
+\vskip 3pt{\color{Sea}\hrule height .75pt}\vskip 5pt
+\fontsize{12}{17.76}\selectfont\setlength{\parskip}{4.44 pt}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+
+设想一台仪器连续记录 800 次，每次给出高、中、低三种标签之一。两种候选模型对中档的预测完全相同，只把高档和低档出现的概率调换了位置。\par
+{\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.18}\fontsize{11.16}{15.36}\selectfont
+\noindent\begin{tabular}{@{}p{0.2765\linewidth}p{0.2167\linewidth}p{0.2167\linewidth}p{0.2167\linewidth}@{}}\toprule
+\raggedright \bfseries\color{Sea} 原始读数 & \raggedright \bfseries\color{Sea} 高档 & \raggedright \bfseries\color{Sea} 中档 & \raggedright \bfseries\color{Sea} 低档\tabularnewline
+\midrule
+\raggedright 模型一 & \raggedright 1\% & \raggedright 81\% & \raggedright 18\%\tabularnewline
+\raggedright 模型二 & \raggedright 18\% & \raggedright 81\% & \raggedright 1\%\tabularnewline
+\bottomrule\end{tabular}\par}
+
+如果有人能先看完原始记录，再任意改动其中 68 条，怎样区分这两个模型？这里把问题设得比较严格。无论哪个模型为真，改写者都知道实情和判决规则，也可以挑选对判决影响最大的条目。检验最后才用到的随机数对改写者保密。\par
+{\bfseries 先按证据方向排序，再删掉两端。} 每条读数的排序依据是它在模型二与模型一下出现的概率之比。上例可直接按低、中、高排列。两头各删 68 条后，还剩 664 条。这样做无须猜出哪一条被人改过。数学上可以证明，只要把剩余读数用好，即使允许检验回看全部 800 条记录，也无法提高最坏情况下的检出率。\par
+一般来说，若模型一下最多能改 k 条，模型二下最多能改 $\ell$ 条，应删掉最低的 $\ell$ 条和最高的 k 条。两侧各能修改多少决定从哪头删。能达到的最佳保证只取决于 k 与 $\ell$ 的和。两者合计达到记录总数时，改写者可让两种模型给出完全相同的报告分布。\par
+{\bfseries 中间那一档虽然无偏向，仍值得计数。} 在上例中，设截尾后剩下的高、低档分别有 x、z 条。主要规则要求高档至少有 13 条，并且高档多于低档。为精确用满 5\% 的误报额度，还需以约 0.67\% 的概率，改用“交换高低档后再将原判决反过来”的规则。这项检验的最坏检出率约为 33.69\%，已达到所有随机检验的最优值。\par
+为什么要同时比较两次？中档越多，真正能区分两种模型的机会就越少。即使高档数量相同，低档比高档多还是少也会改变判断。知道总数时，保留高、低两档的计数就已包含中档数量的信息。\par
+当改写总数接近两份分布差异所决定的临界值时，文章还给出了所有误报水平下的极限检出率。在这一例子中临界比例为 17\%，正好是两侧各 8.5\%。若恰好同样支持两种模型的读数合计出现概率为零，极限只需一个计数。若中性读数有正概率，最多需要两个计数。在上面的对称模型中，有一段误报范围确实能从第二个计数中获益。\par
+结论针对两份指定的分布，假定改写前各次读数独立且服从同一分布，改写条数有明确上限。一般连续读数可通过越来越细的分档逼近最优值。示例为理论计算，没有采用真实仪器的观测数据。\par
+}
+\typeout{BOOKMEASURE-24=\the\dimexpr\ht\onepage+\dp\onepage\relax}
+\box\onepage\vfill\clearpage
+\renewcommand{\toplabel}{\hyperlink{c1}{记录与信息}\quad /\quad 25}
+\setbox\onepage=\vbox{\hsize=\linewidth
+\hypertarget{note25}{}\pdfbookmark[0]{25　一次判别成功，能说明探测器还能用来做别的测量吗？}{article25}
+{\sffamily\bfseries\color{Gold}研究札记\enspace 25\hfill\href{https://github.com/xarryzero/information-retention/blob/main/papers/25-PoissonThinning/Note.pdf}{英文稿与证明}}\par\vskip 4pt
+{\fontsize{19.0}{24}\selectfont\bfseries 一次判别成功，能说明探测器还能用来做别的测量吗？\par}
+\vskip 3pt{\color{Sea}\hrule height .75pt}\vskip 5pt
+\fontsize{12}{17.76}\selectfont\setlength{\parskip}{4.44 pt}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+
+天文学家想判断一组挤在一起的谱线究竟有多亮。仪器给每个光子记一个简短标签，最后只传回各标签的个数。哪条谱线更亮事先说不准，目标能段外还可能有很强的干扰。能否从这些记录中取出一个计数，让它以固定效率反映目标的总亮度，换一组谱线强弱比例也照样管用？\par
+\vskip 2.8pt{\color{Sea}\bfseries 一个容易看走眼的设计\par}\nobreak\vskip -1pt
+设目标有三条谱线。仪器对每个光子独立掷一次公平硬币。一面对应的标记能认出第 1 或第 3 条线，另一面对应的标记能认出第 2 或第 3 条线。两种标记都不会认错能段，余下的记录可能混入任意强的外来光子。\par
+这样，第 1 和第 2 条线各有一半机会获得可靠标记，第 3 条线每次都能获得。想把效率统一到一半，前两条线的可靠标记得全部保留。第 3 条线也用这两种标记，没法单独删掉一半。更具体地说，若目标总亮度为 1，光子全来自第 3 条线，两类可靠标记的平均数各为 0.5。若总亮度升到 2，光子来自前两条线且平分，两类平均数仍各为 0.5。在允许的最坏干扰下，任何判别都无法保证比随机猜测更好。\par
+\vskip 2.8pt{\color{Sea}\bfseries 关键在功效曲线的折点\par}\nobreak\vskip -1pt
+用目标能段内最不利的可靠标记概率作为统一效率，设想一台理想计数器。每选一个整数门槛，只有计数超过它才报亮，就得到一对误报率和检出率。让门槛上的记录按一定概率也报亮，相邻两点就连成一条直线。\par
+文章证明，只要实际仪器在其中一个折点就能对所有允许的光谱同时达到理想计数器的指标，便能给每种可靠标记指定固定的保留概率。按这些概率独立抽取，得到的总数与理想计数器同分布。换亮度门槛、换误报要求，仍能用这一个计数。判定方法只需求解一组带上下界的线性方程。证明从最难探测的那条谱线出发，逐个考察多添一个带标签光子会怎样改变决策，连原先看不到的标签也能纳入方程。\par
+直线段内部的点没有这种保证。文中给出一个仪器，在可靠标记计数为零时也以小概率报亮，再对其他记录中的标签随机配对。它能精确做到误报 5\%、检出 80\%，却无法从同一批记录中生成适用于所有光谱的理想计数。文章还给出接近折点时的定量误差界，并用例子说明“看见一枚就报亮”和门槛更高的规则为何不同。\par
+\vskip 2.8pt{\color{Sea}\bfseries 适用范围\par}\nobreak\vskip -1pt
+结论假定各通道的输入为独立泊松计数，光子逐枚独立贴标签或丢失，目标能段内允许任意比例，能段外的各路强度在两个假设下均无上限。若整次曝光共用一次随机选表，或者外来光子有已知上限，就要另做分析。所谓恢复，是获得总计数的正确概率分布。它不要求找出每个光子的真实来历，也不给出具体望远镜的性能保证。\par
+}
+\typeout{BOOKMEASURE-25=\the\dimexpr\ht\onepage+\dp\onepage\relax}
+\box\onepage\vfill\clearpage
+\renewcommand{\toplabel}{\hyperlink{c1}{记录与信息}\quad /\quad 26}
+\setbox\onepage=\vbox{\hsize=\linewidth
+\hypertarget{note26}{}\pdfbookmark[0]{26　极少出现的读数，为什么能占掉一半以上的编码位置？}{article26}
+{\sffamily\bfseries\color{Gold}研究札记\enspace 26\hfill\href{https://github.com/xarryzero/information-retention/blob/main/papers/26-RareTails/Note.pdf}{英文稿与证明}}\par\vskip 4pt
+{\fontsize{19.0}{24}\selectfont\bfseries 极少出现的读数，为什么能占掉一半以上的编码位置？\par}
+\vskip 3pt{\color{Sea}\hrule height .75pt}\vskip 5pt
+\fontsize{12}{17.76}\selectfont\setlength{\parskip}{4.44 pt}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+
+假设仪器只能保存有限种读数。通常，人们会在最常见的读数附近多设几个代表值，把这些读数记得更精细。但如果偶尔出现一个非常大的读数，拿普通读数代替它的代价可能非常高。这时，究竟该为罕见情况预留多少位置？\par
+这篇短文用一个可以算到底的例子回答。绝大多数读数在 1 到 2 之间，落到远处的总概率还不到一亿分之一。远处的读数散落在许多互相隔得很开的窄区间里。每个区间内的读数都很接近，给这个区间一个代表值就能大幅降低误差，但一个代表值很难同时照顾两个相距极远的区间。\par
+所用的误差来自三次函数。读数越大，同样的绝对偏差代价越高。这里的读数仍有有限的三阶矩。随着可用位置数增加，最小平均误差依然按位置数的平方反比下降。只看这条下降曲线的斜率，很容易误以为常见的局部计算已经够用。\par
+{\bfseries 真正的差别在于误差的大小和位置的分配。} 在这个例子中，真实的长期误差系数超过局部计算值的九倍。对最优或越来越接近最优的分配，先增加编码位置数，再逐步扩大所考察的固定读数范围，最后仍有 52\% 至 53\% 的位置留在范围之外。即使不取极限，只要位置数达到 1000，误差也已能证明超过局部公式所给同档数预测的七倍。\par
+这件事不会因为把分布改得处处光滑、处处有正密度而自动消失。文章还给出一个适用范围明确的判断办法。当误差函数的曲率最多线性增长，且三阶矩再乘一个足够强的对数权重后仍然有限，局部公式重新成立。对数幂次严格大于 2 足以统一保证这一点，等于 2 时仍有反例。个别分布可以在更弱条件下满足公式。\par
+{\bfseries 实际用途}是提醒压缩方案的设计者，在把局部精度换算成存储预算之前，先估计有多少彼此隔离的读数范围，以及完全不为它们设代表值会付出多大代价。这里构造的是数学压力测试，没有把任何真实仪器的读数分布认定为这样的分布。第四篇使用的固定有限谱表不受这个非紧支撑例子的影响。\par
+}
+\typeout{BOOKMEASURE-26=\the\dimexpr\ht\onepage+\dp\onepage\relax}
+\box\onepage\vfill\clearpage
+\renewcommand{\toplabel}{\hyperlink{c1}{记录与信息}\quad /\quad 27}
+\setbox\onepage=\vbox{\hsize=\linewidth
+\hypertarget{note27}{}\pdfbookmark[0]{27　一次到达只能报一位，知道时间或记住上一枚有多大用？}{article27}
+{\sffamily\bfseries\color{Gold}研究札记\enspace 27\hfill\href{https://github.com/xarryzero/information-retention/blob/main/papers/27-OneBitArrivals/Note.pdf}{英文稿与证明}}\par\vskip 4pt
+{\fontsize{18.8}{24}\selectfont\bfseries 一次到达只能报一位，知道时间或记住上一枚有多大用？\par}
+\vskip 3pt{\color{Sea}\hrule height .75pt}\vskip 5pt
+\fontsize{12}{17.76}\selectfont\setlength{\parskip}{4.44 pt}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+
+假设仪器能区分低、中、高三类脉冲，每来一枚就必须立刻发出一个 0 或 1。第一枚发出后，整段观测可能就结束，也可能还会来很多枚。下一枚到来之前，已经发出的位不能改。\par
+短文用两个不同实验研究这一限制。第一个问，看表能否帮助选择下一次该报告什么。第二个问，校准信号只有一次发报机会时，收发双方预先抽签能否替代仪器内部的记忆。\par
+\vskip 2.8pt{\color{Sea}\bfseries 时钟没有信号，也能改变决策\par}\nobreak\vskip -1pt
+在第一个实验中，两种假设的到达速度完全一样，中档脉冲的比例也一样。仪器可以只标出高档，也可以把中档和高档合在一起标出。不论能否看到时钟，仪器都知道这是第几枚，也记得此前发过的全部位。接收端在末尾都能看到完整时间记录。\par
+时钟的帮助来自剩余时间。快结束时，仪器可能希望尽快区分眼下的两种解释。剩余时间较长时，另一张表能给后面的判断留下更好的条件。\par
+精确结论要同时看两个条件。第一，高档支持一种假设的证据强度，与低档支持另一种假设的证据强度不同。第二，两种分法各有两种输出，把这四个输出带来的对数似然变化写下来，找不到一个正数让它们全是这个数的整数倍。对任何固定在 0 和 1 之间的误报水平，只有同时满足这两条，才能在每一段正时长的观测中都从当前时钟获益。满足两条时，功效必然严格提高。若预先知道最终总枚数，还能再提高功效。\par
+例如，两种假设下高档的概率为 1/2 和 1/4，中档都为 5/12。两端证据强度虽恰好成两倍关系，但另一项破坏了共同格距，时钟依然有用。短文还给出一个对称例子，时间很短时没有收益，平均到达数达到 1/2 时已能严格改善。严格改善可能只出现在很少遇到的记录上。\par
+\vskip 2.8pt{\color{Sea}\bfseries 校准实验里，记忆与抽签分别能做什么\par}\nobreak\vskip -1pt
+第二个实验没有时钟。接收端另有一个信号计数，仪器只看校准脉冲。两者受同一组未知参数影响。若保留全部记录，规定误报不超过 5\%，能保证的最高检出概率恰好是 80\%。\par
+短文给出三种达到同一目标的最低资源要求。\par
+{\hangindent=1.25em\hangafter=1\makebox[1.25em][l]{\color{Gold}\textbullet}收发双方不共享抽签结果，每次可另掷私币。仪器内部还要保留一位记忆。每两枚配成一对，先发临时结果，同时记住首枚是不是第一类。若再来一枚，就用第二位给出整对结果。\par}
+{\hangindent=1.25em\hangafter=1\makebox[1.25em][l]{\color{Gold}\textbullet}仪器不保留私有记忆，每次仍能用独立私币。全程只需开头共享一枚公平硬币的结果。完全不共享随机数则达不到目标。\par}
+{\hangindent=1.25em\hangafter=1\makebox[1.25em][l]{\color{Gold}\textbullet}仪器选定种子后只能按确定规则发报。即使允许查看此前发出的位，也至少需要三种可能的种子结果。事先从三张周期表中选一张就够。\par}
+这里允许接收端随机决定是否报出。单独给每个位置独立抽一张公开表，也达不到同一目标。只需核查十个校准点就能证明这些限制。证明中的微小数值差距只用来确认不能恰好达到目标。\par
+这两个实验有各自的概率模型，不能由此给时间、私有记忆与共享随机数规定通用的等价关系，也不能据此预测具体仪器的性能。\par
+}
+\typeout{BOOKMEASURE-27=\the\dimexpr\ht\onepage+\dp\onepage\relax}
+\box\onepage\vfill\clearpage
+\renewcommand{\toplabel}{\hyperlink{c1}{记录与信息}\quad /\quad 28}
+\setbox\onepage=\vbox{\hsize=\linewidth
+\hypertarget{note28}{}\pdfbookmark[0]{28　需要多少次观测，才能完整模拟另一台仪器？}{article28}
+{\sffamily\bfseries\color{Gold}研究札记\enspace 28\hfill\href{https://github.com/xarryzero/information-retention/blob/main/papers/28-BinarySimulation/Note.pdf}{英文稿与证明}}\par\vskip 4pt
+{\fontsize{19.0}{24}\selectfont\bfseries 需要多少次观测，才能完整模拟另一台仪器？\par}
+\vskip 3pt{\color{Sea}\hrule height .75pt}\vskip 5pt
+\fontsize{10.58}{15.66}\selectfont\setlength{\parskip}{3.91 pt}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+
+假设现在只考虑两种已知光谱。每收到一个光子，仪器就报出它落在哪个能道。把甲仪器的读数交给一个程序，允许它自己抽随机数，但不告诉它真实光谱。能否让程序输出的整批记录，在两种光谱下都与乙仪器直接观测的记录同分布？\par
+这比比较某一次检验的准确率要求高。只要模拟成功，任何原本用乙仪器数据完成的判断，都可以在甲仪器上照做，连误报与漏报概率也完全保留。在统计学中，这叫作布莱克韦尔支配。\par
+\vskip 2.8pt{\color{Sea}\bfseries 什么时候能给出明确的次数保证\par}\nobreak\vskip -1pt
+一个能道在第一种光谱下出现的概率若是第二种的七倍，这条记录的似然比就是 7。取自然对数后，独立读数提供的证据可以相加。记每一条记录的对数似然比最大值与最小值之差都不超过 B。这个上限只管单条读数，整批读数的范围可以更大。\par
+Rényi 散度是一组衡量两种光谱有多容易区分的指标。不同阶数赋予罕见强信号的分量不同。把两种光谱的角色互换也算一遍。若在两个方向上，每个至少为半阶的有限阶数中，甲的整批散度都比乙多至少 26B，那么一定能精确模拟。两边记录数可以不同，单条读数也可以来自不同的观测模式。\par
+如果每次重复同一个实验，各阶各方向的单次差都有共同正下界 d，那么重复 n 次，只要 nd $\geq$ 26B 就足够。这个数字是保守保证。反过来，一旦哪个方向、哪个阶数的总散度更小，精确模拟就不可能。对于固定两台有信息的仪器，要模拟乙的 m 条读数，文章还给出甲所需最少条数的上下界，两界的间距不会随着 m 增大而无限增长。\par
+已有研究用一个参数 $\eta$ 描述两种实验在罕见事件上的分离程度。沿用这个参数，并固定单条对数似然比绝对值上限 b，本文把普遍充分次数从与 1/$\eta$\textsuperscript{3} 成比例降到与 1/$\eta$ 成比例。量级还能用五种报告说明。设其中一种是无信息的空白，绝大多数观测机会都只报空白。机会太少时，通常只能拿到零条或一条有用记录。即使每一阶散度都领先，也可能在最普通的等代价判断中落后。若预先固定的是非空记录数，这个下界的解释就不再适用。\par
+\vskip 2.8pt{\color{Sea}\bfseries 最强信号打平时，为什么要另查一步\par}\nobreak\vskip -1pt
+Mu、Pomatto、Strack 和 Tamuz 给过一个例子。两台仪器都有一种很罕见的报告，在光谱一出现的机会是光谱零的 100 倍，而且两台仪器报出它的概率完全一样。其余报告中，甲的最高似然比是 7，乙是 3。把这个共同报告设得足够稀少，甲在所有有限正阶散度上都严格领先。但是只看一次读数，以检出率减去误报率计分，扣除共同强信号的相同贡献后，甲的最好成绩是 3/8，乙能达到 1/2。\par
+为什么重复也救不了这个例子？在 n 条读数时，把一次误报的代价调到一次检出的 100 的 n$-$1 次方倍。只有全部出现共同强信号，或至多缺一条，才可能赚分。全都出现时双方贡献相同，缺一条时又回到甲输掉的那次比较。差距可以小到几乎看不见，却在每个 n 都还存在。\par
+本文给出一般判据，适用于单次似然比只有有限多个取值时。某个方向的最强信号与其出现概率都相同时，画出甲、乙在不同误报代价下的最佳得分差。把各条记录与最强信号之间的对数差距列出，允许将正差距重复相加。甲每次得分落后，都必须能沿着这些实际差距把对数代价向上移动，在某处取得严格领先。这个额外检查只需有限步。再配合两个方向所有有限正阶散度的严格比较，就得到完整判据。除去本来等价的仪器，某个共同重复次数能模拟，恰好等价于所有足够大的共同重复次数都能模拟。\par
+\vskip 2.8pt{\color{Sea}\bfseries 适用范围\par}\nobreak\vskip -1pt
+两个真实状态必须事先指定。每一对光谱分别能找到一个程序，不能保证同一个程序适用于所有未知光谱。文章证明模拟规则存在，没有给出适合大型观测计划的快速算法。端点附加检查是有限的，全部阶数的散度比较仍然是连续条件。原始泊松计数若在两种光谱下具有不同的正均值，对数似然比就无界，需要另作分析。\par
+}
+\typeout{BOOKMEASURE-28=\the\dimexpr\ht\onepage+\dp\onepage\relax}
+\box\onepage\vfill\clearpage
+\renewcommand{\toplabel}{\hyperlink{c3}{结构与边界}\quad /\quad 29}
+\setbox\onepage=\vbox{\hsize=\linewidth
+\hypertarget{note29}{}\pdfbookmark[0]{29　高斯展宽后，谱线移动到多远，熵的弯曲方向才可能改变？}{article29}
+{\sffamily\bfseries\color{Gold}研究札记\enspace 29\hfill\href{https://github.com/xarryzero/information-retention/blob/main/papers/29-EntropyCurvature/Note.pdf}{英文稿与证明}}\par\vskip 4pt
+{\fontsize{18.19}{24}\selectfont\bfseries 高斯展宽后，谱线移动到多远，熵的弯曲方向才可能改变？\par}
+\vskip 3pt{\color{Sea}\hrule height .75pt}\vskip 5pt
+\fontsize{12}{17.76}\selectfont\setlength{\parskip}{4.44 pt}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+
+想象两条同样亮的窄谱线慢慢分开。仪器会把每条线摊成一座钟形小山。两条线距离小的时候，记录下来的能量分布只有一个峰。随着它们分开，记录中多了多少可以帮助我们辨认光子来源的信息？这种信息的增量会越来越大，还是越来越小？\par
+这篇短文给出一个可以对所有谱形作保证的界限。假定仪器展宽服从固定的高斯分布，标准差为 $\sigma$。若起点和终点各自的全部原始线位跨度都不超过约 1.63626$\sigma$，每份发光成分都按直线移动，权重保持不变，那么记录的微分熵沿整个过程是凸函数。等价地，位置与读数之间的互信息也是凸函数。即使一条线分出多个成分，或者在多维图像上移动，这个保证仍然成立。\par
+这个数不能再增大。最容易使保证失效的是两条同样亮的线沿连线方向伸缩。例如间距约 1.82$\sigma$ 时，等亮双线的合成曲线仍只有一个峰，但继续拉开间距，互信息增加的速度已经开始减慢。超过界限，具体谱形仍可能保持凸性。\par
+证明的关键是多看那些读完以后仍难判来源的光子。若一次读数已能确定来自哪条线，线位的变化对这部分不确定性的影响就很小。把每次读数按剩余不确定性加权后，等亮双线给出所有谱形中最极端的平均曲率。这个方法也能比较在已有信号基础上继续提高信噪比时，估计误差最多能按多大比例下降。\par
+它提供的是一条关于信息如何变化的数学界限。能否在给定误报率下检出弱伴线，仍取决于光子数、背景、线强和实际仪器响应。把这个常数当作望远镜的分辨率，会混淆两个不同的科学问题。\par
+}
+\typeout{BOOKMEASURE-29=\the\dimexpr\ht\onepage+\dp\onepage\relax}
+\box\onepage\vfill\clearpage
+\renewcommand{\toplabel}{\hyperlink{c2}{观测与决策}\quad /\quad 30}
+\setbox\onepage=\vbox{\hsize=\linewidth
+\hypertarget{note30}{}\pdfbookmark[0]{30　筛掉挤在一起的脉冲后，能留下多少有效事件？}{article30}
+{\sffamily\bfseries\color{Gold}研究札记\enspace 30\hfill\href{https://github.com/xarryzero/information-retention/blob/main/papers/30-IsolatedPulses/Note.pdf}{英文稿与证明}}\par\vskip 4pt
+{\fontsize{19.0}{24}\selectfont\bfseries 筛掉挤在一起的脉冲后，能留下多少有效事件？\par}
+\vskip 3pt{\color{Sea}\hrule height .75pt}\vskip 5pt
+\fontsize{12}{17.76}\selectfont\setlength{\parskip}{4.44 pt}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+
+天文学家想用一次观测估计，按同样的条件平均能记录多少个可用脉冲。若把这次偶然偏多的计数当成通常水平，就容易低估下一次所需的观测时间。怎样在给定置信度下，为平均可用计数报一个保守下限？\par
+原始触发即使服从泊松过程，经过孤立筛选后也会出现两种相反的影响。两个脉冲离得太近，彼此都会被剔除。稍远一些，它们可以一同留下，而且中间有一段时间只须安静一次就同时满足了两边的要求。因此，这两处的保留计数可能正相关。单凭“脉冲会互相排斥”就套用泊松公式，缺少依据。\par
+本篇给出一个可以检验的条件。把所有可能一起留下的脉冲按时刻排好，中间的脉冲隔开了两侧，所以只有相邻脉冲的筛选区间可能重叠。用每段重叠区里预计会出现多少次原始触发来计算相邻两点的关联强度，就得到一张只有主对角线两旁可能非零的对称矩阵。若除零概率例外外，每一种这样的排列的最大特征值都不超过一，就能对任意预先选定的非负权重使用相应的泊松指数上界。这一条件也恰好等价于对所有非负权重成立的泊松方差上界。只核查全段总数的方差还不够。\par
+如果筛选要求脉冲之前和之后分别安静一段固定时间，则有一个简明的判断办法。把每秒全部候选触发的速率上限乘以前后两段中较短一段的秒数。只要乘积不超过 log(3/2)，约为 0.4055，这个保证就适用于任意观测时长。超过门槛时，存在某些观测时长、强度分布及非负权重使保证失效，不能据此推断每一个给定天体都会失败。正文还给出了观测时间有限时更精确的门槛。\par
+以 Resolve 的 70.72 毫秒间隔为例，在连续时钟模型里，若同一像素上所有可触发筛选的事件合计每秒至多 0.1 次，乘积为 0.007072，满足条件。0.1 是示例假设，实际观测中还要检查关注能带之外以及观测边界附近的触发。\par
+这项结果给出的是筛选后平均计数的置信下限，可包含背景。若要进一步推断天体净通量，或者把这次观测的平均数用于下一次，仍需物理模型。指数上界不能替代精确的泊松尾概率，也不保证不同时间段独立。用一个能带减去另一个能带、跨像素互相否决、按观测结果临时改权重或停测，都需要另作分析。\par
+}
+\typeout{BOOKMEASURE-30=\the\dimexpr\ht\onepage+\dp\onepage\relax}
+\box\onepage\vfill\clearpage
+\renewcommand{\toplabel}{\hyperlink{c2}{观测与决策}\quad /\quad 31}
+\setbox\onepage=\vbox{\hsize=\linewidth
+\hypertarget{note31}{}\pdfbookmark[0]{31　自适应观测中，哪些信息权重可信？}{article31}
+{\sffamily\bfseries\color{Gold}研究札记\enspace 31\hfill\href{https://github.com/xarryzero/information-retention/blob/main/papers/31-AdaptiveWeights/Note.pdf}{英文稿与证明}}\par\vskip 4pt
+{\fontsize{19.0}{24}\selectfont\bfseries 自适应观测中，哪些信息权重可信？\par}
+\vskip 3pt{\color{Sea}\hrule height .75pt}\vskip 5pt
+\fontsize{12}{17.76}\selectfont\setlength{\parskip}{4.44 pt}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+
+假设一台仪器要判断信号偏向哪一侧。它先读完五分之一的样本。若初测信号很小，就抛一次硬币，决定是否让余下的报告只传噪声。在校准实验中，工程师会看到一部分记录提前失去了信息，另一些记录则传到了最后。能否用这两类记录出现的频率，预报估计误差会怎样分布？\par
+关键在于，初测数据既用于估计信号，也参与决定接下来还能测多少。一旦知道某次实验提前停止，就已经知道初测值落在一个有界区间里。因此，即使最终信息量的分布已稳定下来，也不能据此推断在每个信息水平上，衡量弱信号的得分都服从正态分布。这里的“得分”是对数似然随信号强度变化的初始斜率。\par
+更隐蔽的问题涉及估计误差。即使一个估计量在所有固定的局部信号偏移下都有相同的极限误差分布，校准时的频率仍可能给出错误的混合比例。文中的构造让提前停止的记录只用初测数据，完整记录再按一条不依赖未知信号的规则补足误差分布。校准时约有 46.32\% 的记录提前停止，但如果要求误差里包含与低信息相应的高斯成分，该成分最多只能占约 45.14\%。两者的差距有解析证明，不依赖模拟。\par
+\vskip 2.8pt{\color{Sea}\bfseries 怎样得到有效的精度保证\par}\nobreak\vskip -1pt
+在满足文中条件的局部二次似然模型里，可以先求出局部实验的极限，再在这个极限中逐渐扩大局部参数的取值范围，用高斯分布对不同信号进行加权。这样得到的每一种信息分布极限，都能为误差中的高斯成分提供一组有效权重。原因在于给定完整观测之后，参数的后验分布可以通过配方精确写成高斯分布。\par
+在上述仪器例子里，随着参数分布变宽，提前停止的概率趋于零。虽然校准频率失效，完整记录的信息上限依然给出所有正则估计量共同遵守的精度界。这个结论也说明，设计自适应实验时值得检查在不同局部信号下，最终信息量的分布会不会改变。\par
+\vskip 2.8pt{\color{Sea}\bfseries 范围\par}\nobreak\vskip -1pt
+这是一个有严格证明的统计学例子。它不评价具体天文仪器的实际性能，也不假设所有自适应方案都会失效。与既有定理逐项比较的对象仅限 \href{https://arxiv.org/pdf/2301.10600v3}{Steinberger 2024 年 3 月 7 日的公开预印本}。尚未逐页核到期刊正式版与补件，未发现可核的同题补正。不能据此认定正式版存在同样的问题。信息分布的辅助性判据已有经典先例。\par
+}
+\typeout{BOOKMEASURE-31=\the\dimexpr\ht\onepage+\dp\onepage\relax}
+\box\onepage\vfill\clearpage
+\renewcommand{\toplabel}{\hyperlink{c3}{结构与边界}\quad /\quad 32}
+\setbox\onepage=\vbox{\hsize=\linewidth
+\hypertarget{note32}{}\pdfbookmark[0]{32　把一条衰减曲线拟合到指定精度，需要几次多项式？}{article32}
+{\sffamily\bfseries\color{Gold}研究札记\enspace 32\hfill\href{https://github.com/xarryzero/information-retention/blob/main/papers/32-ExponentialDecay/Note.pdf}{英文稿与证明}}\par\vskip 4pt
+{\fontsize{19.0}{24}\selectfont\bfseries 把一条衰减曲线拟合到指定精度，需要几次多项式？\par}
+\vskip 3pt{\color{Sea}\hrule height .75pt}\vskip 5pt
+\fontsize{12}{17.76}\selectfont\setlength{\parskip}{4.44 pt}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+
+设一个信号从 1 开始，每过一个衰减时间就降到原来的 \(1/e\)。我们希望用同一个多项式拟合从 0 到 \(X\) 的整段曲线 \(e^{-x}\)。这里的误差按初始信号计。允许误差 \(1/4\)，就表示在任何时刻，拟合值和真值最多相差 0.25。到信号只剩万分之一时，限额依旧是 0.25。\par
+\vskip 2.8pt{\color{Sea}\bfseries 为什么把区间拉长会有代价\par}\nobreak\vskip -1pt
+即使绝大多数时刻真值都接近零，多项式也要在起点附近从 1 降下来，之后一直保持很小。若用低次多项式折中，越长的平尾会越强地限制起点附近的斜率。常数能做到的最小误差是 \((1-e^{-X})/2\)，在长区间上接近 \(1/2\)。因此最值得问的是，比 \(1/2\) 更小的固定误差需要多少次。\par
+把允许误差固定在 \(1/4\)。区间足够长后，将观测跨度扩大到原来的四倍，所需次数大约翻倍。如果同时要求误差随区间长度缩小到 \(1/X\)，次数就约为 \(\sqrt{X\log X}\)。两种设定的差异来自精度要求。\par
+\vskip 2.8pt{\color{Sea}\bfseries 平方根前面的系数从哪里来\par}\nobreak\vskip -1pt
+把 \(x\) 写成 \(y^2\)，衰减曲线就变成了高斯曲线 \(e^{-y^2}\)。原来的 \(n\) 次多项式变成至多 \(2n\) 次的偶多项式。反过来，在对称区间上做高斯拟合，总能把左右两边平均成偶函数，误差不会增加。高斯问题的区间半径是 \(\sqrt X\)，控制精度的量正是 \(2n/\sqrt X\)。\par
+在极限中，可以把逼近高斯曲线时允许的最高角频率记为 \(s\)。把这个限制下整条实轴上的最小最大误差记为 \(\mathcal B(s)\)。正文给出了所用函数的严格定义。误差从 \(1/2\) 连续降至零，期间没有任何平台。因此每个 \(0<\delta<1/2\) 都对应唯一的 \(s\)，由 \(\mathcal B(s)=\delta\) 确定。最小次数满足\par
+\[d(X,\delta)\sim \frac{s}{2}\sqrt X .\]\par
+这给出了系数的数学定义。要得到某个特定精度对应的高精度小数，还需要另做计算。\par
+\vskip 2.8pt{\color{Sea}\bfseries 已有结果和这篇短文的工作\par}\nobreak\vskip -1pt
+\href{https://doi.org/10.4230/LIPIcs.CCC.2022.22}{Aggarwal 与 Alman 在 2022 年的论文}讨论过长区间内多项式次数前面的系数。把多项式逼近的极限转成整函数逼近，有 \href{https://arxiv.org/pdf/2103.09376v2\#page=5}{Ganzburg 的一般定理} 可用。短文给出适用于这条曲线的直接证明，并处理两个关键问题。第一，频率上限增大一点，最优误差也会严格降低，因此求反函数时不会遇到一段同样好的频率。第二，当精度也在变化时，仅靠固定频率的结论不足以确定系数。正文把多项式余下的全部高频项与一个能精确算出误差的几何级数比较，得到统一估计。\par
+若 \(\delta\to0\) 且 \(\log(1/\delta)/X\to0\)，所需次数同 \(\sqrt{X\log(1/\delta)}\) 的比值趋于 1。全文只涉及单个多项式的最大绝对误差。若要求误差始终小于该时刻真值的固定百分比，长尾处的条件会严格得多。这里也没有用某台仪器的实测数据来确定曝光时间。\par
+}
+\typeout{BOOKMEASURE-32=\the\dimexpr\ht\onepage+\dp\onepage\relax}
+\box\onepage\vfill\clearpage
+\renewcommand{\toplabel}{\hyperlink{c2}{观测与决策}\quad /\quad 33}
+\setbox\onepage=\vbox{\hsize=\linewidth
+\hypertarget{note33}{}\pdfbookmark[0]{33　总计数率和似然比的几个统计量，能告诉我们该观测多久吗？}{article33}
+{\sffamily\bfseries\color{Gold}研究札记\enspace 33\hfill\href{https://github.com/xarryzero/information-retention/blob/main/papers/33-MatchedCumulants/Note.pdf}{英文稿与证明}}\par\vskip 4pt
+{\fontsize{17.52}{24}\selectfont\bfseries 总计数率和似然比的几个统计量，能告诉我们该观测多久吗？\par}
+\vskip 3pt{\color{Sea}\hrule height .75pt}\vskip 5pt
+\fontsize{12}{17.76}\selectfont\setlength{\parskip}{4.44 pt}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+
+\vskip 2.8pt{\color{Sea}\bfseries 为什么值得问\par}\nobreak\vskip -1pt
+假设有两种已知光谱，探测器会记下光子落在哪个通道。每个光子都会提供一定证据，有的支持第一种解释，有的支持第二种。把这些证据用对数似然比表示，就能直接相加。观测者希望把虚警率控制在 5\% 以内，对第二种光谱至少有 80\% 的检出概率。\par
+为了快速估计观测时长，人们可以先算出总光子率，再算出两种假设下证据总和的均值、方差和偏斜程度。这些量都算准了，能否保证选对方案？\par
+\vskip 2.8pt{\color{Sea}\bfseries 一个门槛附近的例子\par}\nobreak\vskip -1pt
+用两套合成的泊松通道模拟两种探测设计。每套都保留完整的通道计数，也都使用在同一误报率下功效最高的检验。对每一种设计，设光子对数证据的最大绝对值为 0.75，观测 1.014 个时间单位。两套设计的总率相同，对两种光谱分别算出的前三阶累积量也逐一相同。最优检验在恰好达到阈值时按所需概率随机作决定，两个设计的虚警率都精确为 5\%。\par
+{\hangindent=1.25em\hangafter=1\makebox[1.25em][l]{\color{Gold}\textbullet}粗格点设计的功效约为 79.97618\%，略低于目标。\par}
+{\hangindent=1.25em\hangafter=1\makebox[1.25em][l]{\color{Gold}\textbullet}细格点设计的功效约为 80.02022\%，略高于目标。\par}
+这里的差距很小。它的意义在于，即使给规划者的输入完全精确，单凭这些输入也无法判断哪套设计达标。把最大绝对值改为 0.55，观测时长改为 1.002 个时间单位，重新构造两套摘要相同的设计，达标的一方会换成粗格点设计。\par
+\vskip 2.8pt{\color{Sea}\bfseries 为什么能反过来\par}\nobreak\vskip -1pt
+有的设计只能让证据总和落在一排等距刻度上。连续近似给出的理想阈值可能恰好落在刻度处，也可能在两条刻度的中间。阈值处允许随机化，能把虚警率调准。它仍无法补出刻度之间不存在的观测值。要算清这点，就得同时看刻度间隔和阈值所在的位置。\par
+文章给出两套全部通道率均为正的构造。可以预先指定任意有限阶数，让两种假设下截至该阶的累积量、总光子率、单个光子的最大证据强度全部相合。一套设计的证据有固定格距，另一套包含比例为无理数的两种增量。若最大证据强度为 b，随着 b 趋近于零，两者所需时长之差可以与 b 的平方同阶。总光子率同时按 b 的平方的倒数增长，所以差别换算成期望光子数后可以保持非零。文中给出了这一差别的首项及其正负号。\par
+\vskip 2.8pt{\color{Sea}\bfseries 可以怎样用\par}\nobreak\vskip -1pt
+初步排期可以参考正态近似。在目标功效附近，宜保留逐通道的预报计数率，直接核对阈值外的尾概率及恰好打平的概率。本文只比较各自有两个指定光谱的合成实验，未使用真实探测器数据，也没有解决光谱和背景均不确定时如何选一条通用检验规则。两套设计之间没有预设的压缩关系。\par
+}
+\typeout{BOOKMEASURE-33=\the\dimexpr\ht\onepage+\dp\onepage\relax}
+\box\onepage\vfill\clearpage
+\renewcommand{\toplabel}{\hyperlink{c2}{观测与决策}\quad /\quad 34}
+\setbox\onepage=\vbox{\hsize=\linewidth
+\hypertarget{note34}{}\pdfbookmark[0]{34　一枚光子只报一位，观测到一半换个问题有多大用？}{article34}
+{\sffamily\bfseries\color{Gold}研究札记\enspace 34\hfill\href{https://github.com/xarryzero/information-retention/blob/main/papers/34-SwitchOrDraw/Note.pdf}{英文稿与证明}}\par\vskip 4pt
+{\fontsize{19.0}{24}\selectfont\bfseries 一枚光子只报一位，观测到一半换个问题有多大用？\par}
+\vskip 3pt{\color{Sea}\hrule height .75pt}\vskip 5pt
+\fontsize{11.35}{16.8}\selectfont\setlength{\parskip}{4.2 pt}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+
+探测器能区分左、中、右三个通道，但每枚光子只能往外传一个“是”或“否”。如果想知道光谱中是否有足够强的一条指定谱线，可以问“落在左边了吗”，也可以问“落在右边了吗”。两个问题都很容易实施。难处在于，其余辐射的分布可能让其中一个答案看起来与参考谱完全一样。\par
+设想观测一百万枚光子，两种安排都只用一次公平抽签。\par
+{\hangindent=1.25em\hangafter=1\makebox[1.25em][l]{\color{Gold}\textbullet}第一种在开始时抽出一个问题，一百万枚全问它。读记录的人知道抽中了什么。\par}
+{\hangindent=1.25em\hangafter=1\makebox[1.25em][l]{\color{Gold}\textbullet}第二种两个问题各问五十万枚，抽签只决定先后顺序。读记录的人知道哪一半问了哪个问题。\par}
+单看第几枚光子，它被问到左边或右边的机会都各占一半。看完整批，第一种每次只看到一边，第二种每次都能比较两边。\par
+\vskip 2.8pt{\color{Sea}\bfseries 为什么保留两半的区别很要紧\par}\nobreak\vskip -1pt
+短文构造了一个三通道响应。参考谱下，光子落在左右两边的概率各为 1\%。有一条符合检出要求的混合谱，左右两边合起来仍占 2\%。但对五十万枚光子来说，左边的期望计数减少了约 268，右边增加了约 268。只看两边合计，这两个变化恰好抵消。分开记录后，可以利用它们的差异。\par
+为了防住其他混合谱，检验还给两边的计数之和保留了一部分权重。论文证明，同一套权重和判定门槛对允许的全部混合谱都有效。\par
+\vskip 2.8pt{\color{Sea}\bfseries 在这个模型中可以保证什么\par}\nobreak\vskip -1pt
+参考谱已知。需要检出的谱中，指定谱线至少占入射光子的八分之一，其余成分在规定范围内可以任意分配。这里的检出率保证取所有这类光谱中的最坏情形。允许的误报率为 5\%。\par
+{\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.18}\fontsize{10.56}{14.53}\selectfont
+\noindent\begin{tabular}{@{}p{0.5367\linewidth}p{0.4188\linewidth}@{}}\toprule
+\raggedright \bfseries\color{Sea} 观测安排 & \raggedright \bfseries\color{Sea} 最坏情况下的检出率\tabularnewline
+\midrule
+\raggedright 整批只在问左、问右之间公平抽一次 & \raggedright 给出的检验超过 52.46\%，任何检验都不超过 52.5\%\tabularnewline
+\raggedright 整批抽一次，允许任意多种问法，也允许按通道规定不同的报“是”概率 & \raggedright 任何设计都低于 79\%\tabularnewline
+\raggedright 前后各问一边，保留两段的分别计数 & \raggedright 给出的检验超过 93.14\%，误报率低于 4.53\%\tabularnewline
+\bottomrule\end{tabular}\par}
+
+若制度上规定一批只能抽一次，想把保证检出率分别提高到二分之一、三分之二、四分之三，至少要备好 2、3、4 张表。短文逐一给出了能达到这些目标的表、抽取概率和判定门槛。无论备多少张表，都无法保证五分之四。\par
+光谱在抽签前就固定，检出率对抽签结果取平均。即使只要求平均误报率不超过 5\%，上界仍成立。给出的设计还做到每张表单独使用时误报率都低于 5\%。若要求每张表单独都能保证同样的检出率，结论就会不同。\par
+\vskip 2.8pt{\color{Sea}\bfseries 适用范围\par}\nobreak\vskip -1pt
+这一例子说明，评估一位读出时，要写清整批是否重复同一问题，以及接收端能否按问题分别计数。结论来自人为构造的正概率响应、固定的百万枚独立同分布光子和预定的中点切换。文中没有用实测光子数据，也没有给实际望远镜标定灵敏度。它没有讨论根据先前答案随时换表、依赖到达时刻的编码或提前停止观测。\par
+}
+\typeout{BOOKMEASURE-34=\the\dimexpr\ht\onepage+\dp\onepage\relax}
+\box\onepage\vfill\clearpage
+\renewcommand{\toplabel}{\hyperlink{c3}{结构与边界}\quad /\quad 35}
+\setbox\onepage=\vbox{\hsize=\linewidth
+\hypertarget{note35}{}\pdfbookmark[0]{35　仅凭平面上的二次矩，能把一个点的亮度上限算准吗？}{article35}
+{\sffamily\bfseries\color{Gold}研究札记\enspace 35\hfill\href{https://github.com/xarryzero/information-retention/blob/main/papers/35-PlanarMoments/Note.pdf}{英文稿与证明}}\par\vskip 4pt
+{\fontsize{19.0}{24}\selectfont\bfseries 仅凭平面上的二次矩，能把一个点的亮度上限算准吗？\par}
+\vskip 3pt{\color{Sea}\hrule height .75pt}\vskip 5pt
+\fontsize{10.8}{15.98}\selectfont\setlength{\parskip}{4.0 pt}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+
+假设一幅图像只保存了总亮度、亮度中心和二阶矩。已知所有光都来自某个区域，其中一个指定位置最多能贡献多少亮度？\par
+可以想象给整幅图加一张权重图。指定点的权重取 1，其他位置的权重都非负。该点的全部亮度都会计入总数，其他位置的光只会让总数增加。如果权重是至多二次的多项式，已有的读数就足够做这笔计算。\par
+这里有两个不同的问题。{\bfseries 总能找到一份亮度分布实现允许的最大值。权重图给出的上界也能任意接近这个数，但有时没有一张合规的权重图能恰好算到它。} 文中把能恰好给出最大值的权重图称为最优证书。\par
+\vskip 2.8pt{\color{Sea}\bfseries 一个接近圆盘的例子\par}\nobreak\vskip -1pt
+把单位圆盘的边界稍稍向内收，只保留最右、最左、最上、最下四个端点。文中取的一种具体形状为\par
+\[|x|\le1,\qquad y^2\le(1-x^2)(1-x^2/10).\]\par
+让四个端点各占总亮度的四分之一。此时 \(1-x^2-y^2\) 的平均值为零。这项在区域内处处非负，只有四个端点取零，所以所有符合读数的光都只能落在那里。再用左右、上下的亮度差以及落在水平轴两端的总量，就能唯一确定四个份额。\par
+右端点的最大份额当然是 25\%。若权重图能恰好算到 25\%，它就必须在另外三点全为零。上、下两点的边界切线都是水平的，沿切线的变化率也必须为零。这两个条件使二次多项式在左、右两端取相同的值。左端已经是零，右端便无法取 1。\par
+\vskip 2.8pt{\color{Sea}\bfseries 从边界就能判断\par}\nobreak\vskip -1pt
+对有内点、紧、严格凸且边界连续可微的平面区域，{\bfseries 有些读数和位置会缺少最优证书，当且仅当存在一条符合以下条件的圆锥曲线。}\par
+{\hangindent=1.25em\hangafter=1\makebox[1.25em][l]{\color{Gold}\textbullet}它是非退化的实圆锥曲线，定义它的二次式在整个区域内保持同一符号，允许为零。\par}
+{\hangindent=1.25em\hangafter=1\makebox[1.25em][l]{\color{Gold}\textbullet}它与边界至少在四个不同的点相切，同时还有一部分边界落在曲线之外。\par}
+普通交叉不算。圆盘本身始终有最优证书，因为圆周与自身完全重合。向内微调到前述四点形状，哪怕边界仍十分光滑、曲率处处为正，结论也会改变。文中还给出一个始终有最优证书的非椭圆例子。\par
+\vskip 2.8pt{\color{Sea}\bfseries 读数有误差时，点亮度上限能变多少？\par}\nobreak\vskip -1pt
+把总亮度固定为 1，仍用上述四个端点均分的读数作基准。让 \(x,y,x^2,xy,1-x^2-y^2\) 五项的平均值各自最多偏离 \(\eta\)。文中给出所有误差水平下的精确最大份额，并写出实现它的亮度分布。\par
+对前面给出的近圆形区域，各项允许偏差仅 \(10^{-4}\)，右端点的上限就能从 25\% 升至约 {\bfseries 26.08\%}。一种做法是将上、下两点的光沿边界向左挪少许，同时重分左右两端的份额。最后一项读数限制光能挪多远，左端剩余的份额也不能变成负数。两项限制中更严格的一项决定上限。\par
+改变边界贴近圆周的程度，可以得到平方根、四次方根等不同的误差放大规律。若只要求边界光滑、曲率为正，给定任何趋零的比较速度，还能选出一个固定区域，使得沿一列越来越小的误差，超出 25\% 的部分与该比较量之比趋向无穷。\par
+一般判据要求完整的二次矩。精确误差公式还限定了区域族、基准分布和量测坐标，把第五项改成 \(y^2\) 后若仍给每项相同的独立误差幅度，就需要重新计算。这里讨论的是已知误差范围内的数学上限，未引入具体仪器的噪声模型或置信水平。\par
+}
+\typeout{BOOKMEASURE-35=\the\dimexpr\ht\onepage+\dp\onepage\relax}
+\box\onepage\vfill\clearpage
+\renewcommand{\toplabel}{\hyperlink{c3}{结构与边界}\quad /\quad 36}
+\setbox\onepage=\vbox{\hsize=\linewidth
+\hypertarget{note36}{}\pdfbookmark[0]{36　仪器读数有一点误差，最多还能容下多强的一条谱线？}{article36}
+{\sffamily\bfseries\color{Gold}研究札记\enspace 36\hfill\href{https://github.com/xarryzero/information-retention/blob/main/papers/36-SpectralLineMass/Note.pdf}{英文稿与证明}}\par\vskip 4pt
+{\fontsize{19.0}{24}\selectfont\bfseries 仪器读数有一点误差，最多还能容下多强的一条谱线？\par}
+\vskip 3pt{\color{Sea}\hrule height .75pt}\vskip 5pt
+\fontsize{11.3}{16.72}\selectfont\setlength{\parskip}{4.18 pt}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+
+把一张光谱的总强度定为 1。假设几项精确读数足以断定，全部强度都集中在相对能量 0 处。现在允许每个通道的读数偏离一点，能量 1 处最多可以有多大比例的强度？如果改问能量 2 处，答案会怎样变？\par
+短文给出一个三通道的数学例子。两次用同一台仪器、同一张参考谱，每个通道的绝对误差都不超过 \(\eta\)，剩余强度可以放在能量范围内的任意位置。当误差趋近零时，两个上限的首项分别为\par
+{\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.18}\fontsize{10.51}{14.46}\selectfont
+\noindent\begin{tabular}{@{}p{0.2322\linewidth}p{0.2544\linewidth}p{0.4545\linewidth}@{}}\toprule
+\raggedright \bfseries\color{Sea} 所问谱线的相对能量 & \raggedright \bfseries\color{Sea} 最大强度占比的首项 & \raggedright \bfseries\color{Sea} 误差缩到原来的 1/100 后，首项约为原来的\tabularnewline
+\midrule
+\raggedright 1 & \raggedright \(\sqrt{\eta}\) & \raggedright 1/10\tabularnewline
+\raggedright 2 & \raggedright \((\sqrt{2}/3^{3/4})\,\eta^{3/4}\) & \raggedright 1/31.6\tabularnewline
+\bottomrule\end{tabular}\par}
+
+可见，仪器和参考谱都固定时，所问的谱线位置本身也能改变上限下降的速度。\par
+\vskip 2.8pt{\color{Sea}\bfseries 哪一种情况会出现分层？\par}\nobreak\vskip -1pt
+也可以问一组相对强度固定的谱线，或一整个指定形状的模板。把精确读数允许的最大模板占比记为 \(\theta\)，下文假定它小于 1。扣去这份模板，余下的光谱称为余谱。先选一个有界、闭合的凸误差范围，允许零附近各方向的小偏差，再把整个范围乘以 \(\eta\)。各通道的容差可以不同，也可以不对称。总强度始终精确。\par
+试着选取可正可负的权重，将各通道响应加权求和，再加常数，使所得曲线在整个能量范围内非负。如果这条曲线对模板的平均值等于 1，那么它对整张谱的平均值就不会小于模板占比。若能找到一条曲线，把精确读数的这个上界恰好压到 \(\theta\)，则当 \(\eta\) 趋于零时，额外占比除以 \(\eta\) 会趋向有限的正数。\par
+有时精确最大占比确实能达到，却找不到这样一条恰好给出上限的曲线。短文在一个明确条件下处理这种情况。存在一条全域非负的组合曲线，在精确余谱上平均为零，且只有有限个零点。每个零点都在内部，各通道的响应在附近有连续的二阶导数，组合曲线从零点出发向各方向按二次方抬升。这样的零点称为接触点。\par
+从精确余谱可能带有正质量的接触点开始，看把谱线略微挪动造成的读数变化，能否抵消在其他接触点增加强度的影响。把新加入的点再用于下一轮。若第 \(L\) 轮才覆盖模板所用的全部位置，最大允许占比的增量就满足\par
+\[T(\eta)-\theta\sim C_D\,\eta^{\,1-2^{-L}},\qquad 0<C_D<\infty .\]\par
+直观上，质量为 \(m\) 的一条线挪动距离 \(x\)，在上述曲线上用掉的容差约与 \(mx^2\) 成正比，其他读数却可以有 \(mx\) 量级的变化。这样，一轮能调出的强度尺度约为 \(\sqrt{m\eta}\)。从固定的正质量开始，逐轮就出现 \(1/2\)、\(3/4\)、\(7/8\) 等指数。短文还证明每一层都能在某台固定仪器上出现。\par
+\vskip 2.8pt{\color{Sea}\bfseries 为什么还要查远处的响应？\par}\nobreak\vskip -1pt
+即使两台仪器在同一组接触点附近的响应完全相同，首项系数仍可能不同。文中另一对仪器只改变了远处一个通道的响应，指数同为 \(1/2\)，系数却分别为 \(1/\sqrt{2}\) 和 \(\sqrt{2/3}\)。原因是远处允许出现的极少量强度也能补偿近处产生的读数变化。\par
+这些是给定响应和误差范围下的数学上限。文中的能量坐标和通道都是构造例。端点接触、更平坦的零点以及实际光子计数对应的置信度，均需另行分析。\par
+}
+\typeout{BOOKMEASURE-36=\the\dimexpr\ht\onepage+\dp\onepage\relax}
+\box\onepage\vfill\clearpage
+\renewcommand{\toplabel}{\hyperlink{c1}{记录与信息}\quad /\quad 37}
+\setbox\onepage=\vbox{\hsize=\linewidth
+\hypertarget{note37}{}\pdfbookmark[0]{37　第一次能模拟，何时才能次次都能模拟？}{article37}
+{\sffamily\bfseries\color{Gold}研究札记\enspace 37\hfill\href{https://github.com/xarryzero/information-retention/blob/main/papers/37-PermanentSimulation/Note.pdf}{英文稿与证明}}\par\vskip 4pt
+{\fontsize{19.0}{24}\selectfont\bfseries 第一次能模拟，何时才能次次都能模拟？\par}
+\vskip 3pt{\color{Sea}\hrule height .75pt}\vskip 5pt
+\fontsize{12}{17.76}\selectfont\setlength{\parskip}{4.44 pt}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+
+设想两台仪器都记录了同样多的事件。第一台知道每个事件属于哪一类，但偶尔会把类别标签弄丢，空白仍在。第二台从不留空白，却有一种特别的误差。它很少报出真实类别，通常会在其他类别里等概率地选一个。\par
+现在只有第一台的记录。能不能定一套处理办法，允许用随机数，让处理后的整份记录与第二台产生的记录具有完全相同的概率分布？这套办法得事先定好，无论真实样本里哪一类占得多，都能使用。如果能做到，就可以把原来为第二台设计的任意后续分析用在处理后的记录上。\par
+\vskip 2.8pt{\color{Sea}\bfseries 两次能做到，三次反而可能失败\par}\nobreak\vskip -1pt
+假定有三类事件，把第二台仪器报对的概率记作 a。当 a 充分小时，要用两个事件模拟两个事件，第一台能承受的标签丢失概率大约是 $\surd$(3a)。把两边都增到三个事件，这个上限反而降到了约 $\surd$(2a)。把丢失概率选在两者中间，就会出现两次可行、三次失败的情形。\par
+这里比较的是两边一样长的记录。如果始终只需要模拟两个事件，多拿到的一条原始记录当然可以搁置。\par
+\vskip 2.8pt{\color{Sea}\bfseries 两个起点能相隔多远？\par}\nobreak\vskip -1pt
+一个起点是第一次能模拟成功的样本量。另一个起点是从此往后，每个样本量都能模拟成功。证明表明，在文中指定的丢失概率下，随着第二台报对的概率越来越低，这两个起点都往后移，中间既有许多成功，也有许多失败。\par
+{\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.18}\fontsize{11.16}{15.36}\selectfont
+\noindent\begin{tabular}{@{}p{0.2553\linewidth}p{0.7002\linewidth}@{}}\toprule
+\raggedright \bfseries\color{Sea} 固定类别数 & \raggedright \bfseries\color{Sea} 后一个起点与前一个起点的比值趋近于\tabularnewline
+\midrule
+\raggedright 3 & \raggedright 2\tabularnewline
+\raggedright 4 & \raggedright 3\tabularnewline
+\raggedright 6 & \raggedright 5\tabularnewline
+\bottomrule\end{tabular}\par}
+
+为什么类别数会影响答案？如果第一台把全部标签都丢了，只能凭随机数生成结果。这部分结果必须在所有可能的真实组成下都留得出足够的概率。当样本量刚好是类别数的整数倍时，最平均的记录可以让所有类别出现同样多次。此时还得一起算上恰好读出一个标签的记录，能留给全空白记录的余地也受到了限制。文章逐种分配剩下的概率，证明这些限制在指定范围内足以让整份记录模拟成功。\par
+\vskip 2.8pt{\color{Sea}\bfseries 怎样读这些数字\par}\nobreak\vskip -1pt
+每个事件独立，类别比例未知但固定，标签彼此独立地丢失，丢失概率已知。文中比较两个起点时，丢失概率取随仪器响应改变的一条基准曲线的固定比例。类别数至少为三，先固定类别数，再让报对概率趋近于零。文末用五个事件的例子说明，即使报对概率已经低至千分之一，把极限附近的公式直接用于某一个有限样本仍可能出错。上述结论是这个概率模型的性质，不是实测仪器的性能承诺。\par
+}
+\typeout{BOOKMEASURE-37=\the\dimexpr\ht\onepage+\dp\onepage\relax}
+\box\onepage\vfill\clearpage
+\renewcommand{\toplabel}{\hyperlink{c3}{结构与边界}\quad /\quad 38}
+\setbox\onepage=\vbox{\hsize=\linewidth
+\hypertarget{note38}{}\pdfbookmark[0]{38　在观测记录开始之前，至少已有多少双星并合？}{article38}
+{\sffamily\bfseries\color{Gold}研究札记\enspace 38\hfill\href{https://github.com/xarryzero/information-retention/blob/main/papers/38-MergerHistory/Note.pdf}{英文稿与证明}}\par\vskip 4pt
+{\fontsize{19.0}{24}\selectfont\bfseries 在观测记录开始之前，至少已有多少双星并合？\par}
+\vskip 3pt{\color{Sea}\hrule height .75pt}\vskip 5pt
+\fontsize{11.17}{16.53}\selectfont\setlength{\parskip}{4.13 pt}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+
+双星从形成到并合，可能要等很久。假设我们知道双星在各个时期形成的数量。并合记录只覆盖较晚的一段时间，{\bfseries 累计数从这段记录的起点算起}，此前并合了多少对仍然未知。记录结束时，有些系统还没有并合。如果研究双星演化的人能给出几条长等待比例的上限，这些资料合在一起，能否告诉我们早期至少并合了多少对？\par
+\vskip 2.8pt{\color{Sea}\bfseries 一个可以手算的例子\par}\nobreak\vskip -1pt
+设两批双星数量相等。以下只用一把假想的时间尺。第一批在 0 至 0.1 之间均匀形成，第二批在 2 至 2.1 之间均匀形成。每个系统至少等 0.1 个时间单位、至多等 10 个时间单位。观测只覆盖 2.5 至 9 这一段，记录到的并合全都均匀落在 7 至 7.1 之间，合计恰好一批。\par
+现在再给两条限制。\par
+{\hangindent=1.25em\hangafter=1\makebox[1.25em][l]{\color{Gold}\textbullet}等候超过 6 个时间单位的系统至多占一半。\par}
+{\hangindent=1.25em\hangafter=1\makebox[1.25em][l]{\color{Gold}\textbullet}所有系统都在 8 个时间单位内并合。\par}
+只用第一条，可以让第二批填满记录，第一批全部推到 9.5 至 9.6 之间。只用第二条，交换两批的去向就行。两种解释都容许早期一次并合也没有。\par
+两条限制同时成立，第一批就不能拖到记录结束以后。留在记录里的第一批和推到未来的第二批，都等了超过 6 个时间单位。假如早期并合数量不到半批，这两组相加就会超过一批，违反第一条限制。\par
+{\bfseries 至少半批，也就是全部系统的四分之一，必须在记录开始前就已并合。} 这个数确实能达到。把第一批的一半安排到 1 至 1.1 之间，其余一半填入记录。第二批的一半填入记录，其余一半放到 9.5 至 9.6 之间。\par
+\vskip 2.8pt{\color{Sea}\bfseries 一般结论有什么用\par}\nobreak\vskip -1pt
+在下述条件下，无论给出多少条等待时长限制，只要条数有限，文中都能给出与这些限制相容的早期并合总量范围。先按形成时间排序，把系统分到早期，或为它们安排最迟并合日期，核算各条限制占去多少份额。再把没分到早期的系统安排在有记录的各个时段或记录结束以后。若算出的最低值超过最高值，输入彼此不相容。否则，证明保证区间里的每个数都能实现。\par
+有时，只需要从种群研究中提取一个加权平均，就能保住相同的下界。上例中，等待不超过 6 个时间单位记 0 分，超过 6 个但不超过 8 个记半分，超过 8 个记 1 分。只要知道全体系统的平均分至多为四分之一，就能保住同样的早期最低数量。平均时要把记录结束时尚未并合的系统也算进去。一般来说，当模型相容、下界为正，且能用有限个时刻和相应的权重算到精确下界时，就能选出这样的统计量。若只能通过一系列有限的计算逼近下界，也可以把下界损失控制在预先指定的精度内。\par
+\vskip 2.8pt{\color{Sea}\bfseries 能用到哪里\par}\nobreak\vskip -1pt
+形成曲线和记录内的累计并合曲线都视为已知、连续。全体系统最终都要并合，等待规律可以随形成时代改变。最长允许等待时间要足够长，让最早形成的系统原则上能等到记录终点。第一道等待门槛不能短于最短等待时间，也不能短于最早形成时刻到记录开始的时长。还要检查记录中的各个时段，能否容纳受最短等待时间和第一道门槛同时限制的系统。这项时段检查是推导公式用到的充分条件，能否同时满足全部限制还要比较区间两端。若改变形成曲线或研究目标，原来的权重需要重新核对。\par
+这是一个数学例子和条件定理。真实目录的选择效应、曲线估计误差、长期等待比例能否测准，都需要另外处理。文中没有据此报告新的天文探测。\par
+}
+\typeout{BOOKMEASURE-38=\the\dimexpr\ht\onepage+\dp\onepage\relax}
+\box\onepage\vfill\clearpage
+\renewcommand{\toplabel}{\hyperlink{c2}{观测与决策}\quad /\quad 39}
+\setbox\onepage=\vbox{\hsize=\linewidth
+\hypertarget{note39}{}\pdfbookmark[0]{39　做完一次检验，平均要收集多少个光子？}{article39}
+{\sffamily\bfseries\color{Gold}研究札记\enspace 39\hfill\href{https://github.com/xarryzero/information-retention/blob/main/papers/39-SequentialPhotons/Note.pdf}{英文稿与证明}}\par\vskip 4pt
+{\fontsize{19.0}{24}\selectfont\bfseries 做完一次检验，平均要收集多少个光子？\par}
+\vskip 3pt{\color{Sea}\hrule height .75pt}\vskip 5pt
+\fontsize{10.18}{15.07}\selectfont\setlength{\parskip}{3.77 pt}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+
+设想仪器每接收到一个合格光子，就告诉我们它落在哪个能道里。背景强度和谱线比例都有不确定性，我们需要比较两组可能的光谱。第一组代表希望保护、不轻易排除的解释。第二组是希望仪器有足够把握识别的情况，称为备择。\par
+观测者可以在每个光子到来后决定是否继续。若要求第一组的误报率不超过 5\%，第二组的检出率至少为 80\%，第二组中最费光子的那种光谱，平均要用多少个合格光子？检验在两组下都必须以概率一在有限步内作出决定，但这里的用量只算备择一侧。\par
+\vskip 2.8pt{\color{Sea}\bfseries 只盯着最难区分的一对光谱会出现什么问题\par}\nobreak\vskip -1pt
+试想仪器只有三个能道。按最难区分的一对光谱给每个光子打分，左格减一份，中格不变，右格加一份。这个分数是对数似然比。改变落入中格的概率，同时保持左右两格的概率差不变，每个光子平均增加的分数就完全相同。然而中格很少出现时，得分上下跳得勤。中格很常见时，得分常常停在原处。\par
+若一直按这对光谱的得分相加，前一种情况可能过早碰到较低的停止线，错过真实信号。文中的三格例子里，当两组光谱越来越难区分时，目标检出率是 80\%，这一做法的检出率却趋近于 68.4\%。另一种情况下，平均用量与理论下界之比趋近于 1.354，多用约 35.4\%。\par
+\vskip 2.8pt{\color{Sea}\bfseries 把第一批光子用两次\par}\nobreak\vskip -1pt
+第一批光子照常计入检验证据。同时，我们给每个光子另算一个有界的数，用来估计得分的波动。整场检验最多调整一次后续证据更新的幅度。初步估计明显偏离最难谱对时，直接按估计值调整。两者接近时，才进入更精细的校正。\par
+困难在于，同一批数据也影响何时调整。若把调整看成与早期数据无关的抽签，校准就可能出错。精细校正时，先把两段随机等待的光子数加起来，作为初步估计后继续观察的上限。如果累计得分先离开规定的内部区间，就提前结束这一阶段。把累计的波动偏差除以事先算好的平均长度，再根据当前证据状态作校正，就能抵消一阶偏差，同时为检出率和用量留出余量。\par
+\vskip 2.8pt{\color{Sea}\bfseries 能保证什么\par}\nobreak\vskip -1pt
+将每种光谱写成有限个能道上的概率分布。两组光谱都要满足凸性，即同组内任意两种分布按任何比例混合后仍属该组。用从备择到第一组的相对熵来衡量区分难度，取达到最小值的一对光谱，要求这一对在每个能道上的概率都为正。把这个最小值记作 \(I>0\)，它也是最难谱对中备择为真时每个光子的平均得分。还要求每个能道的得分绝对值都不超过 \(C\sqrt I\)，其中 \(C\) 固定。\par
+达到指定误报率和检出率所需的最低决策信息量记为 \(D\)。用自然对数计算，5\% 和 80\% 对应的 \(D\) 约为 1.90644。经典下界是 \(D/I\) 个光子。\par
+文中证明，只要目标满足正文的 \(H\le0\)，包括恰在分界上以及上述 5\% 和 80\% 的例子，当 \(I\) 足够小时，整个备择组中最大的平均用量可以控制在 \(D/I\) 加一个常数以内。这个常数只需依赖 \(C\)、误报率与检出率目标，即使能道数随问题变化也成立。这个结论没有给出某次实际观测所需的精确预算。即使两组各只有一种光谱，得分只能整格移动也可能造成无法消除的平均额外用量。\par
+\vskip 2.8pt{\color{Sea}\bfseries 光子数和望远镜时间\par}\nobreak\vskip -1pt
+计数相同的两段观测，耗时可以相差很远。把光子数换成时间，需要补充到达过程的假设。例如，合格光子按已知恒定速率的齐次泊松过程到来，到达过程独立于能道标签和检验用的随机数，检验也只用这些标签和随机数。此时平均光子数除以速率就是平均收集时间。筛选规则、仪器死时间和光谱随时间的变化都可能影响换算。\par
+检验针对事先规定的两组光谱。备择下要求能道标签独立同分布，先前的检验操作和随机数不改变下一枚标签的分布。零假设下的下一枚标签分布可以随历史变化，只要仍属于第一组。文中没有解决 \(H>0\) 的一般情况，也没有对某台真实望远镜作观测验证。\par
+}
+\typeout{BOOKMEASURE-39=\the\dimexpr\ht\onepage+\dp\onepage\relax}
+\box\onepage\vfill\clearpage
+\renewcommand{\toplabel}{\hyperlink{c2}{观测与决策}\quad /\quad 40}
+\setbox\onepage=\vbox{\hsize=\linewidth
+\hypertarget{note40}{}\pdfbookmark[0]{40　四个候选光谱只能保留三个，合并计数会多漏掉多少真答案？}{article40}
+{\sffamily\bfseries\color{Gold}研究札记\enspace 40\hfill\href{https://github.com/xarryzero/information-retention/blob/main/papers/40-PoissonLists/Note.pdf}{英文稿与证明}}\par\vskip 4pt
+{\fontsize{17.52}{24}\selectfont\bfseries 四个候选光谱只能保留三个，合并计数会多漏掉多少真答案？\par}
+\vskip 3pt{\color{Sea}\hrule height .75pt}\vskip 5pt
+\fontsize{12}{17.76}\selectfont\setlength{\parskip}{4.44 pt}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+
+一次巡天观测结束后，有四种光谱都值得进一步核对，但后续观测的时间只够查三个。如果留下的名单漏掉了真实光谱，这次筛选就失败了。仪器为了节省存储，把两个能量通道的光子数相加，只存一个总数。这会给筛选带来多大损失？\par
+\vskip 2.8pt{\color{Sea}\bfseries 一个可以直接算清的例子\par}\nobreak\vskip -1pt
+短文用五个能量通道构造四种光谱。每行给出单位曝光下各通道的平均光子数。\par
+{\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.18}\fontsize{11.16}{15.36}\selectfont
+\noindent\begin{tabular}{@{}p{0.1762\linewidth}p{0.1443\linewidth}p{0.1443\linewidth}p{0.1443\linewidth}p{0.1443\linewidth}p{0.1443\linewidth}@{}}\toprule
+\raggedright \bfseries\color{Sea} 候选光谱 & \raggedright \bfseries\color{Sea} 通道 1 & \raggedright \bfseries\color{Sea} 通道 2 & \raggedright \bfseries\color{Sea} 通道 3 & \raggedright \bfseries\color{Sea} 通道 4 & \raggedright \bfseries\color{Sea} 通道 5\tabularnewline
+\midrule
+\raggedright 甲 & \raggedright 2 & \raggedright 0.5 & \raggedright 1 & \raggedright 1 & \raggedright 1\tabularnewline
+\raggedright 乙 & \raggedright 0.5 & \raggedright 2 & \raggedright 1 & \raggedright 1 & \raggedright 1\tabularnewline
+\raggedright 丙 & \raggedright 1 & \raggedright 1 & \raggedright 2 & \raggedright 0.5 & \raggedright 1\tabularnewline
+\raggedright 丁 & \raggedright 1 & \raggedright 1 & \raggedright 0.5 & \raggedright 2 & \raggedright 1\tabularnewline
+\bottomrule\end{tabular}\par}
+
+四种光谱的总强度都是 5.5。即使把第 4、5 通道合并，四行仍然两两不同。为公平比较，每套记录都允许采用最适合自己的筛选办法。比较标准是把四种真相中最大的漏选概率尽量压低。\par
+记曝光为 T。两种记录的最优漏选概率都随曝光增加而降低，都含有同一个指数因子 exp($-$T/2)。但是，{\bfseries 合并后的漏选概率除以合并前的漏选概率，长期接近 1.25114 × $\surd$T}。所以，曝光越长，两种办法的错误概率虽然都趋近零，相对差距却越大。\par
+原因可以从两对计数差看出来。合并前，最容易造成错误的观测集中在两个计数差同时很小的区域。合并后，主导错误的观测只需要第一个计数差很小。光子数越多，要求两个差值都小比只要求一个差值小更难满足。短文给出了这一差别的精确比例。\par
+\vskip 2.8pt{\color{Sea}\bfseries 怎样检查其他合并方案\par}\nobreak\vskip -1pt
+若名单能留 L 项，就先逐一检查每组 L+1 个候选。无论采用什么规则，这些候选中至少有一项要落选。对每组先找一个共同的计数强度，使它与各候选之间最大的统计差异尽量小。这个最小值决定漏选概率中的指数因子。再看那些共同决定最小值的候选，究竟对光子计数施加了几条独立限制。每多一条独立限制，漏选概率的量级就再小一个 $\surd$T 因子。\par
+只核对原来最难区分的那一组会漏掉一种情况。某个原来较容易的组合，在合并后可能刚好追平原来最难的一组。两组的指数因子相同，独立限制较少的那一组却会主导后来的错误。短文分别给出逐组保留指数和只保留全局最差指数时的最大损失，并举例说明两种上限都能达到。\par
+结论适用于固定数目的候选和通道。每个候选可以是一份光谱，也可以是一组有界、封闭、可作凸组合且各通道强度严格为正的光谱。一次曝光内真实强度固定，各通道独立服从泊松分布。五通道表用于说明数学机制。对某台真实仪器或某次给定时长的观测，仍须按其响应和实际候选光谱另行计算。\par
+}
+\typeout{BOOKMEASURE-40=\the\dimexpr\ht\onepage+\dp\onepage\relax}
+\box\onepage\vfill\clearpage
+\renewcommand{\toplabel}{\hyperlink{c2}{观测与决策}\quad /\quad 41}
+\setbox\onepage=\vbox{\hsize=\linewidth
+\hypertarget{note41}{}\pdfbookmark[0]{41　只读一个光子总数，多备一种滤光设置能省多少曝光？}{article41}
+{\sffamily\bfseries\color{Gold}研究札记\enspace 41\hfill\href{https://github.com/xarryzero/information-retention/blob/main/papers/41-FilterSettings/Note.pdf}{英文稿与证明}}\par\vskip 4pt
+{\fontsize{19.0}{24}\selectfont\bfseries 只读一个光子总数，多备一种滤光设置能省多少曝光？\par}
+\vskip 3pt{\color{Sea}\hrule height .75pt}\vskip 5pt
+\fontsize{12}{17.76}\selectfont\setlength{\parskip}{4.44 pt}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+
+\vskip 2.8pt{\color{Sea}\bfseries 问题\par}\nobreak\vskip -1pt
+仪器能区分两个能段的光子，却只能保存一个总数。每张接收表规定两个能段的光子分别以多大概率计入。研究者预先公布抽签方案。光源的类型和亮度先给定，随后仪器随机选一张表，整场都用它。最终只提供表号和通过的光子总数。没有被丢弃的光子数、原始光子总数、能段标签或到达时刻。\par
+研究者要从两个可能的光谱形状中作判断。两者在两个能段上的比例恰好互换，亮度各自未知，但有外部给定的上下界。要求在任何允许的亮度下，误报率不超过 5\%，检出概率至少为 80\%。这两项概率都把抽签和光子计数的随机性算在内。\par
+\vskip 2.8pt{\color{Sea}\bfseries 直观例子\par}\nobreak\vskip -1pt
+把光源亮度归一到 1 至 2 之间。两种光谱在两能段内的比重分别是 D 比 1 和 1 比 D，其中 D 略小于 2。若只接收第二个能段，第一种光谱在亮度 D 下，和第二种光谱在亮度 1 下，会产生完全相同的计数分布。只接收第一个能段时，又有另一组亮度使两者无法分辨。\par
+固定一张表，增加曝光也消不掉这种混淆。抽签带来的机会在于，各张表最容易混淆的亮度不同，光源却不能等抽签后再改亮度。怎样分配每张表被选中的机会，才不会让同一亮度下的累计错误超过预算？\par
+\vskip 2.8pt{\color{Sea}\bfseries 十三张与十四张\par}\nobreak\vskip -1pt
+文章固定亮度范围，将两能段对比度写成 D = exp((13 + $\delta$)c)，允许的最高亮度是最低亮度的 exp(14c) 倍。这里 c 是固定正数。若亮度范围是两倍，临界对比度就是 2 的 13/14 次方。$\delta$ 衡量对比度在对数坐标中越过临界点的幅度。\par
+{\hangindent=1.25em\hangafter=1\makebox[1.25em][l]{\color{Gold}\textbullet}$\delta$ 为零时，任意抽签方案都无法在有限曝光下达标。\par}
+{\hangindent=1.25em\hangafter=1\makebox[1.25em][l]{\color{Gold}\textbullet}$\delta$ 为小正数时，备选表最少要有十三张。十三张能达标，所需最短曝光的量级是 $\delta^{-2}$ log(1/$\delta$)。\par}
+{\hangindent=1.25em\hangafter=1\makebox[1.25em][l]{\color{Gold}\textbullet}备选表增加到十四张，最短曝光的量级降至 $\delta^{-2}$。即使允许无限多种设置，也无法再改进这一量级。\par}
+两种安排每次都只抽一张表、读一个总数。十三张时，至少有一端的设置捉襟见肘。在一个亮度点，一张表几乎用完全部误报预算。其他表的合计误报概率在该点至多为常数乘 $\delta$，却必须在距离至多为常数乘 $\delta$ 的邻近点达到固定的正水平。要靠泊松计数分清这么近的亮度，又得把其中一处的概率压得那么低，曝光就要多付一个对数因子。十四张时，两端都能拆分关键设置，提前留出余量，因此只需控制噪声越过边界的概率与落在边缘内侧的概率之比。\par
+\vskip 2.8pt{\color{Sea}\bfseries 可用范围\par}\nobreak\vskip -1pt
+仪器设计者可以同时比较两项成本。少存一张表能节省多少存储空间，又会多占多少观测时间？在这个例子中，把设置数压到最低，可能要用越来越长的曝光来补偿。上述结论是给定两种合成光谱、给定错误目标和一次公开抽签制度下的渐近量级。 若要求每张表都各自达到两项指标，同均值的亮度对已足以排除这种可能。中途换表或另报原始总数的情形另需研究。\par
+}
+\typeout{BOOKMEASURE-41=\the\dimexpr\ht\onepage+\dp\onepage\relax}
+\box\onepage\vfill\clearpage
+\renewcommand{\toplabel}{\hyperlink{c2}{观测与决策}\quad /\quad 42}
+\setbox\onepage=\vbox{\hsize=\linewidth
+\hypertarget{note42}{}\pdfbookmark[0]{42　两台引力波探测器怎样分配观测时刻？}{article42}
+{\sffamily\bfseries\color{Gold}研究札记\enspace 42\hfill\href{https://github.com/xarryzero/information-retention/blob/main/papers/42-DetectorSchedule/Note.pdf}{英文稿与证明}}\par\vskip 4pt
+{\fontsize{19.0}{24}\selectfont\bfseries 两台引力波探测器怎样分配观测时刻？\par}
+\vskip 3pt{\color{Sea}\hrule height .75pt}\vskip 5pt
+\fontsize{12}{17.76}\selectfont\setlength{\parskip}{4.44 pt}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+
+地球自转时，同一束引力波相对于探测器双臂的方向会变。如果观测总量有限，事先又不知道波从哪里来、怎样偏振，怎样选择观测时刻，才能让最难观测的那束波也尽量留下响应？\par
+这篇札记用汉福德和利文斯顿两座台站的实际臂向做一个纯几何设计。对每一种可能的波，先把每站每次的响应平方按权重相加，再从所有方向和偏振中找最小值。这个最小值越大，排期对最不利波形的保护越好。\par
+\vskip 2.8pt{\color{Sea}\bfseries 两个排期有什么区别\par}\nobreak\vskip -1pt
+两站如果采用同一套角度，而且站内各时刻的相对权重相同，每站至少需要五个角度。把一整圈均分成五份，依次观测即可。两站在同一角度各观测一次，算两个站次，所以总共需要十站次。\par
+分开安排可以把总数降到八站次，七站次无法达到同一最优值。一个具体方案让汉福德在相隔三分之一圈的三个角度观测，让利文斯顿在另外五个角度观测。三等分能消掉每圈变化一次和两次的起伏，却会在每圈变化三次的起伏上反复取到同一相位。利文斯顿的角度和权重恰好抵消这部分偏差。文中给出精确公式和可以看懂的角度表。\par
+\vskip 2.8pt{\color{Sea}\bfseries 能说明什么\par}\nobreak\vskip -1pt
+两站各占一半权重时，即使时刻安排得最好，最小平均响应平方也约为 0.16384。允许重新分配权重后，最优方案给汉福德约 29.18\%，给利文斯顿约 70.82\%，最小平均响应平方约为 0.19939。上述八站次对每一种允许的波，都能达到按这个比例整圈均匀观测时的平均响应平方。\par
+这里假定波在天球坐标中的方向和偏振固定，每次观测用一个自转角表示，可以自由分配正权重。只计算各站自身的响应平方，没有跨站相干项。数字没有使用实测应变，也没有计入噪声、值班窗口、标定误差和检验规则，不能直接换算成检出概率或振幅上限。八站次的最低要求只针对文中的两站几何和目标。\par
+}
+\typeout{BOOKMEASURE-42=\the\dimexpr\ht\onepage+\dp\onepage\relax}
+\box\onepage\vfill\clearpage
+\renewcommand{\toplabel}{\hyperlink{c2}{观测与决策}\quad /\quad 43}
+\setbox\onepage=\vbox{\hsize=\linewidth
+\hypertarget{note43}{}\pdfbookmark[0]{43　四个读数里挑最小的一个，要付出多大代价？}{article43}
+{\sffamily\bfseries\color{Gold}研究札记\enspace 43\hfill\href{https://github.com/xarryzero/information-retention/blob/main/papers/43-QuietFilters/Note.pdf}{英文稿与证明}}\par\vskip 4pt
+{\fontsize{19.0}{24}\selectfont\bfseries 四个读数里挑最小的一个，要付出多大代价？\par}
+\vskip 3pt{\color{Sea}\hrule height .75pt}\vskip 5pt
+\fontsize{11.33}{16.77}\selectfont\setlength{\parskip}{4.19 pt}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+
+想象同一段观测留下了两个复数振幅。把它们按四组相近的相位分别组合，就得到四个实数读数。若一个强随机信号确实存在，某个预先指定的读数恰巧接近零的概率很小。假如看完四个数，再挑绝对值最小的一个来排除强信号，误排的概率会增加多少？\par
+这四个读数共用一段背景。只模拟信号本身时，四个滤波方向越靠近，它们的读数越像一次测量。但假如背景很强，滤波方向的微小变化就可能把四个读数的平均值拉开。即使背景和随机信号相互独立，也必须考虑这种影响。\par
+\vskip 2.8pt{\color{Sea}\bfseries 把四段区间摆到一条线上\par}\nobreak\vskip -1pt
+方向十分接近时，读数中的随机部分几乎相同。可以把这个共同的随机数画在一条数轴上。每个滤波器都对应一段区间，随机数落进去，读数就足够接近零。只要落在任一段内，挑最小值的规则就会排除强信号。\par
+区间全部重合，效果接近只看一次。区间在零点两侧首尾相接，盖住概率最密集的地方，误排概率就最大。实际能否摆成这样，取决于一个共同背景能把各区间的中心移到哪里。\par
+札记给出了判断方法。把滤波方向的间距按比例缩小到原来的 \(h\) 倍，考察背景振幅上限随之增大的情形。将各个滤波位置和区间中心画成点，找出能使区间排成上述形状的最低次数多项式。若最低次数为 \(r\)，使误排概率在间距趋零时逼近总宽上界所需的背景振幅就按 \(h^{-r}\) 的量级增长。文中还给出了临界系数和临界尺度上的完整误排概率公式，前提是滤波响应足够光滑，且各阶导数提供独立的变化方向。\par
+四个等宽区间配上等距位置，一条直线就能排好。对几乎所有不规则的四点布局，则需要三次曲线。这个区别描述间距缩小时的趋势。要比较某台仪器的具体设计，还要算有限间距下的误差。\par
+\vskip 2.8pt{\color{Sea}\bfseries 门槛相同时更稳妥，误排率相同时却可能漏掉更多\par}\nobreak\vskip -1pt
+例子把两组布局安排在同样宽的相位范围内。一组等距，另一组把四个点中的三个挤在一端。总相位跨度为 \(10^{-4}\) 弧度，强信号模型允许的共同背景向量长度最多为白化后单个读数标准差的 1000 倍。\par
+{\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.18}\fontsize{10.54}{14.5}\selectfont
+\noindent\begin{tabular}{@{}p{0.4200\linewidth}p{0.2295\linewidth}p{0.2916\linewidth}@{}}\toprule
+\raggedright \bfseries\color{Sea} 比较条件 & \raggedright \bfseries\color{Sea} 等距布局 & \raggedright \bfseries\color{Sea} 三点挤在一端的布局\tabularnewline
+\midrule
+\raggedright 门槛都是 0.03，强信号为真时最坏误排概率 & \raggedright 9.520\% 到 9.552\% & \raggedright 4.767\% 到 4.913\%\tabularnewline
+\raggedright 要求最坏误排概率至多 5\%，弱信号下保证的排除概率 & \raggedright 选指定门槛可超过 96.64\% & \raggedright 任一合格的共同门槛都低于 48.08\%\tabularnewline
+\raggedright 精确保留四个带符号的读数，允许任意检验时的最优保证 & \raggedright 约 97.64\% & \raggedright 约 97.64\%\tabularnewline
+\bottomrule\end{tabular}\par}
+
+第二行用的是一组明确指定的弱信号。中央方向的标准差降到 0.019，平均值在正负 0.025 之间，另有一项固定的共同背景，其他正交方向仍有单位方差。在共同随机数的近似下，等距布局的四段区间恰好盖住中央。正文另计入了各方向随机分量的差异。另一组布局即使把门槛放大到已不符合 5\% 要求，中央仍有空隙，许多弱信号读数正好落在那里。\par
+这一反转针对的是用同一个门槛判断最小绝对读数的规则。若四个带符号的精确读数都在，两种布局都能解回原记录。有限精度下这种还原可能不稳定。这里比较的是一个高斯模型中的设计选择，没有使用实测数据，也没有把这组弱信号的结果推广到任意背景。\par
+}
+\typeout{BOOKMEASURE-43=\the\dimexpr\ht\onepage+\dp\onepage\relax}
+\box\onepage\vfill\clearpage
+\renewcommand{\toplabel}{\hyperlink{c1}{记录与信息}\quad /\quad 44}
+\setbox\onepage=\vbox{\hsize=\linewidth
+\hypertarget{note44}{}\pdfbookmark[0]{44　知道怎样反解光谱，为什么还原不了原始计数？}{article44}
+{\sffamily\bfseries\color{Gold}研究札记\enspace 44\hfill\href{https://github.com/xarryzero/information-retention/blob/main/papers/44-Reconstruction/Note.pdf}{英文稿与证明}}\par\vskip 4pt
+{\fontsize{19.0}{24}\selectfont\bfseries 知道怎样反解光谱，为什么还原不了原始计数？\par}
+\vskip 3pt{\color{Sea}\hrule height .75pt}\vskip 5pt
+\fontsize{11.13}{16.47}\selectfont\setlength{\parskip}{4.12 pt}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+
+一台仪器有五个光子计数通道。为节省传输量，它把前两个通道相加，第三个单独保留，最后两个也相加。假如知道两组背景的平均强度，从两项合计中分别减掉背景，就能反推出原来的五个平均强度。\par
+困难出在真实读数会波动。后来的人若想换一个分析方法，把收到的三个计数补成一套五通道记录，补出来的记录能否与原始记录有近似的统计规律？即使允许用随机数补，答案也取决于合并时掩盖了多少种原本可以分辨的光谱。\par
+\vskip 2.8pt{\color{Sea}\bfseries 一个可以心算的例子\par}\nobreak\vskip -1pt
+假设一次曝光中，五个通道的期望计数为 10000、100、150、150，以及最后一个微弱信号。第三和第四通道有相同的期望，但各自的计数独立波动。比较两种可能的弱信号。\par
+{\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.18}\fontsize{10.35}{14.25}\selectfont
+\noindent\begin{tabular}{@{}p{0.2201\linewidth}p{0.2877\linewidth}p{0.4334\linewidth}@{}}\toprule
+\raggedright \bfseries\color{Sea} 弱信号的期望计数 & \raggedright \bfseries\color{Sea} 最后两个通道合计的期望 & \raggedright \bfseries\color{Sea} 原始最后一通道至少收到一个光子的概率\tabularnewline
+\midrule
+\raggedright 0 & \raggedright 150 & \raggedright 0\tabularnewline
+\raggedright 2.5 & \raggedright 152.5 & \raggedright 约 91.8\%\tabularnewline
+\bottomrule\end{tabular}\par}
+
+保留原始通道时，只要最后一项非零，就能排除这里的零信号。合并后，两种期望只差 2.5，单是合计本身的标准差就约为 12。第三通道能帮助估计第四通道的平均背景，却无从告诉我们第四通道这一次究竟多收或少收了几个光子。\par
+\vskip 2.8pt{\color{Sea}\bfseries 怎样判断一份报告丢掉了多少信息\par}\nobreak\vskip -1pt
+泊松计数越大，波动通常也越大。把期望计数逐项开平方，就可以用同一把尺子比较不同亮度。取一小片报告范围，使其中每个平方根坐标与中心相差至多 1。再看其中最多能放进多少种光谱，使任意两种在至少一个原始通道上的平方根相差超过 1。把所有位置中最大的个数记为 $M$。\par
+短文证明了两条结果。\par
+{\hangindent=1.25em\hangafter=1\makebox[1.25em][l]{\color{Gold}\textbullet}如果用相对熵衡量真实记录和模拟记录的分布差异，最好的统一重建方法，其最坏代价与 $\log M$ 只差一个有界常数。这里用自然对数。\par}
+{\hangindent=1.25em\hangafter=1\makebox[1.25em][l]{\color{Gold}\textbullet}如果问两种分布至少还能保留多少共同的概率质量，要把原始通道的间距门槛调到 $\sqrt{1+\log M}$，报告范围保持不变。重新数出能放下的光谱种数，取倒数，就得到最佳保证重叠量的数量级。两种分布完全相同时重叠量为 1，没有共同支持时为 0。\par}
+这两个结论既适用于只想重建五个原始计数分布的观察者，也适用于必须保留原报告、逐组补回细分记录的观察者。\par
+\vskip 2.8pt{\color{Sea}\bfseries 更长的曝光为什么仍会暴露问题\par}\nobreak\vskip -1pt
+在短文给出的整族五通道模型里，两项弱信号藏在强弱不同的背景中。在同一个报告误差范围内，第一项能容纳的原始可分位置随曝光量 $t$ 按 $t^{1/4}$ 增长，第二项还要再乘上 $t^{1/8}$。因此最坏相对熵代价按 $(3/8)\log t$ 增长，最佳保证重叠量则按 $t^{-3/8}\log t$ 衰减。\par
+这里要求同一套办法适用于所有允许的光谱。曝光越长，最难重建的光谱也越靠近弱信号消失的边界。这个结果不能推断某一颗固定天体会越看越不清楚，也不能推断某项指定检验一定失效。它提醒做数据归档的人，若希望未来可以灵活更换分析方法，仅检查平均值能否反解还不够。\par
+上述数字是数学示例。一般结论假定通道数固定、曝光已知，各原始计数独立且服从泊松分布，每个光子按已知的固定概率独立上报或漏报。文中没有用这些假设替任何实际仪器作保证。\par
+}
+\typeout{BOOKMEASURE-44=\the\dimexpr\ht\onepage+\dp\onepage\relax}
+\box\onepage\vfill\clearpage
+\renewcommand{\toplabel}{\hyperlink{c2}{观测与决策}\quad /\quad 45}
+\setbox\onepage=\vbox{\hsize=\linewidth
+\hypertarget{note45}{}\pdfbookmark[0]{45　为什么只看余数会漏掉一种判断信号的办法？}{article45}
+{\sffamily\bfseries\color{Gold}研究札记\enspace 45\hfill\href{https://github.com/xarryzero/information-retention/blob/main/papers/45-QuotientTests/Note.pdf}{英文稿与证明}}\par\vskip 4pt
+{\fontsize{19.0}{24}\selectfont\bfseries 为什么只看余数会漏掉一种判断信号的办法？\par}
+\vskip 3pt{\color{Sea}\hrule height .75pt}\vskip 5pt
+\fontsize{12}{17.76}\selectfont\setlength{\parskip}{4.44 pt}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+
+设想一台仪器把每个光子的贡献加进同一个计数器。有一类光子每次加二，另一类每次加一。最终读数是奇数，就知道第二类至少来过一次。即使第一类有上百万个，只要第二类仍很少，奇偶性就可能提供有用的线索。\par
+现在只保存最后这个整数。不另存亮度、光子总数或到达顺序。面对两类可能的光源，想把误报率控制在 5\% 以内，同时保证只要待检的一类足够亮，就至少有 80\% 的机会认出来。仪器可以怎样利用这个整数？\par
+\vskip 2.8pt{\color{Sea}\bfseries 关键是同一量级上有哪些可能性\par}\nobreak\vskip -1pt
+不同种类的光子可以有不同的整数权重，也可以有些通道恰好没有光子。短文要求每增加一单位亮度，计数器平均改变的量始终与零保持一段距离。读数因此可以粗略定位自身平均值的大小。另一种常见设定要求所有光源的有效权重有相同的最大公约数，允许平均改变恰好为零。那种设定下的符号判据不能直接回答这里的问题。\par
+本文的办法是把所有候选光源调到同一平均读数的绝对值，比较正负号和余数的实际分布，求一张拒绝概率表。在越来越大的读数量级上，取这些最优保证功效的下极限，就得到真实计数器在待检亮度下限不断升高时的最优保证功效。真正作决定时，可以从整数本身选表，无须旁人告知亮度。\par
+\vskip 2.8pt{\color{Sea}\bfseries 两份看起来相同的清单\par}\nobreak\vskip -1pt
+短文给了一台只向上计数的假想仪器。待检光源每个光子加 14。另一类光源有一个每次加 126 的主要通道，偶尔还会来几次别的跳动。稀有通道有两种类型，它们对余数 42 和 84 的影响恰好相反。\par
+两种模型允许的稀有通道强度不同。一种允许在两个区间内连续变化，另一种只允许相邻相差一万倍的一串强度，类型交替。两种模型的强度向量取凸包后相同。即使任选一个固定除数，把亮度不断增大时可能出现的余数分布全部列出来，两份清单也完全相同。\par
+但在连续模型中，两种稀有通道都可能出现在同一个大读数量级。误报率不超过 5\% 时，任何规则的保证功效都低于 78.5\%，无论把待检亮度下限设得多高。在稀疏模型中，用读数除以 126 的商就能判断，哪种通道此时可能恰好出现几次。再据此解释余数，就能在同样的误报要求下，让待检亮度至少为一百万时的保证功效超过 80.5\%。\par
+这组数字是为检验数学结论设计的例子。它说明余数分布出现在哪些读数量级同样重要。它没有测量任何实际仪器的性能，也不涵盖平均改变可以趋近零、计数器会溢出或另有独立测光信息的情况。\par
+}
+\typeout{BOOKMEASURE-45=\the\dimexpr\ht\onepage+\dp\onepage\relax}
+\box\onepage\vfill\clearpage
+\end{document}

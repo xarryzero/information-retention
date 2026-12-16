@@ -1,0 +1,629 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=23.5mm,right=23.5mm,top=22mm,bottom=23.5mm]{geometry}
+\ifdefined\XeTeXversion\else\usepackage[T1]{fontenc}\usepackage{lmodern}\fi
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm}
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Bern}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\arsinh}{arsinh}
+\IfFileExists{mathtools.sty}{\usepackage{mathtools}}{}
+
+\definecolor{NoteInk}{RGB}{21,52,80}
+\definecolor{NoteLink}{RGB}{15,74,108}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NoteLink,citecolor=NoteLink,urlcolor=NoteLink,
+  pdfauthor={Kaizhe Zhang and Mingkang Zhao},pdftitle={The degree needed to approximate exponential decay on a long interval},pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{2.7em}
+\setlength{\parindent}{1.35em}
+\setlength{\footskip}{26pt}
+\clubpenalty=7500
+\widowpenalty=7500
+\displaywidowpenalty=5000
+\raggedbottom
+\AddToHook{env/thebibliography/begin}{\small\raggedright}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.85ex \@plus -.7ex \@minus -.2ex}{1.25ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{NoteInk}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2.3ex \@plus -.55ex \@minus -.2ex}{.9ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries\color{NoteInk}}}
+\renewcommand{\@maketitle}{%
+  \newpage\begingroup\centering
+  {\fontsize{17.4}{21.4}\selectfont\bfseries\color{NoteInk}\@title\par}
+  \vspace{10pt}\@author\par
+  \vspace{6pt}{\color{NoteInk}\hrule height .5pt}\endgroup}
+\makeatother
+\renewenvironment{abstract}{\par\vspace{10pt}\begingroup\small\noindent
+  \textbf{\textcolor{NoteInk}{Abstract.}}\enspace\ignorespaces}%
+  {\par\endgroup\vspace{3pt}}
+\newcommand{\NoteAuthor}{%
+  {\large Kaizhe Zhang\textsuperscript{1,*}\quad and\quad
+   Mingkang Zhao\textsuperscript{2}\par}
+  \vspace{5pt}
+  {\fontsize{9}{11.3}\selectfont
+  \textsuperscript{1}School of Energy and Environment, City University of Hong Kong,\\
+  Tat Chee Avenue, Kowloon, Hong~Kong~SAR,~China\par
+  \vspace{2pt}
+  \textsuperscript{2}School of Physics and Astronomy, Sun Yat-sen University,\\
+  2 Daxue Road, Zhuhai 519082, Guangdong,~China\par
+  \vspace{4pt}
+  \textsuperscript{*}Correspondence \href{mailto:kaizzhang9-c@my.cityu.edu.hk}{kaizzhang9-c@my.cityu.edu.hk} (K.Z.)\qquad
+  \href{mailto:zhaomk5@mail3.sysu.edu.cn}{zhaomk5@mail3.sysu.edu.cn} (M.Z.)\par
+  K.Z. \href{https://orcid.org/0009-0007-5676-122X}{ORCID 0009-0007-5676-122X}\qquad
+  M.Z. \href{https://orcid.org/0009-0003-4485-8092}{ORCID 0009-0003-4485-8092}\par}}
+
+\title{The degree needed to approximate exponential decay\\
+on a long interval}
+\author{\NoteAuthor}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How does the degree of a polynomial fit to $e^{-x}$ depend on the
+allowed absolute error when the interval $[0,X]$ grows?
+For fixed $0<\delta<1/2$ the least degree is asymptotic to
+$\frac12\Bern^{-1}(\delta)\sqrt X$, where $\Bern(s)$ is the smallest
+uniform error in approximating the Gaussian $e^{-y^2}$ on the real
+line by entire functions of exponential type at most $s$ that
+are bounded on the real line. We prove that the error curve is strictly decreasing,
+so this coefficient is unambiguous. We also give both endpoint
+asymptotics of the curve and a uniform small-error estimate for
+the polynomial problem. In particular, the leading coefficient
+in units of $\sqrt{X\log(1/\delta)}$ tends to one whenever
+$\delta\to0$ and $\log(1/\delta)=o(X)$.
+\end{abstract}
+
+\section{A fixed tolerance on a growing interval}
+
+Suppose a decaying intensity is normalized to one at time zero and
+time is measured in decay times. A polynomial that is accurate near
+zero must also stay small throughout the long interval where the
+signal has almost disappeared. We ask for a single polynomial on
+the whole interval. Its error is measured in units of the initial
+intensity.
+
+Let $\Pi_n$ be the real polynomials of degree at most $n$. Put
+\[
+ E_n(X)=\min_{p\in\Pi_n}\max_{0\le x\le X}|e^{-x}-p(x)|,
+ \qquad
+ d(X,\delta)=\min\{n\ge0:E_n(X)\le\delta\}.
+\]
+The best constant has error $(1-e^{-X})/2$, half the range.
+This explains the upper endpoint $1/2$ for a fixed tolerance.
+All logarithms are natural.
+
+For $s\ge0$ let $\E_s$ consist of entire functions with
+$|g(z)|\le C_g e^{s|\operatorname{Im}z|}$ for some finite $C_g$.
+The parameter $s$ sets a bound on angular frequency. For example,
+$e^{i\omega z}$ belongs to $\E_s$ for $|\omega|\le s$.
+With $\|\cdot\|_\infty$ denoting the supremum norm on $\RR$, set
+\[
+ F(y)=e^{-y^2},\qquad
+ \Bern(s)=\inf_{g\in\E_s}\|F-g\|_\infty .
+\]
+Only the values on the real line enter the error. Real and even
+symmetrization, by averaging with $\overline{g(\bar z)}$ and then
+with $g(-z)$, cannot increase it.
+
+\begin{theorem}\label{th:degree}
+The continuous function $\Bern$ decreases strictly from $\Bern(0)=1/2$
+to zero at infinity. As $X\to\infty$,
+\begin{align}
+ E_n(X)&\longrightarrow\Bern(s)
+ &&\text{if }2n/\sqrt X\to s\in[0,\infty),\label{eq:scale}\\
+ \frac{d(X,\delta)}{\sqrt X}
+ &\longrightarrow \frac{\Bern^{-1}(\delta_0)}2
+ &&\text{if }\delta\to\delta_0\in(0,1/2),\label{eq:fixed}\\
+ \frac{d(X,\delta)}{\sqrt{X\log(1/\delta)}}&\longrightarrow1
+ &&\text{if }\delta\to0,\quad \log(1/\delta)=o(X).\label{eq:moving}
+\end{align}
+Both degree limits hold also if the polynomial must be nonconstant
+and the error must be strictly less than $\delta$.
+\end{theorem}
+
+Aggarwal and Alman \cite[Definition~1, Theorem~2 and Remark~5]{AA}
+ask about the coefficient in the fourth regime of their degree
+bounds, particularly at fixed tolerance. They require a nonconstant
+polynomial and a strict error inequality. With $X$ in place of their $B$, their third regime
+already gives \eqref{eq:moving} when, in addition,
+$\log X=o(\log(1/\delta))$. For fixed $\delta\in(0,1/2)$ the
+coefficient in the units of their remark is
+\[
+ \frac{\Bern^{-1}(\delta)}{2\sqrt{\log(1/\delta)}} .
+\]
+This is a variational description in one parameter. No elementary
+formula for $\Bern^{-1}$ is assumed.
+
+\subsection*{Why a Gaussian appears}
+
+Putting $x=y^2$ gives the exact identity
+\begin{equation}\label{eq:square}
+ E_n(X)=\min_{q\in\Pi_{2n}}\max_{|y|\le\sqrt X}|F(y)-q(y)|.
+\end{equation}
+Indeed, taking the even part cannot increase the error on this
+symmetric interval, and every even $q$ here has the form $p(y^2)$.
+The ratio of degree to interval radius is therefore $2n/\sqrt X$.
+
+The passage from polynomials on expanding intervals to entire
+functions is classical. See Lubinsky \cite[\S2]{Lub} for background.
+More directly, Ganzburg \cite[Theorems~1.1(a) and 1.2]{Ganz}
+bounds the limiting lower and upper errors for degree $m$ on
+$[-m/s,m/s]$ by $\Bern(s)$ from below and $\Bern(s-)$ from above
+when applied to $F$. His Lemma~2.1(b) gives precisely the growth
+bound used here for real-axis bounded functions of exponential
+type. Thus for $s>0$, \eqref{eq:scale} follows from the known limit
+theory, continuity and a squeeze between two nearby values of $s$
+in \eqref{eq:square}. We include a direct proof below. Inverting
+the curve for \emph{every} prescribed tolerance requires ruling
+out flat intervals. Also, a limit at fixed $s$ by itself does
+not justify sending $\delta$ to zero. We treat these two issues
+separately.
+
+\section{Why increasing the allowed type always helps}
+
+\subsection*{Existence and continuity}
+
+For $g\in\E_s$ one can replace $C_g$ by $\|g\|_\infty$.
+In the upper half-plane apply the maximum principle to the bounded
+function $g(z)e^{isz}$ divided by $1-i\epsilon z$.
+On a semicircle of radius $R$ the quotient is at most
+$C_g/(\epsilon R)$ in absolute value. Let $R\to\infty$ and then
+$\epsilon\downarrow0$. Reverse the signs in the lower half-plane.
+
+Consequently, a sequence with bounded real norms and bounded types
+has a locally uniformly convergent subsequence by Montel's theorem.
+If its type bounds tend to $s$, the limit belongs to $\E_s$.
+Applying this to a minimizing sequence gives a minimizer.
+It also gives right continuity of the nonincreasing function $\Bern$,
+by taking minimizers at types decreasing to $s$ and passing to the
+limit at each real point. Left continuity at $s>0$ follows by
+replacing $g(y)$ by $g(ry)$ for $0<r<1$. The additional error is
+at most $\|F-F(r\,\cdot)\|_\infty$, which tends to zero as $r\uparrow1$
+by uniform convergence on compact sets and Gaussian decay.
+
+Liouville's theorem gives $\Bern(0)=1/2$. A zero error at finite
+$s$ would force a minimizer to agree with $F$ throughout the
+complex plane, contradicting $F(iy)=e^{y^2}$. Finally, the Gaussian
+Fourier integral gives
+\begin{equation}\label{eq:fourier}
+ F(y)=\frac1{2\sqrt\pi}\int_{\RR} e^{-\omega^2/4}e^{i\omega y}\dd\omega,
+ \qquad
+ \Bern(s)\le\frac2{\sqrt\pi}\int_{s/2}^{\infty}e^{-u^2}\dd u,
+\end{equation}
+by keeping $|\omega|\le s$. In particular $\Bern(s)\to0$.
+
+\subsection*{An approximation with room in the frequency interval}
+
+\begin{lemma}\label{lem:cut}
+For $s>0$ the value $\Bern(s)$ is unchanged if the competitors are
+real on $\RR$, rapidly decreasing there with all their derivatives,
+and in some $\E_t$ with $t<s$. They may be chosen even, with
+Fourier transform supported in $[-t,t]$.
+\end{lemma}
+\begin{proof}
+Take a real even minimizer $g$ at $s$ and first dilate by a factor
+$r<1$ close to one as above. Let $\psi$ be a nonnegative even
+smooth function of integral one supported in $[-1/2,1/2]$, and put
+\[
+ \chi(z)=\left(\int_{\RR}\psi(u)e^{iuz}\dd u\right)^2,\qquad
+ h(z)=g(rz)\chi(z/R).
+\]
+On the line $0\le\chi\le1$ and $\chi(0)=1$. Therefore
+\[
+ \|F-h\|_\infty\le\|F-g(r\,\cdot)\|_\infty+
+                      \|(1-\chi(\cdot/R))F\|_\infty .
+\]
+The last term tends to zero as $R\to\infty$, and $t=rs+1/R<s$
+for all sufficiently large $R$. Integration by parts in the
+cutoff integral gives, for every integer $N>0$,
+\[
+ |h(z)|\le C_{N,R}(1+|z|)^{-N}e^{t|\operatorname{Im}z|}.
+\]
+Cauchy's formula on circles of radius one gives rapid decrease of
+all derivatives on the line as well. For $\omega>t$ move the
+line of integration in $\widehat h(\omega)=
+\int_\RR h(y)e^{-i\omega y}\dd y$ down by $iT$.
+The vertical sides vanish by the displayed bound with $N=2$, and
+the shifted integral is $O(e^{-(\omega-t)T})$. Letting $T\to\infty$
+gives zero. For $\omega<-t$ shift upwards.
+\end{proof}
+
+\subsection*{A flat interval would force compact support}
+
+\begin{lemma}\label{lem:strict}
+If $0\le t<s$, then $\Bern(t)>\Bern(s)$.
+\end{lemma}
+\begin{proof}
+In the real space $C_0(\RR)$ of continuous functions vanishing at
+infinity, take the closure of the subspace of real Schwartz
+functions extending to $\E_u$ for some $u<s$.
+By Lemma~\ref{lem:cut} its distance from $F$ is $E=\Bern(s)>0$.
+Hahn--Banach and the representation theorem for $C_0(\RR)^*$
+give a real signed measure $\nu$ of total variation one annihilating
+the subspace and satisfying $\int F\dd\nu=E$.
+In fact $\int g\dd\nu=0$ for any $g\in\E_u$, $u<s$, real on the
+line. Multiply by $\chi(\cdot/R)$ as in the lemma without first
+dilating. For large $R$ the product lies in the subspace, and
+dominated convergence removes the cutoff.
+
+Suppose $\Bern(t)=E$ and let $g$ be a real minimizer at $t$.
+Since $\|F-g\|_\infty=E$ and $\int(F-g)\dd\nu=E$, equality in
+the total variation bound implies
+$(F-g)\dd\nu=E\dd|\nu|$. Fix an integer $k\ge1$ and set
+\[
+ W_\epsilon(y)=
+   \left(\frac{2(1-\cos(\epsilon y))}{\epsilon^2}\right)^k .
+\]
+This bounded multiplier has type at most $k\epsilon$.
+For $0<k\epsilon<s-t$ the product $gW_\epsilon$ is annihilated,
+so
+\[
+ E\int W_\epsilon\dd|\nu|=\int F W_\epsilon\dd\nu .
+\]
+The use of $W_\epsilon$ avoids assuming any moments of $\nu$.
+Indeed $0\le W_\epsilon(y)\le y^{2k}$ and
+$W_\epsilon(y)\to y^{2k}$. Fatou's lemma on the left and dominated
+convergence on the right, where $y^{2k}F(y)$ is bounded, yield
+\[
+ E\int y^{2k}\dd|\nu|\le\int y^{2k}F(y)\dd|\nu|.
+\]
+Choose $R>0$ with $F(y)\le E/2$ for $|y|\ge R$.
+Splitting the last integral gives
+$\int y^{2k}\dd|\nu|\le 2R^{2k}/E$ for every $k$. Hence
+$|\nu|(\{|y|\ge R'\})\le(2/E)(R/R')^{2k}$ for every $R'>R$.
+Letting $k\to\infty$ forces support in $[-R,R]$.
+
+The Fourier transform of a compactly supported measure is entire.
+Here it vanishes on $(-s,s)$ because $\nu$ annihilates the
+corresponding sines and cosines. Thus it vanishes identically.
+All moments of $\nu$ are zero, and polynomial density on $[-R,R]$
+forces $\nu=0$. This contradicts total variation one.
+\end{proof}
+
+\section{From a scaled polynomial to the degree at fixed error}
+
+We prove \eqref{eq:scale} directly, using the coordinate in which
+algebraic polynomials become trigonometric polynomials. Set
+$T=\sqrt X/2$ and
+\[
+ x=\frac X2\bigl(1-\cos(y/T)\bigr),\qquad
+ F_X(y)=\exp\!\left(-2T^2(1-\cos(y/T))\right).
+\]
+The interval $|y|\le\pi T$ covers $0\le x\le X$.
+Taylor expansion on bounded sets and
+$1-\cos\theta\ge2\theta^2/\pi^2$ for $|\theta|\le\pi$ give
+\begin{equation}\label{eq:window}
+ \sup_{|y|\le\pi T}|F_X(y)-F(y)|\longrightarrow0 .
+\end{equation}
+Indeed, outside any fixed central interval both terms are bounded
+by $e^{-4y^2/\pi^2}$ throughout the indicated range.
+
+Assume $n/T\to s$. A best polynomial exists by finite
+dimensionality. After substitution it is an even trigonometric
+polynomial of type at most $n/T$. Its real norm is at most $3/2$,
+since $E_n(X)\le1/2$ and the substitution stays in $[0,X]$ for
+all real $y$. Along a sequence realizing the lower limit of the
+errors, take a locally uniform subsequential limit as in Section~2.
+It belongs to $\E_s$. Applying \eqref{eq:window} at each fixed $y$
+shows that $\liminf E_n(X)\ge\Bern(s)$.
+
+For the reverse bound when $s>0$, take the even approximant $h$
+of Lemma~\ref{lem:cut} of type $t<s$ and error at most
+$\Bern(s)+\epsilon$. Its periodization
+\[
+ H_T(y)=\sum_{\ell\in\mathbb Z}h(y+2\pi T\ell)
+\]
+differs from $h$ by $o(1)$ uniformly for $|y|\le\pi T$, because
+the other translates are bounded in sum by a constant times
+$\sum_{\ell\ne0}(1+(2|\ell|-1)\pi T)^{-2}$.
+The Fourier coefficient at index $j$ is
+$\widehat h(j/T)/(2\pi T)$ by integration over the line.
+It vanishes when $|j|>tT$. Fourier uniqueness therefore makes
+$H_T$ a real even trigonometric polynomial. Each $\cos(jy/T)$
+is a polynomial in $\cos(y/T)$ of degree $|j|$, so $H_T$ comes
+from a polynomial in $x$ of degree at most $\lfloor tT\rfloor\le n$
+eventually. Equation \eqref{eq:window} gives
+$\limsup E_n(X)\le\Bern(s)+\epsilon$. Let $\epsilon\downarrow0$.
+For $s=0$ the constant $1/2$ gives the upper bound directly.
+
+Now let $\delta\to\delta_0\in(0,1/2)$ and set
+$s_0=\Bern^{-1}(\delta_0)$. For $0<s_-<s_0<s_+$,
+the errors at degrees $\lfloor s_-T\rfloor$ and
+$\lceil s_+T\rceil$ are eventually strictly above and strictly
+below $\delta$, respectively, by Lemma~\ref{lem:strict} and
+\eqref{eq:scale}. This proves \eqref{eq:fixed} on letting
+$s_-,s_+\to s_0$. These brackets work for either error convention,
+and the best constant eventually fails.
+
+\section{Two uniform error estimates}\label{sec:tails}
+
+The preceding argument controls fixed values of the rescaled
+degree. For changing tolerances we need estimates that remain
+valid as that degree becomes small or large. The first also
+describes how the error begins to fall from $1/2$.
+
+\begin{proposition}\label{pr:tails}
+Put $a=X/2$ and take $n\ge1$.
+For $r=n^2/X\to0$ we have
+\begin{equation}\label{eq:flat}
+ 1-2E_n(X)=r(1+\log(1/r))+O\!\left(r^2\log^2(1/r)\right).
+\end{equation}
+For the other end put
+\[
+ \xi=\arsinh(n/a),\qquad b=\sqrt{n^2+a^2},\qquad
+ R=n\xi+a-b .
+\]
+As $n\to\infty$ and $n/\sqrt X\to\infty$,
+\begin{equation}\label{eq:fast}
+ E_n(X)=\frac{a e^{-R}}{n\sqrt{2\pi b}}
+            \left(1+O\!\left(\frac b{n^2}\right)\right).
+\end{equation}
+The implicit constants are absolute. In particular,
+\eqref{eq:flat} holds for all sufficiently small $r$, and the
+relative error bound in \eqref{eq:fast} holds for all sufficiently
+small $b/n^2$.
+\end{proposition}
+
+\subsection*{When a constant is nearly optimal}
+
+Write $E=E_n(X)$, $M=\max_{[0,X]}|p|$ for a best polynomial
+$p$, and $\ell=\log(1/r)$. Markov's polynomial inequality on
+$[0,X]$ gives $\max|p'|\le2rM$. On $[\ell,X]$ we have
+$|p|\le E+r$ because $e^{-\ell}=r$. This interval is nonempty
+for small $r$ since $X=n^2/r$. Comparing with $p(\ell)$ bounds
+$M$ on the remaining interval as well. In particular,
+\[
+ M\le E+r+2r\ell M,\qquad 1-2E\le r+2r\ell M,
+\]
+where the second inequality uses $p(0)\ge1-E$. Since $E\le1/2$,
+we obtain $M\le1/2+O(r\ell)$ and the required upper bound on
+$1-2E$.
+
+For a matching polynomial let
+\[
+ h=r(1+\ell),\qquad A=h-4h^2,\qquad E_0=(1-A)/2.
+\]
+For small $r$, $0<A<1$. In the coordinate $x=a(1-\cos\theta)$ set
+\[
+ W=\left(\frac{\sin(n\theta/2)}{n\sin(\theta/2)}\right)^2,
+ \qquad p(x)=E_0\cos(n\theta)+A W .
+\]
+The value at $\theta=0$ is taken by continuity. As the squared
+modulus of $n^{-1}\sum_{j=0}^{n-1}e^{ij\theta}$, the function $W$
+lies between zero and one and is a polynomial in $\cos\theta$
+of degree at most $n-1$. The added term raises the fit near
+$x=0$ without forcing the oscillations far from zero to grow.
+
+Using $rx=n^2\sin^2(\theta/2)$, we get
+\[
+ p(x)-E_0=W\bigl(A-(1-A)rx\bigr)\le e^{-x}.
+\]
+Indeed, the minimum of $e^{-x}+(1-A)rx$ over $x\ge0$ is
+$(1-A)r(1+\log(1/((1-A)r)))\ge(1-A)h\ge A$.
+If the bracket is negative the inequality is immediate, and
+otherwise we use $W\le1$.
+
+For the opposite inequality write, for $x>0$,
+\[
+ p(x)+E_0=(1-A)\cos^2(n\theta/2)+
+                   \frac A{rx}\sin^2(n\theta/2).
+\]
+For $x\ge1$, both coefficients are at least $e^{-x}$ for small
+$r$, since $1-A\to1$, $A/r\to\infty$ and $xe^{-x}\le1/e$.
+For $0\le x\le1$, $\sin^2(n\theta/2)=rxW\le rx$.
+Also $W\ge1-rx$, as follows by averaging
+$1-\cos((i-j)\theta)\le(i-j)^2(1-\cos\theta)$ over
+$0\le i,j<n$ and using the average $(n^2-1)/6$ of $(i-j)^2$.
+Consequently
+\[
+ p(x)+E_0=(1-A)\cos^2(n\theta/2)+A W\ge1-rx\ge e^{-x}.
+\]
+The last inequality follows from the chord of $e^{-x}$ on $[0,1]$
+when $r\le1-e^{-1}$. Hence $E\le E_0$, proving \eqref{eq:flat}.
+
+\subsection*{When the error is small}
+
+We next prove \eqref{eq:fast}. The size of the first omitted
+Fourier coefficient alone does not determine the minimax error.
+We compare the whole tail to a geometric progression, for which
+an oscillating error of known amplitude is available.
+
+In the coordinate $x=a(1-\cos\theta)$, let $u_j$ be the Fourier
+coefficient at frequency $n+j$ of $e^{a(\cos\theta-1)}$, for $j\ge1$.
+Set $\rho=e^{-\xi}$ and $C=e^{-R}/\sqrt{2\pi b}$.
+Shift the integration contour from $\theta$ to $\theta-i\xi$.
+The vertical sides cancel by periodicity. Using $a\sinh\xi=n$
+and $a\cosh\xi=b$ and taking the real part gives
+\begin{equation}\label{eq:shift}
+ u_j=\frac{e^{-R}\rho^j}{2\pi}
+ \int_{-\pi}^{\pi} e^{-b(1-\cos\theta)}
+     \cos\!\bigl(n(\theta-\sin\theta)+j\theta\bigr)\dd\theta .
+\end{equation}
+On this interval $1-\cos\theta\ge2\theta^2/\pi^2$ and
+$|\theta-\sin\theta|\le|\theta|^3/6$. Replacing the last cosine
+by one in the integral costs at most
+\[
+ C_1\int_\RR e^{-2b\theta^2/\pi^2}
+          (n^2\theta^6+j^2\theta^2)\dd\theta
+   = O\bigl(b^{-1/2}(n^2/b^3+j^2/b)\bigr).
+\]
+The difference between the remaining weight and
+$e^{-b\theta^2/2}$ is bounded by
+$C_2 b\theta^4 e^{-2b\theta^2/\pi^2}$, by Taylor's theorem and
+the mean value theorem. This costs $O(b^{-3/2})$ after integration,
+and extending the Gaussian integral to $\RR$ costs exponentially
+little for $b\ge1$. Its value is $\sqrt{2\pi/b}$. Since $n\le b$,
+\[
+ |u_j-C\rho^j|\le C_3 C\rho^j(1+j^2)/b .
+\]
+Define
+\[
+ V=\frac{C\rho}{1-\rho^2}=\frac{Ca}{2n}.
+\]
+Since $\sum_{j\ge1}j^2\rho^j=\rho(1+\rho)/(1-\rho)^3$ and
+$n/b=(1-\rho^2)/(1+\rho^2)\le 2(1-\rho)$, summing gives
+\begin{equation}\label{eq:sum}
+ \sum_{j\ge1}|u_j-C\rho^j|
+   =O\!\left(\frac{C\rho}{b(1-\rho)^3}\right)
+   =O(Vb/n^2).
+\end{equation}
+
+For $z=e^{i\theta}$ consider the real even function
+\[
+ H(\theta)=2V\,\operatorname{Re}
+       \left(z^n\frac{z-\rho}{1-\rho z}\right).
+\]
+The factor in this expression has the expansion
+\[
+ \frac{z-\rho}{1-\rho z}
+    =-\rho+(1-\rho^2)\sum_{j=1}^{\infty}\rho^{j-1}z^j .
+\]
+Thus the Fourier coefficient of $H$ at $n+j$ is exactly
+$V(1-\rho^2)\rho^{j-1}=C\rho^j$ for $j\ge1$.
+On the upper semicircle the factor has modulus one and moves
+from $1$ to $-1$ with positive imaginary part in the interior.
+The continuous argument of the full product starting at zero
+therefore ends at $(n+1)\pi$. Its derivative is
+\[
+ n+\frac{1-\rho^2}{1-2\rho\cos\theta+\rho^2}>0.
+\]
+It follows that $H$ attains $2V$ and $-2V$ alternately at
+$n+2$ points of $[0,\pi]$. A polynomial in $\cos\theta$ of
+degree at most $n$ giving error strictly below $2V$ would have
+to alternate in sign there and hence have at least $n+1$
+distinct roots. The zero polynomial already attains error $2V$.
+
+This comparison uses a classical one-pole approximation.
+Indeed, with $v=\cos\theta$ and $T_j(v)=\cos(j\theta)$,
+\[
+ \frac{H(\theta)}{2V}=
+ \frac{T_{n+1}(v)-2\rho T_n(v)+\rho^2 T_{n-1}(v)}
+      {1-2\rho v+\rho^2}.
+\]
+After polynomial division the remainder is a multiple of a
+reciprocal linear function. See Kraus, Vassilevski and Zikatanov
+\cite[Theorem~2.1]{KVZ} for the corresponding best polynomial
+and Gutknecht and Trefethen \cite{GT} for the broader use of
+Blaschke products in real Chebyshev approximation.
+
+To transfer the exact error for $H$ to the exponential, remove the
+modes $|k|\le n$ of $e^{a(\cos\theta-1)}-H(\theta)$.
+These modes together form an allowed polynomial in $\cos\theta$.
+The remaining function has norm at most
+$2\sum_{j\ge1}|u_j-C\rho^j|$, since the negative frequencies
+give the same contribution as the positive ones. Both Fourier
+series converge absolutely. Distance to the polynomial space
+is unchanged by adding an allowed polynomial, and changes by
+at most the norm of any other perturbation. Thus \eqref{eq:sum}
+gives $E_n(X)=2V+O(Vb/n^2)$. Since $2V=Ca/n$, this proves
+\eqref{eq:fast}.
+
+\section{Consequences for the Gaussian and for small tolerances}
+
+For each fixed $s>0$, take $X=4n^2/s^2$ and let $n\to\infty$.
+Then $r=s^2/4$, and direct expansion at $n/a=0$ gives
+\[
+ R\to s^2/4,\qquad b/n^2\to 2/s^2,\qquad
+ \frac{a}{n\sqrt{2\pi b}}\to\frac1{s\sqrt\pi}.
+\]
+For all sufficiently small fixed $s$ we may apply
+\eqref{eq:flat} with the same error constant. For all sufficiently
+large fixed $s$, the same holds for \eqref{eq:fast} once $n$
+is large enough. Passing to the limit by \eqref{eq:scale} gives
+\begin{align*}
+ \Bern(s)&=\frac12-\frac{s^2}8\left(1+\log\frac4{s^2}\right)
+          +O\!\left(s^4\log^2(1/s)\right)
+     &&(s\downarrow0),\\
+ \Bern(s)&=\frac{e^{-s^2/4}}{\sqrt\pi\,s}
+           \left(1+O(s^{-2})\right)
+     &&(s\to\infty).
+\end{align*}
+
+To prove \eqref{eq:moving}, return to the finite interval and set
+$L=\log(1/\delta)$. Assume $L\to\infty$ and $L=o(X)$.
+For a fixed $c>0$ take an integer $n\sim c\sqrt{XL}$.
+Then $n/a\to0$, $b/n^2=O(1/L)$ and
+\[
+ R=\frac{n^2}{2a}\left(1+O((n/a)^2)\right)\sim c^2 L,
+ \qquad
+ \frac{a}{n\sqrt{2\pi b}}\sim\frac1{2c\sqrt{\pi L}} .
+\]
+The logarithm of the prefactor is $o(L)$.
+By \eqref{eq:fast}, $-\log E_n(X)/L\to c^2$.
+For $c<1$ the error eventually exceeds $\delta$, and for $c>1$
+it is strictly smaller. Taking $c$ arbitrarily close to one
+on either side proves the remaining degree limit of
+Theorem~\ref{th:degree} under either convention.
+
+\subsection*{An example in decay times}
+
+With tolerance $1/4$ the degree is asymptotic to $K\sqrt X$
+where $K=\Bern^{-1}(1/4)/2$. Even without computing the extremal
+function we can locate $K$ between simple bounds. For $X\ge\log4$
+a successful polynomial satisfies $p(0)\ge3/4$,
+$p(\log4)\le1/2$ and $\max_{[0,X]}|p|\le5/4$.
+The mean value theorem and Markov's inequality imply
+$n^2/X\ge1/(10\log4)$. On the other hand,
+\eqref{eq:fourier} gives $\Bern(2)\le e^{-1}/\sqrt\pi<1/4$
+by bounding $e^{-u^2}$ by $u e^{-u^2}$ for $u\ge1$. Hence
+\[
+ \frac1{\sqrt{10\log4}}\le K<1 .
+\]
+In particular, quadrupling a long interval asymptotically doubles
+the required degree. If the tolerance instead decreases to $1/X$,
+the degree is asymptotic to $\sqrt{X\log X}$.
+These conclusions concern a uniform absolute error. Controlling
+the error as a fraction of the instantaneous intensity would
+require much tighter accuracy near $X$.
+
+\par\medskip\noindent\makebox[\linewidth]{\parbox{.81\linewidth}{\centering\small\hyphenpenalty=10000\relax AI disclosure. Codex assisted with lean 4 computation checks, literature searches and manuscript Paraphrasing.}}\par
+\begin{thebibliography}{9}
+
+\bibitem{AA}
+A.~Aggarwal and J.~Alman.
+\href{https://doi.org/10.4230/LIPIcs.CCC.2022.22}{Optimal-degree
+polynomial approximations for exponentials and Gaussian kernel
+density estimation}.
+\emph{37th Computational Complexity Conference},
+LIPIcs \textbf{234} (2022), article 22, 1--23.
+
+\bibitem{Ganz}
+M.~I.~Ganzburg.
+\href{https://doi.org/10.1007/s40315-021-00364-x}{Asymptotic
+behaviour of the error of polynomial approximation of functions
+like $|x|^{\alpha+i\beta}$}.
+\emph{Comput. Methods Funct. Theory} \textbf{21} (2021), 73--94.
+Theorem numbers follow
+\href{https://arxiv.org/abs/2103.09376v2}{arXiv:2103.09376v2}.
+
+\bibitem{GT}
+M.~H.~Gutknecht and L.~N.~Trefethen.
+\href{https://doi.org/10.1137/0719022}{Real polynomial Chebyshev
+approximation by the Carath\'eodory--Fej\'er method}.
+\emph{SIAM J. Numer. Anal.} \textbf{19} (1982), 358--371.
+
+\bibitem{KVZ}
+J.~K.~Kraus, P.~S.~Vassilevski and L.~T.~Zikatanov.
+\href{https://doi.org/10.2478/cmam-2012-0026}{Polynomial of best
+uniform approximation to $1/x$ and smoothing in two-level methods}.
+\emph{Comput. Methods Appl. Math.} \textbf{12} (2012), 448--468.
+See also the \href{https://arxiv.org/abs/1002.1859}{preprint}.
+
+\bibitem{Lub}
+D.~S.~Lubinsky.
+\href{https://doi.org/10.1007/978-3-319-59912-0_11}{Scaling limits
+of polynomials and entire functions of exponential type}.
+In \emph{Approximation Theory XV, San Antonio 2016},
+Springer, 2017, pp.~219--238.
+
+\end{thebibliography}
+\end{document}

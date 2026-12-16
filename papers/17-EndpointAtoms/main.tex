@@ -1,0 +1,583 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=23.5mm,right=23.5mm,top=22mm,bottom=23.5mm]{geometry}
+\ifdefined\XeTeXversion\else\usepackage[T1]{fontenc}\usepackage{lmodern}\fi
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm}
+\definecolor{ink}{RGB}{18,72,106}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\Var}{\operatorname{Var}}
+
+\definecolor{NoteInk}{RGB}{21,52,80}
+\definecolor{NoteLink}{RGB}{15,74,108}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NoteLink,citecolor=NoteLink,urlcolor=NoteLink,
+  pdfauthor={Kaizhe Zhang and Mingkang Zhao},pdftitle={A reverse Chernoff bound for sums with atoms at their upper endpoints},pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{2.7em}
+\setlength{\parindent}{1.35em}
+\setlength{\footskip}{26pt}
+\clubpenalty=7500
+\widowpenalty=7500
+\displaywidowpenalty=5000
+\raggedbottom
+\AddToHook{env/thebibliography/begin}{\small\raggedright}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.85ex \@plus -.7ex \@minus -.2ex}{1.25ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{NoteInk}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2.3ex \@plus -.55ex \@minus -.2ex}{.9ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries\color{NoteInk}}}
+\renewcommand{\@maketitle}{%
+  \newpage\begingroup\centering
+  {\fontsize{17.4}{21.4}\selectfont\bfseries\color{NoteInk}\@title\par}
+  \vspace{10pt}\@author\par
+  \vspace{6pt}{\color{NoteInk}\hrule height .5pt}\endgroup}
+\makeatother
+\renewenvironment{abstract}{\par\vspace{10pt}\begingroup\small\noindent
+  \textbf{\textcolor{NoteInk}{Abstract.}}\enspace\ignorespaces}%
+  {\par\endgroup\vspace{3pt}}
+\newcommand{\NoteAuthor}{%
+  {\large Kaizhe Zhang\textsuperscript{1,*}\quad and\quad
+   Mingkang Zhao\textsuperscript{2}\par}
+  \vspace{5pt}
+  {\fontsize{9}{11.3}\selectfont
+  \textsuperscript{1}School of Energy and Environment, City University of Hong Kong,\\
+  Tat Chee Avenue, Kowloon, Hong~Kong~SAR,~China\par
+  \vspace{2pt}
+  \textsuperscript{2}School of Physics and Astronomy, Sun Yat-sen University,\\
+  2 Daxue Road, Zhuhai 519082, Guangdong,~China\par
+  \vspace{4pt}
+  \textsuperscript{*}Correspondence \href{mailto:kaizzhang9-c@my.cityu.edu.hk}{kaizzhang9-c@my.cityu.edu.hk} (K.Z.)\qquad
+  \href{mailto:zhaomk5@mail3.sysu.edu.cn}{zhaomk5@mail3.sysu.edu.cn} (M.Z.)\par
+  K.Z. \href{https://orcid.org/0009-0007-5676-122X}{ORCID 0009-0007-5676-122X}\qquad
+  M.Z. \href{https://orcid.org/0009-0003-4485-8092}{ORCID 0009-0003-4485-8092}\par}}
+
+\title{A reverse Chernoff bound for sums with atoms\\ at their upper endpoints}
+\author{\NoteAuthor}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How much can the optimized Chernoff bound overestimate the probability
+that a sum crosses a threshold? Suppose independent bounded real
+summands each attain their own maximum with probability at least
+$\delta>0$. If the optimized upper bound is $e^{-J}$, we prove a
+lower bound $b_\delta e^{-J}/(1+J)$ with an explicit positive constant
+depending only on $\delta$. The remaining probability in each summand
+can be distributed arbitrarily below its maximum. A threshold between
+the last two attainable values of a sum of fair signs shows that the
+power of $1+J$ is optimal. Applied to all projections, the estimate
+bounds half-space depth in terms of the Cram\'er transform, including
+on faces of the support hull.
+\end{abstract}
+
+\section{A threshold near the largest possible reading}
+
+Consider a linear combination of measurements with known gains and
+independent random signs. A simple model is
+$X=\sum_{i=1}^n c_i\varepsilon_i$, where each $\varepsilon_i$ equals
+$1$ or $-1$ with equal probability. A large positive reading may
+require almost all contributions to align. An exponential bound on
+this event takes a one-dimensional optimization, even when counting
+all sign patterns would be impractical. How accurate is the bound?
+
+With ten unit gains, a threshold just above eight can be reached only
+if all ten signs are positive. At eight itself, a single negative sign
+is also allowed. The exact probability jumps from $2^{-10}$ to
+$11\cdot 2^{-10}$ as the threshold drops to eight. The optimized
+exponential bound is continuous there. Such gaps between attainable
+readings determine the worst possible error of the bound.
+
+\begin{theorem}\label{th:tail}
+Let $X_1,\ldots,X_n$ be independent bounded real random variables
+under $P$. For some $0<\delta\le1$, suppose
+\[
+ P(X_i\le v_i)=1,\qquad P(X_i=v_i)\ge\delta
+                  \quad (1\le i\le n).
+\]
+Write $X=\sum_i X_i$, $v=\sum_i v_i$ and, for $a\le v$, define
+\begin{equation}\label{eq:rate}
+  \psi(t)=\log\E_P e^{tX},\qquad
+  J(a)=\sup_{t\ge0}\{ta-\psi(t)\}.
+\end{equation}
+With natural logarithms and constants
+\begin{equation}\label{eq:constants}
+ \rho_\delta=\frac{1}{8(3+4/\delta^2)},\qquad
+ b_\delta=\frac{1}{e}
+        \min\left\{\rho_\delta^2,\frac{\rho_\delta\delta^2}{18}\right\},
+\end{equation}
+one has
+\begin{equation}\label{eq:tail}
+ \frac{b_\delta}{1+J(a)}e^{-J(a)}
+       \ \le\ P(X\ge a)\ \le\ e^{-J(a)} .
+\end{equation}
+No power $(1+J(a))^\gamma$ with $\gamma<1$ can replace $1+J(a)$
+in the lower bound with a positive constant depending only on
+$\delta$, even for equally weighted fair signs.
+\end{theorem}
+
+Thus $-\log P(X\ge a)$ exceeds $J(a)$ by at most
+$\log(1+J(a))+\log(1/b_\delta)$. The error depends on the optimized
+exponent and the endpoint mass, with no separate term for the number
+of measurements. The numerical constant is conservative. For fair signs
+one can use $\delta=1/2$, which gives
+$b_{1/2}=1/(152^2e)>1/64000$. Exact counting is much more informative
+when it is feasible in the ten-sign example.
+
+\subsection*{Relation to earlier estimates}
+
+Zhang and Zhou \cite[Lemma~1]{ZZ} give a general reverse
+Chernoff--Cram\'er inequality involving the moment generating function
+at several arguments. Their Theorem~9 treats binomial tails. For
+product measures, Gatzouras and Giannopoulos
+\cite[Theorem~4.6]{GG} obtain a tilted normal comparison in a restricted
+coordinate range, with an error involving the largest absolute tilt
+parameter. Our estimate allows an arbitrarily large tilt and retains
+the optimized exponent in \eqref{eq:rate}. It uses the uniform mass
+at the upper endpoints. The distributions may differ, and each may
+have a continuous component below its endpoint.
+
+The closest geometric comparison is the lower bound of Brazitikos
+and Pafis \cite[Theorem~4.9]{BP} for products of a symmetric compactly
+supported law with endpoint mass. In Section~\ref{sec:depth} we compare
+the two estimates directly. The present result concerns each
+threshold at finite $n$.
+
+\subsection*{Why the tilted mean is only part of the problem}
+
+If $\E_P X<a<v$, choose $t>0$ to maximize \eqref{eq:rate}.
+Weighting each outcome by $e^{tX-\psi(t)}$ gives a product law $Q$
+under which $X$ has mean $a$. Reversing this change of measure gives
+\begin{equation}\label{eq:identity}
+ P(X\ge a)= e^{-J(a)}
+       \E_Q\!\left[e^{-t(X-a)}\ind_{\{X\ge a\}}\right].
+\end{equation}
+Even if the event on the right is common under $Q$, most of its mass
+might lie far above $a$, where the exponential weight is tiny. We will first
+obtain a fixed probability on the required side of the mean. We then
+compare a reading with the reading obtained by moving one coordinate
+to its maximum. This step controls the weighted probability in
+\eqref{eq:identity}.
+
+\section{Keeping mass on the required side of the mean}
+
+We measure each coordinate by its nonnegative distance from its
+maximum. A large sum of the original readings corresponds to a small
+sum of these distances.
+
+\begin{lemma}\label{lem:side}
+Let $R_1,\ldots,R_n$ be independent, nonnegative, integrable random
+variables with $\Pr(R_i=0)\ge\delta$. Then
+\[
+ \Pr\left\{\sum_i R_i\le\sum_i\E R_i\right\}\ge\rho_\delta .
+\]
+\end{lemma}
+\begin{proof}
+Put $T=\sum_i(\E R_i-R_i)$. If $\sum_i\Pr(R_i>0)\le1/2$, then
+the probability that all variables vanish is at least $1/2$.
+Otherwise choose $h>0$ such that
+\[
+ \sum_i\Pr(R_i>h)\le\tfrac12\le\sum_i\Pr(R_i\ge h).
+\]
+Such an $h$ is a quantile of the finite sum of the marginal
+measures, since its mass above zero exceeds $1/2$. Mark coordinate
+$i$ whenever $R_i>h$ and mark a suitable fraction of the ties
+$R_i=h$, using independent coins. The marking probabilities $p_i$
+can be made to sum to $1/2$ by choosing the same fraction of ties
+in every coordinate.
+
+The event $A$ of no marks has probability at least $1/2$. Conditional
+on $A$, the variables remain independent, are supported on $[0,h]$,
+and still have probability at least $\delta$ of vanishing. Write
+$\E_A,\Pr_A$ for expectation and probability in this conditional
+law. The conditional mean of $T$ is
+\[
+ B=\E_A T
+   =\sum_{i:p_i>0}p_i
+      \big(\E[R_i\mid i\text{ marked}]
+                  -\E[R_i\mid i\text{ unmarked}]\big)
+   \ge\delta h/2 .
+\]
+Indeed the first conditional mean in a summand is at least $h$,
+while the second is at most $(1-\delta)h$.
+
+Put $S=T-B$ and $s^2=\E_A S^2$. If $s\le B$, the one-sided
+variance bound gives $\Pr_A(S\ge-B)\ge1/2$. To see this, apply
+Markov's inequality to $(S-s^2/B)^2$ on $\{S<-B\}$ to bound
+its probability by $s^2/(s^2+B^2)$.
+
+If $s>B$, the centered independent summands of $S$ have absolute
+values at most $h$. In the fourth moment expansion, the individual
+fourth moments sum to at most $h^2s^2$, and the paired terms contribute
+at most $3s^4$. Hence
+\[
+ \E_A S^4\le3s^4+h^2s^2\le(3+4/\delta^2)s^4 .
+\]
+H\"older's inequality gives
+$\E_A|S|\ge s^3/(\E_A S^4)^{1/2}$. As $\E_A S=0$,
+$\E_A S_+=\E_A|S|/2$. Cauchy--Schwarz therefore yields
+\[
+ \Pr_A(S>0)\ge\frac{(\E_A S_+)^2}{s^2}
+                 \ge\frac{1}{4(3+4/\delta^2)}.
+\]
+In both cases $T\ge0$ has at least the latter conditional probability.
+Multiplying by $\Pr(A)\ge1/2$ proves the lemma.
+\end{proof}
+
+\section{Controlling the exponential weight after tilting}
+
+For a probability law $Q$ with density with respect to $P$, write
+$\KL(Q\|P)=\E_Q\log(\dd Q/\dd P)$ for its relative entropy.
+The next lemma uses relative entropy to bound the weighted probability in \eqref{eq:identity}.
+
+\begin{lemma}\label{lem:discount}
+Under a product law $P=\bigotimes_{i=1}^n P_i$, let the coordinates
+$W_i$ be nonnegative and finite almost surely, with
+$P_i(W_i=0)\ge\delta$. Define
+\begin{equation}\label{eq:tilt}
+ Z_i=\E_{P_i} e^{-W_i},\qquad
+ \frac{\dd Q_i}{\dd P_i}=\frac{e^{-W_i}}{Z_i},\qquad
+ Q=\bigotimes_{i=1}^n Q_i .
+\end{equation}
+Put $J=\KL(Q\|P)$ and
+\[
+ T=\log\frac{\dd Q}{\dd P}-J=\sum_i(\E_Q W_i-W_i).
+\]
+Then
+\begin{equation}\label{eq:discount}
+      M:=\E_Q[e^{-T}\ind_{\{T\ge0\}}]
+           \ge \frac{b_\delta}{1+J}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The normalizers satisfy $\delta\le Z_i\le1$. Each $W_i$ has finite
+mean under $Q$, since $we^{-w}$ is bounded for $w\ge0$.
+Taking logarithms of the product density gives the stated formula
+for $T$ and $J=\sum_i\KL(Q_i\|P_i)$. By \eqref{eq:tilt},
+$Q_i(W_i=0)=P_i(W_i=0)/Z_i\ge\delta$. Lemma~\ref{lem:side}
+gives $\rho:=Q(T\ge0)\ge\rho_\delta$, so $M>0$.
+
+\medskip\noindent
+\textit{A consequence of a small weighted probability.}
+If $M>\rho^2/e$, the conclusion follows from \eqref{eq:constants}.
+In the other case put $\ell=\log(1/M)$, so
+$\ell\ge 1-2\log\rho\ge1$. Use the function
+$f(t)=\min\{1,\max\{t,0\}\}$, which rises linearly from zero to one.
+For $t\ge0$ we have $t-tf(t)\le1/4$. Jensen's inequality applied
+to $e^{-T}$ conditional on $T\ge0$ gives
+$\E_Q[T\mid T\ge0]\ge\log(\rho/M)$. Thus
+\begin{equation}\label{eq:ramp}
+ \E_Q[Tf(T)]\ge\E_Q T_+-\rho/4
+   \ge\rho\big(\log(\rho/M)-1/4\big)\ge\rho\ell/2 .
+\end{equation}
+This is a lower bound on the average size of the positive excursions
+when $M$ is small.
+
+\medskip\noindent
+\textit{Moving one coordinate to its endpoint.}
+Put $T_i=T+W_i$. This is the value of $T$ after setting the observed
+$W_i$ to zero and leaving its mean unchanged. It is independent of
+$W_i$ under $Q$. As $f(T)\le f(T_i)$,
+\begin{align}
+ \E_Q[(\E_Q W_i-W_i)f(T)]
+ &\le \E_Q W_i\,\E_Q f(T_i)-\E_Q[W_i f(T)]\notag\\
+ &=\E_Q[W_i\{f(T_i)-f(T_i-W_i)\}].\label{eq:replace}
+\end{align}
+For a fixed value $w\ge0$, the difference $f(T_i)-f(T_i-w)$ is
+at most $\min(1,w)$ and vanishes outside $0\le T_i\le1+w$.
+We can bound the probability of this interval using $M$ itself.
+On the event $W_i=0$ one has $T=T_i$, so independence gives
+\[
+ M\ge \frac{P_i(W_i=0)}{Z_i} e^{-1-w}
+                          Q(0\le T_i\le1+w).
+\]
+Combine this bound with the trivial probability bound one. When
+we integrate \eqref{eq:replace} over $w$, the density
+$e^{-w}/Z_i$ from \eqref{eq:tilt} cancels the growing factor $e^w$
+in the interval bound. More precisely,
+\begin{align}
+ \E_Q[W_i\{f(T_i)-f(T_i-W_i)\}]
+ &\le \E_{P_i}\!\left[W_i\min(1,W_i)
+          \min\left\{\frac{e^{-W_i}}{Z_i},
+                     \frac{eM}{P_i(W_i=0)}\right\}\right]\notag\\
+ &\le \frac{eM\ell}{\delta}\,\E_{P_i}\min(1,W_i^2).
+ \label{eq:coord}
+\end{align}
+For the last step bound both denominators below by $\delta$.
+For $w\le1$ use $eM w^2$, and for $1<w\le\ell$ use $eM\ell$.
+For $w>\ell$, $we^{-w}\le\ell e^{-\ell}=\ell M$ because
+$we^{-w}$ decreases on $[1,\infty)$.
+
+\medskip\noindent
+\textit{Bounding the coordinate contributions by relative entropy.}
+Let $V=e^{-W_i/2}$. By Jensen's inequality for the logarithm applied
+under $Q_i$ to $(\dd P_i/\dd Q_i)^{1/2}$,
+\begin{align}
+ \KL(Q_i\|P_i)
+ &\ge -\log\frac{(\E_{P_i}V)^2}{\E_{P_i}V^2}
+   \ge \Var_{P_i}(V)\notag\\
+ &\ge \delta\,\E_{P_i}(1-V)^2
+   \ge \frac{\delta}{9}\E_{P_i}\min(1,W_i^2).
+ \label{eq:kl}
+\end{align}
+Indeed $-\log u\ge1-u$ and $\E_{P_i}V^2\le1$ give the second
+inequality. For the third, write the variance as half the mean
+squared difference of independent copies and keep the pairs in
+which one copy equals one. Finally
+$1-e^{-w/2}\ge\min(1,w)/3$ by concavity on $[0,1]$ and monotonicity
+thereafter.
+
+Summing \eqref{eq:replace} and using \eqref{eq:coord} and
+\eqref{eq:kl} now gives
+\[
+    \rho\ell/2\le\E_Q[Tf(T)]\le 9 e M\ell J/\delta^2 .
+\]
+Since $\ell\ge1$, this case requires $J>0$ and implies
+$M\ge\rho_\delta\delta^2/(18eJ)$. Together with the first case,
+this proves \eqref{eq:discount}.
+\end{proof}
+
+\section{Returning to the original distribution}
+
+\begin{proof}[Proof of the bounds in Theorem~\ref{th:tail}]
+The upper bound follows by applying Markov's inequality to $e^{tX}$
+and optimizing over $t\ge0$. For $a\le\E_P X$, Jensen's inequality
+gives $J(a)=0$. Lemma~\ref{lem:side} applied to $R_i=v_i-X_i$
+gives $P(X\ge a)\ge\rho_\delta\ge b_\delta$. This covers constant
+sums as well.
+
+At $a=v$, bounded convergence gives
+\[
+  e^{-J(v)}=\inf_{t\ge0}\E_P e^{-t(v-X)}
+           =P(X=v)=\prod_i P(X_i=v_i)>0 .
+\]
+For $\E_P X<a<v$, the function $\psi'(t)$ is the mean of $X$ under
+the law with density $e^{tX-\psi(t)}$ relative to $P$. Its derivative
+is the variance under this law, strictly positive since $X$ is
+nonconstant. The mean tends to $v$ as $t\to\infty$ because
+$\E_P[(v-X)e^{-t(v-X)}]\to0$ and the normalizing denominator tends
+to $P(X=v)>0$. Differentiation is justified by boundedness. Thus
+there is a unique $t>0$ for which $\psi'(t)=a$, and it attains
+the supremum in \eqref{eq:rate}.
+
+Apply Lemma~\ref{lem:discount} to $W_i=t(v_i-X_i)$. Each zero atom
+has the required mass. The density in \eqref{eq:tilt} multiplies
+out to $e^{tX-\psi(t)}$, whence $J=ta-\psi(t)=J(a)$ and
+$T=t(X-a)$. Integrating $\dd P/\dd Q=e^{-J-T}$ on $\{X\ge a\}$
+proves \eqref{eq:identity}. The lower bound follows from
+\eqref{eq:discount}.
+\end{proof}
+
+\subsection*{The unavoidable loss between adjacent readings}
+
+\begin{proof}[Proof of optimality in Theorem~\ref{th:tail}]
+For $n$ independent fair signs of unit weight, take
+\[
+ z_n=1-\frac{1}{\log n},\qquad a_n=n-2z_n,\qquad n\ge3 .
+\]
+A single negative sign reduces the reading to $n-2<a_n$. Hence
+$P(X\ge a_n)=2^{-n}$. Now $\psi(t)=n\log\cosh t$. Solving
+$\tanh t=1-2z_n/n$ gives
+\[
+ J(a_n)=n\log 2-nH(z_n/n),\qquad
+ H(u)=-u\log u-(1-u)\log(1-u),
+\]
+where $0\log0=0$. The first term of $nH(z_n/n)$ is
+$z_n\log n-z_n\log z_n=\log n+O(1)$, and the second is bounded.
+Thus
+\[
+ \frac{e^{-J(a_n)}}{P(X\ge a_n)}
+     =\exp\{nH(z_n/n)\}
+\]
+is bounded above and below by positive constants times $n$ as
+$n\to\infty$. So is $1+J(a_n)$. This rules out every smaller
+power in the denominator for a bound uniform over real thresholds.
+\end{proof}
+
+The same computation quantifies the opening example. As the
+threshold decreases to eight from above, the ratio for ten fair signs
+tends to $\exp\{10H(1/10)\}=10(10/9)^9$, about $25.8$. For arbitrary
+real gains $c_i$ the exponent still takes the simple form
+\[
+   J(a)=\sup_{t\ge0}
+      \left\{ta-\sum_i\log\cosh(tc_i)\right\}.
+\]
+Every nonzero term reaches its maximum $|c_i|$ with probability
+$1/2$. Zero gains cause no problem. Variational descriptions of
+Cram\'er transforms for weighted signs are classical, see
+Zajkowski \cite[Theorem~1.1]{Zaj}. Here the bound compares that
+exponent with the actual tail at the specified threshold.
+
+\subsection*{Why the constant depends on the endpoint mass}
+
+Let a single sign be positive with probability $\varepsilon$ and
+negative otherwise. At $a=1/2$ the true probability is $\varepsilon$.
+For $\varepsilon<3/4$ the optimizing tilt makes the positive
+probability $3/4$, since that is the probability required for mean
+$1/2$. Thus
+\[
+ J(1/2)=\tfrac34\log\frac{3/4}{\varepsilon}
+        +\tfrac14\log\frac{1/4}{1-\varepsilon}
+        =\tfrac34\log(1/\varepsilon)+O(1)
+                \quad(\varepsilon\downarrow0).
+\]
+Consequently $(1+J(1/2))e^{J(1/2)}\varepsilon\to0$. Even in one
+dimension the constant cannot be uniform over vanishing endpoint
+masses. The theorem makes no assertion for arbitrary continuous laws.
+
+\section{From one linear reading to half-space depth}\label{sec:depth}
+
+Suppose several linear readings of the same random signs are stored.
+The readings can be dependent, even if the signs are independent.
+For a random vector $Y$ in $\R^d$ define its half-space depth at $x$
+by
+\[
+ D_Y(x)=\inf_{\|\theta\|_2=1}
+            P\{\langle\theta,Y\rangle\ge\langle\theta,x\rangle\}.
+\]
+This is the smallest probability in the sense of an infimum over
+closed half-spaces containing $x$. Moving a bounding hyperplane
+inwards until it contains $x$ can only decrease that probability.
+The associated Cram\'er transform is
+\[
+ \Lambda^*(x)=\sup_{\xi\in\R^d}
+   \{\langle\xi,x\rangle-\log\E e^{\langle\xi,Y\rangle}\}.
+\]
+
+\begin{corollary}\label{cor:depth}
+Let $Y=\sum_{i=1}^n Y_i$ be a sum of independent bounded random
+vectors. Suppose that in every unit direction each
+$\langle\theta,Y_i\rangle$ attains its upper endpoint with
+probability at least $\delta>0$. Then, throughout the convex hull
+of the support of $Y$, including its boundary,
+\begin{equation}\label{eq:depth}
+ \frac{b_\delta e^{-\Lambda^*(x)}}{1+\Lambda^*(x)}
+          \ \le\ D_Y(x)\ \le\ e^{-\Lambda^*(x)} .
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+For a unit direction $\theta$ let $J_\theta$ be the exponent from
+\eqref{eq:rate} for $\langle\theta,Y\rangle$ at
+$\langle\theta,x\rangle$. The threshold cannot exceed the projected
+maximum because $x$ is in the support hull. All summands reach their
+projected maxima together with probability at least $\delta^n$.
+Hence $J_\theta\le n\log(1/\delta)$ by the upper bound in
+Theorem~\ref{th:tail}. Writing $\xi=t\theta$ for $t\ge0$ gives
+$\sup_\theta J_\theta=\Lambda^*(x)$. Both bounds in
+\eqref{eq:tail} are continuous decreasing functions of the exponent.
+Taking the infimum over directions proves \eqref{eq:depth}.
+\end{proof}
+
+The assumption holds if each vector has finite support with every
+positive point mass at least $\delta$. It also holds for
+$Y_i=u_i X_i$ with fixed $u_i\in\R^d$ when the independent scalars
+$X_i$ each have mass at least $\delta$ at \emph{both} endpoints.
+The sign of $\langle\theta,u_i\rangle$ selects the relevant endpoint.
+This includes every fixed linear transformation of independent fair
+signs, without a full-rank assumption.
+
+For a uniform vertex of $[-1,1]^n$ the transform separates coordinate
+by coordinate. Maximizing $tx_i-\log\cosh t$ on the real line,
+using a limit when $|x_i|=1$, gives
+\[
+ \Lambda^*(x)=\sum_{i=1}^n
+          \big\{\log2-H((1+x_i)/2)\big\}.
+\]
+At $x=(a_n/n,\ldots,a_n/n)$ from the sharpness example the exponent
+is exactly $J(a_n)$. The direction with all coordinates equal selects
+only the all-positive vertex. Every closed half-space containing a
+point of the cube contains at least one vertex, since a linear
+functional attains its maximum at a vertex. Thus $D_Y(x)=2^{-n}$.
+The power in \eqref{eq:depth} is optimal as well.
+
+\subsection*{Comparison on a rate sublevel}
+
+Brazitikos and Pafis \cite[Section~4.1, Theorem~4.9]{BP} consider
+the $n$-fold product of an even, compactly supported law on the line
+with positive endpoint mass. For every $\zeta>0$, their estimate
+for all sufficiently large $n$ and every $r>0$ is
+\[
+  \inf_{\Lambda^*(x)\le r}D_Y(x)
+       \ge \exp\{-(1+\zeta)r-2\zeta n\}.
+\]
+Taking $\delta$ to be the endpoint mass, Corollary~\ref{cor:depth}
+gives, for every $n$ and $r\ge0$,
+\[
+  \inf_{\Lambda^*(x)\le r}D_Y(x)
+       \ge \frac{b_\delta e^{-r}}{1+r}.
+\]
+Indeed points outside the compact support hull have infinite
+transform by strict separation and scaling of the separating
+functional. In the common setting, this removes the term proportional
+to $n$ in the logarithmic loss at fixed $r$. It concerns the depth
+estimate, which is one ingredient in the random-polytope threshold
+result of \cite[Theorem~4.11]{BP}. The preceding proof also
+allows different coordinate laws and unequal masses at their two
+endpoints, provided a common positive lower bound is available.
+
+Two other comparisons concern different populations or different
+questions. For a uniform point in a convex body of dimension $d$,
+Pafis \cite[Theorem~1.1]{PafisBody} obtains a pointwise logarithmic
+loss of at most $\tfrac12\log d+O(1)$ in the interior. The vertex
+example shows why this loss cannot carry over to the discrete cube.
+For discrete log-concave measures, Pafis
+\cite[Theorem~1.2]{PafisLattice} bounds the total probability of the
+set of points of small depth. Equation~\eqref{eq:depth} instead
+controls the depth of each specified point, including points between
+attainable readings.
+
+\par\medskip\noindent\makebox[\linewidth]{\parbox{.81\linewidth}{\centering\small\hyphenpenalty=10000\relax AI disclosure. Codex assisted with lean 4 computation checks, literature searches and manuscript Paraphrasing.}}\par
+\begin{thebibliography}{9}
+
+\bibitem{ZZ}
+A. R. Zhang and Y. Zhou.
+\href{https://doi.org/10.1002/sta4.314}{On the non-asymptotic and
+sharp lower tail bounds of random variables}.
+\emph{Stat} \textbf{9} (2020), e314.
+\href{https://arxiv.org/pdf/1810.09006}{Preprint with the cited numbering}.
+
+\bibitem{GG}
+D. Gatzouras and A. Giannopoulos.
+\href{https://doi.org/10.1112/S0025579300000097}{A large deviations
+approach to the geometry of random polytopes}.
+\emph{Mathematika} \textbf{53} (2006), 173--210.
+\href{https://www.aua.gr/gatzouras/LDPolyt.pdf}{Authors' text}.
+
+\bibitem{BP}
+S. Brazitikos and M. Pafis.
+\href{https://arxiv.org/abs/2601.15444}{Discrete log-concavity and
+threshold phenomena for atomic measures}.
+arXiv:2601.15444 (2026).
+
+\bibitem{Zaj}
+K. Zajkowski.
+\href{https://doi.org/10.1007/s11117-014-0313-5}{Cram\'er transform
+of Rademacher series}.
+\emph{Positivity} \textbf{19} (2015), 529--537.
+\href{https://arxiv.org/pdf/1408.2754}{Preprint}.
+
+\bibitem{PafisBody}
+M. Pafis.
+\href{https://arxiv.org/abs/2608.29972}{Cram\'er transform, half-space
+depth and threshold phenomena for convex bodies}.
+arXiv:2608.29972 (2026).
+
+\bibitem{PafisLattice}
+M. Pafis.
+\href{https://arxiv.org/abs/2612.09896}{Discrete log-concavity:
+Integrability, half-space depth, and random polytopes}.
+arXiv:2612.09896 (2026).
+
+\end{thebibliography}
+\end{document}

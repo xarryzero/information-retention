@@ -1,0 +1,626 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=22.0mm,right=22.0mm,top=22mm,bottom=21.0mm]{geometry}
+\ifdefined\XeTeXversion\else\usepackage[T1]{fontenc}\usepackage{lmodern}\fi
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm}
+\IfFileExists{mathtools.sty}{\usepackage{mathtools}}{}
+
+\definecolor{NoteInk}{RGB}{21,52,80}
+\definecolor{NoteLink}{RGB}{15,74,108}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NoteLink,citecolor=NoteLink,urlcolor=NoteLink,
+  pdfauthor={Kaizhe Zhang and Mingkang Zhao},pdftitle={Sharp constants and support thresholds in Rio's inequality on the line},pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{2.7em}
+\setlength{\parindent}{1.35em}
+\setlength{\footskip}{26pt}
+\clubpenalty=7500
+\widowpenalty=7500
+\displaywidowpenalty=5000
+\raggedbottom
+\AddToHook{env/thebibliography/begin}{\small\raggedright}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.85ex \@plus -.7ex \@minus -.2ex}{1.25ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{NoteInk}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2.3ex \@plus -.55ex \@minus -.2ex}{.9ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries\color{NoteInk}}}
+\renewcommand{\@maketitle}{%
+  \newpage\begingroup\centering
+  {\fontsize{17.4}{21.4}\selectfont\bfseries\color{NoteInk}\@title\par}
+  \vspace{10pt}\@author\par
+  \vspace{6pt}{\color{NoteInk}\hrule height .5pt}\endgroup}
+\makeatother
+\renewenvironment{abstract}{\par\vspace{10pt}\begingroup\small\noindent
+  \textbf{\textcolor{NoteInk}{Abstract.}}\enspace\ignorespaces}%
+  {\par\endgroup\vspace{3pt}}
+\newcommand{\NoteAuthor}{%
+  {\large Kaizhe Zhang\textsuperscript{1,*}\quad and\quad
+   Mingkang Zhao\textsuperscript{2}\par}
+  \vspace{5pt}
+  {\fontsize{9}{11.3}\selectfont
+  \textsuperscript{1}School of Energy and Environment, City University of Hong Kong,\\
+  Tat Chee Avenue, Kowloon, Hong~Kong~SAR,~China\par
+  \vspace{2pt}
+  \textsuperscript{2}School of Physics and Astronomy, Sun Yat-sen University,\\
+  2 Daxue Road, Zhuhai 519082, Guangdong,~China\par
+  \vspace{4pt}
+  \textsuperscript{*}Correspondence \href{mailto:kaizzhang9-c@my.cityu.edu.hk}{kaizzhang9-c@my.cityu.edu.hk} (K.Z.)\qquad
+  \href{mailto:zhaomk5@mail3.sysu.edu.cn}{zhaomk5@mail3.sysu.edu.cn} (M.Z.)\par
+  K.Z. \href{https://orcid.org/0009-0007-5676-122X}{ORCID 0009-0007-5676-122X}\qquad
+  M.Z. \href{https://orcid.org/0009-0003-4485-8092}{ORCID 0009-0003-4485-8092}\par}}
+
+\title{Sharp constants and support thresholds\\in Rio's inequality on the line}
+\author{\NoteAuthor}
+\date{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Lip}{Lip}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How much transport can be hidden from smooth tests when two probability
+laws on the line have matching moments? For every integer $p\ge2$ the
+least constant in $W_p^p\le C_p\zeta_p$ is
+$C_p=4^{p-1}(p-1)!$, with the Zolotarev distance normalized by
+$\Lip(f^{(p-1)})\le1$. Distinct laws give strict inequality.
+The ratio can approach $C_p$ with $p$ support points per law. If either
+law is supported on fewer than $p$ points, there is a uniform gap for
+all choices of the other law. The smallest possible size of the union of the two
+supports along such an approximating family is $2p$. The proof uses
+a classical polynomial interpolation formula on each interval where
+all transport goes in one direction.
+\end{abstract}
+
+\section{Two ways of comparing a pair of distributions}
+
+Consider two normalized line spectra with the same mean and variance.
+One can match the lowest energies first and measure the mean cubed
+distance moved. One can also compare the two averages of a smooth
+response, allowing its second derivative to vary at a prescribed rate.
+The first comparison can be much larger. The exact factor for these
+two comparisons is $32$. Even three lines in each spectrum suffice to
+approach that factor, whereas two lines in one spectrum preclude it.
+We give a six-position example in Section~\ref{sec:build}.
+
+Fix an integer $m\ge1$ and write $p=m+1$. Let $\mu,\nu$ be probability
+measures on $\R$ with finite absolute moments of order $p$. Assume
+\begin{equation}\label{eq:mom}
+ \int x^j\dd\mu(x)=\int x^j\dd\nu(x)
+ \qquad (1\le j\le m).
+\end{equation}
+Write $W_p^p(\mu,\nu)$ for the infimum of $\E|X-Y|^p$ over all
+couplings with marginal laws $\mu,\nu$. Use the ideal distance
+\begin{equation}\label{eq:zeta}
+ \zeta_p(\mu,\nu)=
+ \sup_{\substack{f\in C^m(\R)\\ \Lip(f^{(m)})\le1}}
+ \left|\int f\dd\mu-\int f\dd\nu\right|.
+\end{equation}
+Here the Lipschitz bound means $|f^{(m)}(s)-f^{(m)}(t)|\le |s-t|$.
+There are no further bounds on $f$ or its lower derivatives. If
+\eqref{eq:mom} fails, scaling a polynomial makes \eqref{eq:zeta}
+infinite. We suppress the measures in the notation when they are clear.
+
+\begin{theorem}\label{th:sharp}
+Under \eqref{eq:mom},
+\begin{equation}\label{eq:sharp}
+     W_p^p\le C_p\zeta_p,\qquad C_p=4^m m!.
+\end{equation}
+Equality holds only for $\mu=\nu$. The constant is optimal even for
+smooth densities supported in a prescribed interval of positive length.
+\end{theorem}
+
+\begin{theorem}\label{th:atoms}
+In any prescribed interval of positive length there are pairs satisfying
+\eqref{eq:mom} with disjoint supports of $p$ points each and
+$W_p^p/\zeta_p\to C_p$. There exists $\delta_p>0$ such that
+\begin{equation}\label{eq:gap}
+       W_p^p\le (C_p-\delta_p)\zeta_p
+\end{equation}
+whenever either support has at most $p-1$ points. The same bound holds
+if the union of the supports has at most $2p-1$ points.
+\end{theorem}
+
+\paragraph{Background.}
+Rio \cite[Definition 3.1 and Theorem 3.1]{Rio} proved a comparison
+of this form on the line for every real order greater than one.
+His integer-order test class is exactly \eqref{eq:zeta}, since it is
+closed under negation. His upper bounds at $p=2,3$ are $4,32$.
+For integers $p\ge4$ his Proposition 3.1 and Remark 3.1 give, in
+particular, the bound $\pi p/\sqrt e$ for the multiplier of
+$\zeta_p^{1/p}$ in a bound on $W_p$. Here Stirling's formula gives
+$C_p^{1/p}/p\to4/e$.
+Bo{\l}botowski and Bouchitt\'e \cite[Theorem 3.1 and Example 3.2]{BB}
+proved optimality and strictness at $p=2$ in every dimension,
+with a two-point law on each side of their lower bound example.
+Bobkov \cite[Theorems 1.2 and 1.3]{Bobkov} discusses Rio's bound
+and a compact-support comparison for a modified distance that
+also constrains lower derivatives.
+
+We retain Rio's division into intervals of common direction.
+On each interval a theorem of Bernstein on best $L^1$ approximation
+lets us compute a minimum exactly. Its linearity on a cone of
+derivatives allows each individual displacement to be charged its full
+cost. The proof of the support threshold uses the shape forced by
+near equality. At a jump of the limiting shape we count the atoms of
+just one law by testing with a nonnegative polynomial.
+
+\section{An integrated distribution function and its local minimum}
+
+We first recall the integer-order integral formula
+\cite[Theorem 4.2(a), equation (4.20)]{MS} and give its short proof.
+For $x_+=\max(x,0)$ define
+\[
+ D(t)=\int\frac{(t-x)_+^m}{m!}\dd(\mu-\nu)(x),
+ \qquad g(t)=F_\mu(t)-F_\nu(t),
+\]
+where $F_\mu(t)=\mu((-\infty,t])$. We have
+$D^{(m)}=g$ almost everywhere and $D^{(p)}=\mu-\nu$ in distributions.
+The function $D$ is of class $C^{m-1}$ and $D^{(m-1)}$ is locally
+absolutely continuous.
+For $t\ge0$ we may replace $(t-x)_+^m$ in $D$ by
+$(-1)^{m+1}(x-t)_+^m$ by \eqref{eq:mom}. These two tail formulas
+show that $D$ tends to zero at both ends of the line and
+\[
+ \int_{\R}|D(t)|\dd t\le \frac{1}{p!}\int |x|^p\dd(\mu+\nu)(x).
+\]
+For an admissible $f$, expand at zero through degree $m$ using the
+integral remainder $\int_0^x (x-t)^m f^{(p)}(t)\dd t/m!$.
+Its absolute integral is bounded by $|x|^p/p!$. Interchanging the
+integrals on each half-line and cancelling the polynomial gives
+\[
+   \int f\dd(\mu-\nu)=(-1)^p\int_{\R}f^{(p)}(t)D(t)\dd t.
+\]
+Taking successive primitives of $(-1)^p\sgn D$ yields an admissible
+$f$ attaining the supremum. Thus
+\begin{equation}\label{eq:int}
+                    \zeta_p=\int_{\R}|D(t)|\dd t.
+\end{equation}
+
+For a bounded open interval $I$ and $h\in L^1(I)$ put
+\[
+ L_I(h)=\min_{F^{(m)}=h}\int_I |F(x)|\dd x.
+\]
+The functions considered are $m$-fold primitives of $h$. They differ
+by polynomials of degree less than $m$. Write
+\[
+ c=C_p^{-1},\qquad P(x)=c\,U_m(2x-1),\qquad
+ U_m(\cos\theta)=\frac{\sin((m+1)\theta)}{\sin\theta}.
+\]
+The trigonometric recurrence shows that $U_m$ is a polynomial of degree
+$m$ with leading coefficient $2^m$. In particular $P^{(m)}=1$.
+
+\begin{lemma}\label{lem:local}
+On the cone $h\ge0$, $L_I$ is the restriction of a bounded linear
+functional on $L^1(I)$, and $L_I(-h)=L_I(h)$. The minimizing
+primitive for $h\ge0$ is unique. For $I=(0,1)$ and $h=1$ it is $P$.
+For any open subinterval $J\subseteq I$,
+\begin{equation}\label{eq:restrict}
+        L_I(\ind_J)\ge L_J(1)=c\,|J|^p.
+\end{equation}
+If $0<|J|<|I|$, the inequality is strict.
+\end{lemma}
+
+\begin{proof}
+We give the argument for Bernstein's interpolation rule
+\cite[Theorem 2.4]{DP}, including integrable derivatives. Work on
+$(0,1)$. Let $Rh$ be the difference between the primitive
+\[
+  A_h(x)=\int_0^x\frac{(x-t)^{m-1}}{(m-1)!}h(t)\dd t
+\]
+and its interpolating polynomial of degree less than $m$ at the $m$
+roots of $U_m(2x-1)$. This defines a bounded linear map from $L^1$
+to $C[0,1]$. For smooth $h\ge0$, the interpolation remainder has
+the sign of $U_m(2x-1)$ wherever the remainder is nonzero. Indeed it
+equals the product of the monic node polynomial and $h(\xi)/m!$
+for some intermediate $\xi$. Approximation in $L^1$ by smooth
+nonnegative functions proves the same sign rule for $h\ge0$.
+
+Set $\sigma(x)=\sgn U_m(2x-1)$. It is orthogonal to all polynomials
+of degree less than $m$. To see this, put $2x-1=\cos\theta$.
+A polynomial of degree less than $m$ in $\cos\theta$, times $\sin\theta$,
+is a linear combination of $\sin(j\theta)$ for $1\le j\le m$.
+Each is orthogonal on $(0,\pi)$ to $\sgn\sin((m+1)\theta)$.
+Indeed the integrand is even on $(-\pi,\pi)$, where orthogonality
+follows by the period $2\pi/(m+1)$ of the sign function.
+
+Consequently, for every primitive $F$ and $h\ge0$,
+\[
+ \int_0^1|F|\ge\int_0^1\sigma F=\int_0^1\sigma Rh=\int_0^1|Rh|.
+\]
+Equality forces the continuous $F$ to vanish at all $m$ sign changes,
+which determines the polynomial correction uniquely. For $h=1$,
+$R1=P$ and
+\[
+  \int_0^1|U_m(2x-1)|\dd x
+   =\tfrac12\int_0^\pi|\sin((m+1)\theta)|\dd\theta=1.
+\]
+On $(a,a+d)$ the minimizing primitive for $1$ is
+$d^mP((x-a)/d)$. Restricting a minimizing primitive for $\ind_J$ to
+$J$ gives \eqref{eq:restrict}. Equality for a proper subinterval
+would require this primitive to vanish outside $J$ and to agree
+inside with the scaled $P$. Continuity fails at an interior end of
+$J$, since $P(0)=(-1)^mP(1)$ and $P(1)=c(m+1)>0$.
+\end{proof}
+
+\section{Applying the minimum to transport}
+
+For $0<v<1$ let $X(v)=\inf\{x:F_\mu(x)\ge v\}$ and define $Y(v)$
+similarly for $\nu$. With $v$ uniform this coupling is optimal. Indeed,
+under any coupling,
+\[
+ \E(Y-X)_+^p
+ =p(p-1)\int_{s<t}(t-s)^{p-2}\Prob(X\le s,\ Y>t)\dd s\dd t
+\]
+by integrating on $X\le s<t<Y$. The probability is at least
+$(F_\mu(s)-F_\nu(t))_+$, and the common quantile attains this
+simultaneously for every $s,t$. Interchanging the two laws proves
+the assertion for the total cost.
+
+Let $J_v$ be the open interval between $X(v)$ and $Y(v)$, empty if
+they coincide. Give it direction $+$ when $X(v)<Y(v)$ and $-$ in
+the reverse case. In particular
+\[
+                 T:=W_p^p=\int_0^1|J_v|^p\dd v.
+\]
+Intervals of opposite direction have disjoint interiors by monotonicity
+of both quantiles. Take the connected components of the two open
+unions, one union for each direction. This gives a countable disjoint
+family of open intervals $I$. Each nonempty $J_v$ belongs to just one
+component. Write $V_I=\{v:\varnothing\ne J_v\subseteq I\}$ and let
+$s_I\in\{1,-1\}$ be its direction. Subtracting the distribution
+functions gives, almost everywhere on $I$,
+\begin{equation}\label{eq:g}
+      s_Ig(t)=\int_{V_I}\ind_{J_v}(t)\dd v .
+\end{equation}
+The omitted endpoints have zero measure in the product integral.
+In fact every component has positive cost
+$T_I=\int_{V_I}|J_v|^p\dd v$. Any nonempty move persists in a
+neighborhood from the left of its quantile, with overlapping intervals
+of lengths bounded away from zero, by left continuity.
+
+For bounded $I$, Lemma~\ref{lem:local} and \eqref{eq:g} imply
+\begin{equation}\label{eq:decomp}
+  \int_I|D|\ge L_I(s_Ig)
+      =\int_{V_I} L_I(\ind_{J_v})\dd v
+      \ge cT_I.
+\end{equation}
+The middle equality follows by Fubini applied to the primitive and
+the fixed interpolation nodes. For unbounded $I$, exhaust it by bounded
+open intervals $I_j$ increasing to $I$, and apply the same proof
+to $J_v\cap I_j$ in $I_j$, assigning zero to empty intersections.
+The minima increase by restriction. Thus \eqref{eq:decomp} holds
+with the minima interpreted as these limits. Summing proves
+\eqref{eq:sharp} by \eqref{eq:int}.
+
+We record a consequence needed below. For every $\eta>0$ there is a
+$b_\eta>0$, depending only on $m,\eta$, such that
+\begin{equation}\label{eq:extra}
+ L_I(\ind_J)-c|J|^p\ge b_\eta |J|^p
+ \qquad\text{if }0<(1+\eta)|J|\le |I|,\quad J\subset I.
+\end{equation}
+In fact $J$ can be extended in $I$ by $\eta |J|/2$ on at least
+one side. Restrict to the extended interval and scale $J$ to unit
+length. The two possible extensions have strictly positive gaps by
+Lemma~\ref{lem:local}. For an unbounded component, extend on an
+unbounded side and take the limit of the restrictions.
+
+\paragraph{Strictness.}
+Suppose that equality holds in \eqref{eq:sharp} and $T>0$.
+All gaps in \eqref{eq:decomp} vanish, as does the integral of $|D|$
+off the components. By \eqref{eq:extra}, almost every move in each
+component fills it, so each component is bounded. On $I=(a,a+d)$
+we have $g=s_I w_I$ almost everywhere with $w_I=|V_I|\in(0,1]$.
+Uniqueness gives
+\[
+      D(t)=s_I w_I d^m P((t-a)/d),\qquad t\in\overline I.
+\]
+Its absolute maximum is attained precisely at both endpoints.
+Indeed $U_m(\cos\theta)=\sum_{j=0}^m e^{\mathrm i(m-2j)\theta}$
+has absolute value strictly less than $m+1$ for $0<\theta<\pi$.
+
+Let $t_*$ be the rightmost point where $|D|$ attains its positive
+global maximum $M$. Such a point exists by continuity and decay.
+In a right neighborhood of $t_*$ we have $|D|>M/2$, so almost every
+point there belongs to a component. Each component meeting this
+neighborhood has length at least $(M/(2P(1)))^{1/m}$.
+Only finitely many disjoint intervals of at least this length can meet
+a bounded neighborhood. One therefore has $t_*$ in its closure from
+the right. Its left endpoint must be $t_*$ and its right endpoint
+attains $M$ again, a contradiction.
+
+\section{Approaching the bound with two clusters}\label{sec:build}
+
+The optimal primitive on $(0,1)$ takes nonzero values at both ends.
+A compactly supported $D$ must return to zero. We construct two short
+clusters of atoms to carry out these transitions while the gap between
+them carries a long move.
+
+Choose $0<2m\varepsilon<1$ and set $a_j=j\varepsilon$,
+$b_j=1-j\varepsilon$ for $0\le j\le m$. Determine real weights
+$u_j,v_j$ by the polynomial identities
+\begin{equation}\label{eq:weights}
+ \sum_{j=0}^m u_j\frac{(t-a_j)^m}{m!}=P(t),\qquad
+ \sum_{j=0}^m v_j\frac{(t-b_j)^m}{m!}=-P(t).
+\end{equation}
+Each system is invertible by the Vandermonde determinant.
+By reflection $v_j=-u_j$, since $P(1-t)=(-1)^mP(t)$.
+The leading coefficient gives $\sum u_j=1$. Adding the identities
+shows that $\tau=\sum_j u_j(\delta_{a_j}-\delta_{b_j})$ annihilates
+all polynomials of degree at most $m$.
+
+For $0\le k\le m$ the sums $\sum_j u_j a_j^k$ are independent of
+$\varepsilon$, and for $k=m$ the sum is
+$(-1)^m m!P(0)\ne0$. Hence $\varepsilon^m(u_j)_{j=0}^m$ converges
+to a vector whose moments at $0,1,\ldots,m$ vanish below order $m$
+and are nonzero at order $m$. By the finite difference formula this is
+a nonzero multiple of $((-1)^j\binom mj)_{j=0}^m$. In particular
+each $u_j$ is nonzero for small $\varepsilon$ and
+$|u_j|=O_m(\varepsilon^{-m})$.
+
+Divide the positive and negative parts of $\tau$ by their common
+mass $M_\varepsilon$ to obtain $\mu,\nu$. Each law has exactly
+$p$ atoms. In the gap $(m\varepsilon,1-m\varepsilon)$,
+$M_\varepsilon D=P$. Outside $[0,1]$ we have $D=0$. In the left
+cluster $M_\varepsilon D$ is uniformly bounded, since each truncated
+power there is $O_m(\varepsilon^m)$. The right-tail formula gives
+the same bound in the right cluster. Therefore
+\[
+ M_\varepsilon\zeta_p\longrightarrow\int_0^1 |P|=c,\qquad
+ M_\varepsilon W_p^p\ge (1-2m\varepsilon)^p.
+\]
+The latter follows because the left cluster has excess mass
+$1/M_\varepsilon$, which must cross the gap. This proves optimality.
+
+For smooth examples, convolve both laws with the same smooth
+probability density supported in $[-\varepsilon,\varepsilon]$.
+The binomial formula preserves \eqref{eq:mom}, and $D$ is convolved
+with this density, so $\zeta_p$ does not increase. The excess mass
+still crosses a gap of length at least $1-2(m+1)\varepsilon$.
+Finally a common translation and dilation fits either construction
+into any prescribed interval of positive length. Both sides of
+\eqref{eq:sharp} scale by the same power $p$.
+
+\paragraph{Six positions.}
+Take $p=3$ and $\varepsilon=1/16$. Then
+$P(t)=t^2/2-t/2+3/32$, and the left weights in \eqref{eq:weights}
+are $(13,-32,20)$. The resulting laws are
+\[
+   \mu=\frac{13\delta_0+20\delta_{1/8}+32\delta_{15/16}}{65},
+   \qquad \nu=\text{the law of }1-X\quad(X\sim\mu).
+\]
+Direct substitution gives matching moments through degree four.
+In the quantile coupling $64/65$ of the mass moves by $1/16$ and
+$1/65$ moves by $3/4$, giving $W_3^3=7/1040$. To evaluate $\zeta_3$,
+the function $65D$ equals $P$ on $[1/8,7/8]$, and equals
+$13t^2/2-16(t-1/16)_+^2$ on $[0,1/8]$. It is symmetric about
+$1/2$. Its only negative interval is $(1/4,3/4)$, where its integral
+is $-1/96$. The signed integral over the line vanishes by matching
+third moments, or by using $f(t)=t^3/6$ in the integral identity.
+Thus $\zeta_3=1/3120$ and $W_3^3/\zeta_3=21$.
+With $p=3$ fixed, letting $\varepsilon$ tend to zero in
+\eqref{eq:weights} gives the limiting ratio $32$ under the two
+required moment constraints.
+
+\section{Why fewer atoms leave a gap}
+
+We prove the remaining assertions of Theorem~\ref{th:atoms}.
+Suppose a sequence of distinct pairs satisfies $\zeta_p/T\to c$
+and that each first law has at most $N$ atoms and no other mass.
+The second laws are unrestricted. We show $N\ge p$. Estimates and
+limits below refer to this sequence, with subsequences taken as needed.
+
+\subsection{The shape on intervals carrying a positive share of the cost}
+
+From a fixed starting point, all moves in a given direction have
+nested intervals. Thus there are at most $2N$ components. Pass to
+a subsequence with fixed component count and directions, indexing
+the components from left to right. We can assume that the cost shares
+$a_I=T_I/T$ converge for all these indices. Call a component
+\emph{significant} if its limiting share is positive.
+There is at least one. By \eqref{eq:decomp},
+\begin{equation}\label{eq:totalgap}
+ 0\le \frac1T\int_I|D|-ca_I\le \frac{\zeta_p}{T}-c\longrightarrow0.
+\end{equation}
+Together, the other components and the complement of all components
+carry $o(1)$ of the integral of $|D|/T$.
+
+Fix a significant component of limiting share $a>0$.
+By \eqref{eq:extra} it must eventually be bounded. Otherwise the gap
+on the right in \eqref{eq:totalgap} would be at least $b_1a_I$
+along an infinite subsequence. Write $I=(l,l+d)$, put
+$K_v=(J_v-l)/d$ for $v\in V_I$, and use the measure
+\[
+  \dd\omega(v)=\frac{|J_v|^p}{T}\dd v,\qquad v\in V_I.
+\]
+Its mass is $a_I$. For each $0<\rho<1$,
+\begin{equation}\label{eq:fill}
+  \omega\{v:|K_v|\le1-\rho\}\longrightarrow0
+\end{equation}
+by \eqref{eq:extra} with $\eta=\rho/(1-\rho)$. The weighting by
+cost is important here. Very short moves may have substantial
+probability.
+
+Let $F(x)=s_I dD(l+dx)/T$ for $0<x<1$. We claim
+\begin{equation}\label{eq:profile}
+                       F\longrightarrow aP \quad\text{in }L^1(0,1).
+\end{equation}
+Indeed $F^{(m)}\ge0$ and by \eqref{eq:g} the operator of
+Lemma~\ref{lem:local} gives
+\[
+ R(F^{(m)})=
+ \int_{V_I}\frac{R\ind_{K_v}}{|K_v|^p}\dd\omega(v).
+\]
+The integrand converges uniformly to $P$ as $|K_v|\to1$,
+because $R$ is bounded from $L^1$ to $C[0,1]$. For any measurable
+$B\subseteq V_I$,
+\begin{equation}\label{eq:control}
+ \int_B\frac{\|R\ind_{K_v}\|_1}{|K_v|^p}\dd\omega(v)
+ \le c\,\omega(B)+\frac{\zeta_p}{T}-c .
+\end{equation}
+In fact the integrand is at least $c$, and on all of $V_I$ the
+integral is the middle term in \eqref{eq:decomp} divided by $T$,
+by scaling. This proves \eqref{eq:control}.
+Using it on the exceptional set in \eqref{eq:fill} and then letting
+$\rho\downarrow0$ proves $R(F^{(m)})\to aP$ in $L^1$.
+
+By \eqref{eq:totalgap}, $\|F\|_1\to ca$. The polynomials
+$F-R(F^{(m)})$ have degree less than $m$ and bounded $L^1$ norm.
+They form a relatively compact sequence in this finite-dimensional
+space. Any limit $Q$ satisfies $\|aP+Q\|_1=ca$. Uniqueness in
+Lemma~\ref{lem:local} gives $Q=0$, proving \eqref{eq:profile}.
+
+\subsection{Jumps in the limit and atoms of the first law}
+
+For each pair, translate and rescale so that a longest significant
+component is $(0,1)$. More precisely, if this component was $(l,l+d)$,
+put $H_n(t)=dD(l+dt)/T$, now displaying the sequence index $n$.
+Write $\widetilde\mu_n,\widetilde\nu_n$ for the laws in the new
+coordinates. Distributionally,
+\begin{equation}\label{eq:dist}
+      H_n^{(p)}=\frac{d^p}{T}(\widetilde\mu_n-\widetilde\nu_n).
+\end{equation}
+Pass to a subsequence on which the chosen index is fixed and all
+significant component endpoints and all positions of the first law
+converge on the extended real line. We may fix the number of such
+positions. All significant lengths are at most one.
+
+For each significant interval converging to a finite interval
+$(u,u+h)$ of length $h>0$, put
+\[
+          H(t)=\frac{s_I a}{h}\,P\left(\frac{t-u}{h}\right)
+                 \quad (u<t<u+h),
+\]
+where $a$ is its limiting share. These intervals have disjoint
+interiors. Set $H=0$ elsewhere, ignoring endpoint values. Let $S$
+be the finite set of limits of significant intervals collapsing
+to finite points. Then
+\begin{equation}\label{eq:outside}
+      H_n\longrightarrow H\quad\text{in }L^1
+      \text{ on compact subsets of }\R\setminus S.
+\end{equation}
+To see this, extend each rescaled profile by zero. For lengths with a
+positive limit, \eqref{eq:profile} applies after translations and
+dilations tending to a nondegenerate limit, which are continuous
+operations in $L^1$. Significant intervals escaping to infinity or
+collapsing into $S$ eventually miss the compact set. The total
+remaining error tends to zero by \eqref{eq:totalgap}.
+In particular \eqref{eq:outside} makes no assertion of convergence
+at an endpoint where another interval collapses.
+
+\begin{lemma}\label{lem:jump}
+At a jump $b$ of $H$, let $J=H(b+)-H(b-)\ne0$ and let $k$ be the
+number of positions of $\widetilde\mu_n$ tending to $b$.
+Then $2k\ge m$. If $2k=m$, necessarily $J<0$.
+\end{lemma}
+
+\begin{proof}
+Assume $2k\le m$. Denote the $k$ positions by $b_{i,n}$ and put
+$G_n(t)=\prod_{i=1}^k(t-b_{i,n})^2$, with empty product one.
+Let $q$ be a polynomial of degree at most $m-2k$, nonnegative near
+zero. Take a nonnegative smooth cutoff $\chi$ equal to one near $b$
+and supported in a small neighborhood of $b$ on which $q(t-b)\ge0$.
+Exclude all other endpoints, points of $S$ and limiting first-law
+positions from this neighborhood. For large $n$ the test function
+$\phi_n(t)=\chi(t)G_n(t)q(t-b)$ vanishes on every atom of
+$\widetilde\mu_n$. Equation~\eqref{eq:dist} gives
+\[
+                    \langle H_n^{(p)},\phi_n\rangle\le0.
+\]
+Near $b$, $\phi_n$ is a polynomial of degree at most $m$, so
+$\phi_n^{(p)}$ vanishes there on a fixed neighborhood for all $n$.
+The derivatives converge uniformly on the remaining compact set.
+Integrating by parts and applying \eqref{eq:outside} therefore gives
+\begin{equation}\label{eq:jump}
+ \left\langle H^{(p)},\chi(t)(t-b)^{2k}q(t-b)\right\rangle\le0 .
+\end{equation}
+This avoids any assumption on how much mass may have concentrated
+at $b$ in \eqref{eq:outside}.
+
+On the two sides of $b$, $H$ is polynomial of degree at most $m$.
+Repeated integration by parts shows that locally $H^{(p)}$ is a sum
+of derivatives of the unit mass at $b$, with highest term
+$J\delta_b^{(m)}$. If $2k<m$, take
+$q(z)=1+\lambda z^{m-2k}$ for arbitrary real $\lambda$, shrinking
+the neighborhood as needed. The left side of \eqref{eq:jump}
+is affine in $\lambda$ with nonzero slope $(-1)^m m!J$, since
+$\chi$ is constant near $b$. It cannot be nonpositive for every
+$\lambda$. If $2k=m$, take $q=1$. Only the highest term contributes,
+and $m$ is even, giving $m!J\le0$.
+\end{proof}
+
+The outermost endpoints of the nonzero pieces of $H$ are jumps,
+because $P(0)$ and $P(1)$ are nonzero. If $m$ is odd, these two jumps
+require at least $(m+1)/2$ positions each. If $m$ is even, the two
+endpoint values of every piece agree. The sum of all jumps is then
+zero, so some jump is positive and another is negative. By
+Lemma~\ref{lem:jump} they require at least $m/2+1$ and $m/2$ positions,
+respectively. In both cases $N\ge m+1=p$. Swapping the laws proves
+the same claim for the second support. If no uniform $\delta_p>0$
+existed under the one-sided support restriction, a sequence with
+$N\le p-1$ and $\zeta_p/T\to c$ would contradict this count.
+
+\paragraph{Counting distinct positions.}
+For a finite union of supports remove the common mass, taking at each
+position the smaller of the two masses. If any mass remains, let
+$r>0$ be the remaining mass on each side and $\mu',\nu'$ the
+normalized remainders. They satisfy \eqref{eq:mom}, have disjoint
+supports, and
+\[
+ \zeta_p(\mu,\nu)=r\zeta_p(\mu',\nu'),\qquad
+ W_p^p(\mu,\nu)\le r W_p^p(\mu',\nu').
+\]
+For the second relation couple the common mass to itself and use
+optimal transport on the rest. With at most $2p-1$ positions,
+one remainder has at most $p-1$ positions. Applying the bound just
+proved to the remainders proves \eqref{eq:gap} with the same
+$\delta_p$. Together with the two clusters in Section~\ref{sec:build},
+this proves Theorem~\ref{th:atoms}.
+
+\par\medskip\noindent\makebox[\linewidth]{\parbox{.81\linewidth}{\centering\small\hyphenpenalty=10000\relax AI disclosure. Codex assisted with lean 4 computation checks, literature searches and manuscript Paraphrasing.}}\par
+
+\begin{thebibliography}{9}
+\bibitem{BB}
+K.~Bo{\l}botowski and G.~Bouchitt\'e.
+\href{https://doi.org/10.1007/s00440-026-01527-4}{Sharp inequalities
+between Zolotarev and Wasserstein distances in
+$\mathcal P_2(\mathbb R^d)$}.
+\emph{Probability Theory and Related Fields} (2026).
+\href{https://arxiv.org/abs/2511.00232}{arXiv:2511.00232}.
+
+\bibitem{Bobkov}
+S.~G.~Bobkov.
+\href{https://www-users.cse.umn.edu/~bobko001/preprints/Zolotarev-type.distances.2.pdf}{Zolotarev-type distances}.
+\emph{Pure and Applied Functional Analysis} \textbf{10} (2025),
+1207--1228.
+
+\bibitem{DP}
+D.~Dryanov and P.~Petrov.
+\href{https://doi.org/10.1155/2012/435945}{Canonical sets of best
+$L^1$-approximation}.
+\emph{Journal of Function Spaces and Applications} \textbf{2012},
+Article 435945, 38 pp.
+
+\bibitem{MS}
+L.~Mattner and I.~Shevtsova.
+\href{https://doi.org/10.30757/ALEA.v16-19}{An optimal Berry--Esseen
+type theorem for integrals of smooth functions}.
+\emph{ALEA, Latin American Journal of Probability and Mathematical
+Statistics} \textbf{16} (2019), 487--530.
+
+\bibitem{Rio}
+E.~Rio.
+\href{https://doi.org/10.1214/08-AIHP187}{Upper bounds for minimal
+distances in the central limit theorem}.
+\emph{Annales de l'Institut Henri Poincar\'e, Probabilit\'es et
+Statistiques} \textbf{45} (2009), 802--817.
+\end{thebibliography}
+\end{document}

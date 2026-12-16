@@ -1,0 +1,583 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=23.5mm,right=23.5mm,top=22mm,bottom=23.5mm]{geometry}
+\ifdefined\XeTeXversion\else\usepackage[T1]{fontenc}\usepackage{lmodern}\fi
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm}
+\IfFileExists{mathtools.sty}{\usepackage{mathtools}}{}
+
+\definecolor{NoteInk}{RGB}{21,52,80}
+\definecolor{NoteLink}{RGB}{15,74,108}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NoteLink,citecolor=NoteLink,urlcolor=NoteLink,
+  pdfauthor={Kaizhe Zhang and Mingkang Zhao},pdftitle={How often can two events use the same subspace? A sharp bound under isotropic mean power},pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{2.7em}
+\setlength{\parindent}{1.35em}
+\setlength{\footskip}{26pt}
+\clubpenalty=7500
+\widowpenalty=7500
+\displaywidowpenalty=5000
+\raggedbottom
+\AddToHook{env/thebibliography/begin}{\small\raggedright}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.85ex \@plus -.7ex \@minus -.2ex}{1.25ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{NoteInk}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2.3ex \@plus -.55ex \@minus -.2ex}{.9ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries\color{NoteInk}}}
+\renewcommand{\@maketitle}{%
+  \newpage\begingroup\centering
+  {\fontsize{17.4}{21.4}\selectfont\bfseries\color{NoteInk}\@title\par}
+  \vspace{10pt}\@author\par
+  \vspace{6pt}{\color{NoteInk}\hrule height .5pt}\endgroup}
+\makeatother
+\renewenvironment{abstract}{\par\vspace{10pt}\begingroup\small\noindent
+  \textbf{\textcolor{NoteInk}{Abstract.}}\enspace\ignorespaces}%
+  {\par\endgroup\vspace{3pt}}
+\newcommand{\NoteAuthor}{%
+  {\large Kaizhe Zhang\textsuperscript{1,*}\quad and\quad
+   Mingkang Zhao\textsuperscript{2}\par}
+  \vspace{5pt}
+  {\fontsize{9}{11.3}\selectfont
+  \textsuperscript{1}School of Energy and Environment, City University of Hong Kong,\\
+  Tat Chee Avenue, Kowloon, Hong~Kong~SAR,~China\par
+  \vspace{2pt}
+  \textsuperscript{2}School of Physics and Astronomy, Sun Yat-sen University,\\
+  2 Daxue Road, Zhuhai 519082, Guangdong,~China\par
+  \vspace{4pt}
+  \textsuperscript{*}Correspondence \href{mailto:kaizzhang9-c@my.cityu.edu.hk}{kaizzhang9-c@my.cityu.edu.hk} (K.Z.)\qquad
+  \href{mailto:zhaomk5@mail3.sysu.edu.cn}{zhaomk5@mail3.sysu.edu.cn} (M.Z.)\par
+  K.Z. \href{https://orcid.org/0009-0007-5676-122X}{ORCID 0009-0007-5676-122X}\qquad
+  M.Z. \href{https://orcid.org/0009-0003-4485-8092}{ORCID 0009-0003-4485-8092}\par}}
+
+\title{How often can two events use the same subspace?\\[3pt]
+\large A sharp bound under isotropic mean power}
+\author{\NoteAuthor}
+\date{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+An event excites a random $k$-dimensional subspace in $d$ channels.
+Suppose its mean orthogonal projection is $(k/d)I_d$.
+The largest probability that two independent events use exactly the same
+subspace is $[k(d-k)+\gcd(d,k)^2]/d^2$, over both real and complex
+spaces. A recursive choice of coordinate subspaces attains the bound.
+Every maximizing law has masses in multiples of $\gcd(d,k)/d$.
+We bound the distance of a nearly maximizing mass list from an attainable
+optimal list. For two real signals with independent uniform directions in
+their chosen subspaces, the coincidence probability determines the leading
+probability of near cancellation.
+\end{abstract}
+
+\section{A second moment and a coincidence}
+
+Consider five readout channels. Each event uses two of them, with equal
+power in those two channels on average. Suppose the pair $\{1,2\}$ occurs
+with probability $2/5$, and each of $\{3,4\}$, $\{3,5\}$ and $\{4,5\}$
+with probability $1/5$. Every channel is used with probability $2/5$.
+Two independent events use the same pair with probability $7/25$.
+Uniformly choosing among all ten pairs would give the same inclusion
+probabilities and a coincidence probability of just $1/10$.
+Can the coincidence probability exceed $7/25$ if we also allow arbitrary
+rotations of the two active modes?
+
+Let $\mu$ be a Borel probability measure on the set of $k$-dimensional
+linear subspaces of $\mathbb F^d$, where $\mathbb F=\R$ or $\C$ and
+$1\le k\le d$. We identify each subspace $E$ with its orthogonal
+projection $P_E$, giving a compact space. Our only restriction is
+\begin{equation}\label{iso}
+                  \int P_E\,d\mu(E)=\frac{k}{d}I_d.
+\end{equation}
+For a unit vector drawn uniformly in $E$ the conditional second moment
+matrix is $P_E/k$. Thus \eqref{iso} gives the same mean power in every
+unit direction. No rotational invariance of $\mu$ is assumed.
+
+For independent $E,F$ with law $\mu$ write
+\[
+ C(\mu)=\Prob(E=F)=\int\mu(\{E\})\,d\mu(E)=\sum_{j\ge1}a_j^2,
+\]
+where $a_1\ge a_2\ge\cdots$ are the positive atomic masses, padded by
+zeros if necessary. Coincidence concerns the entire subspace, so different
+labels for the same subspace are combined.
+
+\begin{theorem}\label{main}
+Put $g=\gcd(d,k)$. Over all laws satisfying \eqref{iso},
+\begin{equation}\label{constant}
+             \max C(\mu)=C_{d,k}=\frac{k(d-k)+g^2}{d^2}.
+\end{equation}
+A finite law on coordinate subspaces attains the maximum. Every maximizing
+law has finite support and all its masses are multiples of $g/d$.
+If $\delta=C_{d,k}-C(\mu)<3g^2/(4d^2)$, then for some maximizing law
+over the same field, with decreasing mass list $b$,
+\[
+                        \norm{a-b}_2\le\sqrt{\delta}.
+\]
+\end{theorem}
+
+Evaluating \eqref{iso} on a unit vector of an atom bounds its mass by
+$k/d$. For five channels and two modes this cap alone allows masses
+$(2/5,2/5,1/5)$ and a coincidence probability of $9/25$. The theorem
+detects an additional restriction on how the subspaces fit together.
+The stability assertion concerns masses. Section~\ref{examples} shows
+why the geometry can remain ambiguous even at equality.
+
+\paragraph{Relation to fusion frames.}
+For a finite law put $w_i=da_i/k$. The identity $\sum_i w_i P_{E_i}=I_d$
+defines a Parseval fusion frame with conventional weights $\sqrt{w_i}$.
+Massey, Ruiz and Stojanoff \cite{MRS} characterize feasibility for given
+weights and dimensions. Their fusion frame potential is
+$\tr((\sum_i w_iP_{E_i})^2)$, which here equals $d$. Its diagonal part
+for distinct subspaces is $k\sum_i w_i^2$. We maximize this part while
+allowing the number of subspaces to vary. Bownik, Luoto and Richmond
+\cite{BLR} study the related rank problem for projections with equal
+coefficients, including majorization and complement constructions.
+
+The proof below uses dimension inequalities familiar from subspace
+semistability \cite{NS}, the relation between determinants and balancing
+\cite{CD}, and a standard quadratic bound for representations of a
+star-shaped quiver \cite{DW}. We give the arguments directly. The key
+step is to split an auxiliary space until its dimension is constrained
+both by that quadratic bound and by divisibility. The resulting gap in
+the possible bounds gives the stability estimate.
+
+\section{A construction using integer labels}\label{construct}
+
+We assign each selected coordinate $k$-plane a positive integer label
+$n_i$. We want the sum of the labels on planes through each coordinate
+axis to be $k/g$. Counting incidences gives $\sum_i n_i=d/g$, so that
+the probabilities $g n_i/d$ sum to one and satisfy \eqref{iso}.
+We will also obtain
+\begin{equation}\label{sumlabels}
+                 \sum_i n_i^2=\frac{k(d-k)+g^2}{g^2}.
+\end{equation}
+
+If $k$ divides $d$, partition the axes into disjoint blocks of size $k$
+and give each block label one. Otherwise write $d=qk+r$ with $0<r<k$.
+Set aside $q-1$ disjoint blocks of size $k$, each with label $k/g$.
+In the remaining $k+r$ coordinates perform the construction recursively
+for $r$-planes. Keep their labels and replace each plane by its orthogonal
+complement \emph{within these $k+r$ coordinates}. This recursion terminates
+because the rank decreases. The greatest common divisor remains $g$.
+
+Each remaining axis originally carried label sum $r/g$ out of a total
+$(k+r)/g$. After complementation it carries $k/g$, as required.
+Complementation is injective and none of the new planes can be a block
+set aside earlier. Thus the planes are distinct. By induction their
+combined sum of squared labels, including the blocks set aside, is
+\[
+            (q-1)\frac{k^2}{g^2}+\frac{rk+g^2}{g^2}
+                   =\frac{k(d-k)+g^2}{g^2}.
+\]
+This proves \eqref{sumlabels} and gives the lower bound in \eqref{constant}.
+For example, $(d,k)=(13,5)$ leads successively to $(8,3)$, $(5,2)$ and
+$(3,1)$. The labels are $5,3,2,1,1,1$, giving $41/169$.
+
+\section{Turning coefficients into dimensions}\label{tensor}
+
+Let $U_1,\ldots,U_m$ be a finite list of subspaces in $\C^d$, of dimensions
+$k_i$. We may complexify any real resolution of the identity. For this
+stage we allow repeated subspaces and keep each coefficient separate.
+If $\sum_i w_iP_{U_i}=I_d$ with $w_i\ge0$ and $k_i>0$, then $w_i\le1$ and
+\begin{equation}\label{tests}
+       \sum_i w_i k_i=d,\qquad
+       \sum_i w_i\dim(U_i\cap H)\le\dim H
+                        \quad\text{for every subspace }H\subseteq\C^d.
+\end{equation}
+Indeed $\tr(P_H P_{U_i})\ge\dim(U_i\cap H)$, by taking an orthonormal
+basis of $U_i$ starting in the intersection. Taking traces first with
+$I_d$ and then with $P_H$ proves \eqref{tests}.
+
+For fixed $U_i$, the tuples of dimensions in \eqref{tests} have only
+finitely many possible values. The conditions, including $0\le w_i\le1$,
+define a rational polytope. Rational points are dense in it, since its
+vertices solve full-rank rational systems and one can approximate their
+convex combination coefficients by rational ones. The approximants need
+only satisfy \eqref{tests}.
+
+\begin{lemma}\label{witness}
+Suppose $w_i\in[0,1]$ are rational and satisfy \eqref{tests}.
+For every sufficiently large multiple $p$ of a common denominator,
+there are subspaces $V_i\subseteq\C^p$ of dimensions $n_i=pw_i$ with
+\begin{equation}\label{direct}
+        \C^d\otimes\C^p=\bigoplus_{i=1}^m U_i\otimes V_i .
+\end{equation}
+This is an algebraic direct sum. Conversely, \eqref{direct} implies
+\eqref{tests} for $w_i=n_i/p$.
+\end{lemma}
+
+\begin{proof}
+The converse follows by counting dimensions in the whole space and then
+for the direct sum of $(U_i\cap H)\otimes V_i$ inside $H\otimes\C^p$.
+For existence, choose $n_i$ column vectors in $\C^p$ for each $i$. We
+show that almost every choice, in the sense of Lebesgue measure on all
+entries, gives the required $V_i$ as their spans.
+
+If equality holds for a nonzero proper $H$ in \eqref{tests}, form two
+lists, the intersections in $H$ and the images in $\C^d/H$. Zero subspaces
+are allowed in this reduction. Both lists satisfy \eqref{tests} in their
+ambient spaces with the same $w_i$. For the quotient, lift a test space
+to one containing $H$ and subtract the equality for $H$. If the same
+$V_i$ work for both lists, they work for the original list. Indeed, in
+a relation among the original tensor summands, projection to the quotient
+puts each term in $(U_i\cap H)\otimes V_i$, and directness in $H$ then
+makes each term zero. Total dimensions give spanning. Repeating the
+reduction yields finitely many lists, each with strict inequalities at
+every nonzero proper test space. Almost every choice working for each
+one will therefore work for all of them at once.
+
+Fix such a list in dimension $D$, again denoted by $U_i$. Within each
+group the columns are independent for almost every choice, since
+$n_i\le p$. The total dimension of the summands is $Dp$. Failure to span
+means there is a nonzero bilinear form, written as a linear map
+$L\colon\C^D\to(\C^p)^*$, such that every functional in $L(U_i)$
+annihilates every column of group $i$.
+
+Fix $L$ of rank $s\ge1$ and put $u_i=\dim L(U_i)$. Of the
+$N=p\sum_i n_i$ complex column parameters the number constrained by $L$ is
+\begin{equation}\label{codim}
+       \sum_i n_i u_i
+        =p\left(D-\sum_i w_i\dim(U_i\cap\ker L)\right).
+\end{equation}
+This is $pD$ for $s=D$. For $s<D$ it is at least $p(s+\eta)$
+with some $\eta>0$ independent of $L$ and $p$, by strictness and the
+finite set of dimension tuples. Take $p\ge D$, and $p\eta>D^2$ when
+there are proper nonzero test spaces.
+
+Up to scale the rank-$s$ maps take at most $ps+s(D-s)-1$ parameters.
+Choose $s$ independent columns of the matrix of $L$, normalize one
+nonzero entry, and write the other columns in that basis. This count
+is strictly smaller than \eqref{codim}, including when $s=D$.
+Thus the union of the exceptional choices is null. To justify this last
+step, fix the ranks $u_i$ and choose nonzero pivot minors for the systems
+of equations on the columns. Solving the $u_i$ pivot equations per column
+in group $i$ expresses the exceptional lists as a subset of the image
+of rational maps with fewer than $N$ complex inputs. There are finitely
+many such choices. On countably many compact boxes covering the open
+domains of these maps, each map is Lipschitz. After taking real and
+imaginary parts, an image from dimension $a$ to dimension $b>a$ is null
+on each box, by covering the box with $O(h^{-a})$ cubes of side $h$ whose
+images have total $b$-dimensional outer volume $O(h^{b-a})$. This proves existence.
+\end{proof}
+
+For stability we will need the subspace lists recovered from a tensor
+decomposition to be realizable by actual orthogonal projections. The
+following argument permits the original subspaces to move.
+
+\begin{lemma}\label{balance}
+Given \eqref{direct}, there are subspaces $U_i'$ of dimensions $k_i$ with
+$\sum_i(n_i/p)P_{U_i'}=I_d$. If the $U_i$ are complexifications of real
+subspaces, the conclusion holds over $\R$.
+\end{lemma}
+\begin{proof}
+Write $A_i,B_i$ for orthonormal basis matrices of $U_i,V_i$ and let $c>0$
+be the absolute determinant of the square matrix formed by concatenating
+the blocks $A_i\otimes B_i$. Replacing every $A_i$ by $G A_i$, for
+$\det G=1$, multiplies the matrix on the left by $G\otimes I_p$ and
+preserves $c$. The total volume is at most the product of the block
+volumes, since orthogonally projecting away the preceding blocks only
+decreases volume. Block $i$ has volume
+$\det(A_i^*G^*GA_i)^{n_i/2}$ by its Gram matrix. Hence
+\[
+ f(G)=\frac12\sum_i\frac{n_i}{p}\log\det(A_i^*G^*GA_i)
+                         \ \ge\ \frac{\log c}{p}.
+\]
+Empty blocks contribute zero to $f$. For real input choose real $A_i$
+and restrict $G$ to real matrices.
+
+For traceless self-adjoint $H$, let $P_i(t)$ project onto $e^{tH}G U_i$.
+Differentiating the Gram determinant and the projection formula
+$A(A^*A)^{-1}A^*$ with $A=e^{tH}GA_i$ gives
+\begin{align*}
+ \frac{d}{dt}f(e^{tH}G)&=\tr\left(H\sum_i(n_i/p)P_i(t)\right),\\
+ P_i'(t)&=(I-P_i(t))HP_i(t)+P_i(t)H(I-P_i(t)).
+\end{align*}
+The second derivative of $f$ along this path is
+$2\sum_i(n_i/p)\norm{(I-P_i(t))HP_i(t)}_{\rm F}^2
+ \le 2d\norm{H}_{\rm op}^2$,
+where the norms are Frobenius and operator norms. Set
+$R=\sum_i(n_i/p)P_i(0)-I_d$. Its trace vanishes by dimension counting.
+Taking $H=-R$ gives initial derivative $-\norm R_{\rm F}^2$. At
+$t=1/(2d)$ the decrease is at least $\norm R_{\rm F}^2/(4d)$.
+Consequently $R$ tends to zero along a minimizing sequence. Compactness
+of the spaces of fixed-rank projections provides a simultaneous limit,
+which has the asserted identity.
+\end{proof}
+
+\section{The dimension bound and its gap}\label{upper}
+
+Return to common dimension $k_i=k$ and put
+\[
+             p_0=\frac{k}{g},\qquad
+             B=\frac{d}{k}-1+\frac{1}{p_0^2}
+               =\left(\frac{d}{k}\right)^2 C_{d,k}.
+\]
+We first show $\norm w_2^2\le B$ for any finite list satisfying
+\eqref{tests} and $0\le w_i\le1$, with entries counted separately.
+
+\subsection*{Splitting the auxiliary space}
+For rational $w$, start with Lemma~\ref{witness}. Consider the complex
+linear maps $T$ of $\C^p$ into itself for which $T(V_i)\subseteq V_i$
+for all $i$. If all such maps are scalar, counting equations gives
+\begin{equation}\label{quadratic}
+                    p^2-\sum_i n_i(p-n_i)\le1 .
+\end{equation}
+Indeed, preservation of $V_i$ is the vanishing of the induced map
+$V_i\to\C^p/V_i$, imposing at most $n_i(p-n_i)$ linear equations on
+$p^2$ matrix entries. This is the usual Schur bound on the Tits form
+for the diagram of inclusions $V_i\hookrightarrow\C^p$ \cite{DW}.
+
+Otherwise subtract an eigenvalue times the identity from a nonscalar
+preserving map to obtain a nonzero singular preserving map $T$. Since
+$I_d\otimes T$ leaves each summand of \eqref{direct} invariant, taking
+its kernel and image gives two direct decompositions
+\begin{align*}
+  \C^d\otimes\ker T&=\bigoplus_i U_i\otimes(V_i\cap\ker T),\\
+  \C^d\otimes\operatorname{im}T&=\bigoplus_i U_i\otimes T(V_i).
+\end{align*}
+Both auxiliary spaces have dimension strictly smaller than $p$.
+Rank-nullity on each $V_i$ expresses $(n_i/p)_i$ as a convex combination
+of the two new dimension-ratio lists, with coefficients
+$\dim\ker T/p$ and $\rank T/p$. This argument does not require
+$\ker T$ and $\operatorname{im}T$ to be complementary.
+
+Iterate until only scalar preserving maps remain on each branch. The
+procedure terminates because the auxiliary dimension strictly decreases.
+This gives a random vector $X$ with finite range and $\E X=w$.
+Every possible vector $x$ has a decomposition of the form
+\eqref{direct} in some auxiliary dimension $l$, with associated dimensions
+$m_i$ and $x_i=m_i/l$. Lemma~\ref{balance} realizes it by a resolution
+of the identity. Moreover $k\sum_i m_i=dl$, so $p_0$ divides $l$.
+By \eqref{quadratic},
+\begin{equation}\label{terminal}
+       \norm x_2^2=\frac dk-\sum_i x_i(1-x_i)
+                       \le\frac dk-1+\frac1{l^2}\le B .
+\end{equation}
+Convexity gives the bound for $w$. Rational approximation in the
+polytope gives it for real $w$ as well. In particular it holds for
+every finite resolution, with repeated entries either kept separate or
+combined.
+
+\subsection*{From a bound to a nearby optimal list}
+For rational $w$ write $\Gamma=B-\norm w_2^2$. The identity
+\begin{equation}\label{variance}
+       \Gamma=\E\left[B-\norm X_2^2+\norm{X-w}_2^2\right]
+\end{equation}
+follows by expanding the square. If $l\ge2p_0$, \eqref{terminal} gives
+$B-\norm x_2^2\ge3/(4p_0^2)$. If $l=p_0$, a positive deficit is at least
+$1/p_0^2$, since $p_0^2 B$ and $p_0^2\norm x_2^2$ are integers.
+Thus when $\Gamma<3/(4p_0^2)$, an outcome whose expression inside the
+expectation in \eqref{variance} is at most $\Gamma$ necessarily satisfies
+\[
+              l=p_0,\qquad \norm x_2^2=B,\qquad
+              \norm{x-w}_2^2\le\Gamma.
+\]
+In a realization of $x$, coincident subspaces with positive coefficients
+would yield a larger squared sum on merging, contradicting the bound.
+The positive entries therefore give an actual optimal list.
+
+For a real $w$ with the same strict deficit condition, rational
+approximants eventually satisfy that condition. There are only finitely
+many possible $x$ of this length with entries in
+$\{0,1/p_0,\ldots,1\}$. Pass to a constant subsequence of the selected
+optimal lists. The distance bound survives in the limit. Sorting the two
+lists in the same order can only reduce the distance, by the rearrangement
+inequality.
+
+\subsection*{Laws with a continuous component}
+Apply the finite conclusions to the measure $dw=(d/k)\,d\mu$, whose
+projection integral is $I_d$. Keep the first $m$ atoms, or all if fewer.
+The remaining measure can be replaced by finitely many weighted
+projections with the same mass and matrix integral. Indeed, if its mass
+is positive, the normalized average belongs to the convex hull of the
+compact set of projections. In a real vector space of dimension $D$,
+any finite convex combination reduces to at most $D+1$ points by
+eliminating affine dependencies. The hull is therefore compact, so it
+contains limits of finite averages as well.
+
+Split each replacement weight into equal parts of size at most $1/m$
+and keep repetitions separate. Their total squared weight is at most
+$d/(km)$. The sorted finite lists, padded by zeros, converge in
+$\ell^2$ to $(d/k)a$. To see this, match the retained atoms to themselves
+and the two tails separately to zeros. The new tail has vanishing squared
+norm by the estimate just given, and the atomic tail does also by
+summability. Sorting improves the match, first for finite truncations
+and then in the limit.
+
+This proves the upper bound for $\mu$. In the strict deficit range the
+finite stability estimates apply eventually, since
+$\Gamma=(d/k)^2\delta$ in the limit. Every selected optimal list has at
+most $p_0 d/k=d/g$ positive entries, so after sorting there are only
+finitely many such lists even as $m$ varies. Taking another constant
+subsequence and multiplying back by $k/d$ gives the asserted distance
+bound. At $\delta=0$ the atomic list equals an optimal list of total mass
+one, leaving no continuous mass. This completes the proof of
+Theorem~\ref{main}.
+
+\section{What the optimal masses determine}\label{examples}
+
+\subsection*{A finite test for an optimal list}
+The integer labels provide a finite test even when the subspaces are
+unknown. Let $n_i$ be positive integers at most $p_0=k/g$ satisfying
+\begin{equation}\label{labels}
+            \sum_i n_i=d/g,\qquad
+            \sum_i n_i(p_0-n_i)=p_0^2-1 .
+\end{equation}
+These conditions express total mass one and the target squared sum for
+the probabilities $g n_i/d$.
+
+\begin{proposition}\label{test}
+Such a list of probabilities is attainable under \eqref{iso} if and
+only if the polynomial
+\[
+          \det[\,A_1\otimes B_1\ \cdots\ A_m\otimes B_m\,]
+\]
+is nonzero as a polynomial in the entries of independent matrix
+variables $A_i$ of size $d\times k$ and $B_i$ of size $p_0\times n_i$.
+The test gives the same answer over $\R$ and $\C$.
+\end{proposition}
+\begin{proof}
+For an attainable list apply the splitting argument to $w_i=n_i/p_0$.
+Since $\Gamma=0$, \eqref{variance} and \eqref{terminal} force every
+terminal decomposition to have $l=p_0$ and list $w$. Choosing basis
+matrices gives a nonzero determinant. Conversely a nonzero determinant
+gives \eqref{direct}, and Lemma~\ref{balance} gives the required
+resolution. The upper bound excludes repeated positive subspaces.
+The polynomial has integer coefficients and degree at most $dp_0$ in
+each entry. If it is nonzero, it is nonzero at some assignment of all entries from
+$\{0,\ldots,dp_0\}$, by successive univariate interpolation. This also proves real attainability.
+\end{proof}
+
+The arithmetic in \eqref{labels} alone can fail. Take $d=18$, $k=5$ and
+labels $(4,4,4,4,1,1)$. The first four subspaces have total dimension
+$20>18$, so there are vectors in them, not all zero, summing to zero.
+Normalize the nonzero ones and fill any remaining slots with arbitrary
+unit vectors of the corresponding subspaces. The four resulting vectors
+are linearly dependent. The sum of their rank-one projections multiplied
+by $4/5$ would be bounded above by $I_{18}$ and have rank at most three,
+yet its trace is $16/5$. This is impossible.
+
+\subsection*{Uniqueness for two active modes}
+For $k=2$ and even $d$ the optimal coefficients $w_i$ are all one.
+For $d=2s+1$, \eqref{labels} forces three coefficients $1/2$ and $s-1$
+coefficients one. A plane with coefficient one is orthogonal to every
+other plane, by evaluating the resolution on its unit vectors. In the
+odd case the three remaining planes therefore lie in a space of dimension
+three. Replacing them by their normal lines there gives three rank-one
+projections summing to the identity. Their unit vectors are orthonormal,
+since the square matrix of these columns times its adjoint is the
+identity. Thus the geometry in either case is fixed up to an orthogonal
+or unitary transformation.
+
+\subsection*{Two optimal populations in seven channels}
+For $d=7$ and $k=3$, Section~\ref{construct} gives masses
+$(3,1,1,1,1)/7$. Another optimal list is $(2,2,2,1)/7$.
+In $\R^2\oplus\R^2\oplus\R^3$ let $v_1,v_2,v_3$ be unit vectors at
+angles $0,2\pi/3,4\pi/3$ in the plane. For $i=1,2,3$ choose the space
+spanned by
+\[
+           (v_i,0,0),\quad(0,v_i,0),\quad(0,0,e_i),
+\]
+where $e_i$ are the standard basis vectors of $\R^3$. The fourth space
+is the last summand. On each of the two planar blocks,
+$\sum_i v_iv_i^{\mathsf T}=(3/2)I_2$ gives mean projection $(3/7)I_2$.
+On the last block each axis receives $2/7+1/7$. Both populations thus
+give $C=13/49$. The second admits no common orthonormal coordinate
+system for its subspaces. A coordinate shared by two of the first three
+spaces would already carry $4/7$, yet keeping those spaces disjoint in
+coordinates would require nine axes.
+
+\section{Near cancellation of two signals}\label{pair}
+
+For a real instrument let the two signals $X,Y$ have unit norm. Given
+independent subspaces $E,F$ of common law $\mu$, take their directions
+independently and uniformly on the unit spheres in $E,F$, respectively.
+Let $\omega_j$ denote the volume of the unit ball in $\R^j$ and
+$\sigma_j$ the surface area of the unit sphere in $\R^{j+1}$.
+
+\begin{proposition}
+For each fixed law $\mu$ and $k\ge2$,
+\[
+     \lim_{r\downarrow0}
+     \frac{\Prob(\norm{X+Y}\le r)}{r^{k-1}}
+                 =\frac{\omega_{k-1}}{\sigma_{k-1}}C(\mu).
+\]
+Consequently under \eqref{iso} the largest such limit is
+$(\omega_{k-1}/\sigma_{k-1})C_{d,k}$.
+\end{proposition}
+\begin{proof}
+Condition on $E,F,X$. When $E=F$, the event is a spherical cap about
+$-X$ of angular radius $2\arcsin(r/2)$. A cap of angular radius $\theta$
+has area asymptotic to $\omega_{k-1}\theta^{k-1}$, by projecting onto
+the tangent coordinates at its pole. Indeed the projected radius is
+$\sin\theta$ and the area density $(1-\norm u^2)^{-1/2}$ tends uniformly
+to one there.
+
+When $E\ne F$, almost surely $X\notin F$ since $E\cap F$ is a proper
+subspace of $E$. For this $X$ the event is impossible once
+$r<\operatorname{dist}(X,F)$. In every case the conditional probability
+is $O(r^{k-1})$ uniformly. If the intersection of the sphere in $F$ with
+the ball of radius $r$ about $-X$ is nonempty, any one point of that
+intersection centers a cap of chord radius $2r$ covering it. Dominated
+convergence now gives the formula.
+\end{proof}
+
+In the five-channel example the largest leading coefficient is
+$7/(25\pi)$, compared with $1/(10\pi)$ for uniformly chosen coordinate
+pairs. Thus two populations with identical covariance can produce quite
+different frequencies of small summed signals. The limit concerns a
+fixed population and two independent signals of equal amplitude.
+
+\par\medskip\noindent\makebox[\linewidth]{\parbox{.81\linewidth}{\centering\small\hyphenpenalty=10000\relax AI disclosure. Codex assisted with lean 4 computation checks, literature searches and manuscript Paraphrasing.}}\par
+\begin{thebibliography}{9}
+
+\bibitem{MRS}
+P.~G. Massey, M.~A. Ruiz and D. Stojanoff,
+\href{https://doi.org/10.1007/s00041-009-9098-5}{The structure of
+minimizers of the frame potential on fusion frames},
+\emph{J. Fourier Anal. Appl.} \textbf{16} (2010), 514--543.
+\href{https://arxiv.org/abs/0811.3159}{Preprint}, Definition 2.2.2 and
+Theorem 3.2.2.
+
+\bibitem{BLR}
+M. Bownik, K. Luoto and E. Richmond,
+\href{https://doi.org/10.2140/pjm.2015.275.257}{A combinatorial
+characterization of tight fusion frames},
+\emph{Pacific J. Math.} \textbf{275} (2015), 257--294.
+\href{https://arxiv.org/abs/1112.3060}{Preprint}, Sections 2--4.
+
+\bibitem{NS}
+T. Needham and C. Shonkwiler,
+\href{https://doi.org/10.1007/s00041-023-10028-0}{Fusion frame homotopy
+and tightening fusion frames by gradient descent},
+\emph{J. Fourier Anal. Appl.} \textbf{29} (2023), article 51.
+\href{https://arxiv.org/abs/2208.11045}{Preprint}, Theorem 4.4 and
+Proposition 4.6.
+
+\bibitem{CD}
+C. Chindris and H. Derksen,
+\href{https://doi.org/10.1093/imrn/rnab064}{The capacity of quiver
+representations and Brascamp--Lieb constants},
+\emph{Int. Math. Res. Not. IMRN} (2022), no.~24, 19399--19430.
+\href{https://arxiv.org/abs/1905.04783}{Preprint}, Theorems 1 and 13.
+
+\bibitem{DW}
+H. Derksen and J. Weyman,
+\href{https://doi.org/10.5802/aif.2636}{The combinatorics of quiver
+representations},
+\emph{Ann. Inst. Fourier (Grenoble)} \textbf{61} (2011), 1061--1131.
+\href{https://arxiv.org/abs/math/0608288}{Preprint}, Sections 2.1--2.3.
+
+\end{thebibliography}
+\end{document}

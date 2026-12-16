@@ -1,0 +1,607 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=20.5mm,right=20.5mm,top=22mm,bottom=20.5mm]{geometry}
+\ifdefined\XeTeXversion\else\usepackage[T1]{fontenc}\usepackage{lmodern}\fi
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm}
+\author{\NoteAuthor}
+\date{}
+\IfFileExists{mathtools.sty}{\usepackage{mathtools}}{}
+
+\definecolor{NoteInk}{RGB}{21,52,80}
+\definecolor{NoteLink}{RGB}{15,74,108}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NoteLink,citecolor=NoteLink,urlcolor=NoteLink,
+  pdfauthor={Kaizhe Zhang and Mingkang Zhao},pdftitle={How often can independent bursts cancel? Sharp point probabilities for infinitely divisible vectors},pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{2.7em}
+\setlength{\parindent}{1.35em}
+\setlength{\footskip}{26pt}
+\clubpenalty=7500
+\widowpenalty=7500
+\displaywidowpenalty=5000
+\raggedbottom
+\AddToHook{env/thebibliography/begin}{\small\raggedright}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.85ex \@plus -.7ex \@minus -.2ex}{1.25ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{NoteInk}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2.3ex \@plus -.55ex \@minus -.2ex}{.9ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries\color{NoteInk}}}
+\renewcommand{\@maketitle}{%
+  \newpage\begingroup\centering
+  {\fontsize{17.4}{21.4}\selectfont\bfseries\color{NoteInk}\@title\par}
+  \vspace{10pt}\@author\par
+  \vspace{6pt}{\color{NoteInk}\hrule height .5pt}\endgroup}
+\makeatother
+\renewenvironment{abstract}{\par\vspace{10pt}\begingroup\small\noindent
+  \textbf{\textcolor{NoteInk}{Abstract.}}\enspace\ignorespaces}%
+  {\par\endgroup\vspace{3pt}}
+\newcommand{\NoteAuthor}{%
+  {\large Kaizhe Zhang\textsuperscript{1,*}\quad and\quad
+   Mingkang Zhao\textsuperscript{2}\par}
+  \vspace{5pt}
+  {\fontsize{9}{11.3}\selectfont
+  \textsuperscript{1}School of Energy and Environment, City University of Hong Kong,\\
+  Tat Chee Avenue, Kowloon, Hong~Kong~SAR,~China\par
+  \vspace{2pt}
+  \textsuperscript{2}School of Physics and Astronomy, Sun Yat-sen University,\\
+  2 Daxue Road, Zhuhai 519082, Guangdong,~China\par
+  \vspace{4pt}
+  \textsuperscript{*}Correspondence \href{mailto:kaizzhang9-c@my.cityu.edu.hk}{kaizzhang9-c@my.cityu.edu.hk} (K.Z.)\qquad
+  \href{mailto:zhaomk5@mail3.sysu.edu.cn}{zhaomk5@mail3.sysu.edu.cn} (M.Z.)\par
+  K.Z. \href{https://orcid.org/0009-0007-5676-122X}{ORCID 0009-0007-5676-122X}\qquad
+  M.Z. \href{https://orcid.org/0009-0003-4485-8092}{ORCID 0009-0003-4485-8092}\par}}
+
+\title{How often can independent bursts cancel?\\[3pt]
+\large Sharp point probabilities for infinitely divisible vectors}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\e}{\mathrm{e}}
+\DeclareMathOperator{\tr}{tr}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A quiet record can result either from an absence of bursts or from
+cancellation among them. For an infinitely divisible vector in
+\(\R^d\) with identity covariance and fourth jump integral at most
+\(dK\), the largest possible mass at a single point is
+\(\big[\exp(-1/K) I_0(1/K)\big]^d\). We identify all maximizers.
+The jumps must have length \(\sqrt K\), with direction uniform
+on the \(2d\) signed vectors of an orthonormal basis. The proof weights
+each direction by the variance it supplies. A Gaussian heat interpolation
+then reduces the bound to a scalar concavity inequality, while the
+loss in the interpolation detects nonorthogonal directions. In dimension
+at least two, forbidding point masses in the jump measure changes the
+exact answer but leaves the limiting worst probability in a shrinking
+ball unchanged.
+\end{abstract}
+
+\section{What can a quiet record tell us?}
+
+Consider two real readouts in units for which their covariance matrix is
+the identity. Let the number of bursts be Poisson with mean two. Each
+burst chooses one of the four unit vectors along the signed coordinate
+axes, independently and uniformly. The probability of no burst is
+\(\e^{-2}\). Yet the probability of recording exactly zero is already
+at least \(\e^{-2}(1+1/4)^2\). Indeed, on each axis the counts of the
+two signs are independent Poisson variables of mean \(1/2\). They
+can both be zero or both be one. Other exact cancellations add further
+probability.
+
+Could a different choice of directions, lengths or event rate give
+a still higher return probability at the same covariance?
+Covariance alone leaves the answer arbitrarily close to one.
+Making the bursts rarer and increasing each length can preserve
+every variance. We ask what changes when the population also has a
+bound on its fourth moment. The two-readout example will attain
+the sharp answer for \(K=1\).
+
+\subsection*{The model and the answer}
+
+Let \(d\ge1\). We take an infinitely divisible source \(X\) in \(\R^d\)
+with finite variance. A translation can be absorbed in the point of
+interest, so take \(X\) centered. We use the finite-variance form of
+the L\'evy--Khintchine formula \cite[Corollary 9.13]{Schilling},
+\begin{align}
+ \E\e^{i\ip{v}{X}}
+ &=\exp\left\{-\tfrac12 v^\top A v+
+   \int\big(\e^{i\ip{v}{x}}-1-i\ip{v}{x}\big)\dd\nu(x)\right\},\label{eq:lk}\\
+ A+\int xx^\top\dd\nu(x)&=I_d,\qquad A\succeq0.\label{eq:cov}
+\end{align}
+Here \(\nu\) is a measure on \(\R^d\setminus\{0\}\), and \(A\)
+is the covariance of the independent Gaussian component.
+The compensation in \eqref{eq:lk} can be used for large jumps as
+well, since they have finite first moment. Small jumps require no
+finite rate. Indeed, the compensated integrand has modulus at most
+\(\norm{v}^2\norm{x}^2/2\). Equivalently one can sum centered
+compound Poisson variables from disjoint annuli and take their
+mean-square limit. No independence between coordinates of a burst
+is assumed.
+
+Fix \(0<K<\infty\). Our constraint is
+\begin{equation}\label{eq:fourth}
+   \int \norm{x}^4\dd\nu(x)\le dK.
+\end{equation}
+In source units this says \(\E\norm{X}^4\le d(d+2)+dK\).
+To see the identity, the fourth joint cumulant of a finite-rate
+source in coordinates \(i,i,j,j\) is
+\(\int x_i^2 x_j^2\dd\nu(x)\), by differentiation of the exponent.
+For covariance \(C\), summing the three covariance pairings contributes
+\((\tr C)^2+2\tr(C^2)\). This formula also shows that the centered sums
+over annuli approaching zero are Cauchy in fourth mean, since both
+their covariance traces and fourth jump integrals tend to zero.
+Thus the identity passes to the limit. Conversely a finite fourth
+moment of \(X\) forces a finite fourth jump integral. On the unit
+ball this follows from the second moment. Outside, the rate is finite.
+If it is positive, condition on exactly one such jump and on the
+independent remainder. No fixed translation can make an infinite
+fourth moment of that jump finite.
+
+An alternative, stronger, condition is
+\begin{equation}\label{eq:cap}
+    \norm{x}^2\le K\qquad\text{for \(\nu\)-almost every \(x\)}.
+\end{equation}
+It implies \eqref{eq:fourth} by tracing \eqref{eq:cov}.
+
+For \(y>0\) define
+\begin{equation}\label{eq:py}
+ p(y)=\e^{-1/y}I_0(1/y),\qquad
+ I_0(z)=\frac{1}{2\pi}\int_{-\pi}^{\pi}\e^{z\cos w}\dd w
+       =\sum_{k=0}^\infty\frac{(z/2)^{2k}}{(k!)^2}.
+\end{equation}
+The series follows by expanding the two exponentials with exponents
+\(z\e^{iw}/2\) and \(z\e^{-iw}/2\) and averaging over one period.
+Set \(p(0)=0\). Write \(S_y=\sqrt y(N_+-N_-)\), where the two
+counts are independent Poisson variables with mean \(1/(2y)\) each.
+Then \(\operatorname{Var}(S_y)=1\) and
+\(\Prob(S_y=0)=p(y)\) by summing the probabilities of equal counts.
+
+\begin{theorem}\label{th:atom}
+Under \eqref{eq:cov} and \eqref{eq:fourth}, for every independent
+background \(U\) in \(\R^d\) and every \(z\in\R^d\),
+\[
+   \Prob(X+U=z)\le p(K)^d .
+\]
+Equality for a centered source holds precisely when \(U=z\) almost
+surely and an orthogonal change of coordinates makes \(X\) a vector
+of \(d\) independent copies of \(S_K\). The bound and the equality
+statement are the same under \eqref{eq:cap}.
+\end{theorem}
+
+There is no lower bound on the noise variance in this formulation.
+A deterministic offset is allowed. Sharpness follows immediately by
+placing mass \(1/(2K)\) of \(\nu\) at each of
+\(\pm\sqrt K e_j\), where the \(e_j\) form an orthonormal basis.
+This uses total rate \(d/K\) and the full fourth jump integral \(dK\).
+In the opening example the exact probability is
+\(\e^{-2}I_0(1)^2\). If a single burst can affect both readouts,
+the theorem still applies after standardizing the covariance.
+
+\subsection*{What earlier concentration bounds give}
+
+Kanter's bound, as presented by Mattner and Roos
+\cite[Corollary 1.3]{Mattner}, controls a translated ball for a sum
+of independent symmetric vectors. Its parameter sums probabilities of
+leaving a ball, and the Bessel factor involves \(I_0+I_1\).
+The symmetrized Poisson law itself is classical
+\cite[Section 2]{Mattner}.
+
+A more direct pointwise comparison follows from Ju\v{s}kevi\v{c}ius
+and Kurauskas \cite[Theorem 1]{JK}. For even \(n\), if each of \(n\)
+independent vectors has largest point mass at most
+\(\alpha\in[1/2,1)\), the probability at any point of their sum
+is bounded by the probability that two independent
+\(\mathrm{Bin}(n/2,1-\alpha)\) variables agree.
+To see what this implies here, take a compound Poisson source of
+rate \(\lambda>0\) with nonzero jumps. Split it into \(n\) independent
+parts of rate \(\lambda/n\). Up to translation each part has mass at
+zero at least \(\e^{-\lambda/n}>1/2\) for large \(n\). A single jump
+cannot give zero, so the largest mass is
+\(\alpha_n=\e^{-\lambda/n}+O(n^{-2})\).
+The binomial comparison converges to the probability of equality
+of two Poisson counts with mean \(\lambda/2\), since each integer
+mass converges and the two counts have uniformly bounded means. This gives
+\(\e^{-\lambda} I_0(\lambda)\).
+With infinite activity one can split off finite jump measures of
+arbitrarily large mass and condition on the rest. Their bounds tend
+to zero by \eqref{eq:py}. A nonzero Gaussian component also prevents
+atoms.
+
+In the remaining pure jump case,
+\(d^2=(\int\norm{x}^2\dd\nu)^2\le\lambda dK\).
+Since \(p\) increases, the comparison based on total rate gives
+\(p(K/d)\). This already recovers the sharp \emph{value} in dimension
+one. For \(d>1\) the scalar estimate loses information. For example,
+\(I_0(d/K)>I_0(1/K)^d\) by strict Jensen applied to
+\(\e^{\cos w/K}\) under uniform \(w\). The question here is how the
+full covariance forces the smaller value \(p(K)^d\), and which
+geometries can actually realize it.
+
+\section{How each direction supplies variance}
+
+Geometric Brascamp--Lieb inequalities have a heat-flow proof
+\cite[Proposition 2.8]{BCCT}. Barthe, Cordero-Erausquin, Ledoux
+and Maurey give a semigroup formulation
+\cite[Definition--Proposition 1]{BCLM}. For a continuous version
+on subspaces see Li \cite[Theorems 1.1--1.2]{Li}.
+Fourier inversion and geometric Brascamp--Lieb inequalities also
+enter small-ball bounds for projections of random vectors with
+independent coordinates \cite[Section 5]{RV}.
+We give the interpolation explicitly. Here a direction may carry
+several jump lengths, and we will need the amount of slack even
+as the smoothing parameter tends to infinity.
+
+A jump \(x\ne0\) supplies variance \(\norm{x}^2\) in its own
+direction. Put weight \(\norm{x}^2\dd\nu(x)\) at
+\((u,y)=(x/\norm{x},\norm{x}^2)\). If \(A\) has orthonormal
+eigenvectors \(v_j\) with eigenvalues \(b_j\), add mass \(b_j\)
+at \((v_j,0)\). The resulting measure \(\omega\) satisfies
+\begin{equation}\label{eq:frame}
+ \int uu^\top\dd\omega=I_d,\qquad
+ \int\dd\omega=d,\qquad
+ \frac1d\int y\dd\omega\le K .
+\end{equation}
+Weighting by variance does two jobs. It gives an exact decomposition
+of the identity and turns the fourth jump integral into a first
+moment of squared length. The measure is finite even if the number
+of jumps has infinite mean.
+
+For \(y>0\) put
+\[
+ f_y(w)=\exp\big((\cos(\sqrt y\,w)-1)/y\big),\qquad
+ f_0(w)=\e^{-w^2/2}.
+\]
+These are the characteristic functions of \(S_y\) and a standard
+normal \(S_0\), respectively. For \(t>0\) and a standard normal \(Z\)
+write
+\[
+ L_t(y)=\E f_y(\sqrt t Z)=\E\e^{-t S_y^2/2}.
+\]
+The second equality follows by conditioning on \(S_y\) in the
+Gaussian characteristic function.
+
+\begin{lemma}\label{lem:heat}
+For \(t>0\) one has
+\begin{equation}\label{eq:heat}
+ \E \exp\big(-t\norm{X+U-z}^2/2\big)
+ \le \exp\left(\int \log L_t(y)\dd\omega(u,y)\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let \(G\) be standard normal in \(\R^d\), independent of everything
+else. Conditioning first on \(X+U-z\) expresses the left side as
+the average of its characteristic function at \(\sqrt t G\).
+Taking absolute values and using independence bounds it by
+\[
+ \E \exp\left(\int \log f_y(\sqrt t\ip{G}{u})\dd\omega\right),
+\]
+by the real part of \eqref{eq:lk}. For a real-valued function \(f\)
+put \(P_s f(w)=\E f(w+\sqrt s Z)\). Use \(P_s^{(d)}\) for the
+corresponding average in \(\R^d\). Define
+\[
+ F_s(v)=\exp\left(\int\log P_s f_y(\ip{v}{u})\dd\omega\right),\qquad
+ h_s(u,y,v)=(\log P_s f_y)'(\ip{v}{u}).
+\]
+We shall compare the averages \(H(s)=P_{t-s}^{(d)}F_s(0)\)
+at \(s=0,t\).
+
+First put a positive floor under the functions by replacing \(f_y\)
+by \(f_y+\delta\), with \(0<\delta\le1\). The first two derivatives
+are bounded uniformly in \(y,w\). Indeed, writing \(V=-\log f_y\),
+we have \(|V'|^2\le2V\) and \(|V''|\le1\), also at \(y=0\).
+Multiplication by \(\e^{-V}\) gives the bounds. The positive floor
+then bounds the derivatives of the logarithms and permits
+differentiation under the finite measure. By the heat equation,
+\(2\partial_s\log P_s f_y=(\log P_s f_y)''+
+((\log P_s f_y)')^2\).
+The Laplacian of \(\log F_s\) integrates the first of these terms
+because \(\norm u=1\). Differentiating the outer heat average
+therefore gives, for \(0<s<t\),
+\begin{align}
+ H'(s)&=\tfrac12 P_{t-s}^{(d)}(F_s D_s)(0),\label{eq:loss}\\
+ D_s(v)&=\int h_s(u,y,v)^2\dd\omega
+       -\left\|\int u h_s(u,y,v)\dd\omega\right\|^2.\nonumber
+\end{align}
+The formula also follows by two integrations by parts against the
+Gaussian density. The uniform derivative bounds justify them.
+The map \(a\mapsto\ip{a}{u}\) is an isometry from \(\R^d\) into
+\(L^2(\omega)\) by \eqref{eq:frame}. Its adjoint is a contraction,
+so \(D_s\ge0\).
+
+The endpoint comparison \(H(0)\le H(t)\) passes to the limit
+\(\delta\downarrow0\). Indeed \(1\ge f_y(w)\ge \e^{-w^2/2}\), so
+at a fixed argument the unregularized heat average is bounded below
+by the strictly positive Gaussian case. The outer integrand is at
+most \(2^d\). Dominated convergence now gives \eqref{eq:heat}.
+If all marks equal a fixed \(K>0\), the floor is unnecessary since
+\(f_K\ge\e^{-2/K}\). In that case \eqref{eq:loss} holds directly
+and can be integrated on every subinterval of \((0,t)\).
+\end{proof}
+
+\subsection*{A finite-scale distinction}
+
+Under the individual restriction \eqref{eq:cap} the exact maximum
+in \eqref{eq:heat} is \(L_t(K)^d\) for every \(t>0\). To prove
+this, it suffices to show \(L_t(y)\) increases with \(y\).
+Then \eqref{eq:frame} gives the bound, and the independent
+coordinate construction attains it.
+
+Write \(r=\sqrt y>0\) and \(V=r\sqrt t Z\). Differentiating on a
+compact interval of positive \(r\), where the derivative is bounded
+by a constant times \(1+|Z|\), gives
+\[
+ r^3\frac{\mathrm d}{\mathrm d r}L_t(r^2)=
+ \E\!\left[\e^{(\cos V-1)/r^2}
+       \big(2(1-\cos V)-V\sin V\big)\right].
+\]
+The bracket changes sign. Reduce \(V\) modulo \(2\pi\) to
+\(w\in[-\pi,\pi)\). For \(0<w<\pi\), the conditional probabilities
+at \(w+2\pi k\) and \(w-2\pi k\), \(k\ge1\), are proportional to
+their Gaussian densities. The first is smaller. Consequently
+\(\E[V\mid w]\le w\) there, with the reverse inequality on the
+negative half. The conditional mean of the bracket is at least
+\(2(1-\cos w)-w\sin w\), positive for \(0<|w|<\pi\) since
+\(2\tan(|w|/2)>|w|\). This proves strict increase. Continuity at
+zero follows by dominated convergence. Under the averaged restriction
+\eqref{eq:fourth} we will instead use a uniform approximation by the
+point probability.
+
+\section{From a single coordinate to the sharp bound}
+
+\begin{lemma}\label{lem:scalar}
+The function \(p\) is strictly increasing and strictly concave on
+\([0,\infty)\). For every \(t>0\), uniformly in \(y\ge0\),
+\begin{equation}\label{eq:uniform}
+  p(y)\le L_t(y)\le p(y)+\frac{\pi}{2\sqrt t}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Averaging \(\exp(-(1-\cos w)/y)\) over a period proves strict
+increase, continuity at zero and the limit one at infinity.
+For the curvature put \(z=1/y\) and \(a=I_0'(z)/I_0(z)\).
+The series and integral in \eqref{eq:py} give \(0<a<1\).
+Integrating the derivative of \(\sin w\,\e^{z\cos w}\) over a
+period yields \(I_0'=z(I_0-I_0'')\), hence
+\(a'=1-a^2-a/z\). It follows that
+\[
+  p''(y)=-p(y)z^3 J(z),\qquad J(z)=2-a-2z(1-a).
+\]
+At any zero of \(J\),
+\[
+  2z=\frac{2-a}{1-a},\qquad
+  J'(z)=\frac{(1-a)(3a-2)}{2-a}.
+\]
+Thus a zero below 2 crosses downward and one above 2 crosses
+upward. Yet \(J(0+)=2\) and \(J(2)>0\). Indeed
+\(I_0'(2)>1+1/2+1/12\), whereas the terms from index two
+onward give \(I_0(2)\le 2+(1/4)/(1-1/9)\). Thus \(a(2)>2/3\).
+A downward crossing below 2 would require a subsequent upward
+crossing before 2, and a first zero above 2 cannot cross upward.
+This proves \(J>0\). Strict concavity extends to the endpoint
+by continuity and strict curvature in the interior.
+
+For \(y>0\) each mass of \(S_y\) is at most \(p(y)\). Indeed,
+Fourier inversion for the integer difference of counts integrates
+a nonnegative characteristic function times a phase. Consequently
+\[
+  0\le L_t(y)-p(y)
+   \le 2p(y)\sum_{j\ge1}\e^{-tyj^2/2}
+   \le p(y)\sqrt{2\pi/(ty)}.
+\]
+The last step compares the decreasing summand with its integral.
+On \([-\pi,\pi]\), \(1-\cos w\ge2w^2/\pi^2\) by concavity of
+sine on \([0,\pi/2]\). Extending the resulting Gaussian integral to
+the line gives \(p(y)\le\sqrt{\pi y}/(2\sqrt2)\), proving
+\eqref{eq:uniform}. At zero use \(L_t(0)=(1+t)^{-1/2}\).
+\end{proof}
+
+Apply Lemma~\ref{lem:heat} and take the arithmetic mean in place of
+the geometric mean with respect to \(\bar\omega=\omega/d\).
+Equations \eqref{eq:frame} and \eqref{eq:uniform} give
+\begin{equation}\label{eq:finite}
+ \E\e^{-t\norm{X+U-z}^2/2}
+ \le \left(\int p(y)\dd\bar\omega+\frac{\pi}{2\sqrt t}\right)^d
+ \le \left(p(K)+\frac{\pi}{2\sqrt t}\right)^d .
+\end{equation}
+Letting \(t\to\infty\) proves the bound in Theorem~\ref{th:atom}.
+For equality, strict concavity and strict increase force
+\(y=K\) almost everywhere under \(\omega\). There can be no
+Gaussian component, and \(\nu\) must have total mass \(d/K\)
+on the sphere of radius \(\sqrt K\). This determines lengths but
+leaves the distribution of directions open.
+
+\section{Why equality forces orthogonal axes}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:atom}]
+With all marks equal to \(K\), regard \(\omega\) as a measure on
+the unit sphere. For each unoriented line \(L\) through zero write
+\(m_L=\omega(L\cap\mathbb S^{d-1})\).
+The identity \eqref{eq:frame}, tested on a unit vector along \(L\),
+gives \(m_L\le1\). Only countably many lines have positive mass.
+
+Equality in a limiting bound need not give equality at any finite
+time. To detect a strict loss, keep the inner heat time \(s\)
+in the fixed interval \([1,2]\) while \(t\) tends to infinity.
+Let
+\[
+ k_s(w)=(\log P_s f_K)'(w),\qquad
+ T=2\pi/\sqrt K,\qquad a_s=\frac1T\int_0^T k_s(w)^2\dd w .
+\]
+The function \(k_s\) is continuous, odd and \(T\)-periodic, with
+\(a_s>0\). Indeed the first cosine coefficient of \(f_K\) is
+positive by \(I_0'(1/K)>0\), and heat averaging multiplies it
+by \(\e^{-Ks/2}>0\). Thus \(P_s f_K\) cannot be constant.
+
+For \(V=\sqrt{t-s}\,G\) the loss in \eqref{eq:loss} satisfies
+\begin{equation}\label{eq:lines}
+  \lim_{t\to\infty}\E D_s(V)=a_s\left(d-\sum_L m_L^2\right).
+\end{equation}
+In fact each projection \(\ip{V}{u}\) tends to the uniform law
+modulo \(T\), since all its nonconstant Fourier coefficients
+vanish in the limit. This accounts for \(d a_s\) in the first
+term of \(D_s\). Expanding the squared norm in the second term
+gives the double integral over \(u,v\) of
+\[
+ \ip{u}{v}\,\E[k_s(\ip{V}{u})k_s(\ip{V}{v})].
+\]
+For nonparallel \(u,v\) the pair tends to independent uniform
+coordinates modulo \(T\). Its Fourier coefficient at integers
+\((l,j)\ne(0,0)\) is
+\(\exp[-K(t-s)\norm{lu+jv}^2/2]\to0\).
+Uniform approximation by trigonometric polynomials justifies both
+convergence statements for continuous periodic functions.
+Oddness gives zero mean for \(k_s\). For \(v=\pm u\) the sign
+from oddness cancels the inner product, giving limit \(a_s\).
+Dominated convergence applies since \(\omega\) is finite and \(k_s\)
+is bounded. The product measure of the parallel pairs is
+\(\int m_{\R u}\dd\omega(u)=\sum_L m_L^2\).
+This proves \eqref{eq:lines} even with a diffuse part.
+
+For \(t>2\), \eqref{eq:loss} and \(F_s\ge\e^{-2d/K}\) imply
+\[
+ L_t(K)^d-\E\e^{-t\norm{X+U-z}^2/2}
+ \ge \frac{\e^{-2d/K}}2\int_1^2
+          \E D_s(\sqrt{t-s}\,G)\dd s .
+\]
+The left hand side tends to zero at equality in the atom bound.
+Fatou's lemma and \eqref{eq:lines} force \(\sum_L m_L^2=d\),
+since \(a_s\) is positive and continuous on this interval.
+As \(\sum_L m_L\le d\) and \(m_L\le1\), we have precisely
+\(d\) lines of unit mass. The square matrix with unit representatives
+as columns has product with its transpose equal to \(I_d\) by
+\eqref{eq:frame}, so they form an orthonormal basis.
+
+On each axis the uncentered Poisson difference has rates
+\(\lambda_+,\lambda_-\) with \(\lambda_++\lambda_-=1/K\).
+The axes are independent by the factorization of \eqref{eq:lk},
+apart from a deterministic centering vector. The probability of
+integer difference \(j\) is the period average of
+\[
+  \e^{(\cos w-1)/K}
+  \exp\big(i[(\lambda_+-\lambda_-)\sin w-jw]\big).
+\]
+Its real part can average to \(p(K)\) only if the phase is
+identically zero modulo \(2\pi\). Continuity and the value at zero
+then force \(\lambda_+=\lambda_-\) and \(j=0\).
+Equality for the product requires equality on every axis.
+Conditioning on the independent \(U\), each conditional point
+probability is at most \(p(K)^d\). Equality of their average
+requires equality almost surely, hence \(U=z\) for the centered
+extremizer.
+\end{proof}
+
+\section{Exact cancellation and finite resolution}
+
+A physical population may have no exactly repeatable jumps. A
+detector, however, can usually distinguish only neighborhoods of
+records. The two questions have different answers even when such
+jumps are excluded.
+
+\begin{corollary}\label{cor:diffuse}
+Let \(d\ge2\). Over the class in Theorem~\ref{th:atom} with
+\(\nu(\{x\})=0\) for every \(x\ne0\), the largest atom is
+\(\e^{-d/K}\). In the same class,
+\[
+ \lim_{\rho\downarrow0}\sup_{X,U,z}
+    \Prob\{\norm{X+U-z}<\rho\}=p(K)^d>\e^{-d/K}.
+\]
+Both statements hold with either jump restriction.
+\end{corollary}
+\begin{proof}
+A Gaussian component of positive rank rules out atoms. In the
+pure jump case with finite rate \(\lambda\), conditional on at
+least one jump the sum has no atoms. This follows by conditioning
+on the number of jumps and on all but one. The no-jump event has
+probability \(\e^{-\lambda}\le\e^{-d/K}\). For infinite rate split
+off finite submeasures of arbitrarily high mass as before. A uniform
+jump direction on the sphere with fixed length \(\sqrt K\) and
+rate \(d/K\) realizes the bound, since its directional second
+moment is \(I_d/d\).
+
+For a lower bound on the probability of a ball, perturb the axes
+of the discrete maximizer. For each event independently draw an
+orthogonal matrix \(Q\) from Haar probability restricted and
+renormalized to \(\norm{Q-I_d}_{\rm op}<\epsilon\), and rotate its
+jump by \(Q\). This set of matrices has positive Haar probability.
+Every fixed unit vector has a diffuse image because the unrestricted
+image is uniform on the sphere and \(d\ge2\). The new intensity
+measure is an average of rotations of the old one, preserving
+\eqref{eq:cov} and all lengths. Use the same event count and
+original jumps in both sums. With \(N\) events the two sums differ
+in norm by at most \(N\epsilon\sqrt K\), and both have zero mean.
+At each fixed \(\rho>0\), sending \(\epsilon\downarrow0\) gives
+a supremum at least the original mass at zero, \(p(K)^d\).
+
+Conversely \eqref{eq:finite} bounds every ball probability by
+\(\exp(t\rho^2/2)[p(K)+\pi/(2\sqrt t)]^d\).
+Taking \(t=1/\rho\) gives the upper limit. Finally \(I_0(1/K)>1\)
+by \eqref{eq:py}.
+\end{proof}
+
+The order of the supremum and the limit matters. A fixed population
+with diffuse jumps has only the no-jump atom, if any, before the
+addition of a background. At every resolution a different population
+can put its directions close enough to opposite axes to recover the
+larger obstruction. To improve a finite-resolution guarantee one
+therefore needs quantitative information about directional spread.
+The fourth moment constraint itself concerns the source after
+covariance standardization. It need not follow from the measured
+fourth moment of a record containing unknown background.
+
+\par\medskip\noindent\makebox[\linewidth]{\parbox{.81\linewidth}{\centering\small\hyphenpenalty=10000\relax AI disclosure. Codex assisted with lean 4 computation checks, literature searches and manuscript Paraphrasing.}}\par
+\begin{thebibliography}{9}
+
+\bibitem{Schilling}
+R.~L. Schilling.
+\href{https://arxiv.org/pdf/1603.00251}{An introduction to L\'evy
+and Feller processes}. Lecture notes, arXiv:1603.00251.
+
+\bibitem{Mattner}
+L. Mattner and B. Roos.
+\href{https://doi.org/10.1007/s00440-006-0043-0}{A shorter proof of
+Kanter's Bessel function concentration bound}.
+\emph{Probability Theory and Related Fields} 139 (2007), 191--205.
+\href{https://arxiv.org/pdf/math/0603522}{Open text}.
+
+\bibitem{JK}
+T. Ju\v{s}kevi\v{c}ius and V. Kurauskas.
+\href{https://arxiv.org/pdf/1912.08770}{On Littlewood--Offord
+problem for arbitrary distributions}. Full version,
+arXiv:1912.08770v2, 2020.
+
+\bibitem{BCCT}
+J. Bennett, A. Carbery, M. Christ and T. Tao.
+\href{https://arxiv.org/pdf/math/0505065}{The Brascamp--Lieb
+inequalities. Finiteness, structure and extremals}.
+arXiv:math/0505065v5, 2005.
+
+\bibitem{BCLM}
+F. Barthe, D. Cordero-Erausquin, M. Ledoux and B. Maurey.
+\href{https://doi.org/10.1093/imrn/rnq114}{Correlation and
+Brascamp--Lieb inequalities for Markov semigroups}.
+\emph{International Mathematics Research Notices} 2011,
+2177--2216. \href{https://arxiv.org/pdf/0907.2858}{Open text}.
+
+\bibitem{Li}
+M. Li.
+\href{https://arxiv.org/pdf/2610.05890}{From the sphere to the
+Grassmannian. Continuous Brascamp--Lieb inequalities via measure
+approximation and heat flow}. arXiv:2610.05890v1, 2026.
+
+\bibitem{RV}
+M. Rudelson and R. Vershynin.
+\href{https://arxiv.org/pdf/1402.4492}{Small ball probabilities
+for linear images of high dimensional distributions}.
+arXiv:1402.4492v2, 2014.
+
+\end{thebibliography}
+\end{document}

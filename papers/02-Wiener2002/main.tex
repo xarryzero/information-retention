@@ -1,0 +1,624 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=24.0mm,right=24.0mm,top=22mm,bottom=23.5mm]{geometry}
+\ifdefined\XeTeXversion\else\usepackage[T1]{fontenc}\usepackage{lmodern}\fi
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm}
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\ran}{ran}
+\IfFileExists{mathtools.sty}{\usepackage{mathtools}}{}
+
+\definecolor{NoteInk}{RGB}{21,52,80}
+\definecolor{NoteLink}{RGB}{15,74,108}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NoteLink,citecolor=NoteLink,urlcolor=NoteLink,
+  pdfauthor={Kaizhe Zhang and Mingkang Zhao},pdftitle={Exact integral bounds for the real Wiener spiral},pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{2.7em}
+\setlength{\parindent}{1.35em}
+\setlength{\footskip}{26pt}
+\clubpenalty=7500
+\widowpenalty=7500
+\displaywidowpenalty=5000
+\raggedbottom
+\AddToHook{env/thebibliography/begin}{\small\raggedright}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.85ex \@plus -.7ex \@minus -.2ex}{1.25ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{NoteInk}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2.3ex \@plus -.55ex \@minus -.2ex}{.9ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries\color{NoteInk}}}
+\renewcommand{\@maketitle}{%
+  \newpage\begingroup\centering
+  {\fontsize{17.4}{21.4}\selectfont\bfseries\color{NoteInk}\@title\par}
+  \vspace{10pt}\@author\par
+  \vspace{6pt}{\color{NoteInk}\hrule height .5pt}\endgroup}
+\makeatother
+\renewenvironment{abstract}{\par\vspace{10pt}\begingroup\small\noindent
+  \textbf{\textcolor{NoteInk}{Abstract.}}\enspace\ignorespaces}%
+  {\par\endgroup\vspace{3pt}}
+\newcommand{\NoteAuthor}{%
+  {\large Kaizhe Zhang\textsuperscript{1,*}\quad and\quad
+   Mingkang Zhao\textsuperscript{2}\par}
+  \vspace{5pt}
+  {\fontsize{9}{11.3}\selectfont
+  \textsuperscript{1}School of Energy and Environment, City University of Hong Kong,\\
+  Tat Chee Avenue, Kowloon, Hong~Kong~SAR,~China\par
+  \vspace{2pt}
+  \textsuperscript{2}School of Physics and Astronomy, Sun Yat-sen University,\\
+  2 Daxue Road, Zhuhai 519082, Guangdong,~China\par
+  \vspace{4pt}
+  \textsuperscript{*}Correspondence \href{mailto:kaizzhang9-c@my.cityu.edu.hk}{kaizzhang9-c@my.cityu.edu.hk} (K.Z.)\qquad
+  \href{mailto:zhaomk5@mail3.sysu.edu.cn}{zhaomk5@mail3.sysu.edu.cn} (M.Z.)\par
+  K.Z. \href{https://orcid.org/0009-0007-5676-122X}{ORCID 0009-0007-5676-122X}\qquad
+  M.Z. \href{https://orcid.org/0009-0003-4485-8092}{ORCID 0009-0003-4485-8092}\par}}
+
+\title{Exact integral bounds for the real Wiener spiral}
+\author{\NoteAuthor}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the curve of indicators of initial intervals in real $L^2[0,1]$,
+can a best fit in mean square also certify the smallest possible
+worst error? We answer this question of Uskov for affine planes of
+every positive dimension and treat the linear problem as well.
+There is a unique maximizing probability and a unique optimal plane
+in each case. If $D$ is the squared width, the affine probability
+has mass $2D$ at each endpoint and a positive analytic density in
+between. The linear probability starts at $2D$ and has just one
+atom, of mass $2D$ at $1$. No finite subset has the full width.
+The proof uses simplicity of the positive spectrum for arbitrary
+sampling laws, followed by a measure identity for the second
+derivative of the squared error.
+\end{abstract}
+
+\section{The question}
+
+How well can a single plane approximate a step whose jump may
+occur anywhere? In $H=L^2([0,1],\R)$ put
+\[
+  g_t=\one_{[0,t]},\quad 0\le t\le1,\qquad
+  \|g_t-g_s\|^2=|t-s|.
+\]
+This curve is the real Wiener spiral. Its increments on disjoint
+intervals are orthogonal. Thus a finite-dimensional plane cannot
+contain it, even though the curve is compact.
+
+One way to bound the worst error from below is to choose a
+probability on the jump times and find the smallest mean squared
+error. The plane found in this calculation also gives an upper
+bound, by taking its largest squared error. This is the integral
+method of Ismagilov \cite[Theorem~1]{Ism} and its affine version
+in Uskov \cite[\S1]{Usk}. Ismagilov assumes full support
+\cite[p.~32, second footnote in the Russian original]{Ism}.
+We allow all Borel probabilities and retain the kernel term below.
+In dimension one Uskov found a law that
+makes the two affine bounds coincide \cite[Theorem~3]{Usk}.
+In the conclusion of his dissertation \cite{Thesis} he asked
+whether one can do this in higher dimensions with a density in
+the interior and possible masses at the endpoints. The distinction
+between a free translate and a plane through the origin matters
+already in dimension one.
+
+We consider each dimension separately. For context, the known
+real asymptotic for the affine width is $1/(\pi\sqrt n)$
+\cite[\S1]{IU}. Ismagilov and Uskov also show there that complex
+isometric embeddings can have different asymptotics.
+The same step family occurs in the study of linear acquisition
+\cite[Theorem~2.10]{ESY}. We return in Section~\ref{sec:compare}
+to the closely related half-wave symmetric transport problem
+of Arbes, Greif and Urban \cite{AGU}.
+
+\subsection*{Two choices of center}
+
+Fix a positive integer $n$. For $\chi=0$ let $\mathcal A_\chi$ consist of
+$n$-dimensional linear subspaces. For $\chi=1$ allow all their
+affine translates. Write
+\[
+ E_A(t)=\dist(g_t,A)^2,\qquad
+ D_{n,\chi}=\inf_{A\in\mathcal A_\chi}\max_{0\le t\le1}E_A(t).
+\]
+In Uskov's convention $\sqrt{D_{n,1}}$ is $d_n$ and
+$\sqrt{D_{n,0}}$ is $d_n^0$. For a Borel probability $\mu$ on
+$[0,1]$ set
+\[
+ m_\mu=\int g_t\dd\mu(t),\qquad h_t=g_t-\chi m_\mu,\qquad
+ C_\mu=\int h_t\otimes h_t\dd\mu(t),
+\]
+where $(h\otimes h)u=\langle u,h\rangle h$.
+The operator is positive and trace class, since the integrand
+is continuous in trace norm. List its eigenvalues in decreasing
+order with multiplicity, appending zeros if needed.
+A principal plane $A_\mu$ has center $\chi m_\mu$ and direction
+spanned by $n$ leading eigenvectors. The two bounds are
+\begin{equation}\label{eq:sandwich}
+ J(\mu):=\min_{A\in\mathcal A_\chi}\int E_A\dd\mu
+ =\sum_{j>n}\lambda_j(C_\mu)
+ \ \le\ D_{n,\chi}\ \le\ \max_t E_{A_\mu}(t).
+\end{equation}
+The maximum includes times outside $\supp\mu$.
+
+\begin{theorem}\label{th:main}
+For both choices of $\chi$ and every $n\ge1$ there is a unique
+probability $\mu_*$ maximizing $J$, and a unique optimal plane
+$A_*=A_{\mu_*}$. With $D=D_{n,\chi}$ one has
+\[
+ 0<D=J(\mu_*)=\max_t E_{A_*}(t),\qquad
+ \supp\mu_*=\{t:E_{A_*}(t)=D\}=[a,1].
+\]
+The law is given by
+\[
+\begin{array}{lll}
+ \chi=1 & a=0, &
+ \displaystyle \mu_*=2D(\delta_0+\delta_1)+p(t)\dd t,\\[3pt]
+ \chi=0 & a=2D, &
+ \displaystyle \mu_*=2D\delta_1+\one_{(a,1)}(t)p(t)\dd t .
+\end{array}
+\]
+Here $p$ is strictly positive and real analytic on a neighborhood
+of $[a,1]$, understood as an extension from within that interval.
+The affine law is invariant under $t\mapsto1-t$.
+\end{theorem}
+
+The theorem characterizes the widths through an extremal
+probability. It does not require solving a boundary value problem
+or assuming regularity of the probability before optimizing.
+
+\section{A principal plane that controls every jump time}
+
+For $A=c+\ran P$ with $P$ an orthogonal projection of rank $n$
+and $c=0$ when $\chi=0$, orthogonal projection gives
+\begin{equation}\label{eq:pca}
+ F_\mu(A):=\int E_A\dd\mu
+  =\tr((I-P)C_\mu)+\|(I-P)(c-\chi m_\mu)\|^2 .
+\end{equation}
+Indeed in the affine case the centered cross term integrates to
+zero. Maximizing $\tr(PC_\mu)$ gives the sum of the first $n$
+eigenvalues, by expanding in an eigenbasis. This proves
+\eqref{eq:sandwich}.
+
+To relate \eqref{eq:sandwich} to the integral bounds, define
+$S\colon L^2(\mu)\to H$ by $Sf=\int f(t)h_t\dd\mu(t)$.
+Then $SS^*=C_\mu$, and $S^*S$ has kernel $\langle h_s,h_t\rangle$.
+For $\chi=1$ this is the operator with kernel $\min(s,t)$
+compressed to the mean-zero functions and extended by zero on
+constants. For an orthonormal system of eigenvectors $u_j$
+spanning the positive spectral subspace of $C_\mu$, put
+\[
+ \varphi_j(t)=\frac{\langle u_j,h_t\rangle}{\sqrt{\lambda_j}}
+ \qquad(\lambda_j>0).
+\]
+These continuous functions form an orthonormal system in $L^2(\mu)$
+because $S^*u_j=\sqrt{\lambda_j}\varphi_j$ and
+$S\varphi_j=\sqrt{\lambda_j}u_j$. They exhaust the positive
+spectrum of $S^*S$, as $S$ maps each positive eigenspace
+injectively into the corresponding eigenspace of $C_\mu$.
+
+Let $P$ and $P_0$ denote the orthogonal projections onto the
+direction of $A_\mu$ and onto $\ker C_\mu$, respectively.
+Choose the leading axes in the eigenbasis to agree with $P$,
+using vectors from the kernel if needed to reach dimension $n$.
+Expanding in $H$ gives the full kernel at every pair of points,
+\[
+ \langle h_s,h_t\rangle
+ =\sum_{\lambda_j>0}\lambda_j\varphi_j(s)\varphi_j(t)
+      +\langle P_0 h_s,P_0 h_t\rangle .
+\]
+The sum converges absolutely by Cauchy--Schwarz. Removing the
+selected axes and setting $s=t$ gives, for every $t$,
+\begin{equation}\label{eq:pointwise}
+ E_{A_\mu}(t)=
+ \sum_{\substack{j>n\\\lambda_j>0}}\lambda_j|\varphi_j(t)|^2
+       +\|(I-P)P_0 h_t\|^2 .
+\end{equation}
+For $u\in\ker C_\mu$ we have
+$\int |\langle u,h_t\rangle|^2\dd\mu(t)=0$.
+The integrand is continuous, so it vanishes on $\supp\mu$.
+Thus $P_0 h_t=0$ there. For full support, the spectral sum alone
+gives the upper bound in \eqref{eq:sandwich} upon maximization
+over $t$. Otherwise the kernel term may matter.
+
+The key to using this calculation at a maximizing law is a strict
+gap at the cutoff.
+
+\begin{lemma}\label{lem:simple}
+For any probability $\mu$, every positive eigenvalue of $C_\mu$
+is simple.
+\end{lemma}
+\begin{proof}
+For $C_\mu u=\lambda u$, $\lambda>0$, let
+$y(t)=\langle u,h_t\rangle$. Since $\chi\int y\dd\mu=0$,
+Fubini and integration in $x$ give
+\begin{align}
+ \lambda u(x)&=\int_{[x,1]}y(s)\dd\mu(s)\quad\text{a.e.},\label{eq:tails}\\
+ y(t)&=y(0)+\frac{t}{\lambda}\int y\dd\mu
+       -\frac1\lambda\int_{[0,t]}(t-s)y(s)\dd\mu(s).\label{eq:volterra}
+\end{align}
+Here we used $\min(t,s)=t-(t-s)_+$. In the linear problem $y(0)=0$,
+and in the affine problem $\int y\dd\mu=0$. Thus only one scalar
+in the first two terms is free. If both terms vanish, iterating
+the remaining integral $k$ times gives
+$\|y\|_\infty\le\|y\|_\infty/(\lambda^k k!)$.
+Indeed the factors are at most one and kill all ties, and strictly
+ordered $k$-tuples have product measure at most $1/k!$, even for
+atomic laws. Letting $k$ tend to infinity gives $y=0$, hence $u=0$
+by \eqref{eq:tails}. The free scalar therefore determines $u$.
+\end{proof}
+
+\begin{lemma}\label{lem:equal}
+A maximizing probability exists. For any such $\mu$ the two
+bounds in \eqref{eq:sandwich} coincide, the principal plane is the
+unique minimax plane, and $E_{A_\mu}=D$ on $\supp\mu$.
+\end{lemma}
+\begin{proof}
+The probabilities are weakly compact and $J$ is upper semicontinuous
+as an infimum of continuous affine functions of $\mu$.
+Its maximum is positive. Give positive weights to $n+2$ distinct
+times including zero. The $n+1$ successive increments are nonzero
+and mutually orthogonal, so the points are affinely independent
+and the minimizing plane in \eqref{eq:pca} has positive loss.
+
+Take a maximizer $\mu$, write $d=J(\mu)$, and abbreviate
+$A=A_\mu$. Because the spectral tail is positive, Lemma~\ref{lem:simple}
+gives $\gamma=\lambda_n-\lambda_{n+1}>0$. Let $P$ be the orthogonal
+projection onto the direction of $A$. For every rank-$n$
+orthogonal projection $Q$ on $H$,
+\begin{equation}\label{eq:gap}
+ \tr((P-Q)C_\mu)\ge
+ \gamma\bigl(n-\tr(PQ)\bigr)=\tfrac12\gamma\|P-Q\|_{\rm HS}^2 .
+\end{equation}
+Use a complete orthonormal eigenbasis of $C_\mu$, including a
+basis of its kernel. Over the first $n$ axes $e$ the sum of
+$1-\|Qe\|^2$ equals $n-\tr(PQ)$. Over all remaining axes the
+sum of $\|Qe\|^2$ is the same, since $\tr Q=n$. The first sum
+enters the trace difference with weights at least $\lambda_n$,
+and the second is subtracted with weights at most $\lambda_{n+1}$.
+The identity follows by expanding the squared Hilbert--Schmidt
+norm of $P-Q$.
+
+Fix $t$, put $\mu_s=(1-s)\mu+s\delta_t$ for $0<s<1$, and take
+$A_s=A_{\mu_s}$. Comparing $A_s$ and $A$ under $\mu_s$ yields
+\[
+ 0\le F_\mu(A_s)-d\le\frac{s}{1-s}E_A(t).
+\]
+By \eqref{eq:pca} and \eqref{eq:gap} the direction projections
+converge in norm, and the chosen centers converge since
+$m_{\mu_s}=(1-s)m_\mu+sg_t$. Thus $E_{A_s}(t)\to E_A(t)$. Now
+\[
+ E_{A_s}(t)-d\ \le\ \frac{J(\mu_s)-d}{s}\ \le\ E_A(t)-d .
+\]
+The middle term is nonpositive. It follows that $E_A(t)\le d$
+at every $t$. Its mean is $d$, so continuity gives equality on
+the support. This proves $D=d$. Any minimax plane must minimize
+$F_\mu$ as well. Equations \eqref{eq:pca} and \eqref{eq:gap}
+fix its direction and the normal component of its center, which
+determine the plane.
+\end{proof}
+
+\section{Where the optimal law puts its mass}
+
+Fix any maximizing $\mu$. Write $m=m_\mu$, choosing
+$m(x)=\mu([x,1])$ as a representative. Let
+$V\colon\R^n\to H$ have orthonormal columns $u_1,\ldots,u_n$
+of leading eigenvectors, with $\Lambda=\operatorname{diag}
+(\lambda_1,\ldots,\lambda_n)$. Set
+\[
+ Y(t)=V^*h_t,\quad
+ U(t)=(u_1(t),\ldots,u_n(t))^\top,\quad
+ B(t)=\chi+Y(t)^\top\Lambda^{-1}Y(t).
+\]
+By \eqref{eq:tails} we may take
+$U(x)=\Lambda^{-1}\int_{[x,1]}Y(s)\dd\mu(s)$.
+Thus $U$ has bounded variation and $Y$ is absolutely continuous
+with derivative $U$ almost everywhere. The optimal error is
+\begin{equation}\label{eq:error}
+ E(t)=t-2\chi\int_0^t m(x)\dd x+\chi\|m\|^2-\|Y(t)\|^2 .
+\end{equation}
+
+\subsection*{No gaps in the support}
+
+Let $a<b$ be the extreme support points, distinct since $D>0$.
+For $t>b$, both $m$ and all $u_j$ vanish almost everywhere on
+$(b,t)$, so $E(t)=E(b)+t-b$. Hence $b=1$.
+In the affine case $m=1$ and $U=0$ almost everywhere to the
+left of $a$, giving $E(t)=E(a)+a-t$ there. This forces $a=0$.
+In the linear case $D=E(a)\le a$, so $a>0$.
+
+For $0<x\le z<1$ the kernel of $C_\mu$ is
+$m(z)(1-\chi m(x))$, positive because of the extreme support
+points just found. A first eigenfunction can therefore be chosen
+positive almost everywhere. Indeed taking the absolute value
+cannot decrease its Rayleigh quotient, and the kernel maps a
+nonzero nonnegative function to a strictly positive one almost
+everywhere. On any gap of the support in $(a,1)$, $m$ and $U$
+are constant, with $U_1>0$. Thus $Y$ is affine there with nonzero
+slope. Formula \eqref{eq:error} makes $E$ strictly concave on
+the gap. At its two ends $E=D$, which would give $E>D$ inside.
+Consequently $\supp\mu=[a,1]$ and $E=D$ throughout this interval.
+
+\subsection*{From contact to a density}
+
+Taking distributional derivatives on $(0,1)$ gives the measure identities
+\begin{equation}\label{eq:measures}
+ \mathrm dm=-\mathrm d\mu,\qquad
+ \mathrm dU=-\Lambda^{-1}Y\dd\mu,\qquad
+ \mathrm dE'=2B\dd\mu-2\|U\|^2\dd t.
+\end{equation}
+The first two follow from the tail integrals. For the third,
+differentiate $E'=1-2\chi m-2Y^\top U$. Since $Y$ is absolutely continuous, the product rule has no
+jump product. The weight $B$ is bounded away from zero on $[a,1]$.
+This follows from $\chi=1$ in the affine case, and from
+$Y_1(t)=\int_0^t u_1(x)\dd x>0$ for $t\ge a>0$ in the linear case.
+
+Since $E$ is constant on $(a,1)$, \eqref{eq:measures} gives
+$\mathrm d\mu=p(t)\dd t$ there with $p=\|U\|^2/B$.
+In the linear case a mass at $a$ would give the upward jump
+$E'(a+)-E'(a-)=2B(a)\mu(\{a\})>0$ at an interior maximum.
+This is impossible. The one-sided derivatives here exist by the
+one-sided limits of $m$ and $U$.
+
+On $(a,1)$ the second identity in \eqref{eq:measures} now gives
+an absolutely continuous representative of $U$. We obtain the
+classical system
+\begin{equation}\label{eq:ode}
+ Y'=U,\qquad U'=-p\Lambda^{-1}Y,\qquad p=\|U\|^2/B.
+\end{equation}
+Differentiating shows that
+\begin{equation}\label{eq:conserved}
+ \|U(t)\|^2 B(t)=\Gamma,\qquad p(t)=\Gamma/B(t)^2
+\end{equation}
+for a constant $\Gamma>0$. Indeed $B'=2U^\top\Lambda^{-1}Y$,
+$(\|U\|^2)'=-pB'$, and $U_1>0$ almost everywhere.
+The vector field in \eqref{eq:ode} is analytic where $B>0$.
+At each endpoint $Y$ and $U$ have finite limits from within,
+with limiting $B>0$. Integrating \eqref{eq:ode} up to the endpoint
+shows that the one-sided solution with its limiting values satisfies
+the integral equation with these initial data. Local uniqueness
+identifies it on the inner side with the analytic solution through
+the endpoint. Hence $\Gamma/B^2$ extends as a positive real
+analytic function across both endpoints.
+
+In the linear case $U$ is constant before $a$ and continuous across
+$a$. Hence $E(t)=t-t^2\|U(a)\|^2$ on $[0,a]$.
+From $E'(a)=0$ and $E(a)=D$ we obtain
+\[
+ a\|U(a)\|^2=\tfrac12,\qquad a=2D.
+\]
+This quadratic is strictly below $D$ for $0\le t<a$.
+We have now identified the contact set in both cases.
+
+In particular, the affine optimizer has full support, so the
+spectral sum in \eqref{eq:pointwise} equals $D$ at \emph{every}
+time, as in \cite[Eq.~(1.4)]{Usk}. In the linear case
+$u\in\ker C_\mu$ precisely when $\int_0^t u(x)\dd x=0$ for
+all $t\in[a,1]$. Equivalently, $u$ vanishes almost everywhere on $(a,1)$ and
+has integral zero on $(0,a)$. For $0<t<a$ the vector
+$g_t-(t/a)g_a$ lies in this kernel and $g_a$ is orthogonal to the kernel,
+so $P_0g_t=g_t-(t/a)g_a$.
+Since the leading axes have positive eigenvalues, the kernel term
+in \eqref{eq:pointwise} is then $t-t^2/a>0$.
+
+\subsection*{The endpoint masses}
+
+Write $\beta=\mu(\{1\})$. Since $m(1-)=\beta$ and
+$U(1-)=\beta\Lambda^{-1}Y(1)$, the equation $E'(1-)=0$ yields
+\begin{equation}\label{eq:mass}
+ 2\beta B(1)=1.
+\end{equation}
+In the affine case, writing $\alpha=\mu(\{0\})$, centering gives
+$m(0+)=1-\alpha$ and $U(0+)=-\alpha\Lambda^{-1}Y(0)$.
+Thus $E'(0+)=0$ gives $2\alpha B(0)=1$.
+
+To evaluate these masses, fix the spatial coordinate $x$ instead
+of the jump time $t$. The mean square left at $x$ is
+\begin{align*}
+ R(x)&=\int\bigl|g_t(x)-\chi m(x)-U(x)^\top Y(t)\bigr|^2\dd\mu(t)\\
+     &=m(x)-\chi m(x)^2-U(x)^\top\Lambda U(x)
+       \qquad\text{a.e.}
+\end{align*}
+Here $\int YY^\top\dd\mu=\Lambda$ and \eqref{eq:tails} evaluates
+the cross term. On $(a,1)$, equations \eqref{eq:error} and
+\eqref{eq:ode} give
+\[
+ R'=-p(1-2\chi m)+2pU^\top Y=-pE'=0.
+\]
+If $a>0$, $R$ is also constant before $a$ and continuous across it.
+Its integral in $x$ equals $D$ by Fubini, so $R=D$ almost
+everywhere. Taking the right endpoint limit gives
+$D=\beta-\beta^2 B(1)=\beta/2$ by \eqref{eq:mass}. The left
+endpoint in the affine case gives $D=\alpha-\alpha^2 B(0)=\alpha/2$.
+This proves the mass formulas without assuming any symmetry.
+
+\section{Uniqueness of the probability}
+
+Let $\widetilde\mu$ be a second maximizing law, using tildes for
+its data. By Lemma~\ref{lem:equal} both laws give the same plane,
+and by the preceding section they have the same support and endpoint
+masses. Use the same orthonormal basis $V$ of the common direction
+space. Write $A=V^*C_\mu V$ and $\widetilde A=V^*C_{\widetilde\mu}V$,
+both positive definite. In this basis \eqref{eq:ode} holds with
+$A$ and $\widetilde A$ in place of the diagonal matrices, by
+orthogonal change of basis. The derivatives $U$ for the two laws
+represent the same vector of $L^2$ functions and are continuous on
+$(a,1)$, so they agree there pointwise. Their two centers belong to
+the same plane. Thus there is a vector $c\in\R^n$ such that
+\[
+ \chi(\widetilde m-m)=Vc,\qquad \widetilde Y=Y-c.
+\]
+In particular $c=0$ for the linear problem. Comparing $U'$ on
+$(a,1)$ and writing $q=\widetilde p/p$ gives
+\begin{equation}\label{eq:ratio}
+ \widetilde A A^{-1}Y=q(Y-c).
+\end{equation}
+In the linear case $Y(t)^\top A^{-1}Y(t)=B(t)>0$ on $(a,1)$,
+so $Y(t)\ne0$ in any common basis. Thus $q(t)$ is an eigenvalue
+of the fixed matrix $\widetilde A A^{-1}$.
+
+In the affine case $\widetilde m-m=U^\top c$ almost everywhere.
+Differentiation gives $q=1+c^\top A^{-1}Y$. Together with
+\eqref{eq:ratio} this means that
+\[
+ \begin{pmatrix}
+   1 & c^\top A^{-1}\\
+   c & (\widetilde A+cc^\top)A^{-1}
+ \end{pmatrix}
+ \binom{1}{Y}=q\binom{1}{Y}.
+\]
+Thus in either case the continuous function $q$ on an interval
+takes values in a finite spectrum. It is constant. The two densities
+have equal positive integrals since the endpoint masses agree,
+so $q=1$. This proves uniqueness. Finally the affine isometry
+$f(x)\mapsto1-f(1-x)$ takes $g_t$ to $g_{1-t}$ in $H$. Reflection
+preserves the affine objective and hence the unique maximizing law.
+This completes the proof of Theorem~\ref{th:main}.
+
+For linear planes the full-support restriction leaves the supremum
+of $J$ unchanged but prevents attainment. Indeed, for $0<\epsilon<1$
+the law $(1-\epsilon)\mu_*+\epsilon\,\dd t$ has full support and
+$J\ge (1-\epsilon)D$ by nonnegativity of squared loss. Equality
+with $D$ would require the unique law supported on $[2D,1]$.
+
+\section{Finite tests and the choice of center}\label{sec:compare}
+
+\begin{corollary}\label{cor:finite}
+For each fixed $k\ge1$ and each choice of $\chi$,
+\[
+ \max_{t_1,\ldots,t_k\in[0,1]}
+ \inf_{A\in\mathcal A_\chi}\max_{1\le i\le k}E_A(t_i)<D_{n,\chi}.
+\]
+\end{corollary}
+\begin{proof}
+On any finite list, its squared width is the maximum of $J$
+over laws supported on the list. If the maximum is positive,
+the proof of Lemma~\ref{lem:equal} applies with point perturbations
+restricted to the list. Otherwise a law positive at each listed
+time has a principal plane of zero average error there, and hence
+zero error at every listed time. The laws on at most $k$ points
+form a compact set, as the image of $[0,1]^k$ times a probability
+simplex. Thus the maximum over all lists is attained. No such law
+can maximize $J$ on the whole curve by Theorem~\ref{th:main}.
+\end{proof}
+
+The plane in this corollary may be fitted anew on each list.
+Checking an already fixed plane at a point of greatest error
+is a different question.
+
+\begin{proposition}\label{pr:translate}
+Even after optimizing the scalar $b$, the error for a constant center
+$b\one$ satisfies
+\[
+ \inf_{b\in\R,\ \dim L=n}\max_t\dist(g_t-b\one,L)^2>D_{n,1},
+\]
+where $L$ ranges over linear spaces.
+\end{proposition}
+\begin{proof}
+Use the optimal affine law and its direction space $L_*$. Each
+$w\in L_*$ has a smooth representative up to the endpoints from
+within. Equations \eqref{eq:tails} and \eqref{eq:ode} give
+\[
+ w'(0+)=\frac{p(0)}{\alpha}w(0+),\qquad
+ w'(1-)=-\frac{p(1)}{\beta}w(1-).
+\]
+In particular $\one\notin L_*$. For $w=m-b\one$ the first condition
+requires $b=1$ and the second $b=0$, since $m'=-p$ in the interior.
+Thus the optimal plane contains no constant function.
+
+If the infimum were $D_{n,1}$, a minimizing sequence $(b_j,L_j)$
+would have mean losses under $\mu_*$ tending to $D_{n,1}$.
+By \eqref{eq:pca} and \eqref{eq:gap} the projections $P_j$ would
+converge in norm to $P_*$ and
+$\|(I-P_j)(m-b_j\one)\|\to0$.
+Since $\|(I-P_j)\one\|\to\|(I-P_*)\one\|>0$, the $b_j$ would be
+bounded. A convergent subsequence would put a constant function
+in the optimal plane, a contradiction.
+\end{proof}
+
+Let $f$ take the values $1/2$ and $-1/2$ on the left and right
+halves of $[-1,1]$. Then $g_t(x)-1/2=f(x-t)$ almost everywhere.
+The profile $f$ has odd half-wave symmetry in the sense of
+\cite[Definition~2.4]{AGU}. For even dimension the uniform mean
+and the worst linear squared errors for this translated family
+coincide by \cite[Theorem~4.7(a) and Example~4.9]{AGU}. Proposition~\ref{pr:translate}
+explains why that equality leaves room for improvement when a
+general affine center is allowed.
+
+\subsection*{A check in dimension one}
+
+For a line through zero, choose $u_1$ positive. On $[2D,1]$
+formula \eqref{eq:error} gives $Y(t)=\sqrt{t-D}$, and before $2D$
+the slope is constant. Normalization of $u_1=Y'$ yields
+\[
+ 1=\tfrac12+\tfrac14\log\frac{1-D}{D},
+ \qquad D_{1,0}=\frac{1}{1+e^2}.
+\]
+For a free line let $\lambda=\lambda_1$. The strictly increasing
+$Y$ has mean zero and hence vanishes at an interior point. There
+$E'=0$ gives $m=1/2$, so $R=D$ gives
+$\lambda\Gamma=1/4-D=:M^2$ by \eqref{eq:conserved}.
+At the endpoints $B(0)=B(1)=1/(4D)$, whence
+$Y(1)=-Y(0)$ and $Y(1)/\sqrt{\lambda}=M/\sqrt D$.
+Using $Y'>0$ and changing variables $y=Y(t)$ gives
+\[
+ 1=\int_0^1(Y')^2\dd t
+   =\int_{-Y(1)}^{Y(1)}\frac{M\dd y}{\sqrt{\lambda+y^2}}
+   =M\log\frac{1+2M}{1-2M}.
+\]
+The last expression increases strictly from zero to infinity
+as $M$ runs from zero to $1/2$. Hence $D_{1,1}=1/4-M^2$ with
+the unique such root, recovering Uskov's affine one-width
+squared \cite[Theorem~3]{Usk}.
+
+\par\medskip\noindent\makebox[\linewidth]{\parbox{.81\linewidth}{\centering\small\hyphenpenalty=10000\relax AI disclosure. Codex assisted with lean 4 computation checks, literature searches and manuscript Paraphrasing.}}\par
+\begin{thebibliography}{9}
+\bibitem{Ism}
+R.~S. Ismagilov,
+\href{https://www.mathnet.ru/eng/faa2765}{On $n$-dimensional
+diameters of compacts in a Hilbert space},
+\emph{Funct. Anal. Appl.} \textbf{2} (1968), 125--132.
+
+\bibitem{Usk}
+K.~V. Uskov,
+\href{https://www.mathnet.ru/eng/mzm446}{On exact values of the
+Kolmogorov width of compact sets in Hilbert space},
+\emph{Math. Notes} \textbf{72} (2002), 527--541.
+\href{https://doi.org/10.1023/A:1020540513718}{English translation}.
+
+\bibitem{Thesis}
+K.~V. Uskov,
+\emph{Kolmogorov widths of geometric configurations and functional
+compacta in Hilbert spaces} (in Russian), Candidate of Sciences
+dissertation, Moscow, 2002.
+\href{https://fizmathim.com/kolmogorovskie-poperechniki-geometricheskih-konfiguratsiy-i-funktsionalnyh-kompaktov-v-gilbertovyh-prostranstvah}{Online
+transcription, Definition~1 and concluding questions}.
+The transcription has typographical errors in the mathematical symbols.
+
+\bibitem{IU}
+R.~S. Ismagilov and K.~V. Uskov,
+\href{https://www.mathnet.ru/eng/mzm9120}{Asymptotics of the
+$n$-widths of a Wiener spiral in complex Hilbert space},
+\emph{Math. Notes} \textbf{89} (2011), 645--651.
+
+\bibitem{ESY}
+B. Ettinger, N. Sarig and Y. Yomdin,
+\href{https://arxiv.org/abs/math/0701791}{Linear versus non-linear
+acquisition of step-functions}, arXiv:math/0701791 (2007).
+
+\bibitem{AGU}
+F. Arbes, C. Greif and K. Urban,
+\href{https://doi.org/10.1007/s10444-025-10224-0}{The Kolmogorov
+$N$-width for linear transport: exact representation and the influence
+of the data}, \emph{Adv. Comput. Math.} \textbf{51} (2025), article~13.
+\end{thebibliography}
+\end{document}

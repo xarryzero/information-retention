@@ -1,0 +1,691 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=23.5mm,right=23.5mm,top=22mm,bottom=23.5mm]{geometry}
+\ifdefined\XeTeXversion\else\usepackage[T1]{fontenc}\usepackage{lmodern}\fi
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\raggedbottom
+
+\definecolor{NoteInk}{RGB}{21,52,80}
+\definecolor{NoteLink}{RGB}{15,74,108}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NoteLink,citecolor=NoteLink,urlcolor=NoteLink,
+  pdfauthor={Kaizhe Zhang and Mingkang Zhao},pdftitle={The geometry of missed labels in Poisson list testing},pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{2.7em}
+\setlength{\parindent}{1.35em}
+\setlength{\footskip}{26pt}
+\clubpenalty=7500
+\widowpenalty=7500
+\displaywidowpenalty=5000
+\raggedbottom
+\AddToHook{env/thebibliography/begin}{\small\raggedright}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.85ex \@plus -.7ex \@minus -.2ex}{1.25ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{NoteInk}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2.3ex \@plus -.55ex \@minus -.2ex}{.9ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries\color{NoteInk}}}
+\renewcommand{\@maketitle}{%
+  \newpage\begingroup\centering
+  {\fontsize{17.4}{21.4}\selectfont\bfseries\color{NoteInk}\@title\par}
+  \vspace{10pt}\@author\par
+  \vspace{6pt}{\color{NoteInk}\hrule height .5pt}\endgroup}
+\makeatother
+\renewenvironment{abstract}{\par\vspace{10pt}\begingroup\small\noindent
+  \textbf{\textcolor{NoteInk}{Abstract.}}\enspace\ignorespaces}%
+  {\par\endgroup\vspace{3pt}}
+\newcommand{\NoteAuthor}{%
+  {\large Kaizhe Zhang\textsuperscript{1,*}\quad and\quad
+   Mingkang Zhao\textsuperscript{2}\par}
+  \vspace{5pt}
+  {\fontsize{9}{11.3}\selectfont
+  \textsuperscript{1}School of Energy and Environment, City University of Hong Kong,\\
+  Tat Chee Avenue, Kowloon, Hong~Kong~SAR,~China\par
+  \vspace{2pt}
+  \textsuperscript{2}School of Physics and Astronomy, Sun Yat-sen University,\\
+  2 Daxue Road, Zhuhai 519082, Guangdong,~China\par
+  \vspace{4pt}
+  \textsuperscript{*}Correspondence \href{mailto:kaizzhang9-c@my.cityu.edu.hk}{kaizzhang9-c@my.cityu.edu.hk} (K.Z.)\qquad
+  \href{mailto:zhaomk5@mail3.sysu.edu.cn}{zhaomk5@mail3.sysu.edu.cn} (M.Z.)\par
+  K.Z. \href{https://orcid.org/0009-0007-5676-122X}{ORCID 0009-0007-5676-122X}\qquad
+  M.Z. \href{https://orcid.org/0009-0003-4485-8092}{ORCID 0009-0003-4485-8092}\par}}
+
+\title{The geometry of missed labels\\in Poisson list testing}
+\author{\NoteAuthor}
+\date{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\Pois}{Pois}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A survey can retain a short list of candidate spectra for follow-up.
+If the record replaces two photon counts by their sum, how much
+more often will the true spectrum drop off the list?
+In a five-channel example the optimal worst-case error increases
+by a factor asymptotic to $(12\sqrt{\pi}/17)\sqrt T$ at exposure $T$,
+although all four spectra remain distinct and the error exponent
+is unchanged. For compact convex classes of strictly positive Poisson
+rates with positive error exponent $r$, the minimax error has
+order $T^{-d/2}e^{-Tr}$. A common relative entropy radius gives
+$r$ and the dimension of a face of active gradients gives $d$.
+We give separate criteria for a partition to preserve the radius and
+the power of $T$. The largest possible loss depends on whether
+pooling can bring a new set of labels into a tie for the smallest radius.
+\end{abstract}
+
+\section{Four spectra and three follow-up slots}
+
+Suppose there is time to check three of four candidate spectra.
+One candidate must be dropped after the first observation.
+The instrument can save storage by combining two energy channels
+before transmitting the counts. Even if this leaves the exponential
+decay rate of the error intact, the ratio of the two error probabilities
+can grow with exposure.
+
+Consider the rates below. Conditional on a row, the channel counts
+are independent Poisson variables with means given by the row
+multiplied by $T>0$. Each row sums to $11/2$.
+\begin{center}
+\begin{tabular}{@{}crrrrr@{}}
+\toprule
+&\multicolumn{5}{c}{Channel}\\
+\cmidrule(l){2-6}
+Label & 1 & 2 & 3 & 4 & 5\\
+\midrule
+1 & $2$ & $1/2$ & $1$ & $1$ & $1$\\
+2 & $1/2$ & $2$ & $1$ & $1$ & $1$\\
+3 & $1$ & $1$ & $2$ & $1/2$ & $1$\\
+4 & $1$ & $1$ & $1/2$ & $2$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Let $R_T$ be the infimum over randomized rules of the largest
+of the four probabilities of dropping the true label.
+Let $R'_T$ denote the same risk when the last two counts are
+available only through their sum.
+
+\begin{proposition}\label{prop:example}
+The four pooled rate vectors are distinct. As $T\to\infty$,
+\begin{equation}\label{eq:example}
+ R_T\sim\frac{17}{16\pi T}e^{-T/2},
+ \qquad R'_T\sim\frac{3}{4\sqrt{\pi T}}e^{-T/2},
+ \qquad \frac{R'_T}{R_T}\sim\frac{12\sqrt{\pi}}{17}\sqrt T .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Under a reference law $Q$ the five counts $N_j$ are independent
+with distribution $\Pois(T)$. Write $A=N_1-N_2$ and $B=N_3-N_4$.
+The four likelihood ratios relative to $Q$, after removing a
+common factor $e^{-T/2}$, are
+\[
+             2^A,\quad 2^{-A},\quad 2^B,\quad 2^{-B}.
+\]
+For a uniform prior the optimal rule drops the label with the
+smallest likelihood, breaking ties uniformly. Exchanging the two
+pairs of channels or swapping the channels within either pair
+just relabels the decision. These permutations act transitively on
+the labels, so the four errors are equal. This rule attains the Bayes
+risk, a lower bound on the worst error of every rule. Hence
+\begin{equation}\label{eq:full}
+          R_T=\tfrac14 e^{-T/2}\E_Q 2^{-\max(|A|,|B|)} .
+\end{equation}
+
+After pooling, the first two ratios are unchanged. With $C=N_4+N_5$
+and the same common factor removed, the last two ratios become
+\[
+            H_3=2^{N_3}(3/4)^C,\qquad H_4=2^{-N_3}(3/2)^C .
+\]
+This also shows that the rows remain distinguishable.
+Keeping labels 3 and 4 and dropping the less likely of 1 and 2,
+with a fair tie break, gives
+\begin{equation}\label{eq:pooled}
+             R'_T\le \tfrac12 e^{-T/2}\E_Q 2^{-|A|}.
+\end{equation}
+To show that this is asymptotically exact, put $c=\log(9/8)$.
+Under $Q$, $(N_3/T,C/T)$ tends to $(1,2)$ in probability, so both
+$T^{-1}\log H_3$ and $T^{-1}\log H_4$ tend to $c$ in probability.
+Give labels 3 and 4 prior mass
+$\epsilon_T=e^{-cT/4}$ each, and labels 1 and 2 mass $1/2-\epsilon_T$
+each, for large $T$. The Bayes risk is $e^{-T/2}$ times the
+expectation of the smallest prior-weighted ratio with the common
+factor removed. On $\{\min(H_3,H_4)>e^{cT/2}\}$ this minimum equals
+$(1/2-\epsilon_T)2^{-|A|}$. The event is independent of $A$ and has
+probability tending to one. The Bayes lower bound therefore matches
+\eqref{eq:pooled} to relative error $o(1)$.
+
+Finally, for any fixed integer $j$, Fourier inversion gives
+\[
+ Q(A=j)=\frac{1}{2\pi}\int_{-\pi}^{\pi}
+       e^{-2T(1-\cos u)}e^{-\mathrm iju}\,du
+       \sim\frac{1}{\sqrt{4\pi T}} .
+\]
+Indeed $v=\sqrt T u$ gives a Gaussian limit, and
+$1-\cos u\ge 2u^2/\pi^2$ on this interval gives a bound
+$C_0/\sqrt T$ uniform in $j$. Since $A,B$ are independent and
+identically distributed under $Q$, dominated convergence in
+\eqref{eq:full} and \eqref{eq:pooled} now uses just the two sums
+\[
+ \sum_{j,l\in\mathbb Z}2^{-\max(|j|,|l|)}
+   =1+\sum_{h\ge1}8h\,2^{-h}=17,\qquad
+ \sum_{j\in\mathbb Z}2^{-|j|}=3 .
+\]
+This proves \eqref{eq:example}.
+\end{proof}
+
+Two independent count differences have to stay small to contribute
+appreciably to \eqref{eq:full}. After pooling, only one difference
+has to stay small.
+The next sections identify the dimension that counts these
+constraints even when the rates vary within each label.
+
+\paragraph{Related results.}
+Asadi Kangarshahi and Guill\'en i F\`abregas \cite{list}
+give exact representations of the Bayesian list error.
+Mishra, Nussbaum and Wilde \cite[Theorem 6]{exclude} identify the
+exponent for excluding one hypothesis. For a list of size $L$,
+Park and Lee \cite[Eq.~(15)]{park} take the minimum multivariate
+Chernoff information over subsets of size $L+1$ in a finite-state
+Bayesian problem with distinct laws, positive prior probabilities
+and conditionally independent, identically distributed observations.
+For selection of a single label, Cheng and Liu \cite[Theorem 5.4]{cheng} obtain sharp
+orders under regularity conditions on the dominant pairs in a
+quantum model. For convex Poisson classes, Goldenshluger,
+Juditsky and Nemirovski \cite[Section 2.3.3]{gjn} construct affine
+tests for a pair of classes. We study the polynomial factor in a
+minimax list problem with composite Poisson hypotheses and how
+it changes when channels are pooled.
+
+\section{The radius and the face at a common center}
+
+There are $K$ labels. For label $i$ the rate vector can be any
+$\lambda$ in a nonempty compact convex set $C_i\subset(0,\infty)^m$.
+It stays fixed throughout the exposure. Write $P_{T,\lambda}$ for
+the law of the independent counts $N_j\sim\Pois(T\lambda_j)$.
+A rule $\mathcal L$ returns $L$ distinct labels, $1\le L<K$.
+The probability below includes any randomization by the rule.
+Put $k=L+1$ and define
+\[
+ R_T=\inf_{\mathcal L}\max_{1\le i\le K}
+           \sup_{\lambda\in C_i}P_{T,\lambda}\{i\notin\mathcal L(N)\}.
+\]
+For a subset $I$ of $k$ labels let $R_{I,T}$ be the minimax risk
+when the labels are restricted to $I$ and exactly one must be dropped.
+All sets, dimensions and list sizes stay fixed as $T$ increases.
+All logarithms are natural.
+
+For $y\in[0,\infty)^m$ define
+\begin{align}
+ D(y\Vert\lambda)
+   &=\sum_{j=1}^m\left(y_j\log\frac{y_j}{\lambda_j}-y_j+\lambda_j\right),
+ & q_i(y)&=\min_{\lambda\in C_i}D(y\Vert\lambda),\label{eq:div}\\
+ r_I&=\min_{y\ge0}\max_{i\in I}q_i(y),
+ & r&=\min_{|I|=k} r_I .\label{eq:radius}
+\end{align}
+The logarithmic term is zero at $y_j=0$. The quantity $D(y\Vert\lambda)$
+is the relative entropy between two product Poisson laws at unit
+exposure. The radius $r_I$ is the smallest $s$ for which the $k$ sets
+$\{y:q_i(y)\le s\}$, $i\in I$, share a point.
+All minima exist by continuity and compactness, since the divergence
+also tends to infinity uniformly in the allowed rates as
+$\|y\|\to\infty$. If $r=0$, some $k$ classes share a rate vector.
+Under this law at least one has omission probability at least $1/k$.
+Henceforth assume $r>0$.
+
+Fix $I$ and a minimizing center $x$ in \eqref{eq:radius}.
+All its coordinates are positive. Indeed, if $x_j=0$, raising that
+coordinate to $s>0$ while holding a minimizing rate for each class
+fixed changes each divergence by $s\log s+O(s)$, strictly decreasing
+them all. The minimizer $\lambda_i$ for $q_i(x)$ is unique because
+the Hessian in the rate coordinates has positive diagonal entries
+$x_j/\lambda_j^2$ and zero off-diagonal entries. Write
+\[
+ A=\{i\in I:q_i(x)=r_I\},\qquad
+ f_i=\log(x/\lambda_i),\qquad
+ h_i(g)=\min_{\lambda\in C_i}\ip{\lambda}{\one-e^g}.
+\]
+Here $\one$ is the all-ones vector and vector functions act coordinatewise.
+The indices in $A$ are called active. The vector $f_i$ is the
+gradient in $y$ of $D(y\Vert\lambda_i)$ at $x$. We say that weights
+balance a collection of vectors when their weighted sum is zero.
+
+\begin{lemma}\label{lem:center}
+The origin belongs to $\conv\{f_i:i\in A\}$.
+For any weights $w_i\ge0$ summing to one on $I$ and vectors $g_i$
+with $\sum_{i\in I}w_i g_i=0$,
+\begin{equation}\label{eq:dual}
+                        r_I\ge\sum_{i\in I}w_i h_i(g_i).
+\end{equation}
+Equality holds for $g_i=f_i$ whenever the weights are supported on
+$A$ and balance those gradients.
+\end{lemma}
+
+\begin{proof}
+If the convex hull misses the origin, strict separation gives a direction
+in which all the active divergences with their rates fixed decrease.
+For a small step, the inactive ones stay below $r_I$, contradicting
+minimality. Next, for every vector $g$,
+\[
+ D(y\Vert\lambda)\ge \ip{g}{y}+\ip{\lambda}{\one-e^g}.
+\]
+The difference is $D(y\Vert\lambda e^g)\ge0$. Minimizing over
+$\lambda\in C_i$ and averaging the resulting lower bounds with
+weights $w_i$ proves \eqref{eq:dual}. At $y=x$ and $g=f_i$ equality
+holds for $\lambda_i$. Also,
+\[
+ h_i(f_i)=\ip{\lambda_i}{\one-e^{f_i}},
+\]
+since $\one-e^{f_i}$ is the rate gradient at the minimum over the
+convex set $C_i$. Thus
+$q_i(x)=\ip{f_i}{x}+h_i(f_i)$, giving the equality assertion.
+\end{proof}
+
+In the special case $C_i=\{\lambda_i\}$ this radius agrees with the
+multivariate Chernoff information per unit exposure.
+Indeed, for weights $w$ in the simplex, the negative logarithm of
+the sum over count vectors $n$ of
+$\prod_{i\in I}P_{1,\lambda_i}(N=n)^{w_i}$ is
+\[
+ \sum_{j=1}^m\left(\sum_{i\in I}w_i\lambda_{ij}
+                         -\prod_{i\in I}\lambda_{ij}^{w_i}\right).
+\]
+Maximizing this expression over $w$ gives the multivariate
+Chernoff information. The expression follows by summing the Poisson
+series and equals
+$\min_y\sum_i w_iD(y\Vert\lambda_i)$, attained at the coordinatewise
+weighted geometric mean. Thus it is at most $r_I$, with equality for
+the balancing weights in Lemma~\ref{lem:center}, since their geometric
+mean is $x$.
+
+\paragraph{Which active gradients matter?}
+In the polytope $\conv\{f_i:i\in A\}$, let $F$ be the smallest
+face containing zero. The whole polytope is allowed as a face. Set
+\begin{equation}\label{eq:face}
+ J=\{i\in A:f_i\in F\},\qquad
+ d_I=\dim F,\qquad d=\min_{\substack{|I|=k\\r_I=r}}d_I .
+\end{equation}
+Thus $J$ also includes indices whose gradients lie between vertices.
+Recall that if an interior point of a segment in the polytope
+belongs to a face, both endpoints belong to it. The following
+properties explain the choice of $F$.
+
+First, $J$ consists precisely of the indices that can carry positive
+weight in some convex combination of active gradients equal to zero.
+Indeed, all terms of positive weight must lie in any face containing
+zero. Conversely, zero is in the relative interior of $F$, since
+otherwise a proper supporting face of $F$ would still contain zero.
+For $i\in J$, a short step from zero in direction $-f_i$ thus stays in
+$F$. Expressing that point as a convex combination gives a balancing
+combination with positive weight on $i$. Averaging these combinations
+gives a single one with all weights on $J$ strictly positive.
+
+Second, put $W=\{u:\ip{f_i}{u}=0\text{ for all }i\in J\}$.
+It has dimension $m-d_I$, since $F$ contains zero.
+If $A\setminus J$ is nonempty, there is $u\in W$ with
+$\ip{f_i}{u}<0$ for all $i\in A\setminus J$.
+In fact, the projections of these outside gradients onto $W$ cannot
+have zero in their convex hull. Otherwise a convex combination $v$
+of them before projection belongs to the span of $F$.
+For sufficiently small $\epsilon>0$, $-\epsilon v\in F$, giving
+a balancing combination with positive weight outside $J$.
+Strict separation in $W$ now gives the claim.
+
+\section{The order of the minimax error}
+
+For positive functions $a_T,b_T$, write $a_T\asymp b_T$ when their ratio
+stays between two strictly positive constants for all sufficiently
+large $T$. Constants may depend on the fixed problem.
+
+At the center the gradients on $F$ constrain $d_I$ independent
+linear combinations of the counts. The leading contribution in the
+bound below comes from keeping these combinations within bounded
+windows, although each fluctuates
+on the scale $\sqrt T$ under $P_{T,x}$. The other $m-d_I$ coordinates
+can still range over distances of order $\sqrt T$.
+
+\begin{theorem}\label{thm:order}
+For any choice of the centers in \eqref{eq:radius},
+\begin{equation}\label{eq:order}
+ R_{I,T}\asymp T^{-d_I/2}e^{-Tr_I},
+ \qquad R_T\asymp T^{-d/2}e^{-Tr}.
+\end{equation}
+In particular, $d_I$ is independent of the choice of center and
+$1\le d_I\le\min(m,k-1)$.
+\end{theorem}
+
+\begin{proof}
+\emph{Upper bound for one subset.}
+With the notation of Section~2, compute
+\[
+                        Z_i=\ip{f_i}{N-Tx},\qquad i\in J .
+\]
+Drop a label with maximal $Z_i$ in $J$, with any tie rule.
+The strictly positive balancing weights on $J$ give $\sum_{i\in J}w_i Z_i=0$.
+If the rule drops $i$, then $Z_i\ge0$. On the part of this event where
+$n\le Z_i<n+1$, $n=0,1,\ldots$, every $Z_l$, $l\in J$, is at most
+$n+1$ and at least $-(1-w_l)(n+1)/w_l$.
+
+Suppose $i$ is true, with any $\lambda\in C_i$. Under the tilted law
+$P_{T,\lambda e^{f_i}}$ the counts are still independent. On this part
+of the event the likelihood ratio is
+\begin{equation}\label{eq:tilt}
+ \frac{dP_{T,\lambda}}{dP_{T,\lambda e^{f_i}}}(N)
+ =\exp\big\{-Z_i-T[\ip{f_i}{x}+\ip{\lambda}{\one-e^{f_i}}]\big\}
+ \le e^{-n-Tr_I}
+\end{equation}
+by Lemma~\ref{lem:center} and $i\in A$.
+
+The matrix with rows $f_l$, $l\in J$, has rank $d_I$.
+Choose an invertible $d_I$ by $d_I$ minor and condition on the counts
+outside its columns. The bounds on the corresponding $Z_l$ put
+the remaining count vector in a translated box of side at most
+$C(n+1)$, by applying the inverse minor. There are at most
+$C'(n+1)^{d_I}$ integer vectors in this box.
+Each tilted count has maximal point mass at most $C''/\sqrt T$
+uniformly in $\lambda$ for large $T$. This follows from Stirling's
+formula at a mode, since the tilted rates have a positive lower bound.
+Independence and \eqref{eq:tilt} now bound the error by
+\[
+            C T^{-d_I/2}e^{-Tr_I}
+                          \sum_{n\ge0}(n+1)^{d_I}e^{-n}.
+\]
+A true label outside $J$ is never dropped by this rule.
+
+\emph{Lower bound for one subset.}
+Choose a bounded relatively open ball $U\subset W$ such that
+$\sup_{u\in U}\ip{f_i}{u}<0$ for each $i\in A\setminus J$.
+The separation argument above permits this choice. With no such
+indices take any ball, including $\{0\}$ if $W=\{0\}$.
+
+There are at least $cT^{(m-d_I)/2}$ distinct integer vectors $n$ within
+bounded distance of $Tx+\sqrt T\,U$. To see this, project $W$ onto
+$m-d_I$ coordinates on which the projection is invertible.
+The projected translated ball contains a box of side $c_1\sqrt T$.
+For every integer point in that box lift it to $Tx+\sqrt T\,U$
+and round only the remaining coordinates. In dimension zero just
+round $Tx$. All the resulting vectors are nonnegative for large
+$T$ since $x>0$.
+
+For every selected vector and every $i\in I$, Taylor expansion gives
+\[
+ T D(n/T\Vert\lambda_i)
+    = T q_i(x)+\ip{f_i}{n-Tx}+O(1)\le Tr_I+C .
+\]
+The quadratic remainder is bounded because $n-Tx=O(\sqrt T)$
+and $x$ is interior. For $i\in J$ the linear term comes only from
+rounding. For other active indices it has a strictly negative
+contribution of order $\sqrt T$. For inactive indices the fixed
+gap $r_I-q_i(x)$ absorbs a term of order $\sqrt T$.
+Stirling's formula, with each $n_j$ of order $T$, yields
+\[
+ P_{T,\lambda_i}(N=n)\ge c_2 T^{-m/2}\exp\{-T D(n/T\Vert\lambda_i)\}
+                      \ge c_3 T^{-m/2}e^{-Tr_I}.
+\]
+At each such $n$ the conditional probabilities of dropping the
+$k$ labels sum to one. Summing the last bound over the selected
+vectors and averaging the $k$ errors for the rates $\lambda_i$
+gives the lower bound in \eqref{eq:order}.
+
+The two bounds apply at every minimizing center. Two different
+powers of $T$ cannot both give the order of the same $R_{I,T}$.
+All active gradients are nonzero because $r_I>0$, so the face has
+dimension at least one. Its dimension is at most $m$ and at most $k-1$.
+
+\emph{All labels.}
+Any list of length $L$ omits at least one label from each $I$.
+Choosing one such omission gives a rule on $I$, so $R_T\ge R_{I,T}$.
+Conversely, run the displayed exclusion rule for each $I$ and
+delete the union of the chosen labels. At most $L$ labels remain,
+since otherwise a whole $k$-subset survived. Add back arbitrary
+labels to reach $L$. The error is at most the sum of the subset
+error bounds. There are finitely many subsets, so the smallest
+radius dominates, and among its ties the smallest dimension dominates.
+\end{proof}
+
+\section{What survives a sum of channels?}
+
+Let $P$ sum the coordinates in each block of a fixed partition of
+the $m$ channels into nonempty blocks. The pooled experiment has
+counts $PN$ and rate classes $PC_i$. A prime denotes quantities for
+this experiment. If $r'_I=0$, set $d'_I=0$, as all active gradients
+at a shared rate are zero. Write
+\[
+    B_P=\{g\in\R^m:g_j=g_l\text{ whenever }j,l
+                           \text{ lie in the same block}\}.
+\]
+For $g\in B_P$ write $\bar g$ for the shorter vector with one copy of
+each block value. Thus $\ip{\bar g}{Py}=\ip{g}{y}$ and
+$h'_i(\bar g)=h_i(g)$.
+
+\begin{theorem}\label{thm:pool}
+Fix a subset $I$ of size $k$ and any original minimizing center.
+Use its sets $A,J$ and gradients $f_i$. Then $r'_I\le r_I$ and
+\begin{align}
+ r'_I=r_I
+   &\quad\Longleftrightarrow\quad
+      0\in\conv\{f_i:i\in A,\ f_i\in B_P\}, \label{eq:preserver}\\
+ (r'_I,d'_I)=(r_I,d_I)
+   &\quad\Longleftrightarrow\quad
+      f_i\in B_P\text{ for every }i\in J .\label{eq:preserved}
+\end{align}
+When $r'_I=r_I$, one always has $d'_I\le d_I$.
+\end{theorem}
+
+\begin{proof}
+For every $i\in I$, the log-sum inequality gives
+\begin{equation}\label{eq:chain}
+ q'_i(Px)\le D(Px\Vert P\lambda_i)
+             \le D(x\Vert\lambda_i)=q_i(x)\le r_I .
+\end{equation}
+The contribution of a block to the loss of divergence equals
+the block sum of $x$ times the relative entropy between the normalized
+within-block vectors of $x$ and $\lambda_i$. Hence equality in the
+pooling step holds precisely when $f_i\in B_P$.
+This proves $r'_I\le r_I$. If equality of radii holds, $Px$ is a
+pooled center and its active labels must belong to
+$A_P=\{i\in A:f_i\in B_P\}$.
+
+Conversely, every $i\in A_P$ satisfies
+\[
+ q'_i(Px)\ge\ip{\bar f_i}{Px}+h'_i(\bar f_i)
+           =\ip{f_i}{x}+h_i(f_i)=r_I .
+\]
+Thus all inequalities in \eqref{eq:chain} are equalities for these
+labels. The pooled minimizing rate is $P\lambda_i$ and the gradient
+is $\bar f_i$. If the radii agree, balancing the pooled active
+gradients and copying them back gives the right side of
+\eqref{eq:preserver}. If that balance is possible, the same weights
+in the pooled version of \eqref{eq:dual} give $r'_I\ge r_I$.
+
+Now suppose the radii agree. Copying pooled gradients back into the
+original coordinates is injective. Any pooled gradient carrying
+positive weight in a balance lifts to a vector in $F$. Thus the
+lifted pooled minimal face lies in $F\cap B_P$, and $d'_I\le d_I$.
+If dimensions agree, its linear span equals the span of $F$,
+forcing $F\subset B_P$. Conversely, if every gradient indexed by
+$J$ is in $B_P$, their strictly positive balance survives. It
+preserves the radius and places all these gradients on the lifted
+pooled minimal face. They span dimension $d_I$.
+\end{proof}
+
+In the example of Section~1 the center $x=\one$ has all four
+divergences equal to $1/2$. Writing $e_j$ for the coordinate vectors, the gradients are
+$\pm(\log 2)(e_1-e_2)$ and $\pm(\log 2)(e_3-e_4)$. They balance, which certifies this center by
+Lemma~\ref{lem:center}. Pooling channels 4 and 5 retains the
+first pair alone among the blockwise constant gradients. The
+dimension therefore falls from two to one, in agreement with
+Proposition~\ref{prop:example}.
+
+\subsection{Preserving only the smallest radius}
+
+The condition $r'=r$ requires $r'_I\ge r$ for every $I$.
+A subset with $r_I>r$ can lose part of its radius.
+An equivalent test for $r'=r$ is that for every $I$ there exist
+weights $w_i\ge0$ summing to one on $I$ and vectors $g_i\in B_P$
+such that
+\begin{equation}\label{eq:global}
+          \sum_{i\in I}w_i g_i=0,\qquad
+          \sum_{i\in I}w_i h_i(g_i)\ge r .
+\end{equation}
+Sufficiency follows from \eqref{eq:dual} on the pooled classes.
+For necessity take an optimal balance at a pooled center of each
+$I$ and copy the gradients back. This test allows different
+balances for different subsets.
+
+\begin{theorem}\label{thm:loss}
+Suppose $r'=r>0$. With $d'=\min_{I:r'_I=r}d'_I$,
+\begin{equation}\label{eq:loss}
+             \frac{R'_T}{R_T}\asymp T^{(d-d')/2}.
+\end{equation}
+The following bounds hold.
+\begin{enumerate}
+\item If every $k$-subset keeps its radius, or more generally
+if no new subset attains $r$ after pooling, then
+$0\le d-d'\le\max(0,k-3)$. The same bound holds for $d_I-d'_I$
+on any one subset with $r'_I=r_I>0$.
+\item With only the global equality $r'=r$, one has
+$0\le d-d'\le k-2$.
+\end{enumerate}
+Both bounds are sharp even for singleton classes with equal total
+rate. The first can be attained with $K=k$ and the second with $K=2k$.
+\end{theorem}
+
+\begin{proof}
+Equation \eqref{eq:loss} follows from Theorem~\ref{thm:order}.
+Every original minimizing subset still attains $r$, since
+$r\le r'_I\le r_I$ for each such subset. Thus $d'\le d$ by
+Theorem~\ref{thm:pool}. Also $d'\ge1$ and $d\le k-1$.
+
+For one subset retaining its radius, if $d_I=k-1$ then the $k$
+gradients are affinely independent and all belong to $F$.
+Their balancing weights are unique and strictly positive.
+By \eqref{eq:preserver} every gradient is then in $B_P$, so
+$d'_I=d_I$. Otherwise $d_I\le k-2$ and $d'_I\ge1$.
+This proves the first bound on a single subset.
+When there are no new minimizing subsets, choose one attaining
+$d'$ and use $d\le d_I$ to obtain the first bound globally.
+
+\emph{Construction with a fixed total rate.}
+In $s$ channels take $x=\one$ and prescribe a nonzero direction
+$u$ with $\sum_j u_j=0$. For any fixed $\rho>0$ there is exactly
+one $a>0$ with
+\[
+            \sum_{j=1}^s e^{-a u_j}=s+\rho .
+\]
+The left side has zero derivative at zero, is strictly convex
+and tends to infinity. The rate $\lambda=e^{-a u}$ has total
+$s+\rho$, gradient $au$ and $D(\one\Vert\lambda)=\rho$.
+Whenever chosen directions balance with positive weights, their
+positive rescalings still balance after inverse rescaling of the
+weights and normalization. Hence $\one$ is a center by
+Lemma~\ref{lem:center}, and the face dimension is the rank of the
+directions. Each label below consists of one rate vector.
+
+\emph{The same subset.}
+For $k\ge4$ take $K=k$, $s=k-1$ and the directions
+\[
+ \pm(k-2,-1,\ldots,-1),\qquad
+ \left(0,e_j-\frac{\one}{k-2}\right),\quad 1\le j\le k-2 ,
+\]
+where $e_j$ denotes a coordinate vector in $\R^{k-2}$.
+The pair and the remaining $k-2$ vectors each admit a strictly
+positive balance. Together they span $1+(k-3)=k-2$ dimensions.
+After summing the last $k-2$ channels only the pair is blockwise
+constant, so the radius stays $\rho$ and the dimension becomes one.
+For $k=2,3$ the asserted maximal difference is zero, attained for
+instance by leaving the channels unchanged.
+
+\emph{A new minimizing subset.}
+Take two groups of $k$ labels, called $U$ and $V$. Concatenate
+three blocks of rates. The first block has $s=k$ channels and uses
+the fixed-total construction. Group $U$ uses $e_j-\one/k$ for
+$j=1,\ldots,k$. Group $V$ uses a nonzero zero-sum direction and its
+negative, repeating one of them as needed. These two groups considered
+in the first block alone have radius $\rho$ and dimensions $k-1$ and
+one, respectively.
+
+For the two remaining blocks choose
+\[
+ a_0=(M,\epsilon),\qquad b_0=(\epsilon,M),\qquad
+ M>\epsilon>0,\qquad(\sqrt M-\sqrt\epsilon)^2>\rho .
+\]
+In the second block group $U$ always uses $a_0$, and group $V$
+uses both patterns, each at least once. In the third block every
+label in $U$ uses $a_0$ and every label in $V$ uses $b_0$.
+Pool just the two channels of the second block.
+
+A block shared by all labels in a subset can be matched exactly
+at its center and contributes zero gradient. A block containing
+both patterns forces the radius above $\rho$, since
+\[
+ \min_{y\ge0}\tfrac12\big(D(y\Vert a_0)+D(y\Vert b_0)\big)
+         =(\sqrt M-\sqrt\epsilon)^2
+\]
+by minimizing at $y=(\sqrt{M\epsilon},\sqrt{M\epsilon})$.
+Thus all mixed subsets have radius greater than $\rho$ in both
+experiments by the third block. Initially $U$ alone minimizes the
+radius. After pooling, the second block is common to all labels,
+so $V$ joins $U$ at $\rho$ and reduces the minimum dimension from
+$k-1$ to one. All total rates are $k+\rho+2(M+\epsilon)$.
+\end{proof}
+
+The second construction allows repeated rates and establishes
+sharpness over the class of problems with variable $K$.
+It makes no assertion about attaining the bound for each
+intermediate $k<K<2k$. The four distinct spectra in
+Proposition~\ref{prop:example} show that an unbounded loss already
+occurs without any coincidence of pooled labels.
+
+For a proposed grouping, \eqref{eq:global} checks the exponential
+rate. If it passes, the next step is to examine \emph{all} subsets
+at the pooled minimum. The risk ratio stays bounded exactly when
+each of their dimensions is at least the original $d$.
+Even then the leading constants can matter. The order bounds
+alone give no guarantee at one specified exposure.
+
+\par\medskip\noindent\makebox[\linewidth]{\parbox{.81\linewidth}{\centering\small\hyphenpenalty=10000\relax AI disclosure. Codex assisted with lean 4 computation checks, literature searches and manuscript Paraphrasing.}}\par
+\begin{thebibliography}{9}
+
+\bibitem{list}
+E.~Asadi Kangarshahi and A.~Guill\'en i F\`abregas.
+\href{https://doi.org/10.1093/imaiai/iaad001}{Minimum probability of error
+of list $M$-ary hypothesis testing}.
+\emph{Information and Inference} \textbf{12} (2023), 1248--1266.
+
+\bibitem{exclude}
+H.~K.~Mishra, M.~Nussbaum and M.~M.~Wilde.
+\href{https://doi.org/10.1007/s11005-024-01821-z}{On the optimal error
+exponents for classical and quantum antidistinguishability}.
+\emph{Letters in Mathematical Physics} \textbf{114} (2024), article 76.
+\href{https://arxiv.org/abs/2309.03723v2}{Author version}.
+
+\bibitem{park}
+H.-Y.~Park and S.-H.~Lee.
+\href{https://doi.org/10.1109/LSP.2026.3715442}{Optimal regret
+exponents for Bayesian statistical decision problems}.
+\emph{IEEE Signal Processing Letters} \textbf{33} (2026), 3112--3116.
+\href{https://arxiv.org/abs/2606.08895v1}{Author version}.
+
+\bibitem{cheng}
+H.-C.~Cheng and P.-C.~Liu.
+\href{https://arxiv.org/abs/2606.06246v1}{Multiple quantum hypothesis
+testing: One-shot pairwise bounds and sharp asymptotics}.
+arXiv:2606.06246 (2026).
+
+\bibitem{gjn}
+A.~Goldenshluger, A.~Juditsky and A.~Nemirovski.
+\href{https://doi.org/10.1214/15-EJS1054}{Hypothesis testing by
+convex optimization}.
+\emph{Electronic Journal of Statistics} \textbf{9} (2015), 1645--1712.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,1214 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=20.5mm,right=20.5mm,top=22mm,bottom=20.5mm]{geometry}
+\ifdefined\XeTeXversion\else\usepackage[T1]{fontenc}\usepackage{lmodern}\fi
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm}
+\allowdisplaybreaks[1]
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Pset}{\mathcal P}
+\newcommand{\Qset}{\mathcal Q}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\kl}{\operatorname{kl}}
+\newcommand{\whV}{\widehat V}
+\newcommand{\Tb}{\overline T}
+\newcommand{\Toy}{T^\circ}
+\newcommand{\zoy}{z^\circ}
+\newcommand{\mt}{\mathfrak m}
+\newcommand{\er}{\mathcal R}
+\newcommand{\Lp}{\mathcal L}
+\newcommand{\dd}{\,\mathrm d}
+\IfFileExists{mathtools.sty}{\usepackage{mathtools}}{}
+
+\definecolor{NoteInk}{RGB}{21,52,80}
+\definecolor{NoteLink}{RGB}{15,74,108}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NoteLink,citecolor=NoteLink,urlcolor=NoteLink,
+  pdfauthor={Kaizhe Zhang and Mingkang Zhao},pdftitle={How many photons must a sequential test collect? A bounded excess over the information lower bound for two convex classes of mark distributions},pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{2.7em}
+\setlength{\parindent}{1.35em}
+\setlength{\footskip}{26pt}
+\clubpenalty=7500
+\widowpenalty=7500
+\displaywidowpenalty=5000
+\raggedbottom
+\AddToHook{env/thebibliography/begin}{\small\raggedright}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.85ex \@plus -.7ex \@minus -.2ex}{1.25ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{NoteInk}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2.3ex \@plus -.55ex \@minus -.2ex}{.9ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries\color{NoteInk}}}
+\renewcommand{\@maketitle}{%
+  \newpage\begingroup\centering
+  {\fontsize{17.4}{21.4}\selectfont\bfseries\color{NoteInk}\@title\par}
+  \vspace{10pt}\@author\par
+  \vspace{6pt}{\color{NoteInk}\hrule height .5pt}\endgroup}
+\makeatother
+\renewenvironment{abstract}{\par\vspace{10pt}\begingroup\small\noindent
+  \textbf{\textcolor{NoteInk}{Abstract.}}\enspace\ignorespaces}%
+  {\par\endgroup\vspace{3pt}}
+\newcommand{\NoteAuthor}{%
+  {\large Kaizhe Zhang\textsuperscript{1,*}\quad and\quad
+   Mingkang Zhao\textsuperscript{2}\par}
+  \vspace{5pt}
+  {\fontsize{9}{11.3}\selectfont
+  \textsuperscript{1}School of Energy and Environment, City University of Hong Kong,\\
+  Tat Chee Avenue, Kowloon, Hong~Kong~SAR,~China\par
+  \vspace{2pt}
+  \textsuperscript{2}School of Physics and Astronomy, Sun Yat-sen University,\\
+  2 Daxue Road, Zhuhai 519082, Guangdong,~China\par
+  \vspace{4pt}
+  \textsuperscript{*}Correspondence \href{mailto:kaizzhang9-c@my.cityu.edu.hk}{kaizzhang9-c@my.cityu.edu.hk} (K.Z.)\qquad
+  \href{mailto:zhaomk5@mail3.sysu.edu.cn}{zhaomk5@mail3.sysu.edu.cn} (M.Z.)\par
+  K.Z. \href{https://orcid.org/0009-0007-5676-122X}{ORCID 0009-0007-5676-122X}\qquad
+  M.Z. \href{https://orcid.org/0009-0003-4485-8092}{ORCID 0009-0003-4485-8092}\par}}
+
+\newcounter{displayanchor}
+\AddToHook{env/equation/before}{\stepcounter{displayanchor}}
+\renewcommand*{\theHequation}{S.\arabic{displayanchor}}
+
+\title{How many photons must a sequential test collect?\\[3pt]
+\large A bounded excess over the information lower bound\\
+for two convex classes of mark distributions}
+\author{\NoteAuthor}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A detector records a sequence of labels, such as the energy channels
+of accepted photons. Two composite hypotheses prescribe convex sets of
+possible label distributions. A pair minimizing relative entropy sets a
+lower bound on the expected number of observations. Directly accumulating
+its log likelihood ratio can fail even at leading order. Other alternatives
+can have the same mean score but very different fluctuations.
+For fixed false alarm and power targets satisfying an explicit inequality,
+including equality, we construct a test whose worst alternative mean
+count exceeds the information bound by at most a constant as the
+separation tends to zero. We assume that each log likelihood increment of the pair is bounded by
+a fixed multiple of the square root of its relative entropy. The test uses the first marks both as evidence
+and to adjust subsequent increments. A random pilot length and a
+state-dependent correction cancel a first-order bias. A lattice example
+shows that the additive order cannot be reduced uniformly. The cost is
+a count of marks. Telescope time also depends on the arrival process.
+\end{abstract}
+
+\section{The decision and its cost}
+
+Suppose a photon counter transmits one energy label at a time. Several
+backgrounds and line strengths may agree with a proposed description
+of the source. A different collection of spectra represents the situations
+in which we want to reject that description with high probability.
+The observer may decide after each photon whether to collect another.
+How many accepted photons should the observer budget, on average, when
+the second description is true?
+
+The familiar starting point is a pair of spectra that are especially
+hard to tell apart. We show that the pair can give the right budget
+even when the test suggested by that very pair gives the wrong answer.
+The distinction concerns the dispersion of the evidence at a fixed mean.
+
+\subsection{Model}
+
+The mark alphabet is finite. Write \(\Qset\) for a nonempty convex set
+of null distributions and \(\Pset\) for a nonempty convex set of
+alternative distributions on that alphabet. The past before each mark
+includes all earlier marks, test choices and randomizations already made.
+For each fixed alternative \(P\), the next mark conditional on this past
+has law \(P\). Thus the marks are independent and identically distributed.
+Under the null the conditional law can be any member of \(\Qset\),
+including a fixed law throughout. Every new test coin has a prescribed
+conditional law given the history at its draw, the same on both sides.
+
+A randomized test stops after \(N\) marks and makes a binary decision.
+It must stop almost surely under both hypotheses. Its probability of
+detection must be at most \(\alpha\) under every null and at least
+\(\pi\) under every alternative, where \(0<\alpha<\pi<1\). We charge
+only the worst expected count under the alternative. We treat the
+classes and the two targets as known when constructing a test.
+
+Assume the minimum below is attained by a pair with all entries
+strictly positive. With natural logarithms, put
+\begin{equation}\tag{S1}\label{pair}
+\begin{aligned}
+ (p_*,q_*)&\in\arg\min_{(p,q)\in\Pset\times\Qset}\KL(p\Vert q),
+ & I&=\KL(p_*\Vert q_*)>0,\\
+ h&=\sqrt I,\qquad \ell_i=\log(p_{*i}/q_{*i}),
+ &X_i&=e^{\ell_i}-1 .
+\end{aligned}
+\end{equation}
+Here \(\KL(p\Vert q)=\sum_i p_i\log(p_i/q_i)\) with its usual
+extended values. We consider families of such problems with \(I\downarrow0\)
+and \(\max_i|\ell_i|\le Ch\) for a fixed finite \(C\). Thus the
+separation is not carried by occasional large likelihood ratios.
+The alphabet may change. The sets need not have small diameter and
+their other members need not have positive entries.
+
+Define the likelihood and log likelihood boundaries, their log width,
+and the binary information cost by
+\[
+ A=\frac{\pi}{\alpha},\quad B=\frac{1-\pi}{1-\alpha},\quad
+ a=\log A,\quad b=\log B,\quad W=a-b,\qquad
+ D=b+W\pi=\kl(\pi,\alpha).
+\]
+Here \(\kl(u,w)=u\log(u/w)+(1-u)\log((1-u)/(1-w))\).
+For \(b\le z\le a\) and \(\nu>0\) set
+\begin{equation}\tag{S2}\label{curve}
+\begin{aligned}
+ F_\nu(z)&=\frac{1-e^{-\nu(z-b)}}{1-e^{-\nu W}},&
+ D_\nu&=b+WF_\nu(0),\\
+ g&=\left.\partial_\nu F_\nu(0)\right|_{\nu=1},&
+ k&=\left.\partial_\nu^2 F_\nu(0)\right|_{\nu=1},
+ \qquad H=Wg-D .
+\end{aligned}
+\end{equation}
+In particular \(F_1(0)=\pi\) and \(D_1=D\).
+The function \(F_\nu\) is the upper exit probability on \((b,a)\)
+for Brownian motion with drift \(\nu\) and variance rate 2. It solves
+\(F''+\nu F'=0\) with endpoint values 0 and 1. The same function
+will enter a discrete calculation through an exponential martingale.
+
+\begin{theorem}\label{main}
+If \(H\le0\), the minimum worst alternative cost, understood as an
+infimum over the tests just specified, satisfies
+\begin{equation}\tag{S3}\label{bound}
+ \frac{D}{I}\ \le\
+ \inf_{\mathrm{tests}}\ \sup_{P\in\Pset}\EE_P N
+ \ \le\ \frac{D}{I}+O(1).
+\end{equation}
+The upper bound holds with constants and a range \(0<I<I_0\)
+depending only on \(C,\alpha,\pi\). The same bounds apply if the
+null is required to be independent and identically distributed.
+\end{theorem}
+
+The targets \(\alpha=0.05\), \(\pi=0.80\) are included.
+Indeed \(A=16,\ B=4/19,\ W=\log 76\), and
+\[
+ g=\frac{(-b)B-\pi W e^{-W}}{1-e^{-W}}.
+\]
+Using \(1.55<-b<1.56\) and \(4.33<W<4.34\) gives \(Wg<1.45<D\).
+The equality case \(H=0\) will require a second-order comparison.
+Proposition~\ref{lattice} shows why the order of the remainder in
+\eqref{bound} cannot be improved uniformly.
+The theorem gives no such general upper bound for \(H>0\).
+
+\subsection{What the closest pair certifies}
+
+For the lower bound consider only the two independent laws \(p_*,q_*\).
+Randomization has the same conditional law under both. On a stopped
+record the log likelihood ratio is the sum of the observed \(\ell\)'s.
+Almost sure termination on both sides justifies the likelihood identity
+by summing over finite stopping times. If \(\EE_{p_*}N<\infty\),
+bounded increments permit termwise expectation, with the decision to
+read a mark made before it is drawn. The stopped relative entropy is
+therefore \(I\EE_{p_*}N\). Mapping to the binary decision leaves at
+least \(D\), since \(\kl(u,w)\ge\kl(\pi,\alpha)\) for \(u\ge\pi\),
+\(w\le\alpha\). This is Wald's information bound \cite{Wald}.
+An infinite expectation already satisfies the lower bound.
+
+For a generic mark use \(\ell,X\) for the two functions in \eqref{pair}.
+The one-sided derivatives at the minimizing pair, along the line
+segments toward \(Q\) and \(P\), give
+\begin{equation}\tag{S4}\label{support}
+ \EE_Q X\le0\quad(Q\in\Qset),\qquad
+ \EE_P\ell\ge I\quad(P\in\Pset).
+\end{equation}
+Indeed the derivatives in the second and first arguments of the
+divergence are \(1-\sum_i Q_i p_{*i}/q_{*i}\) and
+\(\sum_i(P_i-p_{*i})\ell_i\), respectively. The second inequality
+in \eqref{support} does not imply \(\EE_P e^{-\ell}\le1\).
+
+\subsection{A three-channel example}
+
+Take scores \(-r,0,r\), with \(r>0\) small. Let \(m=1/2\),
+\(l=m\tanh(r/2)\), and
+\[
+ P_j=((j-l)/2,\,1-j,\,(j+l)/2),\qquad 1/4\le j\le3/4 .
+\]
+Let \(p_*=P_m\) and let the sole null \(q_*\) interchange the outer
+entries of \(p_*\). These give exactly the stated scores. All
+alternatives have mean score \(I=rl\), and
+\(\KL(P_j\Vert q_*)=\KL(P_j\Vert p_*)+I\).
+Also \(I\sim mr^2/2\), as required in \eqref{pair}.
+
+Add the scores without adjustment until leaving \((b,a)\).
+After deleting zero steps, the down-to-up probability ratio is
+\((j-l)/(j+l)\). With \(\nu_r=r^{-1}\log((j+l)/(j-l))\), the
+negative exponential of \(\nu_r\) times the accumulated score
+is a martingale. The two exit values are \(r\lfloor b/r\rfloor\)
+and \(r\lceil a/r\rceil\). The bounded stopped martingale gives
+the upper exit probability by \eqref{curve} with these rounded
+boundaries. The expected count is finite for fixed \(r\), since a
+long enough block of up steps forces exit. As \(r\downarrow0\),
+\(\nu_r\to m/j\), so the limiting power and the limiting mean
+count multiplied by \(I\) are respectively
+\[
+ F_{m/j}(0),\qquad b+WF_{m/j}(0).
+\]
+The second expression follows by summing the mean increments.
+Since \(F_\nu(0)\) increases strictly with \(\nu\) (proved below),
+for \(j=3/4\) the power falls short, while for \(j=1/4\) the
+expected count exceeds the lower bound by order \(1/I\).
+At the targets above the first power is about \(0.684\), and
+the second mean count is about \(1.354\) times the lower bound.
+The middle channel controls the frequency of zero steps and hence
+the fluctuations at a fixed mean.
+
+\subsection{Relation to sequential testing}
+
+The information inequality and the two likelihood boundaries are
+classical \cite{Wald}. Fellouris and Tartakovsky
+\cite[Theorem~3]{FT} obtain additive bounds for a simple null and
+a finite collection of alternatives as error probabilities tend to
+zero. Fischer and Ramdas \cite[Sections~2, 5 and Supplement~S.3]{FR}
+study how to avoid overshoot, including randomized corrections for
+discrete observations. Saha and Ramdas \cite[Sections~4.2--4.3]{SR} use
+information projections and predictable estimates in tests with
+composite hypotheses. Portfolio methods also give guarantees on
+growth and rejection times \cite{WS}.
+For tests of power one, Saha and Ramdas \cite[Theorem~3.2]{SRgap}
+study small gaps, with an emphasis on adapting to the unknown alternative.
+
+Our question fixes both error requirements as the closest pair
+approaches coincidence. We know the separation, require termination
+on both sides, and seek a bounded \emph{additive} cost uniformly
+over the entire alternative class. An error of order \(\sqrt I\)
+in the mean count multiplied by \(I\) would still cost order
+\(1/\sqrt I\) marks. We need accuracy of order \(I\) where
+there is no slack. The construction below uses one change in the
+multiplier of the evidence. Its main task is to correct the effect
+of dispersion without paying for a separate training sample.
+
+\section{A rule that uses the pilot twice}
+
+We first use the displayed boundaries for a working power target \(\pi\).
+The construction will initially give power at least \(\pi-O(I)\).
+We raise the working target once at the end to remove this deficit.
+All bounds needed for that step will be uniform in a neighborhood of
+the original targets.
+
+For the analysis of a fixed alternative \(P\), put
+\begin{equation}\tag{S5}\label{disp}
+ d=\frac{\EE_P\ell}{I}-1,\qquad M=\ell-1+e^{-\ell},
+ \qquad V=\frac{\EE_P M}{I}=1+v .
+\end{equation}
+By \eqref{support}, \(d\ge0\). Taylor's formula and \eqref{pair}
+give \(0\le M/I\le C_0\) uniformly. At \(p_*\), \(d=v=0\)
+\emph{exactly}, since \(\EE_{p_*}e^{-\ell}=1\). Using
+\(\ell^2/2\) in place of \(M\) could introduce an \(O(h)\)
+bias in \(V\). A single mark supplies a bounded unbiased observation
+of \(V\), whereas \(\ell/I\) can be of order \(1/h\).
+The test uses neither \(d\) nor \(v\).
+
+\subsection{Evidence and the treatment of boundaries}
+
+Start with \(S=1\) and write \(z=\log S\). Before reading each mark
+select \(t\) in a fixed compact subinterval of \((0,\infty)\), as
+specified below. The mark changes the evidence to
+\begin{equation}\tag{S6}\label{update}
+ S'=S(1+tX).
+\end{equation}
+For small \(h\) this multiplier is positive. Use boundaries \(B,A\)
+in the \(S\) coordinate. Declare detection at \(A\), no detection at
+\(B\). Choose \(K_b\) large enough that every possible mark update
+changes \(S\in[B,A]\) by at most \(K_bh\). Whenever the interior
+state is within \(K_bh\) of an endpoint, toss a fair coin before
+reading another mark. With probability \(1/2\) go to that endpoint.
+Otherwise go to twice the current distance from it, still inside
+the interval. Repeat the check until stopped or outside both strips.
+The strips are disjoint and doubling stays inside for small \(h\).
+A mark is read only from outside the strips.
+
+These operations preserve the conditional mean of \(S\). The total
+number of such tosses over the experiment is dominated by a geometric
+variable of success probability \(1/2\), since every toss has a fresh
+chance \(1/2\) to end the test. By Taylor's formula each toss changes
+the conditional expectation of a smooth function of \(S\) by \(O(I)\)
+when its second derivative is uniformly bounded on \([B,A]\).
+The total expected correction is therefore \(O(I)\), including when
+starting from an arbitrary live history.
+
+Finally impose a maximum count
+\[
+ n_{\max}=\left\lceil K_0\log(1/I)/I\right\rceil .
+\]
+At that count perform the boundary check and report no detection if
+still undecided. A null event of endless internal tosses may also be
+assigned no detection. By \eqref{support} the evidence is a bounded
+supermartingale under every allowed null. At the capped decision its
+value is \(A\) on detection and at least \(B\) otherwise. By stopping
+first after a bounded number of operations and then taking a limit,
+the probability of detection is at most
+\((1-B)/(A-B)=\alpha\). This argument permits null distributions
+to change from one mark to the next.
+
+\subsection{A coarse check and a fine adjustment}
+
+Use \(t=1\) for \(n_0=\lceil K_1\log(1/I)\rceil\) marks. All
+these marks count toward the decision. Write \(M_i\) for the value
+of \(M\) on mark number \(i\), and let \(\whV\) be the average of
+\(M_i/I\) on this prefix. In formulas for the sample path the index
+\(i\) will denote the mark number. Fix a small \(\rho>0\).
+
+If \(|\whV-1|>2\rho\), use the following fixed multiplier for all
+subsequent marks,
+\begin{equation}\tag{S7}\label{coarse}
+ t=t_c(\whV),\qquad
+ t_c(w)=\min\left\{T_*,(1-\xi)\frac{1+w}{2w}\right\}
+ \quad(w>0),\qquad t_c(0)=T_* .
+\end{equation}
+Here \(T_*>3\) and \(0<\xi<1/4\). This choice comes from maximizing
+the quadratic approximation \(t(1+V)-t^2V\) to the mean log gain
+per unit information at \(d=0\), then backing off slightly to give
+a strict power margin.
+
+Otherwise make a finer adjustment. Fix \(0<c_0<\min(a,-b)\)
+and a small constant \(\theta>0\). Generate independent geometric
+variables \(G_1,G_2\) on the positive integers, each with success
+probability \(2I/\theta\), independently of the marks.
+Keep \(t=1\) through mark \(J\), where \(J\) is the earlier of
+the first exit of \(z\) from \((-c_0,c_0)\) and
+\(n_0+G_1+G_2\). The initial prefix cannot leave the inner interval
+because \(Ch n_0\to0\). Even an inner exit overshoots by only
+\(O(h)\), so no outer boundary toss occurs up through \(J\).
+For analysis we define this pilot on an uncapped sequence, even if
+the actual cap would intervene. Put
+\begin{equation}\tag{S8}\label{pilot}
+ T=IJ,\qquad Z=\frac{\sum_{i=1}^J(M_i-I)}{\Tb},
+ \qquad z_J=\log S_J.
+\end{equation}
+
+To specify the deterministic denominator \(\Tb\), start a Brownian
+motion at zero with drift 1 and variance rate 2. Stop on leaving
+\((-c_0,c_0)\) or after the sum of two independent exponential
+times of rate \(2/\theta\), whichever occurs first.
+The mean of that stopping time is \(\Tb\). It is positive and
+can be computed before the first mark is observed.
+
+Define \(g_z=\left.\partial_\nu F_\nu(z)\right|_{\nu=1}\) and
+\(k_z=\left.\partial_\nu^2 F_\nu(z)\right|_{\nu=1}\).
+In the interior \(g_z>0\). Indeed \(F_\nu(z)\) is the mass of
+\([0,z-b]\) for a density proportional to \(e^{-\nu y}\) on
+\([0,W]\). Its derivative is that mass times the difference of the
+overall and conditional means of \(y\), which is positive.
+Thus \(g_z\) stays away from zero on a slightly enlarged inner interval.
+Set
+\[
+ R=\frac32,\qquad \lambda=\frac{D(2-R)}{8W},\qquad
+ c=\frac{g(1+R)+k(R-1)-2\lambda}{4gR},\qquad A_1(z)=\frac{g}{2g_z}.
+\]
+From the next mark until stopping use the constant
+\begin{equation}\tag{S9}\label{fine}
+ t=\big[\,1-A_1(z_J)Z+cZ^2\,\big]_{0.9}^{1.1},
+\end{equation}
+where the brackets mean projection onto the displayed interval.
+All multipliers in both branches lie in \([3/8,T_*]\).
+
+The normalization in \eqref{pilot} keeps a stopped sum linear.
+Dividing by the realized pilot length would lose the exact expectation
+identity below. The factor \(A_1\) compensates for the sensitivity of
+power at the actual evidence state. Two exponential stages have a
+second moment equal to \(3/2\) times the square of their mean.
+One stage would give 2 and eliminate the strict margin used in our
+time estimate. We need no optimality claim for the choice of clock.
+
+\section{The random pilot}
+
+First analyze the policy that always uses the fine branch, regardless
+of \(\whV\). Work near \(d=v=0\), write \(e=d+|v|\), and keep
+\(\theta\) fixed as \(I\downarrow0\). Constants denoted by
+\(O_\theta\) may also depend on \(C,c_0\), the fixed parameters of
+the rule and a small closed neighborhood of the targets.
+The parameter \(\theta\) will be chosen small before taking \(I\)
+small.
+
+Let \((\Toy,\zoy)\) denote the time and position at the same Brownian
+stopping rule used for \(\Tb\), now with drift \(\mt=1+d\) and variance
+rate \(2V=2(1+v)\). Use \(\EE^\circ_{d,v}\) for this Brownian law.
+In particular \(\Tb=\EE^\circ_{0,0}\Toy\).
+
+\begin{lemma}\label{clock}
+For a smooth \(f\) on a neighborhood of the closed inner interval
+and \(j=0,1,2\),
+\begin{equation}\tag{S10}\label{discclock}
+ \EE_P[T^j f(z_J)]
+ =\EE^\circ_{d,v}[(\Toy)^j f(\zoy)]+O_\theta(h).
+\end{equation}
+The leading quantities are smooth in \(d,v\). The estimate is uniform
+for \(f\) on a common neighborhood with fixed bounds on \(f\) and its
+first three derivatives. Given any possible prefix of \(n_0\) marks, the same
+comparison holds conditionally with an error \(O_\theta(h+h n_0)\).
+\end{lemma}
+
+\begin{proof}
+Write \(r=2/\theta\) and
+\(\Lp=\mt\,\partial_z+V\partial_z^2\).
+Omit the initial prefix for a moment. When \(l=1,2\) stages remain,
+let \(U_l(z)\) be the expectation of the terminal \(f\) discounted by
+\(e^{-\omega I n}\) for \(n\) additional marks. Set \(U_0=f\),
+and take \(U_l=f\) at and outside the inner boundary.
+By the geometric waiting rule, at an interior point,
+\[
+ U_l(z)=e^{-\omega I}\EE_P\big[(1-rI)U_l(z+\ell)
+                              +rI U_{l-1}(z+\ell)\big].
+\]
+For the continuous clock the equations are
+\[
+ (r+\omega-\Lp)u_l=r u_{l-1},\qquad
+ u_l(\pm c_0)=f(\pm c_0),\qquad u_0=f .
+\]
+For complex \(|\omega|\le r/4\) these equations have unique solutions.
+Indeed, applying the discounted It\^o formula up to the inner exit
+time \(\sigma\) gives, with \(Y_s\) the Brownian position started at \(z\),
+\[
+ u_l(z)=\EE_z\!\left[e^{-(r+\omega)\sigma} f(Y_\sigma)
+       +\int_0^\sigma r e^{-(r+\omega)s}u_{l-1}(Y_s)\dd s\right].
+\]
+One can first stop at a deterministic time and use
+\(\operatorname{Re}(r+\omega)>0\) to remove it.
+For the homogeneous problem with zero boundary values the same
+formula gives zero. The two-point linear system for the constants
+of the second-order equation is therefore invertible. Solving the
+first-order system for \((u_l,u_l')\) by variation of constants shows
+that the solutions extend smoothly a fixed distance beyond the
+endpoints by continuing the equations. Their first three spatial
+derivatives are uniformly bounded on that enlargement. The determinant
+is bounded away from zero on the compact parameter set, and the
+solutions depend smoothly on \(d,v\). The displayed representation
+integrates the exponential waiting time, so \(u_2(0)\) gives the
+continuous discounted expectation.
+
+By \eqref{disp},
+\(\EE_P\ell=\mt I,\ \EE_P\ell^2=2VI+O(hI)\) and
+\(\EE_P|\ell|^3=O(hI)\).
+Substituting the smooth extensions into the discrete recursion leaves
+an interior residual \(O_\theta(hI)\) by Taylor expansion.
+In the exterior strip of possible exits, \(U_l=f\) differs from
+the extension of \(u_l\) by \(O_\theta(h)\) by the common boundary data.
+Let \(D_l\) be the supremum of the absolute difference over the
+interior and this strip. The same-stage coefficient has modulus at most
+\(e^{rI/4}(1-rI)\le1-rI/2\) for small \(I\). Hence
+\[
+ D_l\le\max\left\{C_\theta h,\,
+ (1-rI/2)D_l+2rI D_{l-1}+C_\theta hI\right\}.
+\]
+Starting at \(D_0=0\) gives \(D_l=O_\theta(h)\).
+In particular the boundary discrepancy is paid only at exit.
+
+Both discounted expectations are analytic in a neighborhood of this
+disk. For the discrete one this follows by domination using the sum
+of two geometric variables, since
+\(e^{rI/2}(1-rI)<1\). For the continuous one use the gamma clock.
+Cauchy's estimates at zero give the same order of difference for
+each of the stated time moments.
+
+With the prefix restored the discrete expectation is
+\(e^{-\omega I n_0}\EE_P U_2(z_{n_0})\).
+The deterministic displacement is bounded by \(Ch n_0\), giving
+the conditional assertion using smoothness of \(u_2\).
+Unconditionally,
+\(\EE_P z_{n_0}=O(I n_0)\) and
+\(\EE_P z_{n_0}^2=O(I n_0)\) by independence and bounded \(d\).
+Taylor expansion of \(u_2\) thus costs only \(O_\theta(I n_0)=O_\theta(h)\).
+These bounds hold on the discount circle, so differentiation gives
+\eqref{discclock} with the prefix included.
+\end{proof}
+
+\subsection{Short-clock coefficients}
+
+We will need the first derivatives at \(d=v=0\) of
+\(\EE^\circ_{d,v}\Toy/\Tb\) to tend to zero as \(\theta\downarrow0\).
+For the exit time \(\sigma\) from the inner interval, solving
+\(\Lp u=ru\) with boundary values 1 gives at the origin
+\[
+ L(r)=\EE^\circ_{d,v} e^{-r\sigma}
+ =\frac{\cosh(\mt c_0/(2V))}
+ {\cosh\!\big(c_0\sqrt{\mt^2+4Vr}/(2V)\big)}.
+\]
+For the independent two-stage clock \(G\), integration of its survival
+function \(e^{-rs}(1+rs)\) gives
+\[
+ \EE^\circ_{d,v}(G-\sigma)_+
+ =\EE^\circ_{d,v}[(\sigma+2/r)e^{-r\sigma}]
+ =-L'(r)+2L(r)/r .
+\]
+This quantity and its first derivatives in \(d,v\) are
+\(O(r^m e^{-\kappa\sqrt r})\) for some fixed \(m,\kappa>0\)
+near the origin, by differentiating the formula for \(L\).
+Thus \(\Tb\sim2/r=\theta\), and both normalized derivatives
+indeed tend to zero. Furthermore, for bounded continuous \(f\),
+\[
+ \EE^\circ_{0,0}\!\left[f(\zoy)\frac{\Toy}{\Tb}\right]\to f(0),
+ \qquad
+ \EE^\circ_{0,0}\!\left[f(\zoy)\left(\frac{\Toy}{\Tb}\right)^2\right]
+ \to R f(0).
+\]
+To see this couple \(G=\theta G_0\) for a fixed gamma variable of
+shape 2 and mean 1. Its second moment is \(R=3/2\).
+Almost surely \(\sigma>0\), so path continuity and dominated
+convergence with the first two powers of \(G_0\) prove both limits.
+
+\subsection{An exact mean and bounds for the fluctuations}
+
+For the pilot under any fixed alternative,
+\begin{equation}\tag{S11}\label{Z}
+ \EE_P Z=v\,\frac{\EE_P T}{\Tb},\qquad
+ \left\|Z-vT/\Tb\right\|_{L^j(P)}=O_\theta(h)
+ \quad(2\le j\le4).
+\end{equation}
+Indeed \(M_i-IV\) has mean zero and absolute value bounded by
+\(C_0 I\). Conditional on the two geometric clocks, \(J\) is a stopping
+time bounded by \(n=n_0+G_1+G_2\). Summing conditional means gives
+the first identity. For the second, stop the centered increments at
+\(J\). Iterating the bounded-increment exponential inequality gives
+\[
+ \PP_P\!\left(\left|\sum_{i=1}^J(M_i-IV)\right|>u
+                 \ \middle|\ G_1,G_2\right)
+ \le 2\exp\!\left\{-\frac{u^2}{2C_0^2 I^2 n}\right\}.
+\]
+Integrating this tail gives a conditional \(j\)th absolute moment
+at most \(C_jI^j n^{j/2}\). All fixed moments of \(In\) are bounded
+for fixed \(\theta\) by the geometric tail formula. This proves
+\eqref{Z}. It also gives \(\|Z\|_{L^j}=O_\theta(|v|+h)\)
+in the same range. Given any prefix, the centered sum over fresh
+marks still satisfies the bounds, and the known prefix contributes
+at most \(O_\theta(I n_0)\) to the normalized centered sum.
+
+For a general bounded \(f\), replacing \(Z\) by \(vT/\Tb\) in
+\(\EE_P[f(z_J)Z]\) may cost order \(h\). This is too large.
+The first identity in \eqref{Z} can be used once the coefficient
+of the linear term is constant. In a quadratic term the replacement
+is less costly. Cauchy--Schwarz gives
+\[
+ \EE_P\left|Z^2-v^2(T/\Tb)^2\right|=O_\theta(h|v|+I).
+\]
+
+\section{Discrete exit calculations}
+
+\subsection{A fixed multiplier}
+
+Put \(Y_t=\log(1+tX)\). All estimates in this subsection are uniform
+on fixed compact multiplier ranges inside \((0,\infty)\).
+For bounded \(d\),
+\[
+ \frac{\EE_PY_t}{I}=a_t+O(h),\quad
+ a_t=t(1+d+V)-t^2V,\qquad
+ \frac{\EE_PY_t^2}{I}=2t^2V+O(h).
+\]
+Indeed \(\EE_P X/I=1+d+V+O(h)\) and
+\(\EE_P X^2/I=2V+O(h)\) by expanding in \(\ell\).
+For \(\eta=t-1\), differentiation at \(t=1\) gives exactly
+\(\EE_P[X/(1+X)]=\EE_P(\ell-M)=I(d-v)\).
+The second derivative of \(\EE_PY_t\) is
+\(-\EE_P[X^2/(1+tX)^2]=-2IV+O(hI)\).
+Consequently
+\begin{equation}\tag{S12}\label{gain}
+ \frac{\EE_PY_t}{I}
+ =1+d+\eta(d-v)-\eta^2(1+v)+O(h\eta^2).
+\end{equation}
+
+When \(V\) and \(a_t\) are bounded away from zero and positive
+and \(d\) is bounded, the equation
+\(\EE_P e^{-\nu_tY_t}=1\) has a positive root
+\[
+ \nu_t=\frac{1+d+V}{tV}-1+O(h).
+\]
+For \(e=d+|v|\) small and \(0.9\le t\le1.1\) it satisfies
+\begin{equation}\tag{S13}\label{root}
+ \nu_t=\frac{2+d+v}{t(1+v)}-1+
+             O\big(h(e+|\eta|)\big).
+\end{equation}
+To prove the two assertions, expand on a compact positive interval
+of \(\nu\) containing 1 and the proposed leading roots in its interior.
+The expansion through second order in \(X\) gives
+\[
+ \frac{\EE_P(1+tX)^{-\nu}-1}{\nu tI}
+ =-(1+d+V)+(\nu+1)tV+\mathcal E(\nu,t),
+ \qquad \|\mathcal E\|_{C^1(\nu,t)}=O(h).
+\]
+The Taylor remainder, including either parameter derivative, uses
+\(\EE_P |X|^3=O(hI)\). The leading slope \(tV\) stays positive,
+so a root exists within \(O(h)\) by a sign change. Strict convexity
+of the exponential expectation in \(\nu\) excludes a second positive
+root. At \((\nu,t)=(1,1)\) both the exact left side and the leading
+expression equal \(v-d\). Thus \(\mathcal E(1,1)=0\) exactly.
+At the proposed leading root near this point the remainder is
+\(O(h(e+|\eta|))\), which proves \eqref{root} by the slope bound.
+
+For a current log state \(z\), let \(P_t(z)\) be the probability of
+upper exit using the fixed multiplier \(t\) with boundary tosses
+and without a count cap. Let \(U_t(z)\) be the mean remaining count
+multiplied by \(I\). Where the preceding root estimates apply,
+\begin{equation}\tag{S14}\label{exit}
+ P_t(z)=F_{\nu_t}(z)+O(I),\qquad
+ U_t(z)=\frac{b+W P_t(z)-z+O(I)}{\EE_PY_t/I}.
+\end{equation}
+Indeed, whenever each log increment at a mark has conditional mean
+at least \(\gamma I\) for a fixed \(\gamma>0\), stopping first at
+a finite number of operations gives
+\(\gamma I\,\EE_P N_{\rm used}\le a-z+O(I)\).
+This follows by summing the conditional gains and using the
+boundary-toss estimate for \(\log S\). Letting the operation limit
+increase gives finite mean count, and there are almost surely only
+finitely many tosses. For constant \(t\), the exact mean gain per
+mark and the terminal values \(b,a\) give the second formula.
+For the first, \(S^{-\nu_t}\) preserves its conditional mean at
+marks. Its first two derivatives are bounded on \([B,A]\) for
+the compact range of roots. Hence
+\[
+ e^{-\nu_t z}+O(I)
+   =P_t(z)e^{-\nu_t a}+(1-P_t(z))e^{-\nu_t b}.
+\]
+Solving gives \eqref{exit}. If instead
+\(\EE_P e^{-\nu Y_t}\le1\) for a fixed \(\nu>0\), the same
+argument gives \(P_t(z)\ge F_\nu(z)-O(I)\).
+The latter argument also works with predictable multipliers if
+the inequality and positive drift hold at each mark.
+
+\subsection{The count cap}
+
+The proof of the mean bound applies after every live history
+provided the future log drift is at least \(\gamma I\).
+Writing the resulting bound as \(C'/I\), the conditional probability
+of using at least \(\lceil2C'/I\rceil\) further marks is at most
+\(1/2\). Iteration over blocks shows that the loss of power caused
+by the cap is \(O(I^2)\) for sufficiently large fixed \(K_0\).
+The cap can only decrease expected count. The same argument applies
+from a specified branch decision after the initial \(n_0\) marks,
+which consume \(o(1/I)\) marks. On histories for which we make no
+drift assertion we will use the cap itself.
+
+\section{Balancing power and expected count near the closest pair}
+
+Consider the uncapped, always-fine rule with \(e=d+|v|\) small.
+All its mark drifts are bounded below by a positive multiple of \(I\),
+by \eqref{gain}. Denote its power by \(p_{\rm det}\) and its count
+by \(N\). We use \(\nu_1\) for the root with multiplier 1.
+Comparing the rule to the one with multiplier 1 throughout gives
+\begin{equation}\tag{S15}\label{compare}
+ p_{\rm det}=F_{\nu_1}(0)+
+ \EE_P\!\left[F_{\nu_t}(z_J)-F_{\nu_1}(z_J)\right]+O(I).
+\end{equation}
+In fact the two rules have identical histories until \(J\).
+Subtract their conditional upper exit probabilities there, average,
+and use \eqref{exit} on both terms and on the unchanged rule from 0.
+This comparison keeps the random pilot duration common to both paths.
+
+\subsection{The power expansion}
+
+In this section every occurrence of \(\er\) denotes an error bounded
+in absolute value by \(C_\theta(e^3+he+I)\), possibly with different
+constants. We will show for a homogeneous quadratic form \(Q_\theta\)
+that
+\begin{equation}\tag{S16}\label{power}
+ \begin{aligned}
+  p_{\rm det}-\pi&=gd+Q_\theta(d,v)+\er,\\
+  Q_\theta(d,v)&\longrightarrow
+       \tfrac12 k d^2-\tfrac12 g d v+\lambda v^2
+            \quad(\theta\downarrow0).
+ \end{aligned}
+\end{equation}
+Convergence of forms means convergence of their coefficients.
+Expanding \eqref{root} gives
+\[
+ \nu_t-1=d-v-2\eta+v^2-dv+(v-d)\eta+2\eta^2
+       +O\big((e+|\eta|)^3+h(e+|\eta|)\big).
+\]
+Expand \(F_\nu\) twice in its subscript in \eqref{compare}.
+All derivatives needed are bounded on the compact sets in use.
+For \(|Z|\) below a fixed positive constant the projection in
+\eqref{fine} does nothing. On its complement the probability
+and the expectations of absolute monomials of degrees one and two
+are bounded by a constant times \(\EE_P|Z|^3=O_\theta(e^3+h^3)\).
+Thus in terms of degree one we may use
+\(\eta=-A_1(z_J)Z+cZ^2\), and in terms of degree two use
+\(\eta=-A_1(z_J)Z\), with expected errors absorbed by \(\er\).
+Here \(|\eta|\le C|Z|\) also holds outside the small interval.
+
+To see all terms, the unchanged rule contributes
+\[
+ \pi+g(d-v+v^2-dv)+\tfrac12 k(d-v)^2+\er .
+\]
+For the difference in \eqref{compare} the linear term is
+\(2g_{z_J}A_1(z_J)Z=gZ\). The remaining quadratic terms before
+averaging, writing \(z=z_J\) and \(A_1=A_1(z)\), are
+\[
+ g_z\big[-2c Z^2+(d-v)A_1 Z+2 A_1^2 Z^2\big]
+ +\tfrac12 k_z\big[4(d-v)A_1 Z+4 A_1^2 Z^2\big].
+\]
+By \eqref{Z} and \eqref{discclock}, with
+\(m(d,v)=\EE^\circ_{d,v}\Toy/\Tb\),
+\[
+ g\EE_PZ=gv\big(1+d\,\partial_d m(0,0)+v\,\partial_v m(0,0)\big)
+ +\er .
+\]
+This cancels the term \(-gv\). Both displayed derivatives vanish
+in the short-clock limit. A generic state-dependent coefficient of
+\(Z\) would have left a potentially much larger error.
+
+For any smooth \(f\) used in the quadratic terms, \eqref{Z},
+\eqref{discclock} and parameter smoothness give
+\begin{align*}
+ d\,\EE_P[Zf(z_J)]
+   &=dv\,\EE^\circ_{0,0}[(\Toy/\Tb)f(\zoy)]+\er,\\
+ v\,\EE_P[Zf(z_J)]
+   &=v^2\,\EE^\circ_{0,0}[(\Toy/\Tb)f(\zoy)]+\er,\\
+ \EE_P[Z^2 f(z_J)]
+   &=v^2\,\EE^\circ_{0,0}[(\Toy/\Tb)^2 f(\zoy)]+\er .
+\end{align*}
+For example the centered error in the first line costs \(O_\theta(dh)\),
+and moving the Brownian parameters to zero costs \(O_\theta(e^3)\).
+Consequently, for the limiting quadratic coefficients only, we may
+set \(z_J=0\), \(A_1(0)=1/2\), and use moments \(v,Rv^2\)
+for \(Z\). Combining the unchanged and difference terms gives
+\[
+ g\!\left[d-\tfrac12dv+
+       \left(\frac{1+R}{2}-2cR\right)v^2\right]
+ +\frac{k}{2}\big[d^2+(R-1)v^2\big].
+\]
+The choice of \(c\) makes the coefficient of \(v^2\) equal to
+\(\lambda\). This proves \eqref{power}.
+
+\subsection{The count expansion}
+
+There is a homogeneous quadratic form \(J_\theta(d,v)\) with
+\begin{equation}\tag{S17}\label{time}
+ \begin{aligned}
+ (1+d)(I\EE_PN-D)&=H d+J_\theta(d,v)+\er,\\
+ J_\theta(d,v)&\longrightarrow
+ \tfrac12 W k d^2-\tfrac12 H d v+
+       \left(W\lambda-\tfrac{D(2-R)}4\right)v^2 .
+ \end{aligned}
+\end{equation}
+To prove this, the mean terminal log evidence is \(b+Wp_{\rm det}\).
+Each pilot mark has expected gain \((1+d)I\) conditional on reaching
+it. Conditional on the pilot, the mean remaining count times \(I\)
+is \(U_t(z_J)\). Summing gains using \eqref{gain} therefore gives
+\[
+ (1+d)I\EE_PN=b+Wp_{\rm det}
+   -\EE_P\!\left[U_t(z_J)
+       \{\eta(d-v)-\eta^2(1+v)\}\right]+\er .
+\]
+The boundary tosses cost \(O(I)\) in expectation and
+\(h\EE_P\eta^2=O_\theta(hv^2+h^3)\). Equations
+\eqref{gain}--\eqref{exit} imply
+\[
+ U_t(z)=b+W F_1(z)-z+O(e+|\eta|+I)
+\]
+uniformly on the pilot states. The error multiplies a quadratic term
+and is absorbed in \(\er\). The same moment substitutions as above
+give the limiting quadratic coefficients of the expectation as
+\[
+ D\left[-\frac12dv+\frac{2-R}{4}v^2\right].
+\]
+Subtracting \((1+d)D\) and using \eqref{power} proves
+\eqref{time}. The mixed coefficient vanishes when \(H=0\).
+
+\subsection{The scalar sign and the critical case}
+
+\begin{lemma}\label{shape}
+If \(H\le0\), then \(k<0\) and \(D_\nu/\nu\) is strictly decreasing
+on \([1,\infty)\).
+\end{lemma}
+
+\begin{proof}
+Write \(x=-b/W\), \(y=1-x\), \(r=e^{-\nu W}\), so \(x,y\in(0,1)\).
+From \(F_\nu(0)=(1-r^x)/(1-r)\) one obtains
+\[
+ D_\nu''=\frac{W^3r^x}{(1-r)^3}P(r),\qquad
+ P(r)=r^y+r^{1+y}-x^2-(1+2x-2x^2)r-y^2r^2.
+\]
+The primes on \(D_\nu\) denote derivatives with respect to \(\nu\).
+We have \(P(1)=P'(1)=P''(1)=0\) and
+\[
+ P'''(r)=y(y-1)r^{y-3}\big[y-2+(1+y)r\big].
+\]
+For \(y\le1/2\) the third derivative is positive on \((0,1)\),
+so \(P<0\) there. For \(y>1/2\), \(P\) is positive immediately
+to the left of 1 and negative near zero. Two distinct interior
+zeros, together with the three vanishing values at 1, would give
+at least two interior zeros of \(P'''\) by Rolle's theorem. Thus
+there is exactly one. As \(\nu\) increases, \(D_\nu\) is either
+strictly concave throughout or first strictly convex and then
+strictly concave.
+
+The function \(G(\nu)=\nu D_\nu'-D_\nu\) has derivative
+\(\nu D_\nu''\), starts at zero by continuous extension since
+\(D_0=b+Wx=0\), and tends to \(-a<0\).
+If \(G(1)=H\le0\), the strictly concave part has started before 1,
+even in the equality case. Hence \(Wk=D_1''<0\), and \(G(\nu)<0\)
+for \(\nu>1\). This proves the assertion.
+\end{proof}
+
+We can now choose a sufficiently small \emph{fixed} \(\theta\).
+There are constants \(c_1,C_1>0\) such that, for all sufficiently
+small \(e\), the always-fine rule satisfies
+\begin{equation}\tag{S18}\label{local}
+ \begin{aligned}
+ p_{\rm det}&\ge\pi+c_1(d+v^2)-C_1 I,\\
+ I\EE_P N&\le D-c_1(d^2+v^2)+C_1(I+H_+^2),
+ \qquad H_+=\max(H,0).
+ \end{aligned}
+\end{equation}
+These inequalities hold throughout a small neighborhood of the original
+targets, with \(\pi,D,H\) evaluated at the working targets.
+
+Here are the details of uniformity. Choose \(c_0\) below both endpoint
+distances with room to spare. The derivative and moment bounds in the
+pilot argument are then uniform on a small closed target neighborhood.
+The coefficient limits in \eqref{power} and \eqref{time} are uniform
+there by the explicit clock estimates and the uniformly smooth functions
+on the enlarged inner interval. In \eqref{power}, \(g>0\) and the pure
+\(v^2\) coefficient is close to \(\lambda>0\). All terms of degree two
+containing \(d\) have magnitude at most \(Cde\) and can be absorbed into
+the linear gain by reducing the radius. For the count the limiting pure
+\(v^2\) coefficient is \(-D(2-R)/8<0\).
+If \(H<0\) initially, keep it bounded away from zero on the negative
+side and absorb the \(d\)-dependent quadratic terms into \(Hd\).
+If \(H=0\) initially, Lemma~\ref{shape} gives \(k<0\), and the
+limiting quadratic form in \eqref{time} is strictly negative definite.
+This property persists for small fixed \(\theta\) and nearby targets.
+Absorb \(H_+d\) by
+\(H_+d\le\varepsilon d^2+H_+^2/(4\varepsilon)\).
+In both comparisons take \(e\) small enough to absorb the cubic
+remainder and use \(he\le\varepsilon e^2+I/(4\varepsilon)\) with
+\(\varepsilon\) sufficiently small. Dividing by \(1+d\) in the count
+inequality only changes constants. This proves \eqref{local}.
+The count cap may now be imposed on this branch, changing its power
+by \(O(I^2)\).
+
+\section{Uniformity over the two classes}
+
+An alternative may be far from \(p_*\), and \(d\) can be unbounded
+even though \(V\le C_0\). We first find fixed margins for the parts
+of the class away from the local calculation. We then verify that the
+branch choice based on the prefix preserves the required bounds.
+
+\subsection{Large drift}
+
+Fix \(T_*>\max(3,4a/D)\), with a strict margin, and restrict
+\(0<\xi<1/4\) for now. Uniformly over \(3/8\le t\le T_*\),
+\[
+ \EE_P Y_t/I=t(1+d)+O(1),\qquad
+ \EE_P e^{-\nu Y_t}=1-\nu t(1+d)I+O_\nu(I).
+\]
+These follow from \(Y_t=t\ell+O(\ell^2)\) and hold even as \(d\)
+grows. For a fixed \(\nu>1\) choose \(d_*\) large enough that for
+\(d\ge d_*\) every multiplier gives mean gain at least \(2aI/D\)
+and \(\EE_P e^{-\nu Y_t}\le1\). The estimates after \eqref{exit}
+then imply \(I\EE_P N\le D/2+O(I)\) and power at least
+\(F_\nu(0)-O(I)>\pi\), including the cap for large enough \(K_0\).
+They apply whatever the prefix selects. It remains to consider
+\(0\le d\le d_*\).
+
+\subsection{The fine branch when the drift is separated}
+
+Outside the neighborhood in \eqref{local}, for \(|v|\) small enough
+the drift excess \(d\) is in a compact interval bounded away from zero.
+Here we can use \eqref{Z} to conclude that \(Z\to0\) in second mean
+as \(v,h\to0\). Hence \(t\to1\) in probability. This conclusion
+holds uniformly after any possible prefix since its contribution
+to \(Z\) is \(O_\theta(I n_0)\).
+For all \(t\in[0.9,1.1]\), the mean drift is positive uniformly on
+this range for \(|v|\) small, as is seen from \(a_t\).
+The leading positive root formula before \eqref{root} is also uniform.
+Using the unchanged multiplier rule as in \eqref{compare}, we obtain
+\[
+ p_{\rm det}=F_{1+d}(0)+o(1),\qquad
+ I\EE_P N=\frac{D_{1+d}}{1+d}+o(1).
+\]
+For the count, the correction to the log gain after the switch divided
+by \(I\) is \(O(|t-1|+h)\) by the leading drift formula. The remaining
+scaled mean count is bounded, so its expected effect is \(o(1)\).
+Given a prefix the comparison starts at \(z_{n_0}=O(h n_0)\), and
+\(I n_0=o(1)\) is added to the count. The same limits follow.
+The power margin is strictly positive by monotonicity of \(F_\nu\).
+The count margin is strictly positive by Lemma~\ref{shape}.
+Both are uniform by compactness, initially at the original targets
+and hence in a small neighborhood by continuity.
+
+Choose a fixed \(\rho>0\) so small that for all \(|v|\le3\rho\)
+the fine rule is either in \eqref{local} or has these fixed positive
+margins. More explicitly, if the radius for \eqref{local} is \(e_0\),
+take \(3\rho<e_0/2\) and use the preceding argument on
+\(e_0/2\le d\le d_*\). Its uniform assertions for small \(|v|\)
+follow by contradiction along sequences \(v,h\to0\), taking a
+convergent subsequence of \(d\).
+
+\subsection{The coarse branch when dispersion differs}
+
+On \(|V-1|\ge\rho\) first evaluate \eqref{coarse} at the true \(V\).
+If the value is not capped at \(T_*\), then \(V\) is bounded away
+from zero. The quantity
+\((1+V)^2/(4V)=1+(V-1)^2/(4V)\) is uniformly above one on this set.
+Choose \(0<\xi<1/4\) sufficiently small, then a constant \(c_2>0\),
+so the multiplier \(t=t_c(V)\) satisfies
+\[
+ t^2V=(1-\xi)^2\frac{(1+V)^2}{4V}>1+c_2,\qquad
+ \nu^o=\frac{1+d+V}{tV}-1\ge\frac{2}{1-\xi}-1>1+c_2 .
+\]
+The scaled leading drift is \(a_t=\nu^o t^2V\). From any starting
+state \(z=o(1)\), the power and scaled mean remaining count are
+\[
+ F_{\nu^o}(0)+o(1),\qquad
+ \frac{D_{\nu^o}}{\nu^o t^2 V}+o(1).
+\]
+As above, Lemma~\ref{shape} at the original targets gives a fixed
+margin in both comparisons.
+
+If the cap \(t=T_*\) applies, then
+\(V\le(1-\xi)/(2T_*-1+\xi)\le1/(2T_*-1)\). Hence
+\[
+ a_t\ge\frac{T_*^2}{2T_*-1}>\frac{2a}{D},\qquad
+ 1+V-2T_*V\ge\xi(1+V).
+\]
+The latter inequality makes
+\(-(1+d+V)+(\nu+1)tV\) uniformly negative for some fixed
+\(\nu>1\) sufficiently close to 1. The expansion used for
+\eqref{root}, which needs no lower bound on \(V\) when used only for
+this sign, gives \(\EE_P e^{-\nu Y_t}\le1\). The positive drift and
+the one-sided bound after \eqref{exit} give fixed margins again,
+including as \(V\to0\).
+
+The capped function \(t_c\) is continuous on \([0,C_0]\).
+On the closed region for the uncapped expression, its two strict
+inequalities persist under sufficiently small perturbations in \(t\).
+On the closed region for the cap, the positive drift margin and the
+strict exponential sign persist as well. These regions may share
+their boundary. Compactness thus gives a fixed \(\delta\in(0,\rho)\)
+for which the coarse conclusions hold with \(t_c(\whV)\) whenever
+\(|\whV-V|\le\delta\). All conclusions hold conditionally on the prefix,
+because the starting state is \(O(h n_0)\), the remaining marks are
+fresh, and \(I n_0=o(1)\). As before, after obtaining strict margins at
+the original targets we may shrink their neighborhood to retain them.
+
+\subsection{Selecting a branch on the same observations}
+
+The preceding comparisons do not justify treating the branch as
+an independent coin. We check the dependence explicitly.
+Choose \(K_1\) so large that, for every fixed alternative,
+\[
+ \PP_P\{|\whV-V|>\delta\}
+ \le 2\exp(-2n_0\delta^2/C_0^2)=O(I^3)
+\]
+by Hoeffding's inequality. Call a prefix good if the estimation
+error is at most \(\delta\). The deterministic cap bounds the
+scaled count by \(O(\log(1/I))\) even on a bad prefix.
+
+If \(|v|<\rho\), every good prefix selects the fine branch.
+Couple the rule to the capped always-fine rule using the same
+marks and coins. Their powers differ by \(O(I^3)\), and their
+scaled mean counts by at most \(O(I^3\log(1/I))\).
+This retains the \(O(I)\) accuracy near the closest pair.
+If \(|v|>3\rho\), every good prefix selects the coarse branch,
+where the bounds are already conditional.
+
+It remains to consider \(\rho\le|v|\le3\rho\).
+For a good prefix selecting the coarse branch we have conditional
+margins. For the fine branch with separated drift these were proved
+above. Within the radius of \eqref{local} we also have fixed margins
+for the original targets, since \(v^2\ge\rho^2\). To retain them after conditioning, start
+the comparison \eqref{compare} at \(z_{n_0}\). The unchanged term
+is now \(F_{\nu_1}(z_{n_0})+O(I)\), which differs from its original
+value by \(O(h n_0+I)\). For the linear term in the difference, the
+centered sum over fresh marks has conditional expectation zero.
+The prefix changes the normalized centered sum by at most
+\(C_\theta I n_0\). The conditional moment comparisons in
+Lemma~\ref{clock} change the Brownian substitutions by
+\(O_\theta(h+h n_0)\). The same bounds hold for the quadratic
+terms by the conditional version of \eqref{Z} with its prefix
+correction. In particular the cubic absolute moment is still
+\(O_\theta(|v|^3+h^3)\), since \(I n_0=O(h)\). For the count
+identity start at \(z_{n_0}\) and add \(I n_0\) for the prefix.
+The local estimates therefore hold conditionally with an extra
+uniform \(o(1)\) on this overlap region. To choose the cubic constants before
+\(e_0\) and \(K_1\), use \(I n_0\le h\) for all sufficiently small \(I\)
+once \(K_1\) is fixed. Shrink the target neighborhood and take \(I\) small
+so that the \(H_+^2\), \(I\) and \(o(1)\) terms are smaller
+than the fixed margins there.
+
+All positive drift bounds used on the good branches have a common
+positive lower bound after division by \(I\). Thus one fixed
+\(K_0\) suffices for the truncation estimate. Bad prefixes affect
+the averaged bounds by \(O(I^3)\) for power and
+\(O(I^3\log(1/I))\) for scaled count. We have proved for the
+actual capped rule and some common \(C_2>0\) that
+\[
+ \inf_{P\in\Pset}\PP_P(\text{detection})\ge\pi-C_2 I,\qquad
+ I\sup_{P\in\Pset}\EE_P N\le D+C_2(I+H_+^2).
+\]
+
+\subsection{Final calibration}
+
+Keep the specified \(\alpha\) and construct the rule with internal
+power target \(\pi'=\pi+2C_2I\) throughout, including the boundaries
+and all correction coefficients. For small \(I\) this target belongs
+to the fixed neighborhood. Its power is at least the required
+\(\pi\), and its false alarm probability is still at most \(\alpha\).
+The functions \(D,H\) are smooth in the targets on this neighborhood.
+The original \(H\le0\) implies \(H_+(\pi',\alpha)=O(I)\), including
+when \(H=0\), and \(D(\pi',\alpha)=D(\pi,\alpha)+O(I)\).
+Dividing the scaled count bound by \(I\) proves Theorem~\ref{main}.
+\hfill\(\square\)
+
+All choices can be made from the small-increment bound and the
+original targets. One first fixes the target neighborhood up to
+later shrinkage, the inner interval and a small clock mean. The
+local calculation fixes a radius. A large multiplier cap and drift
+cutoff then allow the selection of \(\rho,\xi,\delta\), in that
+order. The prefix and final count constants are chosen last.
+Any change of the fixed prefix constant leaves \(h n_0=o(1)\)
+and \(I n_0=o(h)\). The limiting quadratic coefficients do not
+depend on it. The final adjustment uses a common bound on the
+neighborhood. This proves existence of uniform constants, without
+giving a numerical exposure prescription at a particular separation.
+
+\section{Why the additive order cannot be improved uniformly}
+
+\begin{proposition}\label{lattice}
+For any fixed targets as above there is a sequence of two simple
+hypotheses satisfying the small-increment condition such that every
+sequence of admissible tests has
+\[
+ \liminf\left(\EE_{p_*}N-\frac{D}{I}\right)\ge\frac{\pi}{4}.
+\]
+Here \(\pi\) is the required power. The assertion concerns one
+sequence of problems, not every family of alternatives.
+\end{proposition}
+
+\begin{proof}
+Use the true stopped log likelihood ratio \(L\) of \(p_*\)
+against \(q_*\). Let \(u,w\) be the actual detection probabilities
+under the two laws, and put \(C_{\rm dec}=a\) on detection,
+\(C_{\rm dec}=b\) otherwise. Write \(\phi(x)=x+e^{-x}-1\).
+If \(\EE_{p_*}N<\infty\), then
+\begin{equation}\tag{S19}\label{defect}
+ I\EE_{p_*}N-D
+ =(u-\pi)W+(\alpha-w)(A-B)+
+       \EE_{p_*}\phi(L-C_{\rm dec}).
+\end{equation}
+Indeed \(\EE_{p_*}L=I\EE_{p_*}N\) and
+\(\EE_{p_*}C_{\rm dec}=b+Wu\).
+Almost sure stopping on both sides gives
+\(\EE_{p_*}e^{C_{\rm dec}-L}=Aw+B(1-w)\).
+Substitute and use \(A\alpha+B(1-\alpha)=1\).
+This is a nominal-boundary version of the usual accounting of
+information lost upon reporting the decision alone, for which see
+also \cite[Proposition~A.13]{Ledger}.
+
+Now take the two log likelihood increments \(+r,-r\). The
+probability of \(+r\) under the alternative and null is respectively
+\(e^r/(1+e^r)\) and \(1/(1+e^r)\). Thus \(I=r\tanh(r/2)\),
+with \(r/\sqrt I\to\sqrt2\). Put \(r=a/(j+1/2)\) for positive
+integers \(j\to\infty\). The stopped log likelihood belongs to
+\(r\mathbb Z\), even for randomized tests, since the coins have
+the same law under both hypotheses. Its distance from \(a\) is
+at least \(r/2\). The function \(\phi\) has minimum zero at zero
+and \(\phi(-x)\ge\phi(x)\) for \(x\ge0\).
+The first two terms in \eqref{defect} are nonnegative, and the last
+is at least \(\pi\phi(r/2)\). Dividing by \(I\) and using
+\(\phi(r/2)\sim r^2/8\) and \(I\sim r^2/2\) proves the bound.
+An infinite expected count cannot lower the limit inferior.
+\end{proof}
+
+\paragraph{Why a fixed multiplier cannot repair the example.}
+Return to the three-channel experiment. Consider the narrower family of
+rules with a single fixed \(t\) in a positive compact interval,
+the boundary tosses described after \eqref{update}, no count cap and decisions only
+at the two assigned endpoints. The multiplier may depend on the experiment.
+At \(p_*\) its mean log gain per mark is
+\[
+ \EE_{p_*}Y_t= I-\KL\big(p_*\Vert (1+tX)q_*\big).
+\]
+The second argument is a probability vector because \(\EE_{q_*}X=0\).
+The divergence is zero with zero derivative at \(t=1\).
+Its second derivative is \(\EE_{p_*}[X^2/(1+tX)^2]\),
+bounded below by a positive constant times \(I\) on the compact
+range enlarged to include 1, since \(\EE_{p_*}X^2/I\to2\).
+Thus \(\EE_{p_*}Y_t\le I(1-c'(t-1)^2)\) for some \(c'>0\).
+An admissible rule has terminal mean log evidence at least \(D\).
+The expected total coin correction is \(O(I)\), so if
+\(I\EE_{p_*}N\to D\), necessarily \(t\to1\).
+At \(j=3/4\), however, \eqref{exit} then gives limiting power
+\(F_{2/3}(0)<\pi\). This argument rules out the specified family of
+fixed multipliers. It does not compare all possible fixed scores.
+
+\section{Interpreting the cost}
+
+The proof concerns a sequence of marks from a fixed source of
+observations. A mark can be a photon energy label if the accepted
+photons have the specified sampling law. A rule may change how it
+uses the next label. It does not change which experiment produces
+that label.
+
+Suppose, for example, that accepted photons arrive at a known
+constant rate \(\lambda_{\rm arr}>0\) as a homogeneous Poisson
+process, independently of the labels and test coins. For a test
+using only those labels and coins, conditioning on \(N\) gives mean
+time \( \EE_P N/\lambda_{\rm arr}\) to the last required photon.
+This conversion needs an assumption on the clock in addition to the
+mark model. If arrival rates vary with the spectrum, even the
+worst-case comparison can change. Dead time,
+selection by neighboring arrivals and changing source conditions
+can change the mark model itself.
+
+The pilot here is part of the decision on a specified experiment.
+If the two classes were chosen after examining earlier data, applying
+the guarantee to a new observation requires the stated conditional
+model for that new sequence. It does not retroactively validate the
+choice on the same data. The practical lesson of the three-channel
+example is that a budget based on the mean score must be accompanied
+by a check of its fluctuations across the spectra of interest.
+
+\par\medskip\noindent\makebox[\linewidth]{\parbox{.81\linewidth}{\centering\small\hyphenpenalty=10000\relax AI disclosure. Codex assisted with lean 4 computation checks, literature searches and manuscript Paraphrasing.}}\par
+\begin{thebibliography}{9}
+
+\bibitem{Wald}
+A.~Wald.
+Sequential tests of statistical hypotheses.
+\emph{Annals of Mathematical Statistics} \textbf{16} (1945), 117--186.
+\href{https://doi.org/10.1214/aoms/1177731118}{doi:10.1214/aoms/1177731118}.
+
+\bibitem{FT}
+G.~Fellouris and A.~G.~Tartakovsky.
+\href{https://www3.stat.sinica.edu.tw/sstest/oldpdf/A23n414.pdf}{Almost optimal sequential tests of discrete composite hypotheses}.
+\emph{Statistica Sinica} \textbf{23} (2013), 1717--1741.
+See also \href{https://arxiv.org/pdf/1204.5291v2}{arXiv:1204.5291v2}.
+
+\bibitem{FR}
+L.~Fischer and A.~Ramdas.
+Improving Wald's (approximate) sequential probability ratio test by
+avoiding overshoot.
+\href{https://arxiv.org/pdf/2410.16076v4}{arXiv:2410.16076v4} (2025).
+
+\bibitem{SR}
+A.~Saha and A.~Ramdas.
+Huber-robust likelihood ratio tests for composite nulls and alternatives.
+\href{https://arxiv.org/pdf/2408.14015v8}{arXiv:2408.14015v8} (2025).
+
+\bibitem{WS}
+I.~Waudby-Smith, R.~J.~Sandoval and M.~I.~Jordan.
+Instance-log-optimality of portfolio-based e-processes and their
+sequential hypothesis tests.
+\href{https://arxiv.org/pdf/2504.02818v2}{arXiv:2504.02818v2} (2026).
+
+\bibitem{SRgap}
+A.~Saha and A.~Ramdas.
+Beyond least-favorable distribution pairs: asymptotically
+instance-optimal robust hypothesis testing.
+\href{https://arxiv.org/pdf/2611.02130v1}{arXiv:2611.02130v1} (2026).
+
+\bibitem{Ledger}
+A.~Balsubramani.
+Instance-dependent sequential limits as an exact information ledger.
+\href{https://arxiv.org/pdf/2610.42133v1}{arXiv:2610.42133v1} (2026).
+
+\end{thebibliography}
+\end{document}

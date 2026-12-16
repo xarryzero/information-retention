@@ -1,0 +1,592 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=23.5mm,right=23.5mm,top=22mm,bottom=23.5mm]{geometry}
+\ifdefined\XeTeXversion\else\usepackage[T1]{fontenc}\usepackage{lmodern}\fi
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\pos}[1]{\bigl[#1\bigr]_+}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\E}{\mathbb{E}}
+\IfFileExists{mathtools.sty}{\usepackage{mathtools}}{}
+
+\definecolor{NoteInk}{RGB}{21,52,80}
+\definecolor{NoteLink}{RGB}{15,74,108}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NoteLink,citecolor=NoteLink,urlcolor=NoteLink,
+  pdfauthor={Kaizhe Zhang and Mingkang Zhao},pdftitle={How many mergers must have occurred before the record began? Sharp bounds from several limits on long delays},pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{2.7em}
+\setlength{\parindent}{1.35em}
+\setlength{\footskip}{26pt}
+\clubpenalty=7500
+\widowpenalty=7500
+\displaywidowpenalty=5000
+\raggedbottom
+\AddToHook{env/thebibliography/begin}{\small\raggedright}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.85ex \@plus -.7ex \@minus -.2ex}{1.25ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{NoteInk}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2.3ex \@plus -.55ex \@minus -.2ex}{.9ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries\color{NoteInk}}}
+\renewcommand{\@maketitle}{%
+  \newpage\begingroup\centering
+  {\fontsize{17.4}{21.4}\selectfont\bfseries\color{NoteInk}\@title\par}
+  \vspace{10pt}\@author\par
+  \vspace{6pt}{\color{NoteInk}\hrule height .5pt}\endgroup}
+\makeatother
+\renewenvironment{abstract}{\par\vspace{10pt}\begingroup\small\noindent
+  \textbf{\textcolor{NoteInk}{Abstract.}}\enspace\ignorespaces}%
+  {\par\endgroup\vspace{3pt}}
+\newcommand{\NoteAuthor}{%
+  {\large Kaizhe Zhang\textsuperscript{1,*}\quad and\quad
+   Mingkang Zhao\textsuperscript{2}\par}
+  \vspace{5pt}
+  {\fontsize{9}{11.3}\selectfont
+  \textsuperscript{1}School of Energy and Environment, City University of Hong Kong,\\
+  Tat Chee Avenue, Kowloon, Hong~Kong~SAR,~China\par
+  \vspace{2pt}
+  \textsuperscript{2}School of Physics and Astronomy, Sun Yat-sen University,\\
+  2 Daxue Road, Zhuhai 519082, Guangdong,~China\par
+  \vspace{4pt}
+  \textsuperscript{*}Correspondence \href{mailto:kaizzhang9-c@my.cityu.edu.hk}{kaizzhang9-c@my.cityu.edu.hk} (K.Z.)\qquad
+  \href{mailto:zhaomk5@mail3.sysu.edu.cn}{zhaomk5@mail3.sysu.edu.cn} (M.Z.)\par
+  K.Z. \href{https://orcid.org/0009-0007-5676-122X}{ORCID 0009-0007-5676-122X}\qquad
+  M.Z. \href{https://orcid.org/0009-0003-4485-8092}{ORCID 0009-0003-4485-8092}\par}}
+
+\title{How many mergers must have occurred\\before the record began?\\[3pt]
+\large Sharp bounds from several limits on long delays}
+\author{\NoteAuthor}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Suppose we know when a population of binaries formed, but have a
+merger history only for a later time interval. Population studies
+supply upper bounds on the fractions waiting longer than several
+specified delays. How much merger activity must precede the record?
+We allow the delay law to vary freely with formation time. Under
+an explicit condition on the capacity of intervals within the
+record, we give the exact interval of possible early merger totals.
+The lower endpoint is a supremum over finite lists of times and
+integer subdivisions. Each list gives a bound that can be checked
+without fitting a delay law. Conversely, we show how to assign
+deadlines and recover a history attaining the bound. On a finite
+grid one weighted average of delay indicators can preserve the entire
+lower endpoint. A two-cohort example shows why either indicator on
+its own can give no lower bound at all.
+\end{abstract}
+
+\section{A missing part of the merger history}
+
+A binary can form long before its two components merge. Observations
+of mergers therefore constrain both the formation history and the
+time between formation and merger. For an example involving black
+holes, see Fishbach and Kalogera~\cite{fishbach}. Here we turn the
+question around. Imagine that an independent study supplies a
+formation history and several limits on long delays. If we know the
+merger rate over just the later part of the history, what can we infer
+about the earlier part?
+
+We treat the supplied curves as exact population quantities. A unit
+of mass below means a unit of the \emph{number} of systems, with
+fractions allowed. Every system in the population eventually merges, possibly after the end of the
+record. We impose no independence between formation date and delay.
+
+\paragraph{Two cohorts.}
+One unit forms uniformly over $[0,0.1]$ and another over $[2,2.1]$.
+Delays range from $0.1$ to $10$. The record covers $[2.5,9]$ and
+contains one unit of mergers, uniform over $[7,7.1]$. Suppose
+\begin{enumerate}
+\item at most one unit waits more than $6$,
+\item no system waits more than $8$.
+\end{enumerate}
+The first limit alone allows all the first cohort to merge in the
+future, over $[9.5,9.6]$, and the second cohort to fill the record.
+The second limit alone allows the cohorts to exchange roles. Each
+limit alone is consistent with zero early mergers.
+
+Impose both limits. The first cohort can no longer merge in the
+future. If the early mass is $m$, at least $1-m$ of the first cohort
+must merge in the record. All $1-m$ future mergers must come from the
+second cohort. Both groups wait longer than $6$, so $2(1-m)\le1$.
+The following allocation attains $m=1/2$.
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Formation interval & $[1,1.1]$ & $[7,7.1]$ & $[9.5,9.6]$\\
+\midrule
+$[0,0.1]$ & $1/2$ & $1/2$ & $0$\\
+$[2,2.1]$ & $0$ & $1/2$ & $1/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Split each cohort equally at each formation time and translate
+each half to its assigned interval. Thus the two limits force a
+quarter of the population to have merged before the record began.
+
+\paragraph{What an exact bound must account for.}
+A constraint at one delay can be met by a history that makes another
+constraint impossible. The distinction between pointwise and joint
+bounds is familiar in the analysis of treatment effects
+\cite{firpo}. Kim~\cite[Corollary~1]{kim} obtains a chain of intervals
+under monotone response. C\^ot\'e and Wang~\cite{cote} construct
+couplings for threshold probabilities under an order constraint.
+An anonymous preprint~\cite{arms} gives a two-threshold window formula
+and a common splitting criterion for several bins of a difference.
+Chaudhary and Khandelwal~\cite[Proposition~4.1]{ck} characterize the
+possible laws of the sum of two variables with the same given law
+on a compact interval by joint tail inequalities.
+
+Our second time distribution is specified only within the record.
+We have upper limits on nested tails of the delay and a minimum
+waiting time for every system. The question is whether the same
+assignment of delays can explain \emph{every} observed time interval
+while meeting all the limits. We give a formula that eliminates the
+unknown assignments under a local condition on the two curves. We
+then give the construction needed for attainability. Section~\ref{sec:two}
+makes the overlap with the two-threshold window formula explicit.
+
+\section{The interval of possible early totals}
+
+Use increasing calendar time. Write $F(t)$ for the cumulative number
+formed by time $t$. It is continuous and nondecreasing, zero up to
+$b_0$ and constant at $S>0$ from $T$ onwards. Fix $b_0<a<T$. On
+$[a,T]$ the prescribed cumulative merger mass counted from $a$ is a
+continuous nondecreasing function $L$ with $L(a)=0$. There is no atom
+at $a$ or $T$. A history is a finite Borel measure of total mass $S$ on pairs
+$(b,u)$ of formation and merger times. Its first marginal is $\dd F$
+and its second marginal restricted to $[a,T]$ is $\dd L$. We seek
+the mass $m$ of pairs with $u<a$.
+
+All delays $\tau=u-b$ must lie in $[d,D_{\max}]$, where $d\ge0$
+and $D_{\max}\ge T-b_0$. The latter condition means that even the
+earliest cohort can in principle wait to the end of the record.
+For $q\ge1$ let
+\[
+ \max\{d,a-b_0\}\le D_1<\cdots<D_q\le D_{\max},
+ \qquad S\ge\beta_1\ge\cdots\ge\beta_q\ge0.
+\]
+At most $\beta_i$ mass may have $\tau>D_i$. Equality of the delay
+to $D_i$ incurs no charge. Supplied fractions are converted to
+masses by multiplying by $S$.
+
+Two families of counts will be used throughout,
+\[
+ W(t)=F(t-d),\qquad U_i(t)=F(t-D_i).
+\]
+The first counts systems old enough to merge by $t$. The second
+counts those that would be due by $t$ under deadline $D_i$.
+Our assumption on intervals within the record is
+\begin{equation}\label{eq:local}
+ \pos{U_1(t)-W(s)}\le L(t)-L(s)
+       \qquad (a<s\le t\le T),\qquad [z]_+=\max\{z,0\}.
+\end{equation}
+If everyone had to meet the first deadline, systems formed between
+$s-d$ and $t-D_1$ would have to use this interval. Condition
+\eqref{eq:local} reserves space for them. It is sufficient for the
+reduction below. Histories allowed to exceed the first deadline
+need not satisfy it.
+
+To give a lower bound, choose an integer $n\ge1$, a list of times
+in reverse order, and integer division points
+\[
+ T\ge t_1\ge\cdots\ge t_n\ge a,\qquad
+ 0=r_0\le r_1\le\cdots\le r_q=n.
+\]
+Times may repeat and divisions may be empty. Define
+\begin{align}
+ A_k &= \min_{i:\,r_{i-1}<k} U_i(t_{k-r_{i-1}}),
+                                &&1\le k\le n, \label{eq:Ak}\\
+ B(n,r,t) &=
+ \frac{1}{n}\left\{\sum_{k=1}^n\bigl(A_k-L(t_k)\bigr)
+              -\sum_{i=1}^q(r_i-r_{i-1})\beta_i\right\}.
+                                           \label{eq:bound}
+\end{align}
+The minimum always includes $i=1$. The divisions specify how much
+weight to give each delay limit. The time shifts in \eqref{eq:Ak}
+account for systems that could otherwise be counted more than once.
+
+\begin{theorem}\label{thm:main}
+Under \eqref{eq:local} the possible early masses form exactly
+the interval
+\begin{equation}\label{eq:range}
+ [M,m_+],\qquad
+ M=\max\{0,\sup_{n,r,t} B(n,r,t)\},\qquad
+ m_+=\min_{a\le t\le T}\{W(t)-L(t)\}.
+\end{equation}
+If $M>m_+$ there is no compatible history. Otherwise both endpoints
+are attained, even if no single finite list realizes the supremum.
+\end{theorem}
+
+For one limit the time shifts disappear. Maximizing an average
+of $U_1-L$ requires only one time and gives
+\[
+ M=\left[\max_{a\le t\le T}\{U_1(t)-L(t)\}-\beta_1\right]_+ .
+\]
+For several limits each list in \eqref{eq:bound} still gives a valid
+lower bound, even if one has no way to find the best list.
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+We first assign deadlines without choosing the merger dates.
+For a fixed early mass the only deadline counts we keep are for
+the prefixes $[a,t]$ of the record. The main point is to justify
+why these few kinds of constraints suffice to reconstruct all
+the dates. We then calculate the least early mass by pricing the
+prefixes and the delay limits together.
+
+\subsection{Assigning deadlines by formation rank}
+
+Write $b(x)=\inf\{t:F(t)\ge x\}$ for $0<x<S$. Lebesgue measure
+on these ranks has image $\dd F$ under $b$. In particular, the
+ranks formed by $t-D_i$ are the first $U_i(t)$ units.
+At each rank we can split the mass among labels as follows.
+\begin{itemize}
+\item Label $0$ means an early merger.
+\item Labels $1,\ldots,q$ give respective deadlines $b(x)+D_i$.
+\item Label $q+1$ gives the last possible date $b(x)+D_{\max}$.
+\end{itemize}
+A label larger than $i$ is charged against $\beta_i$ even if
+the merger ultimately takes place earlier. Denote the rank
+measures assigned to the labels by $\mu_0,\ldots,\mu_{q+1}$. They are
+nonnegative and sum to Lebesgue measure on $(0,S)$. Write $|\mu_j|$
+for total mass. Impose only
+\begin{align}
+ \sum_{i=1}^q \mu_i((0,U_i(t)]) &\le L(t)
+                             &&(a\le t\le T),\label{eq:prefix}\\
+ \sum_{j>i}|\mu_j| &\le\beta_i &&(1\le i\le q).\label{eq:budget}
+\end{align}
+The last label imposes no prefix constraint since its deadline
+is after $T$ except on a null set of births.
+
+A real history induces such an assignment. Send every early merger
+to label $0$ and give every other merger the first deadline it meets.
+Formation ranks can be used because $\dd F$ has no atoms. Early
+mergers always meet $D_1$ since $D_1\ge a-b_0$. The charges now
+equal the actual masses exceeding the limits. Also $m+L(t)\le W(t)$
+for all $t$ in the record, giving $m\le m_+$.
+
+Let $M_0$ be the minimum of $|\mu_0|$ subject to
+\eqref{eq:prefix}--\eqref{eq:budget}. This relaxed problem is
+feasible by assigning everyone to $0$. Its minimum exists. Each label measure
+is dominated by Lebesgue measure. By the Banach--Alaoglu theorem,
+the densities lie in a weak-star compact unit ball of
+$L^\infty(0,S)$. The conditions that they be nonnegative and sum
+to one are weak-star closed, as are the constraints and any upper
+bound on the objective. Each
+integral in the constraints pairs a density with an $L^1$ function.
+By the finite intersection property, $M_0$ is also the supremum
+of the minima obtained by retaining only finitely many prefixes.
+For this last assertion, impose the supremum as an upper bound on
+$|\mu_0|$ and note that every finite set of constraints is feasible.
+
+\subsection{Recovering the whole record}
+
+Fix $M_0\le m\le m_+$. In a minimizing assignment move all the
+early labels to the first $M_0$ units of rank. Indeed, the nonzero
+labels there have exactly the mass of the early labels later on.
+Exchange these two portions in equal amounts. Every moved nonzero
+label goes to a later rank, so its deadline cannot become earlier.
+Thus \eqref{eq:prefix} is preserved, as are all label totals.
+Relabel the next $m-M_0$ units as early. This can only relax
+\eqref{eq:prefix} and \eqref{eq:budget}. Since $m\le W(a)$, all
+early ranks may merge at $b(x)+d$, strictly before $a$ apart from a
+null set.
+
+For the remaining ranks use the ordered space
+$E=[a,T]\cup\{\infty\}$ with an isolated last point. Prescribe on it
+the measure
+\[
+ \nu=\dd L+\bigl(S-m-L(T)\bigr)\delta_\infty .
+\]
+The coefficient is nonnegative since $m+L(T)\le W(T)\le S$.
+A system born at $b$ with deadline $v$ may use any date in
+$[a,T]\cap[b+d,v]$, and also $\infty$ if $v>T$. In the latter
+case we shall realize an assignment to $\infty$ by merging at $v$.
+The permitted set is a nonempty interval in $E$ because $v\ge a$
+and $v\ge b+d$.
+
+Consider the mass of systems \emph{forced} into an interval of $E$,
+meaning that their whole permitted set lies in it.
+\begin{itemize}
+\item For a prefix ending at $t\le T$ the mass is bounded by
+      $L(t)$ by \eqref{eq:prefix}.
+\item In a finite interval from $s>a$ to $t$ a forced system must
+      have $b\ge s-d$ and $b\le t-D_1$. Its cohort has mass at most
+      $\pos{U_1(t)-W(s)}$, bounded by $L(t)-L(s)$ by
+      \eqref{eq:local}.
+\item In a suffix beginning at $s>a$ and containing $\infty$ the
+      mass is at most $S-W(s)\le S-m-L(s)$. For $\{\infty\}$ use
+      $s=T$.
+\end{itemize}
+The full space has equal supply and demand. Open or closed finite
+endpoints make no difference to these bounds, since the birth and
+record measures have no atoms. An interval starting just after $a$
+can also be bounded by the corresponding prefix.
+
+Here is a finite approximation argument showing these interval
+checks are sufficient. Partition $[a,T]$ into consecutive cells of
+mesh at most $\epsilon$ and give $\infty$ a separate cell. Group
+systems by the set of cells they can use. There are finitely many
+such types. For any union of cells the supply confined to that union
+is at most its capacity. To see this, split the union into maximal
+consecutive runs and apply the preceding bounds to each. The cells
+a system can use form a consecutive run themselves.
+
+Consequently a finite flow routes all the supply to the cells.
+Indeed, join a source to each type with its supply as capacity,
+each type to its allowed cells with unlimited capacity, and each
+cell to a sink with capacity given by $\nu$. For any finite cut,
+the types on the source side are confined to the cells on that
+side. Their supply is at most the total capacity of those cells.
+Every cut therefore has capacity at least the full supply, as
+required by the max-flow min-cut theorem.
+
+Split each type in the proportions given by the flow and distribute
+each incoming portion according to the normalized restriction of
+$\nu$ to its cell. Cells of zero mass need receive nothing. Both
+marginals are exact. Every finite merger time lies within $\epsilon$
+of the allowed interval. As $\epsilon\downarrow0$, take a weakly
+convergent subsequence of these measures on the compact product of
+birth times, the finite label set and $E$. The marginals persist.
+For finite dates the inequalities $b+d\le u\le v$ hold in the limit
+by closedness. At $\infty$ the limit could allow $v=T$, but for
+each of the finitely many labels this fixes a single birth time and
+has zero mass. Replacing $\infty$ by the assigned deadline now
+gives a genuine history. No actual tail mass can exceed its
+advance charge. This proves that the possible early totals are
+precisely $[M_0,m_+]$ when this interval is nonempty.
+
+\subsection{Evaluating the minimum}
+
+Keep a finite set $\mathcal T$ of prefix times. Cut the ranks at
+all $U_i(t)$ for $t\in\mathcal T$. On each resulting interval the
+label constraints have constant coefficients, so the masses given
+to its labels form a finite linear program. Put a nonnegative
+price $y_t$ on each prefix and $c_i$ on each delay budget. Write
+\[
+ C_0=0,\qquad C_i=\sum_{j=1}^i c_j,\qquad
+ Y_i(x)=\sum_{\substack{t\in\mathcal T\\ U_i(t)\ge x}} y_t.
+\]
+Add each price times its constraint's left side minus right side
+to the objective. The costs of the early and last labels are $1$
+and $C_q$. Label $i$ has cost $C_{i-1}+Y_i(x)$ since it has missed
+the first $i-1$ deadlines for accounting purposes. Minimizing over
+the labels in each interval chooses the cheapest one. By finite
+linear programming duality the minimum is the maximum over
+nonnegative prices of
+\begin{equation}\label{eq:dual}
+ \int_0^S \min\left\{1,C_q,\min_{1\le i\le q}
+               (C_{i-1}+Y_i(x))\right\}\dd x
+       -\sum_{t\in\mathcal T}y_tL(t)-\sum_{i=1}^q c_i\beta_i .
+\end{equation}
+The program is feasible and bounded, including when its value is
+zero.
+
+For a positive value we may require both price totals to be one.
+Indeed the minimum in the integrand is at most
+$H=\min(1,C_q,\sum_t y_t)$, using label $1$ for the last bound.
+Thus $H>0$. Cap each cumulative $C_i$ at $H$, and in decreasing
+time order cap the successive partial sums of the $y_t$ at $H$.
+Take differences to recover the individual prices. Each $Y_i(x)$
+is just such a partial sum since $U_i$ is nondecreasing. The caps
+leave the minimum unchanged, because any changed term is still
+at least $H$. No price has increased. Dividing all prices by $H$
+now divides the minimum by $H$ as well, since it was at most $H$.
+This does not decrease the positive dual value. Zero is available
+separately from zero prices.
+
+On these two finite probability simplexes the objective is
+continuous. Approximate the prices by rationals with a common
+denominator $n$. Write $nc_i=r_i-r_{i-1}$ and repeat each time
+$t$ exactly $ny_t$ times in decreasing order. The integrand takes
+values in $\{0,1/n,\ldots,1\}$. For it to reach level $k/n$, each
+$i$ with $r_{i-1}<k$ requires at least $k-r_{i-1}$ occurrences for
+which $U_i(t)\ge x$. This is equivalent to
+\[
+             x\le U_i(t_{k-r_{i-1}})\qquad(r_{i-1}<k).
+\]
+The ranks satisfying all these conditions have length $A_k$.
+Summing the lengths divided by $n$ evaluates the integral. After
+the price deductions \eqref{eq:dual} becomes \eqref{eq:bound}.
+Conversely every such list gives these prices on its finite set
+of distinct times. Taking the supremum over finite prefix sets
+proves $M_0=M$ and completes the proof.
+\hfill$\square$
+
+\section{Reading the formula for two limits}\label{sec:two}
+
+Write $U=U_1$, $V=U_2$ and $M_2=\max_{[a,T]}(V-L)$. A list can
+now be read forward in time, without the division points.
+
+\begin{corollary}\label{cor:two}
+For $q=2$ the lower endpoint is
+\begin{align}
+ M&=\max\left\{0,M_2-\beta_2,\,
+     \sup_{\substack{n\ge1\\a\le s_1<\cdots<s_n\le T}}
+       \frac{C(s_1,\ldots,s_n)-\beta_1-(n-1)\beta_2}{n}\right\},
+                                                        \label{eq:two}\\
+ C(s_1,\ldots,s_n)
+   &= U(s_n)+\sum_{i=1}^{n-1}\min\{U(s_i),V(s_{i+1})\}
+                         -\sum_{i=1}^n L(s_i). \notag
+\end{align}
+\end{corollary}
+\begin{proof}
+When $r_1=0$, \eqref{eq:Ak} gives $A_k=V(t_k)$, so the best value
+is $M_2-\beta_2$. When $r_1>0$, group indices $k$ by their residues
+modulo $r_1$. The first index of each group gives only $U(t_k)$.
+Each later index gives the minimum of $U(t_k)$ and $V(t_{k-r_1})$.
+Charge $\beta_1$ to the first index of each group and $\beta_2$
+to each other index. This uses exactly the budget in
+\eqref{eq:bound}. Read the groups in reverse. The result is a
+length-weighted average of the chain values in \eqref{eq:two},
+temporarily allowing ties. Deleting one of two equal consecutive
+times $s$ removes $V(s)-L(s)-\beta_2$ from the numerator, at most
+$M_2-\beta_2$. Thus ties cannot improve the maximum. Conversely
+$r_1=1$ realizes every strictly increasing chain.
+\end{proof}
+
+The minimum in each link corrects for overlap in consecutive
+counts. In the opening example $W(s)=2$ throughout the record,
+so \eqref{eq:local} holds. Take $s_1=6.1$ and $s_2=8.1$. Then
+$U(s_2)=2$, $U(s_1)=V(s_2)=1$ and $L(s_1)+L(s_2)=1$.
+The two times give $C=2$. With $(\beta_1,\beta_2)=(1,0)$ the
+bound is $(2-1)/2$, matching the explicit allocation.
+
+\paragraph{Relation to a window formula.}
+In the two-arm problem of \cite[Section~5]{arms}, one fixes a
+probability of positive gain and optimizes the probability of a
+larger gain. The window weight is the positive part of the
+cumulative difference at two endpoints less a fixed allowance.
+To see the shared calculation, call the merger date $A$ and the
+formation date plus $D_2$ the variable $B$. Thus $B-A=D_2-\tau$.
+Use cumulative masses, or divide all masses by $S$ for probabilities.
+With $\Delta=D_2-D_1$, a window starting at $s_i$ and ending at
+$e_i=\min\{s_i+\Delta,s_{i+1}\}$ for $i<n$ has
+\[
+ F_B(e_i)=\min\{U(s_i),V(s_{i+1})\},\qquad
+ F_A(s_i-)=m+L(s_i).
+\]
+The last window ends at $e_n=s_n+\Delta$. These are precisely the
+cumulative terms in the chain after subtracting $nm$.
+Indeed, the inequality imposed by this chain can be written
+\[
+ \sum_{i=1}^n\bigl(F_B(e_i)-F_A(s_i-)-\beta_2\bigr)
+                   \le\beta_1-\beta_2 .
+\]
+The threshold conventions matter. Positive gain and gain strictly
+above $\Delta$ mean $\tau<D_2$ and $\tau<D_1$, respectively.
+Our budgets bound the masses waiting strictly \emph{longer}
+than $D_2$ and $D_1$, allowing ties at both cutoffs.
+Even two continuous time marginals permit an atom in their
+difference. Also the merger marginal outside the record is unknown.
+We therefore derive the chain from the common assignment, including
+the minimum delay. The attainment assertion needs its own proof.
+
+\section{Which delay statistic should a population study report?}
+
+Given one list, put $c_i=(r_i-r_{i-1})/n$ and let
+\[
+ g(\tau)=\sum_{i=1}^q c_i\ind_{\{\tau>D_i\}},\qquad
+ K=\frac{1}{n}\sum_{k=1}^n\{A_k-L(t_k)\}.
+\]
+Here $\E$ denotes an average over \emph{all} systems formed by $T$,
+including those merging later. Use the actual tail masses in the
+bound for this list. Every history with the given record and delay
+range satisfies
+\begin{equation}\label{eq:average}
+                 m+S\E g(\tau)\ge K .
+\end{equation}
+Thus the single constraint $S\E g(\tau)\le\sum_i c_i\beta_i$
+already gives the lower bound for this list.
+
+\begin{corollary}\label{cor:one}
+Suppose the model is feasible and $M>0$. If a finite list attains
+$M$, replacing all the tail limits by its single weighted constraint
+preserves the minimum early mass. This applies, in particular, when
+$b_0,a,T$ and all $D_i$ are integer multiples of one time unit,
+$F$ is linear on each grid cell and $L$ is concave on each record
+cell.
+\end{corollary}
+\begin{proof}
+The lower bound follows from \eqref{eq:average}. A minimizing history
+from Theorem~\ref{thm:main} satisfies the weighted constraint as
+well, so the minimum is unchanged.
+
+For the grid claim, impose just the grid prefixes in
+\eqref{eq:prefix}. Within each birth cell distribute each label in
+constant proportion to birth mass, preserving its total there.
+This leaves the grid constraints unchanged because the $D_i$ are
+multiples of the grid spacing. Between grid times the left side of
+\eqref{eq:prefix} is now linear and the right side is concave, so
+every prefix holds. Hence the finite program has the same value.
+In its normalized dual the integrand is constant on each of
+finitely many rank intervals. The identity of a cheapest label on
+each interval divides the price simplexes into finitely many
+polytopes defined by inequalities with integer coefficients. On
+each polytope the objective is linear, even if the interval lengths
+are irrational. A maximizing vertex has rational coordinates and
+therefore yields a finite list.
+\end{proof}
+
+For the two cohorts the score is zero through delay $6$, one half
+for $6<\tau\le8$, and one thereafter. Bounding its mean by $1/4$
+forces the same minimum early mass as both original limits.
+In a continuous model without an optimal finite list, a list
+within $\epsilon$ of $M$ preserves the minimum to within $\epsilon$
+by the same argument. The score preserves this extremum without identifying
+the whole delay law. It depends on the formation curve,
+the observed record and the limits supplied. The accuracy with
+which a population study can measure its mean is a separate
+statistical question.
+
+\par\medskip\noindent\makebox[\linewidth]{\parbox{.81\linewidth}{\centering\small\hyphenpenalty=10000\relax AI disclosure. Codex assisted with lean 4 computation checks, literature searches and manuscript Paraphrasing.}}\par
+\begin{thebibliography}{9}
+
+\bibitem{fishbach}
+M. Fishbach and V. Kalogera.
+The time delay distribution and formation metallicity of LIGO-Virgo's
+binary black holes.
+\emph{Astrophysical Journal Letters} \textbf{914} (2021), L30.
+\href{https://doi.org/10.3847/2041-8213/ac05c4}{doi:10.3847/2041-8213/ac05c4}.
+
+\bibitem{firpo}
+S. Firpo and G. Ridder.
+Partial identification of the treatment effect distribution and
+its functionals.
+\emph{Journal of Econometrics} \textbf{213} (2019), 210--234.
+\href{https://doi.org/10.1016/j.jeconom.2019.04.012}{doi:10.1016/j.jeconom.2019.04.012}.
+
+\bibitem{kim}
+J. H. Kim.
+Identifying the distribution of treatment effects under support
+restrictions.
+\href{https://arxiv.org/abs/1410.5885}{arXiv:1410.5885} (2014).
+
+\bibitem{cote}
+B. C\^ot\'e and R. Wang.
+Probability of worthwhile effect of monotone-response treatments.
+\href{https://arxiv.org/abs/2607.14414}{arXiv:2607.14414} (2026).
+
+\bibitem{arms}
+Anonymous.
+How many can benefit, and by how much? Sharp joint bounds from
+two trial arms. Unrefereed preprint, version 0.1.0-candidate,
+10 December 2026.
+\href{https://github.com/ipitchford/how-many-can-benefit-and-by-how-much/blob/main/manuscript.tex}{Manuscript source},
+\href{https://doi.org/10.5281/zenodo.25068951}{doi:10.5281/zenodo.25068951}.
+
+\bibitem{ck}
+P. Chaudhary and K. Khandelwal.
+Sums of two dependent uniform random variables: a characterization
+by joint tail bounds.
+\href{https://arxiv.org/abs/2610.24197v2}{arXiv:2610.24197v2} (2026).
+
+\end{thebibliography}
+\end{document}

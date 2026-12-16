@@ -1,0 +1,398 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=23.5mm,right=23.5mm,top=22mm,bottom=23.5mm]{geometry}
+\ifdefined\XeTeXversion\else\usepackage[T1]{fontenc}\usepackage{lmodern}\fi
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\dx}{\dd x}
+\newcommand{\restr}[2]{#1\!\restriction_{#2}}
+\newcommand{\cost}{\mathcal D}
+\newcommand{\loc}{\xi}
+\IfFileExists{mathtools.sty}{\usepackage{mathtools}}{}
+
+\definecolor{NoteInk}{RGB}{21,52,80}
+\definecolor{NoteLink}{RGB}{15,74,108}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NoteLink,citecolor=NoteLink,urlcolor=NoteLink,
+  pdfauthor={Kaizhe Zhang and Mingkang Zhao},pdftitle={How many quantization centers can a rare tail absorb? An exact calculation for scalar Bregman loss},pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{2.7em}
+\setlength{\parindent}{1.35em}
+\setlength{\footskip}{26pt}
+\clubpenalty=7500
+\widowpenalty=7500
+\displaywidowpenalty=5000
+\raggedbottom
+\AddToHook{env/thebibliography/begin}{\small\raggedright}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.85ex \@plus -.7ex \@minus -.2ex}{1.25ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{NoteInk}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2.3ex \@plus -.55ex \@minus -.2ex}{.9ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries\color{NoteInk}}}
+\renewcommand{\@maketitle}{%
+  \newpage\begingroup\centering
+  {\fontsize{17.4}{21.4}\selectfont\bfseries\color{NoteInk}\@title\par}
+  \vspace{10pt}\@author\par
+  \vspace{6pt}{\color{NoteInk}\hrule height .5pt}\endgroup}
+\makeatother
+\renewenvironment{abstract}{\par\vspace{10pt}\begingroup\small\noindent
+  \textbf{\textcolor{NoteInk}{Abstract.}}\enspace\ignorespaces}%
+  {\par\endgroup\vspace{3pt}}
+\newcommand{\NoteAuthor}{%
+  {\large Kaizhe Zhang\textsuperscript{1,*}\quad and\quad
+   Mingkang Zhao\textsuperscript{2}\par}
+  \vspace{5pt}
+  {\fontsize{9}{11.3}\selectfont
+  \textsuperscript{1}School of Energy and Environment, City University of Hong Kong,\\
+  Tat Chee Avenue, Kowloon, Hong~Kong~SAR,~China\par
+  \vspace{2pt}
+  \textsuperscript{2}School of Physics and Astronomy, Sun Yat-sen University,\\
+  2 Daxue Road, Zhuhai 519082, Guangdong,~China\par
+  \vspace{4pt}
+  \textsuperscript{*}Correspondence \href{mailto:kaizzhang9-c@my.cityu.edu.hk}{kaizzhang9-c@my.cityu.edu.hk} (K.Z.)\qquad
+  \href{mailto:zhaomk5@mail3.sysu.edu.cn}{zhaomk5@mail3.sysu.edu.cn} (M.Z.)\par
+  K.Z. \href{https://orcid.org/0009-0007-5676-122X}{ORCID 0009-0007-5676-122X}\qquad
+  M.Z. \href{https://orcid.org/0009-0003-4485-8092}{ORCID 0009-0003-4485-8092}\par}}
+
+\title{How many quantization centers\\can a rare tail absorb?\\[3pt]
+\large An exact calculation for scalar Bregman loss}
+\author{\NoteAuthor}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A scalar quantizer must spend some of its available values on rare observations if representing them badly is expensive enough. We construct a source with a finite third moment and a strongly convex generator with Lipschitz second derivative. The minimum mean Bregman loss still decays as the inverse square of the number of centers, yet its leading constant exceeds the local prediction by a factor greater than nine. More than half of the centers escape every bounded region in the limit. We compute the coefficient and the escaping fraction by separating the cost of covering distant intervals from the cost of resolving their interiors. The same mechanism works for a smooth positive density. A logarithmically strengthened third moment restores the local formula, with a sharp threshold for a guarantee over all sources in the stated class.
+\end{abstract}
+
+\section{Two uses for one codebook}
+
+Imagine an instrument allowed to report only \(n\) representative values for a real reading. It encounters many readings of ordinary size and a few in widely separated ranges. A center added inside a well sampled range makes its cells smaller. A center placed in a previously unrepresented range can prevent a very large error on a rare event. How should the instrument divide its \(n\) centers between these uses?
+
+Let \(F\in C^2(\R)\) with \(F''>0\). We put the observation in the first argument of the loss
+\[
+ D_F(x,a)=F(x)-F(a)-F'(a)(x-a).
+\]
+For any finite nonnegative Borel measure \(\mu\) on \(\R\), including the zero measure, write
+\[
+ \cost_\mu(A,B)=\int_B\min_{a\in A}D_F(x,a)\dd\mu(x),
+ \qquad V_n(\mu)=\inf_{1\le |A|\le n}\cost_\mu(A,\R).
+\]
+The centers form a finite subset of \(\R\). We use the mean loss itself, without taking its square root. For the local formula we consider a nonzero source measure \(\mu\) with density \(f\) bounded and piecewise continuous on each compact interval and \(V_1(\mu)<\infty\). For a probability distribution in this class, a sequence \(A_n\) is asymptotically optimal if \(|A_n|=n\) and \(\cost_\mu(A_n,\R)/V_n(\mu)\to1\).
+
+On a small interval of length \(h\) around \(x\), the squared distance to the midpoint integrates to \(h^3/12\). The local quadratic approximation to \(D_F\) contributes a factor \(F''(x)/2\). Optimizing cell sizes thus suggests the measure
+\begin{equation}\label{local}
+ \loc_\mu(B)=\int_B\left(\frac{F''(x)f(x)}{24}\right)^{1/3}\dx,
+ \qquad L=\loc_\mu(\R).
+\end{equation}
+For a bounded source the resulting prediction is \(n^2V_n\to L^3\), with a fraction \(\loc_\mu(B)/L\) of the centers in a fixed interval \(B\). We shall show how to read the missing fraction from the actual error coefficient when the source is unbounded.
+
+\paragraph{Scope of the comparison.}
+The Euclidean high-resolution formula and the danger of slow tails are classical. See Graf and Luschgy \cite[Theorem~6.2 and Example~6.4]{GL}. For metric losses Ayd{\i}n \cite[Definition~2.9 and Theorem~2.15]{Aydin} relates control of small submeasures to the spatial distribution of centers. Our loss is asymmetric. We will exploit the order on the line to separate the two sides of a cut by adding just the cut point.
+
+Liu and Belkin \cite[Definition~2 and Theorems~1 and~2]{LB} give a local coefficient and a limiting center distribution for Bregman quantization. At dimension one and loss exponent one their equations (23) and (25) give the predictions above. The moment and regularity conditions stated in Theorem~1 are a finite \(2+\epsilon\) moment for some \(\epsilon>0\) and uniform continuity of the Hessian on the support. We examine the unbounded-support reading of those conditions, with an absolutely continuous source. Boutoille and Pag\`es \cite[Theorem~4.1 and discussion on p.~13]{BP} already draw attention to growth at infinity. Their matching upper bound uses a compact interior support or a bounded Hessian on a suitable region. Their universal lower bound remains consistent with everything below. In their convention our loss exponent corresponds to \(r=2\).
+
+Our question is quantitative. Even if \(n^2V_n\) converges to a finite, positive number and \(0<L<\infty\), how much of the codebook can the local calculation miss? The examples give the additional term, its share of the centers and a finite-\(n\) lower bound. We also identify a sufficient tail condition and test its endpoint.
+
+\section{A family with three allocation regimes}
+
+For \(b>1\) set
+\[
+ R_j=4^{j^2},\qquad m_j=j^{-b}R_j^{-3}\quad(j\ge2),
+ \qquad m_0=1-\sum_{j\ge2}m_j>0.
+\]
+Consider either of the following two choices.
+\begin{enumerate}
+\item Take
+\[
+ F(x)=
+ \begin{cases}
+ x^3,&x\ge1,\\
+ 1+3(x-1)+3(x-1)^2,&x<1,
+ \end{cases}
+ \qquad
+ f(x)=m_0{\bf1}_{[1,2]}(x)+\sum_{j\ge2}m_j{\bf1}_{[R_j,R_j+1]}(x).
+\]
+For \(x,a\ge1\),
+\begin{equation}\label{cub}
+ D_F(x,a)=(x-a)^2(x+2a)=x^3-3a^2x+2a^3.
+\end{equation}
+Clipping every center below 1 to 1 can only help. The extension to \(x<1\) gives a strongly convex generator on the whole line. Cubic loss on the positive half-line is a case of \cite[Example~5]{LB}.
+\item Take \(G(x)=(1+x^2)^{3/2}\), \(F=G\), and
+\[
+ f(x)=m_0\varphi(x)+\sum_{j\ge2}m_j\chi(x-R_j),
+\]
+where \(\varphi\) is the standard Gaussian density and \(\chi\) is a nonnegative smooth probability density supported on \([-1,1]\). The sum is locally finite, so \(f\) is smooth and strictly positive on \(\R\).
+\end{enumerate}
+
+In both examples \(F''\) is Lipschitz and bounded away from zero. For the second one,
+\(G''(x)=3(1+2x^2)/\sqrt{1+x^2}\) has bounded derivative. The third absolute moment is finite because \(\sum m_jR_j^3=\sum j^{-b}<\infty\). A fixed center has finite loss. Also \(0<L<\infty\), since by subadditivity of the cube root the \(j\)th distant component adds at most \(Cj^{-b/3}R_j^{-2/3}\) to \eqref{local}. Throughout, \(C\) denotes a finite bound independent of the number of centers and the distant component index.
+
+\begin{theorem}\label{main}
+For either source let \(\theta=b-1\) and \(H=1/\theta\). Then
+\begin{equation}\label{rates}
+ V_n(\mu)\sim
+ \begin{cases}
+ Hn^{-\theta},&1<b<3,\\
+ (L+2^{-1/3})^3 n^{-2},&b=3,\\
+ L^3 n^{-2},&b>3 .
+ \end{cases}
+\end{equation}
+For every asymptotically optimal sequence the escaping fraction
+\[
+ \lim_{T\to\infty}\lim_{n\to\infty}
+ \frac{\#\{a\in A_n:|a|>T\}}{n}
+\]
+is respectively \(1\), \(2^{-1/3}/(L+2^{-1/3})\), and \(0\). In the last two cases the fraction in each fixed bounded interval \(I\) tends to
+\(\loc_\mu(I)/\lim_n(n^2V_n)^{1/3}\).
+\end{theorem}
+
+The claims apply to exact minimizers. Indeed, for fixed \(n\), take a minimizing sequence, pad to \(n\) entries and pass to a subsequence on which each entry has a limit in the extended line. Strong convexity implies \(D_F(x,a)\to\infty\) as \(|a|\to\infty\) for fixed \(x\). Fatou's lemma leaves at least one finite entry and shows that the finite limits attain the infimum. If fewer than \(n\) distinct centers remained, adding a point of the support away from all of them would strictly improve the integral on a neighborhood of that point.
+
+\section{What the coefficient tells us about the centers}
+
+For any fixed \(x\),
+\begin{equation}\label{clip}
+ \frac{\partial}{\partial a}D_F(x,a)=(a-x)F''(a).
+\end{equation}
+A center moved toward \(x\) without crossing it becomes at least as good. This property gives a simple proof of the local calculation and also controls centers shared across a boundary.
+
+\begin{lemma}\label{compact}
+For every bounded closed interval \(I\),
+\[
+ \lim_{n\to\infty} n^2 V_n(\restr{\mu}{I})=\loc_\mu(I)^3.
+\]
+\end{lemma}
+\begin{proof}
+On an interval of length \(h\) with Lebesgue measure, the smallest integrated squared error with \(k\) centers is \(h^3/(12k^2)\). Ordered centers give intervals of nearest points. Each interval of length \(s\) contributes at least \(s^3/12\) by moving its center to the midpoint. Convexity gives the lower bound, and equal lengths attain it.
+
+Partition \(I\) into intervals \(I_i\) of lengths \(h_i\), ignoring endpoints of measure zero. Write
+\[
+ d_i^- = h_i\left(\frac{\inf_{I_i} f\,\inf_{I_i} F''}{24}\right)^{1/3},
+ \qquad
+ d_i^+ = h_i\left(\frac{\sup_{I_i} f\,\sup_{I_i} F''}{24}\right)^{1/3}.
+\]
+For \(x,a\) in one interval Taylor's integral formula bounds \(D_F(x,a)\) between the corresponding minimum and maximum of \(F''/2\) times \((x-a)^2\). For a lower bound, retain the \(m_i\) centers in the interior of each \(I_i\) and add its two endpoints. By \eqref{clip} this does at least as well as the original centers on \(I_i\). Thus for \(s\) intervals the original error is at least
+\[
+ \sum_i\frac{(d_i^-)^3}{(m_i+2)^2}
+ \ \ge\ \frac{(\sum_i d_i^-)^3}{(n+2s)^2}.
+\]
+Here and below we use H\"older's inequality in the form
+\(\sum u_i^3/v_i^2\ge(\sum u_i)^3/(\sum v_i)^2\) for \(u_i\ge0\), \(v_i>0\).
+For an upper bound distribute the centers in proportions \(d_i^+/\sum d_i^+\), rounding down, and use equally spaced midpoints in each positive cell. If all upper weights vanish there is nothing to prove. For fixed partition the scaled upper limit is at most \((\sum d_i^+)^3\). Refining the partition gives the same integral in both bounds by local Riemann integrability.
+\end{proof}
+
+\begin{proposition}\label{share}
+Suppose \(n^2V_n(\mu)\to B^3\) with \(0<B<\infty\).
+For every bounded interval \(I\) and every asymptotically optimal sequence,
+\[
+ \lim_{n\to\infty}\frac{|A_n\cap I|}{n}
+ =\lim_{n\to\infty}\frac{\cost_\mu(A_n,I)}{\cost_\mu(A_n,\R)}
+ =\frac{\loc_\mu(I)}{B}.
+\]
+In particular the escaping fraction is \(1-L/B\), and the same fraction of the normalized loss escapes.
+\end{proposition}
+\begin{proof}
+Put \(u=\loc_\mu(I)\), \(\nu=\restr{\mu}{I^c}\), and
+\(v=\liminf_{k\to\infty}(k^2 V_k(\nu))^{1/3}\), finite by domination.
+Take a subsequence along which \(m/n=|A_n\cap I|/n\to t\).
+Each side can use its own centers and the two endpoints of \(I\). Indeed, when a point outside \(I\) was using a center in \(I\), the intervening endpoint is closer in the sense of \eqref{clip}. Hence
+\[
+ V_{m+2}(\restr{\mu}{I})\le\cost_\mu(A_n,I),
+ \qquad V_{n-m+2}(\nu)\le\cost_\mu(A_n,I^c).
+\]
+By Lemma~\ref{compact} and the definition of \(v\),
+\begin{equation}\label{alloc}
+ B^3\ge \frac{u^3}{t^2}+\frac{v^3}{(1-t)^2}\ge(u+v)^3 .
+\end{equation}
+A zero numerator contributes zero, and a positive numerator over zero gives infinity. If a count stays bounded while its coefficient is positive, its fixed-count error is positive by monotonicity and the positive limiting lower coefficient. This gives the same convention.
+
+Conversely take \(k\) along the lower limit for \(\nu\). Add \(l=\lfloor ks/(1-s)\rfloor\) centers on \(I\) for any fixed \(0<s<1\). Using the union of the two sets gives \(V_{k+l}(\mu)\le V_k(\nu)+V_l(\restr{\mu}{I})\). The full limit for \(\mu\) yields \(B^3\le u^3/s^2+v^3/(1-s)^2\). Taking the infimum in \(s\) gives \(B=u+v\), including zero coefficients by continuity from the interior. The unique minimizing fraction is \(u/B\). Both lower bounds in \eqref{alloc} must therefore be attained separately in the limit, giving the loss fraction as well. Changing the inclusion of endpoints alters the count by at most two and the loss by zero. Finally take \(I=[-T,T]\) and let \(T\) grow.
+\end{proof}
+
+\section{A tail budget that recovers the local formula}
+
+This step will also let us resolve the Gaussian component of the smooth example. For \(\beta\in\R\) define
+\[
+ W_\beta(x)=(1+|x|)^3\bigl(\log(e+|x|)\bigr)^\beta.
+\]
+\begin{proposition}\label{suff}
+If \(F''(x)\le C(1+|x|)\) and \(\int W_\beta\dd\mu<\infty\) for some \(\beta>2\), then \(L<\infty\) and \(n^2V_n(\mu)\to L^3\).
+\end{proposition}
+\begin{proof}
+We first show, for every finite measure \(\nu\) of finite \(W_\beta\)-moment,
+\begin{equation}\label{pierce}
+ V_n(\nu)\le C_\beta n^{-2}\int W_\beta\dd\nu .
+\end{equation}
+The constant may depend on the growth bound for \(F''\). Reserve a center at zero and use a fixed positive fraction of the others on \([-1,1]\). For each \(l\ge0\) put \(\lfloor c n(l+1)^{-\beta/2}\rfloor\) equally spaced centers on each of the two intervals \(2^l\le |x|\le 2^{l+1}\), with \(c>0\) small enough to stay within budget. This is possible since \(\beta>2\). If there are \(k\ge1\) centers on one interval, Taylor's formula bounds the pointwise loss by \(C 2^{3l}k^{-2}\). If \(k=0\), the center at zero costs at most \(C2^{3l}\). In both cases the cost is at most \(C_\beta n^{-2}W_\beta(x)\), since \(\lfloor y\rfloor\ge y/2\) for \(y\ge1\). The inner interval has cost \(O(n^{-2})\). Enlarging the constant covers small \(n\).
+
+Lemma~\ref{compact} and \eqref{pierce} bound \(\loc_\mu([-T,T])\) uniformly, and the lemma gives \(\liminf n^2V_n\ge L^3\). For the upper bound reserve \(\lfloor\eta n\rfloor\) centers for \(|x|>T\) and the rest for \([-T,T]\), with \(0<\eta<1\). The scaled upper limit is at most
+\[
+ \frac{\loc_\mu([-T,T])^3}{(1-\eta)^2}
+ +\frac{C_\beta}{\eta^2}\int_{|x|>T} W_\beta\dd\mu.
+\]
+Let \(T\to\infty\) before \(\eta\downarrow0\).
+\end{proof}
+
+\section{Proof of Theorem~\ref{main}}
+
+\paragraph{One center can cover only one distant scale.}
+Give component \(j\) the region
+\[
+ B_j=\{a\in\R:R_j/j<|a|< jR_j\}.
+\]
+These regions are disjoint, since \(R_{j+1}/R_j=4^{2j+1}>j(j+1)\). Uniformly for \(x\) in component \(j\) and \(a\notin B_j\),
+\begin{equation}\label{miss}
+ D_F(x,a)\ge(1-\epsilon_j)R_j^3,\qquad \epsilon_j\longrightarrow0.
+\end{equation}
+For the cubic model with \(x\) on the distant interval, use \eqref{cub}. When \(1\le a\le R_j/j\), the negative term is at most \(3x^3/j^2\) in magnitude. Centers below 1 are no better than 1. When \(a\ge jR_j\) the terms besides \(x^3\) sum to a nonnegative number. For the smooth model use
+\[
+ D_G(x,a)=G(x)+\sqrt{1+a^2}\,(2a^2-1-3ax).
+\]
+Here \(G(x)/R_j^3\to1\) uniformly. For \(|a|\le R_j/j\) the extra term is bounded below by \(-CR_j^3/j^2\). For \(|a|\ge jR_j\) it is nonnegative for large \(j\). The common fallback center 1 in the first example, or 0 in the second, costs \((1+o(1))R_j^3\) uniformly on the component.
+
+\paragraph{Lower bound.}
+Fix \(I=[-T,T]\) with \(T>2\). Choose \(J\) large enough that all the components and regions with \(j>J\) lie outside \(I\). If \(m\) of the \(n\) centers are in \(I\), at most \(n-m\) of these regions are occupied. Multiplying \eqref{miss} by the masses and omitting the largest \(n-m\) terms of the decreasing sequence \(j^{-b}\) gives
+\begin{equation}\label{lower}
+ \cost_\mu(A_n,\R)\ge V_{m+2}(\restr{\mu}{I})
+ +(1-\epsilon_J^*)\sum_{j>J+n-m} j^{-b},
+ \qquad \epsilon_J^*=\sup_{j>J}\epsilon_j .
+\end{equation}
+For the smooth model the Gaussian mass outside \(I\) is simply discarded in this lower bound. No mass is counted twice.
+
+Use asymptotically optimal sets and pass to a subsequence with \(m/n\to t\). In \eqref{lower}, \(\sum_{j>k}j^{-b}\sim H k^{-\theta}\) by integral comparison. Thus for \(1<b<3\) the lower limit after multiplication by \(n^\theta\) and then \(J\to\infty\) is at least \(H(1-t)^{-\theta}\). For \(b=3\), multiplication by \(n^2\) gives a lower limit at least
+\[
+ \frac{\loc_\mu(I)^3}{t^2}+\frac{1/2}{(1-t)^2}
+ \ \ge\ (\loc_\mu(I)+2^{-1/3})^3 .
+\]
+The endpoint conventions are those in \eqref{alloc}. For \(b>3\) the compact term alone gives the lower limit \(\loc_\mu(I)^3\) at scale \(n^2\). These estimates apply along every subsequence by extracting a convergent fraction. Letting \(T\to\infty\) gives all three lower bounds.
+
+\paragraph{Matching construction.}
+Let \(\mu_J\) consist of the base component and the distant components up to \(J\), keeping their original masses. Proposition~\ref{suff} applies to this finite measure. Put \(L_J=\loc_{\mu_J}(\R)\), so \(L_J\uparrow L\).
+Fix \(0<\eta<1\), \(0<w<1-\eta\), and let \(k=\lfloor wn\rfloor\).
+Use the fallback center and give each component \(J<j\le J+k\)
+\[
+ h_j=1+\left\lfloor\frac{\eta n}{2j^2}\right\rfloor
+\]
+equally spaced centers on its interval of length at most two. This uses at most \(k+\eta n\) centers besides the fallback. The second derivative there is at most \(C R_j\). Thus the combined cost of these components, multiplied by \(n^2\), is bounded by
+\begin{equation}\label{inner}
+ C n^2\sum_{J<j\le J+k}m_jR_j h_j^{-2}
+ \le C\eta^{-2}\sum_{j>J}j^{4-b}R_j^{-2}.
+\end{equation}
+The remaining distant components use the fallback and cost at most \((1+o(1))Hk^{-\theta}\). Give at least \(\lfloor(1-\eta-w)n\rfloor-1\) centers to \(\mu_J\) using an optimal or arbitrarily near-optimal configuration.
+
+For \(b=3\), first take \(n\to\infty\), then \(J\to\infty\) in \eqref{inner} and finally \(\eta\downarrow0\). The scaled upper limit is at most \(L^3/(1-w)^2+(1/2)/w^2\). The minimizing choice is \(w=2^{-1/3}/(L+2^{-1/3})\). When \(b>3\) the fallback term vanishes at scale \(n^2\), so send \(w\downarrow0\) last. When \(1<b<3\), the first two costs vanish at scale \(n^\theta\), leaving \(Hw^{-\theta}\). Send \(w\uparrow1\) after \(\eta\downarrow0\). This proves \eqref{rates}.
+
+For \(b\ge3\), Proposition~\ref{share} now gives the center fractions. For \(1<b<3\), the lower bound \(H(1-t)^{-\theta}\) forces \(t=0\) for every fixed \(T>2\), hence for all bounded intervals. This proves the theorem. \hfill\(\square\)
+
+\section{A check at finite resolution}
+
+Take the first source with \(b=3\). On the support,
+\[
+ L=\int_1^\infty(xf(x)/4)^{1/3}\dx .
+\]
+The following coarse bounds suffice and can be checked by cubing rational numbers. Since \(R_2=256\) and \(R_{j+1}/R_j\ge1024\), the sum of the distant masses is below \(10^{-8}\). The first interval contributes
+\[
+ \frac34(m_0/4)^{1/3}(2^{4/3}-1)\ \in\ (0.7180,0.7181)
+\]
+using \(0.62996<(m_0/4)^{1/3}<0.62997\) and \(1.25992<2^{1/3}<1.25993\). The second interval contributes between \(1/128\) and \(1.0014/128\) by the two endpoint values of the integrand. For \(j\ge3\) each contribution is bounded by \(R_j^{-2/3}\), starting at \(1/4096\) and decreasing by a factor greater than 500 at each step. Hence
+\[
+ 0.7258<L<0.7262,\qquad 0.7937<2^{-1/3}<0.7938 .
+\]
+In particular the actual limiting coefficient is between 3.508 and 3.512, more than nine times \(L^3\). Between \(52\%\) and \(53\%\) of the centers escape. This concerns the iterated limit in Theorem~\ref{main}. A fixed finite interval also excludes its own share of components lying beyond its endpoints.
+
+There is a direct finite bound independent of the asymptotic proof. If \(m\) centers lie in \([1,2]\), adding its endpoints gives a contribution at least \(m_0/[4(m+2)^2]\) by \eqref{cub} and the midpoint calculation. For \(j\ge10\), missing \(B_j\) costs at least \(0.97j^{-3}\) after multiplying by the component mass. At most \(n-m\) such regions can be covered. Consequently
+\[
+ V_n\ \ge\ \min_{0\le m\le n}\left\{
+ \frac{m_0}{4(m+2)^2}+\frac{97}{200(10+n-m)^2}\right\},
+\]
+where \(\sum_{j\ge k}j^{-3}\ge 1/(2k^2)\). The same allocation inequality as before gives, for every \(n\ge1000\),
+\[
+ n^2V_n\ge
+ \frac{\bigl((m_0/4)^{1/3}+(97/200)^{1/3}\bigr)^3}{(1+12/1000)^2}
+ >\frac{(0.62996+0.78568)^3}{1.012^2}>2.77>7L^3 .
+\]
+The finite bound applies to the continuous source and every choice of centers.
+
+\section{Why the logarithmic threshold is strict}
+
+A globally uniformly continuous \(F''\) on the line grows at most linearly. Indeed, divide the interval from 0 to \(x\) into steps short enough that each changes \(F''\) by at most one. Proposition~\ref{suff} therefore gives a common sufficient moment for this whole class of generators. The endpoint requires a different example because the gaps \(R_{j+1}/R_j\) in Theorem~\ref{main} grow so rapidly.
+
+\begin{theorem}\label{sharp}
+For \(G(x)=(1+x^2)^{3/2}\) there is a strictly positive smooth probability density with
+\[
+ \int W_2\dd\mu<\infty,\qquad 0<L<\infty,\qquad
+ \limsup_{n\to\infty} n^2V_n(\mu)=\infty .
+\]
+Thus \(\beta>2\) is sharp for a guarantee based only on the moment \(W_\beta\) throughout this class.
+\end{theorem}
+
+\begin{proof}
+Write \(K=G''/24\), \(W=W_2\).
+On the positive half-line \((K/W)^{1/2}\) is comparable at infinity to \(1/(x\log x)\). Its integral over every ray diverges. On a compact interval \(I\) far to the right, put
+\[
+ B_I=\int_I (K/W)^{1/2}\dx,\qquad
+ g_I=B_I^{-1}{\bf1}_I K^{1/2}W^{-3/2}.
+\]
+These finite measures have \(\int W g_I\dx=1\) and
+\(\loc_{g_I\dx}(\R)^3=B_I^2\). The choice of \(g_I\) makes H\"older's bound for the local coefficient at fixed weighted mass an equality.
+
+Take pairwise disjoint compact intervals \(I_j\) tending to \(+\infty\), with gaps greater than two, and \(B_{I_j}^2>2^{2j+1}\) for \(j\ge1\). Lemma~\ref{compact} gives strictly increasing \(n_j\) for which
+\[
+ n_j^2 V_{n_j}(g_{I_j}\dx)>2^{2j}.
+\]
+We now concentrate the mass into very narrow smooth peaks, keeping the error at this particular resolution large while decreasing the local coefficient.
+
+For fixed \(n_j\), measures supported on the closed unit neighborhood of \(I_j\) may restrict centers to that same interval by \eqref{clip}. On the product of this interval and its \(n_j\)-fold power, the minimum loss over the \(n_j\) centers is jointly continuous, hence uniformly continuous. Moving each point of mass by at most \(\delta\) within the interval changes all these integrated losses by at most the total mass times a common modulus tending to zero with \(\delta\). The same holds for the weighted integral by continuity of \(W\).
+
+First move each cell of a sufficiently fine partition to a single atom. Then spread each atom into a smooth bump of the same mass and sufficiently small radius. The resulting smooth measure \(\nu_j\) satisfies
+\[
+ \int W\dd\nu_j\le2,\qquad n_j^2V_{n_j}(\nu_j)>2^{2j-1},
+ \qquad \loc_{\nu_j}(\R)\le1.
+\]
+Indeed the first two bounds persist at small displacement. For the third, if the union \(S\) of the finitely many bump supports has length \(|S|\), H\"older bounds the local integral by \(|S|^{2/3}(\sup_S K\cdot\nu_j(S))^{1/3}\), which can be made arbitrarily small after fixing the atoms.
+
+Finally normalize \(\varphi\dx+\sum_{j\ge1}2^{-j}\nu_j\) by its finite mass \(Z\). Local finiteness and the Gaussian term give a smooth positive density. The weighted moment is finite, and subadditivity of the cube root gives finite \(L\) because \(\sum 2^{-j/3}<\infty\). By monotonicity and homogeneity of the error in the measure,
+\[
+ n_j^2 V_{n_j}(\mu)\ge Z^{-1}2^{-j}n_j^2V_{n_j}(\nu_j)>
+ Z^{-1}2^{j-1}.
+\]
+The same example has finite \(W_\beta\)-moment for every \(\beta\le2\).
+\end{proof}
+
+Theorem~\ref{sharp} concerns a guarantee over a class. A particular source can satisfy the local formula under weaker conditions, as the case \(b>3\) illustrates. For an unbounded range, a designer using the local rule needs to check how expensive it is to leave the distant ranges unrepresented. In the critical example that cost competes with ordinary cell refinement at exactly the same order. The observed inverse-square rate alone cannot decide whether the allocation rule is valid.
+
+\par\medskip\noindent\makebox[\linewidth]{\parbox{.81\linewidth}{\centering\small\hyphenpenalty=10000\relax AI disclosure. Codex assisted with lean 4 computation checks, literature searches and manuscript Paraphrasing.}}\par
+\begin{thebibliography}{9}
+
+\bibitem{Aydin}
+A.~D. Ayd{\i}n.
+Asymptotics of the quantization problem on metric measure spaces.
+\emph{Mathematische Annalen} \textbf{394}, article 48 (2026).
+\href{https://doi.org/10.1007/s00208-026-03376-x}{doi:10.1007/s00208-026-03376-x}.
+Numbering follows \href{https://arxiv.org/pdf/2503.18779v2}{arXiv:2503.18779v2}.
+
+\bibitem{BP}
+G.~Boutoille and G.~Pag\`es.
+Zador theorem for optimal quantization with respect to Bregman divergences.
+\href{https://arxiv.org/pdf/2604.02354v1}{arXiv:2604.02354v1} (2026).
+
+\bibitem{GL}
+S.~Graf and H.~Luschgy.
+\emph{Foundations of Quantization for Probability Distributions}.
+Lecture Notes in Mathematics, vol.~1730, Springer (2000).
+\href{https://doi.org/10.1007/BFb0103945}{doi:10.1007/BFb0103945}.
+
+\bibitem{LB}
+C.~Liu and M.~Belkin.
+\href{https://proceedings.neurips.cc/paper_files/paper/2016/file/c4851e8e264415c4094e4e85b0baa7cc-Paper.pdf}{Clustering with Bregman divergences: an asymptotic analysis}.
+\emph{Advances in Neural Information Processing Systems} \textbf{29} (2016).
+
+\end{thebibliography}
+\end{document}

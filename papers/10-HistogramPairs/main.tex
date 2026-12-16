@@ -1,0 +1,470 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=23.5mm,right=23.5mm,top=22mm,bottom=23.5mm]{geometry}
+\ifdefined\XeTeXversion\else\usepackage[T1]{fontenc}\usepackage{lmodern}\fi
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+
+\definecolor{NoteInk}{RGB}{21,52,80}
+\definecolor{NoteLink}{RGB}{15,74,108}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NoteLink,citecolor=NoteLink,urlcolor=NoteLink,
+  pdfauthor={Kaizhe Zhang and Mingkang Zhao},pdftitle={Testing association from one pair of histograms},pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{2.7em}
+\setlength{\parindent}{1.35em}
+\setlength{\footskip}{26pt}
+\clubpenalty=7500
+\widowpenalty=7500
+\displaywidowpenalty=5000
+\raggedbottom
+\AddToHook{env/thebibliography/begin}{\small\raggedright}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.85ex \@plus -.7ex \@minus -.2ex}{1.25ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{NoteInk}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2.3ex \@plus -.55ex \@minus -.2ex}{.9ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries\color{NoteInk}}}
+\renewcommand{\@maketitle}{%
+  \newpage\begingroup\centering
+  {\fontsize{17.4}{21.4}\selectfont\bfseries\color{NoteInk}\@title\par}
+  \vspace{10pt}\@author\par
+  \vspace{6pt}{\color{NoteInk}\hrule height .5pt}\endgroup}
+\makeatother
+\renewenvironment{abstract}{\par\vspace{10pt}\begingroup\small\noindent
+  \textbf{\textcolor{NoteInk}{Abstract.}}\enspace\ignorespaces}%
+  {\par\endgroup\vspace{3pt}}
+\newcommand{\NoteAuthor}{%
+  {\large Kaizhe Zhang\textsuperscript{1,*}\quad and\quad
+   Mingkang Zhao\textsuperscript{2}\par}
+  \vspace{5pt}
+  {\fontsize{9}{11.3}\selectfont
+  \textsuperscript{1}School of Energy and Environment, City University of Hong Kong,\\
+  Tat Chee Avenue, Kowloon, Hong~Kong~SAR,~China\par
+  \vspace{2pt}
+  \textsuperscript{2}School of Physics and Astronomy, Sun Yat-sen University,\\
+  2 Daxue Road, Zhuhai 519082, Guangdong,~China\par
+  \vspace{4pt}
+  \textsuperscript{*}Correspondence \href{mailto:kaizzhang9-c@my.cityu.edu.hk}{kaizzhang9-c@my.cityu.edu.hk} (K.Z.)\qquad
+  \href{mailto:zhaomk5@mail3.sysu.edu.cn}{zhaomk5@mail3.sysu.edu.cn} (M.Z.)\par
+  K.Z. \href{https://orcid.org/0009-0007-5676-122X}{ORCID 0009-0007-5676-122X}\qquad
+  M.Z. \href{https://orcid.org/0009-0003-4485-8092}{ORCID 0009-0003-4485-8092}\par}}
+
+\title{Testing association from one pair of histograms}
+\author{\NoteAuthor}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+A sample of pairs is reduced to two histograms. How much power remains for distinguishing two association patterns if the true marginal frequencies are uncertain? We consider small fixed neighbourhoods of two positive probability tables with the same margins. For a fixed sample of $n$ pairs the best guaranteed power exceeds the allowed false alarm probability by an exponentially small amount. When the sample size is Poisson with known mean $t$, the excess is of order $t^{-3/2}$. The random total lets a test cancel a nuisance term in a product of counts. A matching bound follows by transferring derivatives of the sampling law to a mixing density chosen before the total is observed. Knowing one true margin raises the excess to order $t^{-1/2}$ and knowing both keeps it bounded away from zero. We also give a uniform precision bound for integer linear reports of independent Poisson counts.
+\end{abstract}
+
+\section{What a pair of histograms can tell us}
+
+A sorting line counts objects by colour and by shape. At the end of a run we learn how many were red and how many were round. We have lost the number that were both. Consider two candidate probability tables, with red in the first row and round in the first column,
+\begin{equation}\label{ex}
+ q=\frac18\begin{pmatrix}2&2\\2&2\end{pmatrix},
+ \qquad
+ p=\frac18\begin{pmatrix}3&1\\1&3\end{pmatrix}.
+\end{equation}
+For a run of $n$ objects both histograms separately have the same law under these two tables. Read together they carry information. The covariance of the red and round counts is zero under $q$ and $n/8$ under $p$. Under $p$ a longer run produces a larger covariance, but we still see only one pair of fluctuations. How well can we use them when both tables are known only approximately?
+
+This is a finite-alphabet version of the broken sample problem. Bai and Hsing \cite[Theorem~1]{BH} ruled out consistent discrimination for two fixed laws under spectral conditions. Jiao, Wu and Xu \cite[Theorem~2]{JWX} characterize strong detection against independence for a specified joint law. For a strictly positive finite table the likelihood ratio relative to the product of its margins has a finite second moment, and maximal correlation is strictly less than one. Indeed, equality would require two nonconstant functions of the separate labels to agree on every cell. Their criterion therefore rules out vanishing errors in the independence comparison. Independent batches offer a different source of information, as in the estimation problem of Bi, Schmitzer and Stier \cite{BSS}.
+
+A related question in contingency tables concerns the information lost on conditioning a complete table on its margins. For a multinomial $2\times2$ table, Schervish et al.\ \cite[Theorem~1 and Section~5]{SKSS} show that the fraction of partial Fisher information about the odds ratio lost tends to zero and equals $1/n$ at independence. Section~\ref{sec:fisher} gives a finite bound for the information in the margins along any path preserving their probabilities. Our main question concerns the power of a single decision that must work throughout two neighbourhoods. The null neighbourhood may itself contain dependent tables, even in \eqref{ex}.
+
+\subsection*{Experiments and criterion}
+
+Let $N=(N_{ij})$ be an $a\times b$ table of counts. We observe only
+\[
+ R_i=\sum_j N_{ij},\qquad C_j=\sum_i N_{ij},\qquad M=(R,C).
+\]
+Thus the total $T$ is observed. Fix distinct strictly positive probability tables $q,p$ with common row probabilities $r$ and common column probabilities $c$. For a parameter $x$ write $r_i(x)=\sum_j x_{ij}$ and $c_j(x)=\sum_i x_{ij}$. We compare three sampling plans.
+
+\begin{itemize}
+\item With a fixed total, $N$ is multinomial with $n$ trials and probabilities $x$.
+\item With a known Poisson mean, $T\sim\Pois(t)$, and given $T$ the table is multinomial with probabilities $x$. One $x$ governs all possible totals.
+\item With uncertain rates, the cells are independent $\Pois(t x_{ij})$ with known exposure $t$. The positive rates $x_{ij}$ can vary freely. Their sum need not be one.
+\end{itemize}
+
+The null set $\mathcal Q$ and alternative set $\mathcal P$ are the closed sup-norm balls of radius $\delta$ around $q$ and $p$, restricted to the indicated parameter space. In the first two plans we may additionally fix $r(x)=r$, $c(x)=c$, or both. A known margin always means these \emph{true probabilities}. The observed counts $R,C$ are available in every plan.
+
+For $0<\alpha<1$, put
+\begin{equation}\label{v}
+ V_\alpha=\sup_{\phi\,:\,\sup_{x\in\mathcal Q}\E_x\phi(M)\le\alpha}
+                  \inf_{x\in\mathcal P}\E_x\phi(M),
+ \qquad 0\le\phi\le1 .
+\end{equation}
+The function $\phi$ is the probability of rejection. Size is imposed unconditionally under each parameter, including when $T$ is random. The constant rule gives $V_\alpha\ge\alpha$. We write $f=\Theta(g)$ if $f/g$ stays between two strictly positive constants as the sample size grows.
+
+\begin{theorem}\label{main}
+For each sufficiently small fixed $\delta>0$, the gain $V_\alpha-\alpha$ has the following orders as $n$ or $t$ tends to infinity. In the last two rows $m=n$ for the fixed total and $m=t$ for the known Poisson mean.
+\end{theorem}
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Sampling plan & True margins fixed & $V_\alpha-\alpha$\\
+\midrule
+Fixed total & Neither & $\exp[-\Theta(n)]$\\
+Uncertain Poisson rates & Neither & $\exp[-\Theta(t)]$\\
+Known Poisson mean & Neither & $\Theta(t^{-3/2})$\\
+Fixed total or known Poisson mean & One & $\Theta(m^{-1/2})$\\
+Fixed total or known Poisson mean & Both & $\Theta(1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The exponential notation bounds the negative logarithm above and below by positive multiples of the argument. Constants may depend on the centres, radius and level. The last row guarantees a positive gain, which can be small. All five conclusions concern one terminal report.
+
+For every fixed $n>0$, the law of $M$ determines the probabilities. To see this, expand the product of the counts to obtain
+\begin{equation}\label{prod}
+ \E_x[R_i C_j\mid T=n]=n(n-1)r_i(x)c_j(x)+n x_{ij}.
+\end{equation}
+The terms count distinct objects and the same object, respectively. The means of the counts determine the margins, hence \eqref{prod} determines $x$. In the independent Poisson model $\Cov_x(R_i,C_j)=t x_{ij}$ does this directly. Thus the table is identifiable from the law, even when the guaranteed gain from one draw tends to zero. When the distribution of $T$ is known, its variation changes the relative weights of the two terms in \eqref{prod}. We exploit that change in Section~\ref{sec:known}.
+
+\subsection*{Two elementary comparisons}
+
+Write $\TV(P,Q)=\tfrac12\sum_y|P(y)-Q(y)|$. If priors on the two parameter sets give report laws $Q_*,P_*$, every admissible test has guaranteed power at most its average under the alternative prior. Its null average is at most $\alpha$. Thus
+\begin{equation}\label{tv}
+ V_\alpha-\alpha\le\TV(P_*,Q_*).
+\end{equation}
+This is the usual two-prior argument \cite[Chapter~2]{Tsy}. In the other direction, suppose $|f(M)|\le1$ and
+$\inf_{\mathcal P}\E_x f-\sup_{\mathcal Q}\E_x f\ge h>0$.
+Then the rule
+\begin{equation}\label{center}
+ \phi=\alpha+\tfrac12\min(\alpha,1-\alpha)
+                  (f-\sup_{\mathcal Q}\E_x f)
+\end{equation}
+has size at most $\alpha$ and gain at least $\tfrac12\min(\alpha,1-\alpha)h$. If the null has higher expectations, we apply the same rule to $-f$.
+
+\section{Hiding a change in the rates}\label{sec:skip}
+
+The first two rows of Theorem~\ref{main} follow from a result for a wider class of reports. Flatten the cells into $d$ coordinates and observe $HN$, where $H$ is any fixed integer matrix. This includes overlapping sums. For example, in network tomography a flow can contribute to several link counts. Vardi \cite{Vardi} studies repeated link measurements. Here all events are pooled before making a single observation.
+
+\begin{theorem}\label{precision}
+Let $q,p\in(0,\infty)^d$ satisfy $Hq=Hp$. Use the free Poisson rate model with $m=t$, or the fixed total model with $m=n$, probability centres and balls restricted to the simplex. There exist $\delta_0>0$ and positive constants, uniform for $0\le\delta\le\delta_0$ and large $m$, such that one can find priors supported on the respective balls with
+\begin{equation}\label{precisiondisplay}
+ V_\alpha-\alpha\le\TV(P_*,Q_*)\le C_2 e^{-c_2m\delta^2}.
+\end{equation}
+If $H\diag(p-q)H^\top\ne0$, then also
+\begin{equation}\label{preciselower}
+ V_\alpha-\alpha\ge c_1 e^{-C_1m\delta^2}.
+\end{equation}
+\end{theorem}
+
+For row and column counts the cross block of $H\diag(p-q)H^\top$ is $p-q$. Thus the theorem proves the first two rows and gives the precision needed for a gain bounded away from zero, namely $\delta=O(m^{-1/2})$.
+
+\subsection*{Upper bound by deleting arrivals}
+
+For $\delta=0$ use point masses and $C_2\ge1$. Assume $\delta>0$. In the fixed-total case first append a row of ones to $H$. This adds no information and will make both deletions have the same total.
+
+Integer moves preserving a report are familiar from conditional sampling \cite[pp.~367, 375]{DS}. We need only one move, close to the difference in expected counts. We will delete its positive and negative parts from the same set of arrivals. Since $H$ is integral, its real kernel has a basis of integer vectors $v_\ell$ by elimination and clearing denominators. Round the coefficients of $m(p-q)$ in this basis to get $h\in\mathbb Z^d$ with
+\[
+ Hh=0,\qquad \norm{h-m(p-q)}_\infty\le B,
+ \qquad B=\tfrac12\sum_\ell\norm{v_\ell}_\infty.
+\]
+Set $k_0=h_+$, $k_1=(-h)_+$ and $u=mq+k_0$. Then
+\begin{equation}\label{deletes}
+ Hk_0=Hk_1,\qquad u-k_0=mq,\qquad
+ \norm{u-k_1-mp}_\infty\le B.
+\end{equation}
+
+Run independent unit-rate Poisson processes, one per coordinate, and let $L_j$ count arrivals up to time $u_j$. For $i=0,1$, let $G_{ij}$ be the time of arrival number $k_{ij}$ in coordinate $j$, taking time zero for zero deletions. Define
+\[
+ Y=HL-Hk_0=HL-Hk_1,\qquad
+ E_i=\{\norm{G_i-k_i}_\infty\le m\varepsilon\}.
+\]
+Take $\varepsilon=\delta/[4(d+1)]$, assume $B\le m\varepsilon$, and choose $\delta_0$ small. On $E_i$ all $G_{ij}<u_j$, and $y=(u-G_i)/m$ is within $2\varepsilon$ of its centre $x_i$, where $x_0=q,x_1=p$.
+
+In the Poisson case, condition on $G_i$ for one side at a time. The waiting times after the deleted arrivals are independent exponentials, independent of the deleted waiting times \cite[Theorem~7.4]{LP}. Thus on $E_i$ the remaining counts $L-k_i$ are conditionally independent Poisson with mean vector $u-G_i$. Consequently $\mathcal L(Y\mid E_i)$ is an admissible mixture for side $i$. Simultaneous conditioning on both sets of arrival times is unnecessary. The auxiliary variable $Y$ is defined even when a deletion fails. Each conditional law is within $\Prob(E_i^c)$ in total variation of its unconditional law, by splitting according to $E_i$.
+
+For the $k$th arrival time $G$, independence of exponential gaps gives
+\[
+ \log\E e^{z(G-k)}=k[-z-\log(1-z)]
+ \le \frac{k z^2}{2(1-|z|)}\qquad (|z|<1).
+\]
+Using $|z|=a'/(k+a')$ bounds $\Prob(|G-k|>a')$ by
+$2\exp[-(a')^2/(2(k+a'))]$ for $a'>0$, with $k=0$ immediate. From \eqref{tv} and \eqref{deletes} we obtain the explicit bound
+\[
+ 4d\exp\left\{-\frac{m^2\varepsilon^2}
+ {2(m\norm{p-q}_\infty+B+m\varepsilon)}\right\}.
+\]
+This proves \eqref{precisiondisplay} for Poisson counts. When $B>m\varepsilon$, $m\delta^2$ is bounded, so use point masses and increase the prefactor.
+
+\subsection*{Conditioning on the total without losing precision}
+
+Put $K=\sum_j k_{0j}=\sum_j k_{1j}$. Now $m=n$ and $\sum_j u_j=n+K$. Work under the common event $A=\{\sum_j L_j=n+K\}$. Given $G_i$ on $E_i$, further conditioning on $A$ fixes the remaining total at $n$. Hence $\mathcal L(Y\mid A,E_i)$ is a multinomial mixture, with the mixing weights automatically reweighted by the probability of $A$. Its probabilities $y/\sum_j y_j$ are admissible since
+\[
+ \left\|\frac{y}{\sum_j y_j}-x_i\right\|_\infty
+ \le\frac{2(d+1)\varepsilon}{1-2d\varepsilon}\le\delta.
+\]
+
+Dividing an unconditional error estimate by $\Prob(A)$ would cost a factor of order $\sqrt n$. Instead, given $A$ we have $n+K$ independent uniform points on the disjoint union of intervals of lengths $u_j$ \cite[Proposition~3.8]{LP}. A prefix of length $v$ has a binomial count of mean $v$. Its centred log moment generating function is at most $v(e^z-1-z)\le vz^2/[2(1-|z|)]$ for $|z|<1$. For $k=k_{ij}>0$ use the prefixes $v=k\pm n\varepsilon$, omitting a nonpositive lower endpoint. The upper endpoint lies before $u_j$. A late arrival requires a deficit of at least $n\varepsilon$ at the upper endpoint, and an early one requires the corresponding excess at the lower endpoint. As $v=O(n)$, the same exponential bound gives
+$\Prob(E_i^c\mid A)\le C e^{-c n\delta^2}$.
+When the bound is below one, compare the two mixtures to $\mathcal L(Y\mid A)$. Otherwise the trivial bound suffices. This proves \eqref{precisiondisplay} for fixed totals.
+
+\subsection*{A bounded test that detects the difference in variance}
+
+Choose a row vector $w$ such that $\ell=wH$ satisfies
+$\sum_j\ell_j^2(p_j-q_j)\ne0$. Set $\mu=\ell p=\ell q$ and $Z_s=\exp[s(wHN-m\mu)]$. Write $\E_x Z_s=\exp[m F_x(s)]$, where
+\[
+ F_x(s)=
+ \begin{cases}
+  \sum_j x_j(e^{s\ell_j}-1)-s\mu & \text{for Poisson counts},\\
+  \log\big(\sum_j x_j e^{s\ell_j}\big)-s\mu & \text{for fixed totals}.
+ \end{cases}
+\]
+Uniformly on the two balls,
+\[
+ F_x(s)=s(\ell x-\mu)+\tfrac12 s^2 v_x+O(s^3),
+\]
+where $v_x=\sum_j x_j\ell_j^2$ in the first plan and $v_x=\sum_j x_j\ell_j^2-(\ell x)^2$ in the second. At the centres the variance difference is the same in both plans. Label the balls $+$ and $-$ in decreasing order of centre variance. By continuity their variance ranges stay separated for small $\delta_0$. Since $|\ell x-\mu|\le\delta\norm{\ell}_1$, first taking $K'$ large and then reducing $\delta_0$ and increasing $m$ gives, for $s=K'(\delta+m^{-1/2})$,
+\[
+ \inf_+ F_x(s)-\sup_- F_x(s)\ge c s^2,\qquad
+ |F_x(s)|+|F_x(2s)|\le C s^2 .
+\]
+Let $u'=ms^2$ and $W=e^{-D u'} Z_s$. The expectation gap for $W$ is at least
+$e^{-(D+C)u'}(1-e^{-cu'})$.
+Replacing $W$ by $\min(1,W)$ costs at most $\E W^2\le e^{-(2D-C)u'}$ on the high side. As $u'\ge(K')^2$, a fixed large $D$ makes this cost at most half the gap. Use \eqref{center} with the appropriate sign and $u'\le 2(K')^2(m\delta^2+1)$ to get \eqref{preciselower}. This completes the proof of Theorem~\ref{precision}.
+
+\paragraph{Exact real reports.}
+For a real matrix $A$ the relevant subspace is the real span of the integer solutions of $Az=0$. Its orthogonal complement has an integer basis. With those vectors as rows of $H$, the equality $AN=AN'$ holds exactly when $HN=HN'$ for count vectors. The countable images therefore determine one another. A row with rationally independent entries can preserve all counts if reported exactly. Rounding would require a separate model.
+
+\section{A random total with known mean}\label{sec:known}
+
+We return to the two histograms. Throughout this section $T\sim\Pois(t)$ with $t$ known. Both true margins may vary. Our test uses the variation in $1/T$ on positive totals. The main issue in proving optimality is to find a single pair of priors that works across all likely totals.
+
+\subsection*{Using two ranges of totals}
+
+Fix a cell $(i,j)$ where $p$ and $q$ differ. Its probability ranges are separated for small $\delta$. Set $U=R_i C_j/T^2$ for $T>0$ and $U=0$ otherwise. By \eqref{prod}, for $n>0$,
+\[
+ \E_x[U\mid T=n]=(1-1/n)r_i(x)c_j(x)+x_{ij}/n .
+\]
+Use the two bands $B_\pm=\{n:\sqrt t\le\pm(n-t)\le2\sqrt t\}$. Write $w(n)=1-1/n$ there, set $w=0$ off the bands, and put
+\[
+ b_\pm=\E[w(T)\ind_{B_\pm}(T)],\qquad
+ g=b_+\ind_{B_-}-b_-\ind_{B_+}.
+\]
+The Poisson central limit theorem gives a strictly positive limit for each $b_\pm$. Moreover $|g|\le1$ and $\E[g(T)w(T)]=0$. Denote by $\E_{\pm,w}$ the band averages weighted by $w$ and normalized. Then
+\[
+ \E_x[g(T)U]=x_{ij}\,b_+ b_-
+ \left(\E_{-,w}\frac1{T-1}-\E_{+,w}\frac1{T-1}\right).
+\]
+Every pair of totals in the two bands differs by between $2\sqrt t$ and $4\sqrt t$, and each is of order $t$. For independent draws $T_-,T_+$ from the two weighted bands the difference of reciprocals is the gap between totals divided by $(T_--1)(T_+-1)$. Its expectation is of order $t^{-3/2}$. Equation~\eqref{center} gives the lower bound.
+
+\subsection*{An identity for the law of the observed counts}
+
+Set $D=p-q$. Choose one cell $o$ and use the remaining cell coordinates for perturbations $v$, setting $v_o=-\sum_{h\ne o}v_h$. Define
+\[
+ x_s=q+sD+v,\qquad 0\le s\le1 .
+\]
+Work on a small open coordinate cube around zero whose closure keeps both endpoints in their allowed sets and the entire segment positive. Introduce formal variables $z_{ij}=\xi_i\eta_j$ and write $x\cdot z=\sum_{ij}x_{ij}z_{ij}$. For a given $n$ the generating polynomial
+\[
+ K_s(v)=(x_s\cdot z)^n
+\]
+has the conditional report probabilities as coefficients in $\xi,\eta$. The $\ell^1$ norm of its coefficient vector is one.
+
+The product $z_{ij}z_{kl}$ is unchanged by exchanging the two column indices. Since $D$ has zero row and column sums, we can also subtract $z_o$ in each factor after this exchange. Thus
+\begin{equation}\label{swap}
+ (D\cdot z)(x_s\cdot z)
+ =\sum_{i,j,k,l}D_{ij}(x_s)_{kl}
+              (z_{il}-z_o)(z_{kj}-z_o).
+\end{equation}
+Indeed the two linear correction terms vanish on summing over $j$ and $i$, respectively, and the constant correction contains $\sum D_{ij}=0$.
+
+Let $\partial_h$ denote differentiation in $v_h$ for $h\ne o$ and put $\partial_o=0$. Since $\partial_h(x_s\cdot z)=z_h-z_o$, multiplying \eqref{swap} by $n(x_s\cdot z)^{n-2}$ gives, for $n\ge2$,
+\begin{equation}\label{op}
+ \frac{\partial K_s}{\partial s}=\frac{1}{n-1}L_s K_s,\qquad
+ L_s=\sum_{i,j,k,l}D_{ij}(x_s)_{kl}\partial_{il}\partial_{kj}.
+\end{equation}
+Thus a change in association can be expressed using second derivatives in the allowed perturbation directions. The dependence on sample size is explicit.
+
+\subsection*{Priors chosen before observing the total}
+
+Take a smooth probability density $f$ supported inside the cube. Specifically, take a product of rescaled copies of
+$\exp[-1/(1-u^2)]\ind_{\{|u|<1\}}$, extended by zero and normalized. Define
+\[
+ L_s^* f=\sum_{i,j,k,l} D_{ij}\partial_{il}\partial_{kj}
+                      \big((x_s)_{kl} f\big),
+ \qquad h=\int_0^1 L_s^* f\,ds.
+\]
+Here the derivatives act on the coefficient as well as on the density. There are no boundary terms, so $\int h=0$. We also have
+\[
+ \int_{\{f>0\}} h^2/f<\infty,\qquad
+ \sup_{r',s\in[0,1]}\norm{L_{r'}^*L_s^*f}_1<\infty .
+\]
+In fact all derivatives of the bump up to order four divided by the bump grow at most as powers of inverse distance to its boundary. Its exponential decay dominates each such power. The coefficients of $L_s$ are affine, uniformly bounded on the cube, and $h$ vanishes where $f=0$.
+
+Integrate \eqref{op} in $s$ and transfer the derivatives to $f$ by integration by parts. Write $K_s=K_0+\int_0^s\partial_{r'}K_{r'}\,dr'$ in the result and repeat. Coefficient by coefficient this gives
+\begin{align}
+ \int(K_1-K_0)f\,dv
+ &=\frac{1}{n-1}\int K_0 h\,dv +\mathcal R_n,\label{adj}\\
+ \mathcal R_n
+ &=\frac{1}{(n-1)^2}\int_0^1\int_0^s
+             \int K_{r'} L_{r'}^* L_s^*f\,dv\,dr'\,ds .\notag
+\end{align}
+The coefficient norm $\norm{\mathcal R_n}_1$ is $O((n-1)^{-2})$ since $\norm{K_{r'}}_1=1$. The growing number of count vectors costs no additional factor.
+
+Use density $f$ at the alternative endpoint. At the null endpoint use the positive part of $F=f+h/(t-1)$, normalized to integrate to one. This changes $F$ by $O(t^{-2})$ in $L^1$. Indeed $\int F=1$ and, where $F<0$, $|h|/(t-1)>f>0$, so
+\[
+ \int F_-\le(t-1)^{-2}\int_{\{f>0\}}h^2/f .
+\]
+The normalization costs the same mass again. Neither prior depends on $n$. By \eqref{adj}, on the range $t/2\le n\le 2t$ the conditional mixture laws are within
+\[
+ C\left(\left|\frac1{n-1}-\frac1{t-1}\right|+t^{-2}\right)
+ \le C'\frac{|n-t|+1}{t^2}
+\]
+in total variation. Both mixtures have the same total law. Average over that law, using $\E|T-t|\le\sqrt t$ and exponentially small tails outside the range by the Poisson moment generating function. This proves the upper bound $O(t^{-3/2})$ by \eqref{tv}.
+
+The term $1/(t-1)$ cancels the leading change at the expected total. Its mismatch with $1/(n-1)$ is exactly on the scale exploited by the test. A fixed-total experiment allows the mixing construction of Section~\ref{sec:skip} to be tailored to that one total.
+
+\section{Knowing one or both true margins}
+
+\subsection*{One true margin}
+
+Suppose the row probabilities $r$ are known. For a differing cell $(i,j)$ and $T=n>0$ let
+\[
+ g_n=\ind_{\{R_i>nr_i\}}-\Prob\{\Bin(n,r_i)>nr_i\}.
+\]
+Given $R_i=k$ and $T=n$, the expected column count is
+$k x_{ij}/r_i+(n-k)(c_j(x)-x_{ij})/(1-r_i)$. Consequently
+\begin{equation}\label{onerow}
+ \E_x[g_n C_j/n\mid T=n]=
+ \frac{\E[(R_i-nr_i)_+\mid T=n]}{n r_i(1-r_i)}
+                         (x_{ij}-r_i c_j(x)).
+\end{equation}
+The prefactor is of order $n^{-1/2}$ by the binomial central limit theorem. Convergence of the standardized first absolute moment follows from the bounded second moment. The last factor has disjoint ranges in the two balls for small $\delta$, since the centres have the same column probabilities. The statistic $g_n C_j/n$ is bounded by one. In the Poisson plan use it only for $t/2\le T\le 2t$ and set it to zero otherwise. The total has the same law on both sides, so \eqref{center} proves the asserted gains.
+
+For the upper bound, reserve mass $\epsilon>0$ in one row, initially split uniformly across the $b$ columns. This is possible at both centres by positivity. Replace this part by $\epsilon W$ in the same row, with $W$ uniform on the probability simplex of dimension $b-1$. Take $\epsilon<\delta$ small enough that the residual table at either centre remains positive. The resulting priors preserve every row probability and stay in their respective balls.
+
+Given $T=n$, the number of draws from the reserved part is $K\sim\Bin(n,\epsilon)$, independent of $W$. Mix over $W$. The reserved column counts are then uniform over nonnegative integer vectors summing to $K$. Indeed for each such vector $z$, integrating the multinomial mass gives
+\[
+ \frac{K!}{\prod_j z_j!}(b-1)!
+     \frac{\prod_j z_j!}{(K+b-1)!}
+ =\binom{K+b-1}{b-1}^{-1},
+\]
+by successive beta integrals.
+
+Conditional on $K$, couple the remaining $n-K$ draws by using identical row labels and choosing column labels from the respective residual conditional distributions. The two residual tables agree in both margins after normalization because we removed the very same mass from both. Thus the row counts agree and the column difference $\Delta$ is a sum of independent, centred, bounded vectors. By the second moment bound,
+$\E[\norm{\Delta}_1\mid K]\le C\sqrt n$.
+Conditional on these residual draws, the report laws differ only by translating the uniform reserved column counts. Transferring one unit from one coordinate to another loses the fraction of vectors whose donor coordinate is zero, namely $(b-1)/(K+b-1)$. Since $\Delta$ sums to zero it takes $\norm{\Delta}_1/2$ such transfers to realize it. By the triangle inequality the distance is at most
+\[
+ \min\left(1,\frac{(b-1)\norm{\Delta}_1}{2(K+b-1)}\right).
+\]
+Averaging over the coupling gives an upper bound on total variation by convexity. On $K\ge n\epsilon/2$ the average contribution is $O(n^{-1/2})$, and the other event has exponentially small probability. The priors do not depend on $n$, so averaging over the Poisson total gives $O(t^{-1/2})$ as well. Use \eqref{tv}. Interchanging rows and columns covers the other choice of known margin.
+
+\subsection*{Both true margins}
+
+For $T=n>0$ take
+\[
+ f=\cos\big((R_i+C_j-n(r_i+c_j))/\sqrt n\big).
+\]
+Its conditional expectation tends uniformly to $\exp(-\sigma_x^2/2)$, where
+\[
+ \sigma_x^2=r_i(1-r_i)+c_j(1-c_j)+2(x_{ij}-r_i c_j).
+\]
+Indeed the centred one-object sum of the two indicators has absolute value at most two. Its characteristic function at $1/\sqrt n$ is
+$1-\sigma_x^2/(2n)+O(n^{-3/2})$ uniformly. Raise this to power $n$ and take real parts. The distinct cell probabilities at our centres yield a fixed gap for small $\delta$. Setting $f=0$ when $T=0$ gives the same conclusion for a Poisson total. Apply \eqref{center}. The upper bound $1-\alpha$ on the gain completes Theorem~\ref{main}.
+
+For \eqref{ex}, the two centre variances are $1/2$ and $3/4$. Accordingly the difference in limiting cosine expectations is $e^{-1/4}-e^{-3/8}$. This simple test makes the scale of the last row concrete. A much stronger design is possible if one can keep one more count. Saving $N_{11}$ lets us use the midpoint $5/16$ as a threshold on $N_{11}/n$ or $N_{11}/t$. For $\delta<1/16$ both error probabilities then decay exponentially by binomial or Poisson concentration, even with both margins free.
+
+\section{A finite information bound from exchanging labels}\label{sec:fisher}
+
+Another use of the exchange in \eqref{swap} clarifies why a single report with calibrated margins carries limited information. The next result holds at each sample size.
+
+\begin{proposition}\label{fisher}
+Let $x$ lie on a differentiable path of strictly positive probability tables with fixed row and column probabilities, and let $D$ be the path derivative at $x$. Define
+\[
+ A=\sum_{ij}\frac{D_{ij}^2}{x_{ij}},
+ \qquad
+ B=\frac12\sum_{i,j,k,l}
+ \frac{(D_{ij}x_{kl}+x_{ij}D_{kl})^2}{x_{il}x_{kj}}.
+\]
+For $n\ge1$ the Fisher information $I_n$ in the two histograms for the path parameter satisfies
+\[
+ I_n\le\frac{nAB}{B+(n-1)A}
+ \le \frac{A}{n}+\left(1-\frac1n\right)B ,
+\]
+with zero bounds when $D=0$. At independence $I_n=A$ for every $n$.
+\end{proposition}
+
+\begin{proof}
+For one label pair $Z=(i,j)$ put $u(Z)=D_{ij}/x_{ij}$. The complete score is $S=\sum_{a'=1}^n u(Z_{a'})$. Differentiating the finite sum of probabilities over samples with a given report shows that its score is $\E[S\mid M]$. Hence $I_n=\E[\E[S\mid M]^2]$. For $n=1$ the report gives the pair. Assume $n\ge2$ and $D\ne0$.
+
+For two draws define the symmetric kernel
+\[
+ J((i,j),(k,l))=\frac{D_{il}x_{kj}+x_{il}D_{kj}}{2x_{ij}x_{kl}}.
+\]
+Exchanging their column labels preserves $M$. Changing summation variables in the expectation against any function of $M$ gives
+\[
+ \E[J(Z_1,Z_2)\mid M]=\E[(u(Z_1)+u(Z_2))/2\mid M].
+\]
+Thus $S_2=\frac{2}{n-1}\sum_{a'<b'} J(Z_{a'},Z_{b'})$ has the same conditional expectation as $S$. For fixed $Z_1$ the mean over $Z_2$ is zero by the zero row and column sums of $D$. Consequently different pairs are orthogonal even when they share an index, and every pair is orthogonal to every one-object score. Relabelling gives $2\E J^2=B$. It follows that
+\[
+ \E S^2=nA,\qquad \E S_2^2=\frac{nB}{n-1},\qquad \E[SS_2]=0.
+\]
+Conditioning $\lambda S+(1-\lambda)S_2$ on $M$ contracts its squared norm. Minimizing $\lambda^2nA+(1-\lambda)^2nB/(n-1)$ gives the first bound. Taking $\lambda=1/n$ gives the second.
+
+At independence $x_{ij}x_{kl}=x_{il}x_{kj}$, so $B=A$ by expanding the square and using $\sum D_{ij}=0$. With $\lambda=1/n$ the combination is exactly
+$n^{-1}\sum_{ij} R_i C_j u(i,j)$, already a function of $M$. Both inequalities are equalities.
+\end{proof}
+
+For the path $q+s(p-q)$ in \eqref{ex}, $A=1/4$ at $s=0$. The full table has information $n/4$ there, while the two histograms have $1/4$. This local calculation and the testing bounds address distinct design choices. Keeping the association in a single cell can be decisive even when the two histograms determine the entire table at the level of probability laws.
+
+\par\medskip\noindent\makebox[\linewidth]{\parbox{.81\linewidth}{\centering\small\hyphenpenalty=10000\relax AI disclosure. Codex assisted with lean 4 computation checks, literature searches and manuscript Paraphrasing.}}\par
+
+\begin{thebibliography}{9}
+
+\bibitem{BH}
+Z. Bai and T. Hsing (2005).
+\href{https://doi.org/10.1007/s00440-004-0384-5}{The broken sample problem}.
+\emph{Probability Theory and Related Fields} \textbf{131}, 528--552.
+
+\bibitem{BSS}
+H. Bi, B. Schmitzer and T. D. Stier (2026).
+\href{https://arxiv.org/abs/2602.09833}{Density estimation from batched broken random samples}.
+arXiv 2602.09833.
+
+\bibitem{DS}
+P. Diaconis and B. Sturmfels (1998).
+\href{https://doi.org/10.1214/aos/1030563990}{Algebraic algorithms for sampling from conditional distributions}.
+\emph{Annals of Statistics} \textbf{26}, 363--397.
+
+\bibitem{JWX}
+S. Jiao, Y. Wu and J. Xu (2026).
+\href{https://arxiv.org/abs/2503.14619v2}{The broken sample problem revisited: Proof of a conjecture by Bai-Hsing and high-dimensional extensions}.
+arXiv 2503.14619v2.
+
+\bibitem{LP}
+G. Last and M. Penrose (2017).
+\href{https://doi.org/10.1017/9781316104477}{\emph{Lectures on the Poisson Process}}.
+Cambridge University Press, online edition.
+
+\bibitem{SKSS}
+M. J. Schervish, J. B. Kadane, T. Seidenfeld and R. B. Stern (2025).
+\href{https://doi.org/10.1093/biomet/asaf064}{Information lost by conditioning on the random margins in a two-by-two table}.
+\emph{Biometrika} \textbf{112}, asaf064.
+
+\bibitem{Tsy}
+A. B. Tsybakov (2009).
+\href{https://doi.org/10.1007/b13794}{\emph{Introduction to Nonparametric Estimation}}.
+Springer.
+
+\bibitem{Vardi}
+Y. Vardi (1996).
+\href{https://doi.org/10.1080/01621459.1996.10476697}{Network tomography: Estimating source-destination traffic intensities from link data}.
+\emph{Journal of the American Statistical Association} \textbf{91}, 365--377.
+
+\end{thebibliography}
+\end{document}

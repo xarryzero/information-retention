@@ -1,0 +1,725 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=23.5mm,right=23.5mm,top=22mm,bottom=23.5mm]{geometry}
+\ifdefined\XeTeXversion\else\usepackage[T1]{fontenc}\usepackage{lmodern}\fi
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+
+\definecolor{NoteInk}{RGB}{21,52,80}
+\definecolor{NoteLink}{RGB}{15,74,108}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NoteLink,citecolor=NoteLink,urlcolor=NoteLink,
+  pdfauthor={Kaizhe Zhang and Mingkang Zhao},pdftitle={Why the quotient matters when testing by remainders One Poisson sum at unknown brightness},pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{2.7em}
+\setlength{\parindent}{1.35em}
+\setlength{\footskip}{26pt}
+\clubpenalty=7500
+\widowpenalty=7500
+\displaywidowpenalty=5000
+\raggedbottom
+\AddToHook{env/thebibliography/begin}{\small\raggedright}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.85ex \@plus -.7ex \@minus -.2ex}{1.25ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{NoteInk}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2.3ex \@plus -.55ex \@minus -.2ex}{.9ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries\color{NoteInk}}}
+\renewcommand{\@maketitle}{%
+  \newpage\begingroup\centering
+  {\fontsize{17.4}{21.4}\selectfont\bfseries\color{NoteInk}\@title\par}
+  \vspace{10pt}\@author\par
+  \vspace{6pt}{\color{NoteInk}\hrule height .5pt}\endgroup}
+\makeatother
+\renewenvironment{abstract}{\par\vspace{10pt}\begingroup\small\noindent
+  \textbf{\textcolor{NoteInk}{Abstract.}}\enspace\ignorespaces}%
+  {\par\endgroup\vspace{3pt}}
+\newcommand{\NoteAuthor}{%
+  {\large Kaizhe Zhang\textsuperscript{1,*}\quad and\quad
+   Mingkang Zhao\textsuperscript{2}\par}
+  \vspace{5pt}
+  {\fontsize{9}{11.3}\selectfont
+  \textsuperscript{1}School of Energy and Environment, City University of Hong Kong,\\
+  Tat Chee Avenue, Kowloon, Hong~Kong~SAR,~China\par
+  \vspace{2pt}
+  \textsuperscript{2}School of Physics and Astronomy, Sun Yat-sen University,\\
+  2 Daxue Road, Zhuhai 519082, Guangdong,~China\par
+  \vspace{4pt}
+  \textsuperscript{*}Correspondence \href{mailto:kaizzhang9-c@my.cityu.edu.hk}{kaizzhang9-c@my.cityu.edu.hk} (K.Z.)\qquad
+  \href{mailto:zhaomk5@mail3.sysu.edu.cn}{zhaomk5@mail3.sysu.edu.cn} (M.Z.)\par
+  K.Z. \href{https://orcid.org/0009-0007-5676-122X}{ORCID 0009-0007-5676-122X}\qquad
+  M.Z. \href{https://orcid.org/0009-0003-4485-8092}{ORCID 0009-0003-4485-8092}\par}}
+
+\title{Why the quotient matters\\when testing by remainders\\[3pt]
+\large One Poisson sum at unknown brightness}
+\author{\NoteAuthor}
+\date{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Cset}{\mathcal C}
+\newcommand{\Hset}{\mathcal H}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tv}{d_{\rm TV}}
+\DeclareMathOperator{\Pois}{Pois}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\sgn}{sgn}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+An instrument stores one integer sum of independent Poisson counts.
+The overall brightness is unknown and some channels may disappear.
+When the drift stays away from zero, we determine the limiting
+power guaranteed against all sufficiently bright alternatives at
+a fixed false alarm level. At each large absolute mean, compare
+all shapes at that same mean using the drift sign and the actual
+distribution of the remainder. The lower limit of these optimal
+powers is the answer. Two null families can have the same convex
+hull and the same set of limiting remainder laws for every fixed
+modulus, yet give opposite answers to a test design question.
+At a 5\% false alarm level the power guarantee is below 78.5\%
+for one family and above 80.5\% for the other. The quotient of the
+stored integer tells us which rare channels could matter together.
+\end{abstract}
+
+\section{What is lost by listing the possible remainders?}
+
+Suppose a counter adds two for one type of photon and one for
+another. If the second type has expected count $\theta$, the
+chance of an odd final reading is $(1-e^{-2\theta})/2$.
+This follows by averaging $(-1)^N$ for $N\sim\Pois(\theta)$.
+The main channel can be arbitrarily bright without erasing that
+information. A weak channel whose rate is allowed to approach zero
+can keep $\theta$ near one as the brightness increases.
+
+A natural way to describe such a counter is to list all the limiting
+laws of its remainder at high brightness. But two laws on the list
+might occur at very different sizes of the reading. If we know which
+ones can occur together at a given size, we may be able to interpret
+the same remainder differently in different ranges. We will show
+exactly how to make the comparison and give a case in which it
+changes whether a power target can be reached.
+
+\subsection*{The observation and the guarantee}
+
+Fix a nonempty finite set $\K\subset\Z\setminus\{0\}$ of possible
+increments. At brightness $t>0$ and shape
+$\lambda=(\lambda_k)_{k\in\K}\in[0,\infty)^{\K}$ the only observation is
+\[
+              S=\sum_{k\in\K} k Z_k,\qquad
+              Z_k\sim\Pois(t\lambda_k)\quad\text{independently}.
+\]
+The counter is exact, with no saturation. Neither $t$ nor the total
+photon count is reported. Write
+\[
+ b=b(\lambda)=\sum_k k\lambda_k,\qquad
+ v=v(\lambda)=\sum_k k^2\lambda_k.
+\]
+The mean of $S$ is $tb$ and its variance is $tv$.
+The null and alternative sets of shapes $\Cset,\Hset$ are nonempty
+and compact. We assume
+\begin{equation}\label{drift}
+ b_*=\min_{\lambda\in\Cset\cup\Hset}|b(\lambda)|>0 .
+\end{equation}
+The lattice span $g(\lambda)=\gcd\{|k|:\lambda_k>0\}$ may vary.
+These two features distinguish the present problem from one with a
+common span but possible zero drift. A nonzero drift lets the reading
+locate its own mean to small relative error. A changing span allows
+the remainder to carry information at that mean.
+
+A rule $\phi:\Z\to[0,1]$ rejects the null with probability
+$\phi(S)$. Fix $0<\alpha<1$ and an alternative brightness floor $L>0$.
+Our objective is
+\begin{equation}\label{value}
+ V(L)=\sup_{\phi}\left\{
+  \inf_{\lambda\in\Hset,\,t\ge L}\E_{\lambda,t}\phi(S):
+  \sup_{\lambda\in\Cset,\,t>0}\E_{\lambda,t}\phi(S)\le\alpha
+ \right\}.
+\end{equation}
+Brightness ranges independently under the two hypotheses. The rule
+may depend on $L$ but must work at all allowed brightnesses, including
+arbitrarily small null brightness. The limit $V_\infty$ exists by
+monotonicity.
+
+\subsection*{Comparing shapes at the same absolute mean}
+
+Fix a positive integer $M$ divisible by $|k|$ for every $k\in\K$.
+Let $\pi(t,\lambda)$ be the actual law of $S\bmod M$, represented
+on $\{0,\ldots,M-1\}$. For $a>0$ give each shape brightness
+$t=a/|b|$. With $f$ a table of rejection probabilities indexed by
+a sign and a remainder, put
+\begin{align}
+ T_a(f,\lambda)
+   &=\sum_{j=0}^{M-1}\pi_j(a/|b|,\lambda) f_{\sgn b,j},\label{table}\\
+ W(a)&=\max_{f\in[0,1]^{2M}}\left\{
+       \min_{\lambda\in\Hset} T_a(f,\lambda):
+       \max_{\lambda\in\Cset} T_a(f,\lambda)\le\alpha\right\}.
+       \label{local}
+\end{align}
+The extrema exist by compactness and continuity. For instance the
+probabilities $\pi_j$ are continuous by the finite Fourier formula
+below. The table has $2M$ entries even if there are infinitely many
+constraints on them. The modulus itself can be large.
+
+\begin{theorem}\label{main}
+Under \eqref{drift},
+\[
+                   V_\infty=\liminf_{a\to\infty} W(a).
+\]
+More precisely, for all sufficiently large $L$,
+\begin{equation}\label{bounds}
+  \inf_{a\ge b_*L/2}W(a)-\frac{C}{\sqrt L}
+           \ \le\ V(L)\ \le\ \liminf_{a\to\infty}W(a).
+\end{equation}
+The upper bound holds for every $L>0$. The constant may depend on
+the shape sets, the increments, $M$ and $\alpha$.
+\end{theorem}
+
+The test does not observe the absolute mean in \eqref{table}.
+The actual rule will choose a table from the observed integer alone.
+The error term in \eqref{bounds} compares $V(L)$ with the displayed
+tail infimum. It does not impose a rate at which the tail infimum
+approaches its limit.
+
+\paragraph{Context.}
+Duval and Hoffmann \cite{DHoff} study estimation of the rate of a
+symmetric compound Poisson process observed at different time scales.
+Here we have a single reading and seek to discriminate shapes.
+The arithmetic structure of integer sums matters. Daskalakis
+et al.\ \cite[Theorem 1.2 in the full version]{DDO} approximate
+high-variance sums of independent bounded integer variables by a
+scaled discretized normal plus an independent remainder.
+Periodic factors also enter the local expansions of Dolgopyat and
+Hafouta \cite[Theorem 2.1 and (6.1) in the author version]{DH}.
+For a single Poisson count, adding uniform noise and rounding back
+are standard ways to compare Poisson and Gaussian experiments
+\cite[Theorems 3.1 and 3.2]{Ouimet}. We give a direct version for
+a fixed modulus and the true remainder of a weighted Poisson sum.
+The testing question is how to use that comparison when the nuisance
+scale is hidden and the shape may change with the scale.
+
+\section{Separating a normal reading from its remainder}
+
+Write $\tv$ for total variation distance, the supremum of the
+difference in expectation over tests with values in $[0,1]$.
+The next result is uniform even when some expected counts stay
+bounded and others diverge. No drift assumption is needed here.
+
+\begin{lemma}\label{split}
+Let $Z_k$ be independent Poisson counts with arbitrary means $y_k\ge0$,
+and set
+\[
+ S=\sum_k k Z_k,\quad \mu=\sum_k k y_k,\quad
+ \sigma^2=\sum_k k^2y_k>0,\quad R=S\bmod M .
+\]
+Take $U$ independent uniform on $[-M/2,M/2)$. Let $G$ have law
+$\mathcal N(\mu,\sigma^2)$, independent of $R$. Then
+\begin{equation}\label{approx}
+ \tv\big(\Law(S+U,R),\Law(G,R)\big)\le C/\sigma
+\end{equation}
+with $C$ depending only on $\K,M$. Conversely, rounding $G$ to the
+nearest integer congruent to $R$ modulo $M$ gives a law within
+$C/\sigma$ of $\Law(S)$.
+\end{lemma}
+
+\begin{proof}
+The same rounding recovers $S$ almost surely from $(S+U,R)$.
+Applying this fixed map cannot increase total variation, so it
+suffices to prove \eqref{approx}. We may assume $\sigma$ is large,
+increasing $C$ to cover bounded $\sigma$.
+
+\paragraph{One count supplies the smoothing.}
+First take $N\sim\Pois(x)$, $x\ge1$, with masses $p_n$ (zero for $n<0$), and write
+$g_x$ for the normal density with mean and variance $x$. We use
+\begin{equation}\label{poisson}
+               \sum_{n\in\Z}|p_n-g_x(n)|\le C/\sqrt x.
+\end{equation}
+Here is a verification. For $x/2\le n\le3x/2$ write
+$z=(n-x)/\sqrt x$. Stirling's formula gives
+\[
+ p_n=\frac{1+O(1/n)}{\sqrt{2\pi n}}\,
+        \exp[-x\,h(n/x)],\qquad h(s)=s\log s-s+1 .
+\]
+The quadratic Taylor approximation at one gives
+$|x h(n/x)-z^2/2|\le C|z|^3/\sqrt x$ and
+$x h(n/x)\ge c z^2$ with $c>0$. The two prefactors differ by
+$O((1+|z|)/x)$. The mean value theorem for the exponential bounds
+the mass difference by $Cx^{-1}(1+|z|^3)e^{-c' z^2}$ for some
+$c'>0$. Summation on the grid of spacing $1/\sqrt x$ gives the
+claimed order. Outside this range both tails are exponentially
+small, by the Poisson exponential moment $\exp(x(e^s-1))$ at
+$s=\log(1/2),\log(3/2)$ and a Gaussian tail integral.
+
+For a positive integer $m$, add an independent uniform on
+$[-m/2,m/2)$ to $N$ and keep $N\bmod m$. In remainder class $r$
+the joint density on the cell centered at $n\equiv r\pmod m$
+is $p_n/m$. Compare with the density $g_x(w)/m$ on that cell.
+The total absolute error over all cells and classes is bounded by
+\[
+             \sum_n |p_n-g_x(n)| + m\int_{\R}|g_x'(w)|\,dw
+                   \le C_m/\sqrt x .
+\]
+Indeed the cells tile the line separately in each class.
+Thus we can replace the pair by a normal observation and an
+independent uniform remainder. By taking the remainder marginal
+in the same bound we can then use the true remainder law at the
+same order of cost.
+
+Choose $k_0$ with $k_0^2y_{k_0}\ge\sigma^2/|\K|$.
+Use this one-count result with $x=y_{k_0}$ and $m=M/|k_0|$.
+Multiplying by $k_0$, with a reflection if needed, replaces
+$k_0 Z_{k_0}+U$ by an independent normal with the mean and
+variance of $k_0 Z_{k_0}$, keeping its actual remainder
+$k_0 Z_{k_0}\bmod M$. The error is $O(1/\sigma)$. Adding the
+remaining contributions in $\R$ and modulo $M$ cannot enlarge it.
+
+\paragraph{Separating the other remainders.}
+For $N\sim\Pois(x)$, a function $h$ on $\R$ with Lipschitz
+constant $A$ and an indicator $D$ of one residue class modulo $m$,
+\begin{equation}\label{cov}
+                    |\Cov(D(N),h(N))|\le 3A .
+\end{equation}
+For $x=0$ this is immediate. Otherwise the partial sums of
+$D(n)-1/m$ starting at zero have absolute value at most one.
+The sequence $q_n=p_n(h(n)-h(x))$, extended by $q_{-1}=0$,
+tends to zero and satisfies
+\[
+ \sum_{n\ge0}|q_n-q_{n-1}|
+ \le A\sum_{n\ge0}p_n|1-n/x|\,|n-x|+A=2A
+\]
+by $p_{n-1}=np_n/x$. Summation by parts bounds
+$|\E[(D(N)-1/m)(h(N)-h(x))]|$ by $2A$.
+Applied to $p_n$ alone it gives
+$|\E D(N)-1/m|\le \E|1-N/x|\le x^{-1/2}$.
+Since $|\E h(N)-h(x)|\le A\sqrt x$, this proves \eqref{cov}.
+
+Average any $[0,1]$-valued test of the pair over the normal already
+introduced. For each fixed remainder the resulting function of the
+remaining real sum has derivatives of orders $l=1,2,3$ bounded by
+$C_l\sigma^{-l}$, by integrating the absolute derivatives of the
+normal density. Now fix all contributions except one remaining count
+$Z_k$. Replace its remainder by an independent copy with the same
+law. The change in expectation is a sum over classes $r$ modulo
+$M/|k|$ of covariances as in \eqref{cov}. For each $r$ use the
+smoothed test with remainder contribution $kr\bmod M$ and real
+contribution $kN$. Its Lipschitz constant in $N$ is at most
+$C|k|/\sigma$. This costs $O(1/\sigma)$ in total for the fixed
+set of increments. The resulting remainder has the exact law of
+$R$ and is independent of the real sum.
+
+\paragraph{Completing the normal approximation.}
+Split each remaining Poisson count into independent counts of means
+$u\le1$ summing to its original mean. Replace them one at a time by
+independent normals with matching means and variances. Taylor
+expansion of the smoothed test through degree two about the mean
+cancels all terms up to that degree. Each pair of variables has
+combined third absolute central moment at most $Cu$, since the
+Poisson third raw moment is $u+3u^2+u^3$ and $u^{3/2}\le u$.
+The total cost is at most
+\[
+          C\sigma^{-3}\sum_k |k|^3 y_k\le C'/\sigma .
+\]
+The real sum is now normal with the desired parameters.
+\end{proof}
+
+We will also need uniform control when the brightness changes
+slightly. For any character $\chi$ of $\Z/M\Z$,
+\begin{equation}\label{fourier}
+ \E_{\lambda,t}\chi(S)
+       =\exp(t z_\chi),\qquad z_\chi=\sum_k\lambda_k(\chi(k)-1).
+\end{equation}
+Only finitely many roots of unity occur, so
+$|z_\chi|\le C_M(-\Re z_\chi)$ by the triangle inequality.
+The derivative with respect to $\log t$ has modulus at most
+$C_M u e^{-u}$, where $u=-t\Re z_\chi\ge0$. Finite Fourier
+inversion gives
+\begin{equation}\label{lip}
+      \tv(\pi(t,\lambda),\pi(t',\lambda))
+       \le C_M|\log(t'/t)|\qquad(t,t'>0).
+\end{equation}
+No minimum rate is required for an individual channel.
+
+\section{Why shapes must be compared at a common mean}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+On the two compact families, $v$ and $|b|$ are bounded above and
+away from zero. Write $b^*=\max|b|$ over their union.
+
+\paragraph{Upper bound.}
+Fix any $L>0$ and a level-$\alpha$ rule $\phi$ with guaranteed power
+$\gamma$. For $a\ge b^*L$ and each shape, average the rule over
+brightnesses
+\[
+                t=aD/|b|,\qquad
+                D\ \text{uniform on }[1,1+\delta],\quad 0<\delta\le1 .
+\]
+All these brightnesses are allowed. In particular, every alternative
+average is at least $\gamma$. This averaging is only for the proof.
+
+By Lemma~\ref{split} we can evaluate $\phi$ on a rounded normal with
+the given remainder at cost $O(a^{-1/2})$, uniformly in the shape
+and $D$. Conditional on $D$, the normal and the remainder are
+independent. Replace the remainder law by $\pi(a/|b|,\lambda)$ at
+cost $O(\delta)$ by \eqref{lip}. Keeping the mean $\sgn(b)aD$,
+replace the normal variance by $av/|b|$ at cost $O(\delta)$.
+Indeed the absolute integral of the derivative of the density with
+respect to log standard deviation is $\E|Z^2-1|\le2$ for standard
+normal $Z$.
+
+The real coordinate now has the law of a uniform variable on an
+interval of length $a\delta$ plus independent noise of expected
+absolute size $O(\sqrt a)$. A translation by $x$ changes this
+uniform law by at most $|x|/(a\delta)$ in total variation.
+Averaging first over the interval therefore lets us remove the noise
+at cost $O(1/(\delta\sqrt a))$. The remaining real coordinate has
+the same law for every shape of the same sign.
+
+For each sign and remainder, average $\phi$ at the rounded integer
+over this last uniform coordinate. This gives one table $f$ for all
+shapes. Its null expectations in \eqref{table} are at most
+$\alpha+\eta_a$ and its alternative expectations at least
+$\gamma-\eta_a$, where $\eta_a=O(a^{-1/4})$ is a nonnegative
+error bound obtained by taking $\delta=a^{-1/4}$ for large $a$.
+Multiplying $f$ by $\alpha/(\alpha+\eta_a)$ makes it feasible.
+Hence $W(a)\ge\gamma-o(1)$ for every sufficiently large $a$.
+Taking the lower limit and then the supremum over $\phi$ proves
+the upper bound.
+
+\paragraph{A rule using only the counter.}
+For each positive integer $j$ fix an optimal table for $W(j)$.
+Draw the independent $U$ from Lemma~\ref{split}, put $Y=S+U$,
+and keep $R=S\bmod M$. Reject with probability zero if
+$|Y|<b_* L/2$. Otherwise use the entry for $(\sgn Y,R)$ in the
+table at $j=\lceil |Y|\rceil$. Averaging over $U$ gives a rule of
+the exact form in \eqref{value}.
+
+If $t<b_*L/(4b^*)$, only the null applies. Then $|tb|<b_*L/4$,
+$\Var(Y)=tv+M^2/12=O(L)$, so crossing the cutoff costs probability
+$O(1/L)$ by Chebyshev's inequality. At all other brightnesses the
+joint law of $(Y,R)$ can be replaced by that of an independent
+normal and remainder at cost $O(L^{-1/2})$. In the replacement
+experiment write $Y$ for the normal. Except on an event of
+probability $O(1/t)$,
+\[
+                   |Y-tb|\le t|b|/2 .
+\]
+Here the sign is correct, and all alternatives pass the cutoff.
+For a retained $Y$ on this event, the law of $R$ and the one used
+to evaluate the table at $j$ differ by at most
+\[
+ C_M\left|\log\frac{j}{t|b|}\right|
+        \le C\frac{|Y-tb|+1}{t}
+\]
+by \eqref{lip} and $j\ge t|b|/2$. The expectation of the last
+bound is $O(L^{-1/2})$. This conditional comparison uses independence
+in the replacement experiment.
+
+Consequently the null error is at most $\alpha+C/\sqrt L$ and the
+guaranteed power is at least $\inf_{a\ge b_* L/2}W(a)-C/\sqrt L$.
+Multiplying rejection probabilities by $\alpha/(\alpha+C/\sqrt L)$
+restores the exact level and changes power by at most $O(L^{-1/2})$.
+This proves \eqref{bounds}. The tail infimum tends to the lower
+limit, proving the asserted identity.
+\end{proof}
+
+\paragraph{A useful check.}
+If every shape has the same span $g$, the residue law converges
+uniformly to the uniform law on the subgroup generated by $g$
+modulo $M$. Indeed in \eqref{fourier} each character trivial on the
+subgroup gives one. For any other character $\Re z_\chi$ is strictly
+negative for every shape and compactness bounds it away from zero.
+In this case a null and an alternative of the same sign force
+$V_\infty=\alpha$, by comparing their entries in \eqref{table}
+and using the constant test. The following example has positive
+drift throughout but several spans.
+
+\section{The same limiting remainders and different power}
+
+The alternative has just one shape. Every photon adds $14$ and
+the rate per unit brightness is one. Under the null, photons of
+a baseline channel add $126$ at rate one. Independently, rare
+photons arrive at rate $r$ per unit brightness. Their increments
+are independent copies of $3J$, where a choice of type
+$\epsilon\in\{+1,-1\}$ is fixed for the entire shape. The law is
+specified by
+\begin{equation}\label{rare}
+ 1\le J\le41,\qquad J\equiv\epsilon\pmod6,\qquad
+ \Law(J\bmod7)=\tfrac25\delta_0+\tfrac35\mathrm{Unif}(\Z/7\Z).
+\end{equation}
+The seven possible increments for each type are listed below.
+The bold entry has probability $17/35$ and each other entry $3/35$.
+\[
+\begin{array}{c@{\qquad}rrrrrrr}
+ \toprule
+ \epsilon &\multicolumn{7}{c}{\text{Rare increments}}\\
+ \midrule
+ +1 & 3 & \mathbf{21} &39&57&75&93&111\\
+ -1 & 15&33&51&69&87&\mathbf{105}&123\\
+ \bottomrule
+\end{array}
+\]
+Equivalently each entry is an independent Poisson channel of rate
+$r$ times its probability. This follows by splitting the rare count,
+or by multiplying the channel generating functions.
+
+Compare two compact null families.
+\begin{itemize}
+\item The \emph{interval family} permits $0\le r\le10^{-6}$ for
+type $+1$ and $0\le r\le10^{-10}$ for type $-1$.
+\item The \emph{sparse family} permits the baseline alone and the
+points
+\[
+       r_i=10^{-6-4i},\qquad \epsilon_i=(-1)^i,\qquad i=0,1,\ldots .
+\]
+\end{itemize}
+Both families have the same convex hull in the rate coordinates.
+The sparse family contains both ends of each segment. This remains
+true after normalizing each shape by its total rate, since the
+normalized point is a mixture of the baseline and the rare
+distribution with rare weight $r/(1+r)$. Both families have spans
+$126$ at $r=0$ and $3$ at $r>0$.
+
+\begin{theorem}\label{example}
+For each fixed positive integer $D$, the two null families give the
+same set of limiting laws of $S\bmod D$ along sequences $t\to\infty$
+of brightnesses and arbitrary sequences of allowed shapes.
+This also holds jointly for any finite list of moduli.
+Nevertheless at $\alpha=1/20$, with subscripts indicating the null family,
+\begin{equation}\label{contrast}
+  V_{\rm int}(L)\le\frac{332}{423}<0.785\quad(L>0),\qquad
+  V_{\rm sp}(10^6)>0.805 .
+\end{equation}
+\end{theorem}
+
+\paragraph{Agreement of the lists.}
+Pass to a subsequence on which the type is fixed and the expected
+rare count $\theta=tr$ converges in $[0,\infty]$. For any fixed
+modulus, \eqref{fourier} gives convergence of the baseline remainder
+to the uniform law on the subgroup generated by $126$. The rare
+remainder tends to its compound Poisson law at the limiting $\theta$
+when finite, and to the uniform law on the subgroup generated by
+the rare increments when $\theta\to\infty$. Indeed each nontrivial
+character on that subgroup has a strictly negative real exponent
+per rare event. The two parts are independent.
+Every finite positive $\theta$ occurs as a limit in the sparse
+family by taking $t=\theta/r_i$ along the desired parity.
+Use the baseline alone for zero and a fixed positive rate for
+infinity. This proves agreement, also for a finite list by taking
+its least common multiple.
+
+\paragraph{The three shared remainders.}
+We now work modulo $126$, a divisor of the general modulus $M$.
+The null reading is divisible by three. The alternative is supported
+on $14j\bmod126$, $0\le j\le8$. The common possibilities are
+$0,42,84$. Given $n$ rare photons, the sum of their $J$ values
+is $\epsilon n\bmod6$, and its probability of being $0\bmod7$ is
+\[
+                d_n=\frac{1+6(2/5)^n}{7}.
+\]
+Indeed a single uniform choice in \eqref{rare} makes the sum
+uniform modulo seven. For $N\sim\Pois(\theta)$ set
+\[
+ A_j(\theta)=\E[d_N\ind_{\{N\equiv j\pmod6\}}],\qquad j=0,2,4 .
+\]
+For type $+1$ the three probabilities in order are $A_0,A_2,A_4$,
+since dividing the shared remainders by three gives $0,14,28$.
+Type $-1$ interchanges the last two. We prove the following bounds
+at the end of the section.
+\begin{align}
+ \min\{A_0,(A_2+A_4)/2\} &>0.047 &&(\theta=5/2),\label{dense}\\
+ 0.3 A_2+A_4 &<0.0493 &&(\theta\ge0),\label{oriented}\\
+ A_2+A_4 &<0.049 &&(\theta\ge20).\label{tail}
+\end{align}
+
+\subsection*{Interval family. Both types compete at each large mean}
+
+We apply Theorem~\ref{main} with a common multiple $M$ of
+\emph{all} increments. Some of the rare increments do not divide
+$126$. We must therefore check that a finer remainder cannot help
+the test in the upper bound.
+
+Fix a large absolute mean $a$ and put $\theta=5/2$. For each type
+let $c_\epsilon=\E_\epsilon[3J]$ and choose
+\[
+          t_\epsilon=\frac{a-\theta c_\epsilon}{126},
+          \qquad r=\theta/t_\epsilon .
+\]
+These two null choices are allowed for all sufficiently large $a$.
+Both have mean $a$, as does the alternative at $t=a/14$.
+For a feasible table in \eqref{local} define
+\[
+       g_j=\frac{126}{M}\sum_{l=0}^{M/126-1}f_{+,j+126l},
+                 \qquad 0\le j<126 .
+\]
+As $a$ grows, the baseline becomes uniform modulo $M$ on the
+multiples of $126$ by \eqref{fourier}. Adding the independent
+rare contribution thus gives, up to vanishing total variation,
+uniform weights within each class modulo $126$.
+Under the alternative the same argument gives uniform weights
+on all multiples of $14$ modulo $M$. These errors are uniform
+over the tables since all entries lie in $[0,1]$.
+
+Average the two null constraints and drop the nonnegative terms
+outside the three shared classes. By \eqref{dense},
+\[
+         0.047\,(g_0+g_{42}+g_{84})\le 0.05+o(1).
+\]
+The alternative rejection probability is at most
+$(6+g_0+g_{42}+g_{84})/9+o(1)$. Hence the upper bound in
+\eqref{bounds} gives, for every finite $L$,
+\[
+            V_{\rm int}(L)\le\frac{6+50/47}{9}=\frac{332}{423}.
+\]
+This bounds every rule on the full integer.
+
+\subsection*{Sparse family. The quotient chooses between two rules}
+
+Write $B=\lfloor S/126\rfloor$. If $S$ is not divisible by three,
+reject. Among multiples of three, accept the null except on
+remainders $42$ and $84$. On these two, look for an index $i$ with
+\begin{equation}\label{interval}
+                       0.05/r_i\le B\le40/r_i .
+\end{equation}
+These intervals are disjoint since successive rates differ by a
+factor of $10^4$. Choose type $\epsilon_i$ if found and $+1$
+otherwise. For type $+1$ reject on $42,84$ with probabilities
+$0.3,1$ respectively. For type $-1$ use $1,0.3$. The choice uses
+only the quotient.
+
+Under the null with $\theta\le0.1$, rejection requires at least
+two rare photons, of probability at most
+$\E[N(N-1)]/2=\theta^2/2\le0.005$. For $\theta\ge20$ use
+\eqref{tail}. In the remaining case $0.1<\theta<20$, the true rate
+is some $r_i$ and $t\ge10^5$. Each rare increment is less than
+$126$, so $S/126$ has mean in $[t,t+20]$ and variance at most
+$t+20$. Chebyshev's inequality gives
+\[
+ \PP\{B\notin[t/2,2t]\}\le\frac{t+20}{(t/2-1)^2}<0.00005 .
+\]
+The unit allowance accounts for rounding down.
+Throughout $[t/2,2t]$ the quotient selects the correct type in
+\eqref{interval}. With the true type fixed in advance, the false
+alarm probability would be $0.3 A_2+A_4$. Adding the probability
+of a wrong choice and using \eqref{oriented} gives a bound of
+$0.04935$ without assuming independence of quotient and remainder.
+
+Under the alternative $S=14N$ with $N\sim\Pois(t)$. For each
+block $N=9B,\ldots,9B+8$, the rejection probabilities are
+\[
+              (0,1,1,0.3,1,1,1,1,1)
+       \quad\text{or}\quad
+              (0,1,1,1,1,1,0.3,1,1).
+\]
+Both have mean $73/90$. After subtracting this mean every prefix
+sum has absolute value at most $85/90$, including across blocks
+since each block sums to zero. Poisson masses are unimodal, so
+summation by parts bounds the deviation from $73/90$ by twice
+the largest mass. At a mode $n=\lfloor t\rfloor$, the masses at
+$n+j$, $0\le j\le\lfloor\sqrt t\rfloor$, are at least
+$(1+1/\sqrt t)^{-\sqrt t}\ge e^{-1}$ times the modal mass by the
+successive mass ratios. Thus the largest mass is at most $e/\sqrt t$.
+For $t\ge10^6$ the power is at least
+$73/90-2e/1000>0.805$. This proves \eqref{contrast} subject to the
+three bounds.
+
+\subsection*{Checking the three probability bounds}
+
+For \eqref{dense} put $x=5/2$ and $b_n=x^n/n!$.
+A rational lower bound for $A_j(x)$ is
+\[
+ \frac{\sum_{0\le n\le20,\ n\equiv j\bmod6} b_n d_n}
+ {\sum_{n=0}^{20} b_n + b_{21}/(1-x/22)} .
+\]
+The denominator bounds $e^x$ from above by the ratio of successive
+tail terms. Direct substitution gives more than $0.086$ for $j=0$
+and more than $0.04715$ for the average of $j=2,4$.
+
+For the other two bounds, first draw a count of mean $10\theta$
+from a Poisson law and retain each arrival independently with
+probability $1/10$. The retained count has the $\Pois(\theta)$ law.
+Conditional on the first count being $n$, let $K_n$ be this
+$\mathrm{Bin}(n,1/10)$ count and write
+\[
+ a_{n,j}=\E[d_{K_n}\ind_{\{K_n\equiv j\pmod6\}}]
+      =\frac{V_{n,j}+6U_{n,j}}{7\cdot50^n},\qquad 0\le j\le5 .
+\]
+Both initial vectors are $(1,0,0,0,0,0)$. The binomial recursion
+with and without the factor $(2/5)^{K_n}$ gives, cyclically,
+\[
+ V_{n+1,j}=45V_{n,j}+5V_{n,j-1},\qquad
+ U_{n+1,j}=45U_{n,j}+2U_{n,j-1}.
+\]
+In particular $a_{n+1,j}\le0.9a_{n,j}+0.1a_{n,j-1}$.
+Thus $\max_j(a_{n,j}+a_{n,j+2})$ cannot increase.
+
+For $0\le n\le100$ we have $0.3a_{n,2}+a_{n,4}<0.0493$, and
+at $n=100$ the maximum of the six pair sums is below $0.0487$.
+Here is the full integer check in Python.
+\begin{verbatim}
+V = U = [1, 0, 0, 0, 0, 0]
+for n in range(101):
+    D = 7 * 50**n
+    A = [V[j] + 6*U[j] for j in range(6)]
+    assert 1000*(3*A[2] + 10*A[4]) < 493*D
+    V = [45*V[j] + 5*V[j-1] for j in range(6)]
+    U = [45*U[j] + 2*U[j-1] for j in range(6)]
+for j in range(6):
+    assert 10000*(A[j] + A[(j+2) % 6]) < 487*D
+\end{verbatim}
+The pair bound covers all $n\ge100$, so averaging gives
+\eqref{oriented} for all $\theta$. When $\theta\ge20$, the
+probability that the first count is below 100 is at most
+$e^{-25}$ by the Poisson half-mean lower tail bound
+$\PP(\Pois(x)\le x/2)\le e^{-x/8}$, obtained from the exponential
+moment at $-\log 2$. Hence $A_2+A_4\le0.0487+e^{-25}<0.049$.
+This proves \eqref{tail} and completes Theorem~\ref{example}.
+
+The difference between the families is the location of the
+intermediate rare counts. In the interval family either type can
+produce them at the same large mean. In the sparse family the size
+of the reading singles out the only type that could plausibly do so.
+In fact, consider any rule using only the remainder modulo a fixed \(D\). Lift it to a periodic table on a common multiple of \(D\) and \(126\). In the sparse family take \(t=(5/2)/r_i\) along the even and odd indices separately. The two limiting null constraints for this same table are exactly the two used above after averaging within classes modulo \(126\). Under the alternative let \(t\) tend to infinity. The same bound \(332/423\) follows for every finite brightness floor. A finite list of remainders is covered by taking its least common multiple.
+Discarding the quotient before deciding which remainders to use
+loses that distinction.
+
+\par\medskip\noindent\makebox[\linewidth]{\parbox{.81\linewidth}{\centering\small\hyphenpenalty=10000\relax AI disclosure. Codex assisted with lean 4 computation checks, literature searches and manuscript Paraphrasing.}}\par
+\begin{thebibliography}{9}
+
+\bibitem{DDO}
+C. Daskalakis, I. Diakonikolas, R. O'Donnell, R. A. Servedio and L.-Y. Tan.
+\href{https://doi.org/10.1109/FOCS.2013.31}{Learning sums of independent integer random variables}.
+\emph{54th IEEE Symposium on Foundations of Computer Science}
+(2013), 217--226.
+\href{https://people.csail.mit.edu/costis/learning-siirvs.pdf}{Full version}.
+
+\bibitem{DH}
+D. Dolgopyat and Y. Hafouta.
+\href{https://doi.org/10.1016/j.spa.2022.07.001}{Edgeworth expansions
+for independent bounded integer valued random variables}.
+\emph{Stochastic Processes and their Applications} \textbf{152}
+(2022), 486--532.
+\href{https://arxiv.org/abs/2011.14852}{Author version}.
+
+\bibitem{DHoff}
+C. Duval and M. Hoffmann.
+\href{https://doi.org/10.1214/11-EJS660}{Statistical inference across time scales}.
+\emph{Electronic Journal of Statistics} \textbf{5} (2011), 2004--2030.
+
+\bibitem{Ouimet}
+F. Ouimet.
+\href{https://doi.org/10.1016/j.jmaa.2021.125033}{On the Le Cam
+distance between Poisson and Gaussian experiments and the asymptotic
+properties of Szasz estimators}.
+\emph{Journal of Mathematical Analysis and Applications}
+\textbf{499} (2021), article 125033.
+\href{https://arxiv.org/abs/2010.05146}{Author version}.
+
+\end{thebibliography}
+\end{document}

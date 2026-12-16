@@ -1,0 +1,940 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=21.5mm,right=21.5mm,top=22mm,bottom=21.5mm]{geometry}
+\ifdefined\XeTeXversion\else\usepackage[T1]{fontenc}\usepackage{lmodern}\fi
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Prob}{\mathcal P}
+\newcommand{\Opt}{\mathcal O}
+\newcommand{\R}{\mathbb R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\argmin}{\operatorname*{arg\,min}}
+\newcommand{\dref}[1]{\href{https://doi.org/#1}{\texttt{#1}}}
+
+\definecolor{NoteInk}{RGB}{21,52,80}
+\definecolor{NoteLink}{RGB}{15,74,108}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NoteLink,citecolor=NoteLink,urlcolor=NoteLink,
+  pdfauthor={Kaizhe Zhang and Mingkang Zhao},pdftitle={How many settings does a nonlinear discrimination experiment need?},pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{2.7em}
+\setlength{\parindent}{1.35em}
+\setlength{\footskip}{26pt}
+\clubpenalty=7500
+\widowpenalty=7500
+\displaywidowpenalty=5000
+\raggedbottom
+\AddToHook{env/thebibliography/begin}{\small\raggedright}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.85ex \@plus -.7ex \@minus -.2ex}{1.25ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{NoteInk}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2.3ex \@plus -.55ex \@minus -.2ex}{.9ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries\color{NoteInk}}}
+\renewcommand{\@maketitle}{%
+  \newpage\begingroup\centering
+  {\fontsize{17.4}{21.4}\selectfont\bfseries\color{NoteInk}\@title\par}
+  \vspace{10pt}\@author\par
+  \vspace{6pt}{\color{NoteInk}\hrule height .5pt}\endgroup}
+\makeatother
+\renewenvironment{abstract}{\par\vspace{10pt}\begingroup\small\noindent
+  \textbf{\textcolor{NoteInk}{Abstract.}}\enspace\ignorespaces}%
+  {\par\endgroup\vspace{3pt}}
+\newcommand{\NoteAuthor}{%
+  {\large Kaizhe Zhang\textsuperscript{1,*}\quad and\quad
+   Mingkang Zhao\textsuperscript{2}\par}
+  \vspace{5pt}
+  {\fontsize{9}{11.3}\selectfont
+  \textsuperscript{1}School of Energy and Environment, City University of Hong Kong,\\
+  Tat Chee Avenue, Kowloon, Hong~Kong~SAR,~China\par
+  \vspace{2pt}
+  \textsuperscript{2}School of Physics and Astronomy, Sun Yat-sen University,\\
+  2 Daxue Road, Zhuhai 519082, Guangdong,~China\par
+  \vspace{4pt}
+  \textsuperscript{*}Correspondence \href{mailto:kaizzhang9-c@my.cityu.edu.hk}{kaizzhang9-c@my.cityu.edu.hk} (K.Z.)\qquad
+  \href{mailto:zhaomk5@mail3.sysu.edu.cn}{zhaomk5@mail3.sysu.edu.cn} (M.Z.)\par
+  K.Z. \href{https://orcid.org/0009-0007-5676-122X}{ORCID 0009-0007-5676-122X}\qquad
+  M.Z. \href{https://orcid.org/0009-0003-4485-8092}{ORCID 0009-0003-4485-8092}\par}}
+
+\title{How many settings does a nonlinear\\ discrimination experiment need?}
+\author{\NoteAuthor}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+An experimenter allocates observations to settings before a rival model
+is fitted by least squares. With a single adjustable parameter, even
+positive, strictly increasing analytic responses can give a best design
+value strictly below the squared error of best uniform approximation.
+In another family the optimal design and its least-squares fit are both
+unique, yet any prescribed number of settings can be necessary.
+We obtain a sharp support bound from the local growth of the fitted
+loss. When every optimal design has a unique interior fit in dimension
+$d$, growth at least of order $\|v\|^{2r}$ at one optimum gives a bound
+of $\binom{d+2r}{d}-r$. We give the sharp extension to several possible
+fits and solve an analytic example for every finite budget of settings.
+When two positive decaying exponentials compete with one, each optimum
+has finite support but the required number of settings grows without
+bound as the decay rates separate.
+\end{abstract}
+
+\section{Two ways to compare the curves}
+
+Suppose a detector can be calibrated at several input levels. A proposed
+response is fixed. A competing response has an adjustable parameter.
+A fit that agrees closely at low input may do poorly at high input,
+and changing the allocation of observing time may switch the preferred
+fit. How many different levels should be available when choosing the
+allocation?
+
+Let $X$ be the set of settings and $\Theta$ the rival parameter set.
+Both are nonempty compact metric spaces unless stated otherwise.
+Write $\Prob(X)$ for the Borel probability measures on $X$. A design
+$\xi\in\Prob(X)$ specifies the fractions of the observations allocated
+to the settings. Its support size counts distinct settings, regardless of
+the number of repetitions. For a fixed response $f$ and a rival $g$ put
+\[
+ L(x,u)=(f(x)-g(x,u))^2,\qquad
+ H_\xi(u)=\int_X L(x,u)\,d\xi(x).
+\]
+Assume $L$ is continuous. The $T$-criterion of Atkinson and Fedorov
+\cite{AF} gives the value after the rival has refitted,
+\begin{equation}\label{values}
+ T(\xi)=\min_{u\in\Theta}H_\xi(u),\qquad
+ V=\max_{\xi\in\Prob(X)}T(\xi),\qquad
+ U=\min_{u\in\Theta}\max_{x\in X}L(x,u).
+\end{equation}
+The last quantity asks how well one rival curve can fit the whole
+range. Clearly $V\le U$. We study this design criterion, without
+equating a difference in its values to a difference in testing power.
+
+Two useful shortcuts require care. Dette and Titoff
+\cite[Theorems 2.1 and 2.2]{DT} relate $V$ to $U$ and characterize
+designs by the extreme errors of a uniform fit. Mogalle et al.\
+\cite[Proposition 8 and (3)]{M} give a support bound of one plus the
+dimension of the parameter. The first example below has an optimal
+two-point design but $V<U$. A second family has $V=U$ but requires
+arbitrarily many points. Section~\ref{decay} tests both claims in a decay experiment.
+
+There are classical sufficient conditions. When $L(x,\cdot)$ is
+convex on a compact convex subset of $\R^d$, continuous convex games
+give equality and a design on at most $d+1$ points
+\cite{BKS,Rag}. In particular, linear approximation has its own
+support theorem \cite[Theorem 4.2]{BD}. For separable games there are
+bounds in terms of the rank of the entire payoff
+\cite[Theorem 3.3]{SOP}. Our bound uses Taylor coefficients at the
+parameters that can minimize the loss of an optimal design. No global
+rank bound or sign condition on a derivative over the whole parameter
+range is imposed.
+
+\paragraph{Realizing the examples.}
+For a loss $L$ analytic near a compact rectangle and positive on it,
+with $X\subset[-1,1]$, set
+\begin{equation}\label{embed}
+ f(x)=C+Dx,\qquad g(x,u)=C+Dx-\sqrt{L(x,u)}.
+\end{equation}
+Choose $D>1+\sup|\partial_x\sqrt L|$ and $C>D+1+\sup\sqrt L$.
+Both curves are positive and strictly increasing in the setting.
+The construction works on a parameter ball as well. The fixed curve
+can be taken at $v=0$ in the family $f(x)+v$. These examples therefore
+allow ordinary single-response regression with independent errors of
+constant variance.
+
+\section{What certifies the optimal value?}
+
+Write $Z_\xi=\argmin_{u\in\Theta} H_\xi(u)$ and
+$G_\pi(x)=\int_\Theta L(x,u)\,d\pi(u)$. A design is called
+\emph{regular} if $Z_\xi$ is a singleton, as in
+\cite[Definition 3]{M}. This definition places no lower bound on
+curvature. We recall the mixed equivalence criterion of
+Kuczewski \cite[Theorems 3.7 and 3.8]{K}, also used in
+\cite[Theorem 2.1]{DMG} and \cite[Theorem 7]{M}.
+\begin{lemma}\label{dual}
+One has
+\[
+ V=\min_{\pi\in\Prob(\Theta)}\max_{x\in X}G_\pi(x).
+\]
+For any optimal pair $\xi,\pi$ the support of $\pi$ lies in $Z_\xi$
+and the support of $\xi$ lies in $\{x:G_\pi(x)=V\}$.
+Consequently $V=U$ exactly when a point mass is optimal on the
+parameter side. One regular optimal design suffices for equality.
+\end{lemma}
+\begin{proof}
+Weak convergence of designs gives uniform convergence of $H_\xi$
+by uniform continuity and a finite net in $\Theta$. The same argument
+applies to $G_\pi$. Weak compactness of probabilities on compact metric
+spaces gives both extrema. Restrict the two spaces to finite nets of
+mesh tending to zero and apply finite matrix minimax. Moving each
+measure to a nearest net point at each argument changes its expected
+loss by at most the modulus of continuity at twice the mesh. Thus the
+two finite values converge to the respective extrema. This also proves
+that restricting to finite designs leaves the supremum unchanged.
+For any optimal pair, $H_\xi\ge V$ and $G_\pi\le V$ have the same
+integral against the other measure. Both inequalities must be equalities
+on the corresponding supports. The last assertions follow.
+\end{proof}
+
+\subsection{A strict gap with two settings}
+
+Take $X=[-1,1]$, $\Theta=[-1/8,9/8]$ and
+\begin{equation}\label{gap}
+ h(u)=u^2(1-u)^2,\qquad b(u)=(u-1/4)(u-5/4),\qquad
+ L(x,u)=1+\frac{h(u)+xb(u)+x^2-1}{4}.
+\end{equation}
+The loss is positive since $|b|\le33/64$. The two wells of $h$ give
+competing fits. The term $xb(u)$ makes them favour opposite settings.
+\begin{proposition}\label{strict}
+The unique optimal design assigns half the mass to each endpoint.
+Its fits are $0$ and $1$, and $V=1$. The unique uniform fit is $1/4$,
+with $U=1033/1024$.
+\end{proposition}
+\begin{proof}
+Put $m=\int x\,d\xi$ and $n=\int x^2\,d\xi$. Then
+$4(H_\xi-1)=h+mb+n-1$. At $0$ and $1$ the values of $b$ are
+$5/16$ and $-3/16$. Unless $m=0$ and $n=1$, one of these two fits
+therefore gives $H_\xi<1$. The exceptional moments force equal
+endpoint masses, which give $H_\xi=1+h/4$.
+
+The maximum over $x$ is at an endpoint and equals $1+(h+|b|)/4$.
+For $u\le1/2$, $|b(u)|\ge3|u-1/4|/4$ and $|h'|\le45/128$.
+The derivative bound follows from $h'=2u(1-u)(1-2u)$ on the negative
+part and $h'=v(1-v^2)/2$, $v=1-2u$, on $[0,1/2]$.
+For $1/2\le u\le9/8$, $|b|\ge7/64>h(1/4)=9/256$.
+This proves the uniform assertion.
+\end{proof}
+
+Neither least-squares fit is a uniform fit. A mixture of them with
+masses $3/8,5/8$ cancels $b$ and gives $G_\pi=1+(x^2-1)/4$.
+This explains the failure of the single-parameter step in
+\cite[Theorem 2.1]{DT} under the assumptions following (2.6) there.
+All extrema exist, including the optimum over finite designs.
+Even the necessary stationarity condition (2.8) in
+\cite[Theorem 2.2(a)]{DT} fails. The uniform fit is unique and
+interior, both endpoints attain its maximum error, yet
+$H_\xi'(1/4)=3/64$. The integral in (2.8) is $-3/128$.
+
+\paragraph{A stationary uniform fit can also be misleading.}
+For the converse in \cite[Theorem 2.2(b)]{DT} take $X=[-1,1]$,
+$\Theta=[-2,2]$ and the positive polynomial loss
+\[
+ L(x,u)=1+\frac{u^2((u-1)^2-1/4)+xu+2x^2u^2
+ -(1-x^2)^2(x^2-1/16)^2}{100}.
+\]
+Indeed the numerator of the fraction is at least $-4$. Equal masses
+at $\pm1$ give $H_\xi=1+u^2((u-1)^2+7/4)/100$. Since $L(x,0)\le1$,
+we have $V=U=1$ and the uniform fit $0$ is unique. The extreme
+settings at this fit are $\pm1,\pm1/4$. Equal masses at $\pm1/4$
+give instead
+\[
+ H_\xi=1+u^2((u-1)^2-1/8)/100.
+\]
+Zero is a strict local minimum with positive second derivative.
+Differentiation gives the other stationary points $(3\pm\sqrt2)/4$.
+The larger one is the unique global minimizer, since only there among
+the stationary points and endpoints is the value below one.
+This design satisfies the support and stationarity conditions and has
+a unique interior global fit. It is suboptimal. Requiring the uniform
+fit itself to be the global fit would suffice immediately.
+
+\paragraph{Why compactness matters.}
+Braess and Dette \cite[assumption (A2)]{BD} require a unique interior
+fit at optimality. To see the role of compactness in Lemma~\ref{dual},
+restrict \eqref{gap} to $-1/8\le u<1$, or put
+$u=t/(1+t)$ for $-1/9\le t<\infty$. Every design still has a fit.
+If $m\le0$ the value at $0$ is at most the omitted limit at $1$.
+If $m>0$ the left derivative at $1$ is $m/8>0$, so a smaller value
+occurs inside. The proof above still gives the same $V$ and $U$.
+The optimal design now has just one fit, $t=0$, with positive second
+derivative. A sequence $t\to\infty$ approaches the same minimum.
+Thus uniqueness alone cannot replace control of near-minimizers in
+a noncompact formulation.
+
+\section{A unique fit can require many settings}
+
+Let $r\ge1$ be an integer and choose any distinct $z_1,\ldots,z_{r+1}$
+in $[0,1]$. Set $P(x)=\prod_i(x-z_i)$, $c_j=\sum_i z_i^j/(r+1)$
+and $\delta=1/(4(r+2))$. For $X=[0,1]$ and $\Theta=[-1,1]$ take
+\begin{equation}\label{scalar}
+ L(x,u)=1+\delta\left[-P(x)^2+
+             \sum_{j=1}^r(x^j-c_j)u^{2j-1}+u^{2r}\right].
+\end{equation}
+Here $L\ge3/4$. The coefficient of $x$ in $L$ determines $u$, so
+different parameters give different response curves.
+\begin{proposition}\label{regular}
+In \eqref{scalar}, $V=U=1$. The unique optimal design is uniform on
+the $r+1$ prescribed settings. Its unique fit and the unique uniform
+fit both equal the interior point $0$.
+\end{proposition}
+\begin{proof}
+At $u=0$ the loss is at most one, with equality only at the $z_i$.
+The proposed design gives $H_\xi=1+\delta u^{2r}$. This proves both
+value statements and uniqueness of both fits. Every optimal design
+must use only the $z_i$. If its first $r$ moments differ from the
+$c_j$, the first mismatch gives a leading odd power in $H_\xi-1$.
+Choosing the sign of a sufficiently small $u$ makes this negative.
+Thus all $r$ moments agree, and with total mass they determine the
+weights by the invertible Vandermonde matrix.
+\end{proof}
+
+For $r=2$ take the settings $0,1/2,1$. The mean must be $1/2$ and the
+second moment $5/12$. The endpoint pair has the correct mean but a
+second moment of $1/2$, so the cubic term permits a better rival fit.
+All three settings are needed, each with weight $1/3$. This example
+satisfies Assumption 4 of \cite{M} and has a regular optimum. Hence
+Proposition 8 there and the restriction in (3) do not hold for general
+nonlinear rivals. For each $r$, even the \emph{best} design with at
+most $r$ settings gives a strictly smaller value, by compactness of
+the product of the locations and the weight simplex.
+
+\paragraph{The cost of a small reallocation.}
+Let $\xi$ denote the optimum in \eqref{scalar} and put
+$\xi_\alpha=(1-\alpha)\xi+\alpha\delta_z$ at a prescribed node
+$z\ne c_1$, where $\delta_z$ is unit mass at $z$. Set $p=2r/(2r-1)$.
+Then
+\begin{equation}\label{rate}
+ T(\xi_\alpha)=1-\delta(2r-1)
+ \left(\frac{|z-c_1|}{2r}\right)^p\alpha^p+o(\alpha^p).
+\end{equation}
+Indeed $(H_{\xi_\alpha}-1)/\delta=u^{2r}+\alpha((z-c_1)u+O(u^3))$.
+Comparison with $u=0$ bounds every minimizing $|u|$ by
+$C\alpha^{1/(2r-1)}$. Substitute $u=\alpha^{1/(2r-1)}v$ and divide by
+$\alpha^p$. The resulting polynomial converges on bounded sets to
+$v^{2r}+(z-c_1)v$, whose minimum gives \eqref{rate}. The directional
+derivative is zero. For $r>1$ the quadratic remainder in
+\cite[Proposition 6 and (11)]{M} fails, even along this one direction.
+
+There is a matching general bound. Consider a fixed regular design with fit $u_0$
+and local growth $H_\xi(u_0+v)-T(\xi)\ge c\|v\|^{2r}$. Assume that
+$L$ is uniformly Lipschitz in the parameter near $u_0$. For a
+perturbation towards any probability $\nu$, subtract
+$(1-\alpha)T(\xi)+\alpha H_\nu(u_0)$ from the new minimum.
+The result is nonpositive by evaluation at $u_0$. All new minimizers
+lie in the specified neighbourhood for small $\alpha$, uniformly in
+$\nu$, by compactness, boundedness and uniqueness. The result is
+therefore bounded below by
+$\min_{t\ge0}((1-\alpha)ct^{2r}-C\alpha t)\ge-C'\alpha^p$.
+
+\section{A sharp bound from the fitted loss}
+
+Write $\Opt$ for the optimal designs and $h_\xi=H_\xi-V$.
+Each fit of an optimum is a zero of a nonnegative function. We call
+such a parameter a \emph{contact}. The next theorem counts settings
+using the local order of growth at these contacts.
+
+\begin{theorem}\label{main}
+Let $\Theta\subset\R^d$, $d\ge1$. Suppose the union of $Z_\xi$ over
+$\xi\in\Opt$ is a finite set $S$ of interior points. Fix
+$\xi_*\in\Opt$ and put $I=Z_{\xi_*}$, $J=S\setminus I$.
+For each $u_i\in I$ assume that, for some integer $r_i\ge1$ and
+$c_i>0$,
+\begin{equation}\label{growth}
+ h_{\xi_*}(u_i+v)\ge c_i\|v\|^{2r_i}
+ \qquad\text{for all sufficiently small }\|v\|.
+\end{equation}
+Assume the parameter derivatives of $L$ through order $2r_i$ are
+jointly continuous near $X\times\{u_i\}$. Then there is an optimal
+design on at most
+\begin{equation}\label{count}
+ B=\sum_{u_i\in I}\binom{d+2r_i}{d}+|J|-R,\qquad
+ R=\max_{u_i\in I}r_i
+\end{equation}
+settings. For every choice of $d$, the numbers of contacts in $I$
+and $J$, and the orders $r_i$, this bound is attained in the worst
+case, even for polynomial losses realized by \eqref{embed}.
+\end{theorem}
+
+If every optimum is regular, all share the same fit by
+Lemma~\ref{dual}, using one common optimal $\pi$. For an interior fit
+with \eqref{growth}, \eqref{count} then reduces to
+$\binom{d+2r}{d}-r$. In one dimension this is $r+1$, as in
+Proposition~\ref{regular}. In two dimensions, positive definite
+curvature at one optimum gives the bound five. With two scalar
+contacts shared by all optima and quadratic growth at both for one
+optimum, the bound is also five. Adding the two separate scalar
+bounds would give four.
+
+\subsection{Why local information suffices}
+
+\begin{lemma}\label{segment}
+If $h_\nu\ge0$ on a neighbourhood of $S$, then $\nu$ is optimal.
+\end{lemma}
+\begin{proof}
+Along the segment $\xi_t=(1-t)\xi_*+t\nu$, $0\le t\le1$, all
+$h_{\xi_t}$ are nonnegative on that neighbourhood. The set of
+optimal $t$ is closed and contains zero. If its largest point $t_0$
+is less than one, $h_{\xi_{t_0}}$ has a strictly positive minimum on
+the compact complement of an open neighbourhood as above, unless
+that complement is empty. In either case optimality persists a little
+beyond $t_0$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{main}]
+Choose an optimal $\pi$ from Lemma~\ref{dual}. It is supported on $I$.
+Restrict designs to $A=\{x:G_\pi(x)=V\}$, which contains the support
+of $\xi_*$. Require $H_\nu(u_i)=H_{\xi_*}(u_i)$ at all points of $S$.
+One equation is redundant because the $\pi$-average on $A$ equals
+$V$ identically.
+
+For $u_i\in I$ match all nonconstant Taylor coefficients of
+$H_{\xi_*}(u_i+v)$ through degree $2r_i$, with one exception.
+At a point $u_k$ of largest order, allow the Taylor polynomial of
+$H_\nu-H_{\xi_*}$ to be any element of
+\[
+ \operatorname{span}\{\|v\|^2,\|v\|^4,\ldots,\|v\|^{2R}\}.
+\]
+These are $R$ independent directions. All remaining requirements are
+linear moment equations on $\Prob(A)$. Including total mass their
+number is at most
+\[
+ 1+(|S|-1)+\sum_{u_i\in I}\left(\binom{d+2r_i}{d}-1\right)-R=B.
+\]
+The feasible set is compact, convex and contains $\xi_*$. On it
+maximize the coefficient of $\|v\|^2$ in the difference, then that of
+$\|v\|^4$ among the maximizers, and continue up to degree $2R$.
+Select an extreme point $\nu$ of the last maximizing set. Each
+maximization selects a face, so $\nu$ is extreme in the original
+feasible set. To see existence directly, continue maximizing integrals
+of a countable dense family in $C(A)$. The nested compact faces have
+a common element. Agreement on the dense family makes it unique and
+hence extreme.
+
+If $\nu$ has more than $B$ support points, select $B+1$ disjoint
+neighbourhoods of positive mass. A nonzero linear combination of
+their indicators integrates to zero against all the constrained
+moments, including mass, by linear dependence. Adding and subtracting
+a small multiple of this function from the density $1$ relative to
+$\nu$ contradicts extremality.
+
+Finally $\xi_*$ offers the zero coefficient vector, so the selected
+vector is zero or has positive first nonzero entry. The radial
+polynomial is therefore nonnegative near zero. At each point of $I$
+the remaining difference is $o(\|v\|^{2r_i})$ by Taylor's theorem
+and joint continuity. Condition~\eqref{growth} gives $h_\nu\ge0$
+near $I$. The matched values at $J$ are strictly positive.
+Lemma~\ref{segment} finishes the proof.
+\end{proof}
+
+\subsection{Why only one contact gives the full saving}
+
+\begin{proof}[Proof of sharpness in Theorem~\ref{main}]
+Take a closed parameter ball and choose distinct interior points
+$u_i$ indexed by the required sets $I,J$. In this construction use
+indices and their points interchangeably. For each $i\in I$ let
+$Q_i(v)$ be a polynomial in $d$ variables of degree at most $2r_i$.
+Write $Q_{i,k}$ for its homogeneous term of degree $k$.
+Use $\langle F\rangle$ for the normalized average of $F$ on the unit
+sphere, with equal masses at $\pm1$ when $d=1$. For $j\in J$ add a
+scalar $a_j$. On these tuples impose the linear equations
+\begin{align}
+ \sum_{i\in I}Q_{i,0}&=0,\nonumber\\
+ \sum_{i\in I:\,r_i>k}\langle Q_{i,2k}\rangle&=0
+                       &&(1\le k<R),\label{balance}\\
+ \sum_{i\in I}\langle Q_{i,2r_i}\rangle+\sum_{j\in J}a_j&=0.\nonumber
+\end{align}
+Each equation uses its own nonempty group of coefficients, and each
+even-degree average is nonzero on the corresponding power of the norm.
+Thus the space $W$ of tuples has dimension $B-1$.
+
+Choose the $B$ vertices of a simplex spanning $W$ with centroid zero.
+At $B$ distinct settings $z_\ell\in[0,1]$ assign these vertices and
+interpolate in $x$ by a $W$-valued polynomial, written
+$(Q_i(x,\cdot),a_j(x))$. Set $P(x)=\prod_\ell(x-z_\ell)$ and define
+\[
+ v_i=u-u_i,\qquad
+ w_i(u)=\prod_{k\in S\setminus\{i\}}\|u-u_k\|^{2r_k+2},
+ \qquad r_j=1\ \ (j\in J),
+\]
+using the empty product $1$. For $b>0$ large take
+\begin{align}
+ L(x,u)=1+\delta\Big[&-P(x)^2+
+ \sum_{i\in I}w_i(u)\big(\|v_i\|^{2r_i}+\|v_i\|^{2r_i+2}
+                                +bQ_i(x,v_i)\big)\nonumber\\
+ &+\sum_{j\in J}w_j(u)\big(1+b a_j(x)+\|v_j\|^2\big)\Big].
+ \label{sharp}
+\end{align}
+Choose $\delta>0$ small enough for positivity on the compact domain.
+
+The equal-weight design $\xi_*$ averages the tuple to zero. Its
+loss is one precisely on $I$, is larger elsewhere, and satisfies
+\eqref{growth} because $w_i(u_i)>0$. Conversely, averaging over $I$
+with masses proportional to $1/w_i(u_i)$ gives $1-\delta P(x)^2$
+by the first equation in \eqref{balance}. Thus $V=1$. Every optimum
+uses only the prescribed settings and takes value one at every
+$i\in I$. Write bars for its averaged tuple. In particular
+$\overline Q_{i,0}=0$ for every $i\in I$.
+
+Examine successively the degrees $k=1,\ldots,2R-1$, considering only
+indices with $k<2r_i$. At $u_i$ the other terms in the sums in
+\eqref{sharp} vanish to order at least $2r_i+2$. Once all lower
+terms vanish, division by the locally positive $w_i$ and restriction
+to rays shows that $\overline Q_{i,k}$ is nonnegative on the sphere.
+An odd term must vanish. For even $k$, the middle equation of
+\eqref{balance} at $k/2$ adds exactly these nonnegative averages to
+zero. Continuity makes each term vanish. This proves the induction.
+
+The top terms $F_i=\overline Q_{i,2r_i}$ and remaining scalars must
+therefore satisfy
+\[
+ 1+bF_i(\omega)\ge0\quad(\|\omega\|=1,\ i\in I),\qquad
+ 1+b\overline a_j\ge0\quad(j\in J).
+\]
+These inequalities follow by taking the leading coefficient on rays
+at $I$ and the value at $J$. They also suffice, since each averaged
+bracket in \eqref{sharp} is nonnegative and is strictly positive
+away from its own centre. There can be no other contacts.
+
+The scaled tuples $(bF_i,b\overline a_j)$ are bounded independently of
+$b$. Otherwise normalizing by a diverging norm and taking a convergent
+subsequence in finite dimension would give a nonzero tuple with
+nonnegative components whose averages and scalars sum to zero.
+This contradicts the last equation in \eqref{balance}. Thus every
+optimal averaged tuple is within $O(1/b)$ of zero. For large $b$
+it lies inside the simplex and all $B$ barycentric weights are positive.
+
+Finally each $j\in J$ can actually occur as a contact. Set
+$\overline a_j=-1/b$ and $F_i(v)=\|v\|^{2r_i}/b$ at just one $i\in I$,
+with all other entries zero. This tuple satisfies \eqref{balance} and
+the inequalities and lies inside the simplex for large $b$. Its
+design has the additional fit $u_j$. This proves sharpness also for
+contacts missing from the particular optimum $\xi_*$.
+\end{proof}
+
+\subsection{When curvature is enough}
+
+Suppose every optimal design has a unique interior fit and a positive
+definite Hessian there, with continuous second parameter derivatives
+as in Theorem~\ref{main}. Denote the common fit by $u_0$. In this case
+$d+1$ settings suffice. Indeed set $A=\{x:L(x,u_0)=V\}$. Any probability
+$\nu$ on $A$ satisfying
+\[
+ \int_A \nabla_u L(x,u_0)\,d\nu(x)=0
+\]
+is optimal. Along the segment from an optimum to $\nu$ both the
+value and zero gradient at $u_0$ are fixed. At a last optimal point
+before the end, positive definite curvature would persist for a short
+further segment on a common neighbourhood of $u_0$. Off that
+neighbourhood compactness and uniqueness preserve a positive margin.
+The contradiction proves the assertion. Taking an extreme probability
+under these $d$ equations and normalization gives the claim. The
+bound is sharp on $d+1$ settings with losses
+$1+\delta(g_i\cdot u+\|u\|^2)$ on the unit ball for sufficiently small
+$\delta>0$, where the $g_i$ form a simplex centred at zero. The
+gradient equation forces equal weights.
+
+\paragraph{The quantifier over designs is essential.}
+If just one optimum has a unique fit with positive curvature, even a
+scalar model on $m$ available settings can require all $m$.
+Choose distinct nonzero $t_i\in(-1,1)$, $1\le i\le m$. Let $S_i$ be
+the Lagrange polynomial equal to one at $t_i$ and zero at all the
+other nodes, including zero. For $A_0>m$, $|u|\le1$ and sufficiently
+small $\delta>0$, use
+\[
+ L_i(u)=1+\delta u^2\left[1+A_0\left(S_i(u)-m^{-1}\sum_j S_j(u)\right)\right].
+\]
+Equal weights give $1+\delta u^2$ and attain the upper bound from
+$u=0$. At $t_i$ any optimal vector of weights must give at least one,
+forcing $p_i\ge1/m-1/A_0>0$.
+
+\paragraph{A smooth loss can be infinitely flat.}
+For $x\in[0,1]$, $|u|\le1$, set $\psi(0)=0$ and
+$\psi(u)=\exp(-1/u^2)$ elsewhere. Use
+\[
+ L(x,u)=1+\tfrac14\left[\psi(u)+
+ \sum_{j\ge1}2^{-j}\big(x^j-1/(j+1)\big)u^{2j-1}\right].
+\]
+The series and all its derivatives converge locally uniformly on a
+neighbourhood of the rectangle by geometric decay. The loss is
+positive and smooth. The uniform design gives $1+\psi(u)/4$, so it
+is optimal with unique fit zero. Any different probability has a
+first mismatched moment by polynomial density. The resulting leading
+odd power dominates $\psi$ near zero on one side.
+Thus the unique regular optimum here has infinite support.
+
+
+\section{Two decay rates against one}\label{decay}
+
+A familiar regression family exhibits both difficulties at once.
+Keep the constant-variance loss in \eqref{values}. On $[0,1]$ let
+\[
+ y(x)=e^{-x}+a e^{-(K+1)x},\quad g(x)=A e^{-tx},\qquad
+ a,K>0,\quad A\in\R,\quad t>0.
+\]
+Write $V_K$ for the unrestricted design value and $V_{K,m}$ for the value with
+at most $m$ settings. This is the two-against-one case of
+\cite[Example 4.3]{DT}, whose concluding support claim gives three.
+The question here concerns a fixed true curve and a full refit of a
+single exponential. Growing supports for standardized maximin
+$D$-optimality over widening parameter ranges \cite[Theorem 3.1]{BD07}
+concern a different objective.
+
+\begin{theorem}\label{decayresult}
+For every $K$, all optima have finite support and
+$V_{K,3}\le a^2/(a^2+4)$. At $a=2$, $K=10^{16}$, the four settings
+$0,10^{-12},10^{-8},10^{-4}$ with weights proportional to $1,1,2,1$
+give $T>0.59$, whereas $V_{K,3}\le1/2$. For each fixed $a>0$ the
+smallest optimal support size tends to infinity as $K\to\infty$.
+In the four-setting example and for all sufficiently large $K$ the
+uniform upper bound is strict.
+\end{theorem}
+
+\begin{proof}
+\emph{Attainment.}
+We can restrict $1\le t\le K+1$ and $1\le A\le(1+a)e^K$ without
+increasing any pointwise error. For $A\le0$ use $e^{-x}$. If $A>0$
+and $t<1$, the ratio $y/g$ is decreasing. Pivot the rival at a crossing
+with $y$ and change its rate to $1$. On each side the new curve lies
+between the old one and $y$, since $ye^x$ also decreases. In the
+absence of a crossing, match $y$ at the right endpoint if $g<y$
+everywhere, and at the left endpoint otherwise. For $t>K+1$ use the
+increasing ratios $y/g$ and $ye^{(K+1)x}$, reversing endpoints.
+For the resulting rates, clipping $A$ to the stated interval works
+because it contains every $y(x)e^{tx}$.
+
+Now $V_K>0$ since $\log y$ is strictly convex, precluding an exact
+fit at three distinct points. By Lemma~\ref{dual} all optimal settings
+lie in the level set $G_\pi=V_K$ of a single optimal mixture.
+This function extends to an entire function of $x$ by boundedness
+of the parameters and uniform convergence on compact subsets of the
+complex plane. It tends to zero as $x\to+\infty$. Its level set on
+$[0,1]$ is therefore finite.
+
+\emph{A bound valid at arbitrary locations.}
+Write the settings as $x_0<\cdots<x_N$, with weights $p_i>0$.
+One or two settings admit an exact fit by linear interpolation of
+$\log y$, which is decreasing. For $N\ge2$ put
+\[
+ r_i=e^{-K(x_i-x_0)},\quad a'=ae^{-Kx_0},\quad
+ s_0=\sum_i p_i r_i,\qquad
+ s_j=s_0+\sum_{i=1}^j p_i(1-r_i),\quad s_N=1.
+\]
+After dividing by $e^{-x}$ the target is $1+a'r$,
+$r=e^{-K(x-x_0)}$. For $1\le j\le N$ and $0\le c\le a'$ choose the
+rival $(1+c)r^\lambda$ through the points of the line $1+cr$ at
+$r_j$ and $1$. This gives
+$\lambda=\log((1+cr_j)/(1+c))/\log r_j\in[0,1]$ and hence an
+admissible original exponential.
+
+For $r\ge r_j$, concavity puts the prediction between $1+cr$ and
+$1+c$. The squared error is at most $r(a'-c)^2+(1-r)c^2$ by convexity
+of the square at both extremes. At $r_j$ the error is $(a'-c)r_j$, so one can omit the last term.
+For $r\le r_j$ the prediction lies between $(1+c)r$ and the extended
+chord $1+cr$. The error lies between zero and $(1-r)+r(a'-c)$, so its
+square is at most $1-r+r(a'-c)^2$. Restoring $e^{-2x}\le1$ and averaging
+gives
+\[
+ T(\xi)\le s_0(a'-c)^2+(s_{j-1}-s_0)c^2+1-s_j .
+\]
+Take $c=a's_0/s_{j-1}$ and write $b=a^2$. We obtain
+\begin{equation}\label{steps}
+ T(\xi)\le D(s)=\min_{1\le j\le N}
+ \left\{1-s_j+b s_0(1-s_0/s_{j-1})\right\}.
+\end{equation}
+For $N=2$ this is at most $\min(1-s_1,bs_1/4)\le b/(b+4)$.
+
+\emph{A four-setting check.}
+For the stated example put $z_i=Kx_i$, so the positive values are
+$10^4,10^8,10^{12}$. We may take $0<A\le5$ since larger amplitudes
+cost more than $4/5$ at zero alone. The prediction after division by
+$e^{-x}$ is $Ae^{-\lambda z}$, $\lambda=(t-1)/K\in[0,1]$.
+Drop the first positive index $j$ with $\lambda z_j\ge10^{-3}$,
+or the last if none qualifies. Before $j$ the prediction differs from
+$A$ by at most $0.005$. After $j$ it is below $0.0005$ because
+$\lambda z_i\ge10$. The target is $3$ at zero and within $0.0001$
+of one elsewhere. For $q_j=\sum_{i=0}^j p_i$ the idealized remaining
+squared loss has minimum
+\[
+ \min_A\{p_0(3-A)^2+(q_{j-1}-p_0)(1-A)^2+1-q_j\}
+ =4p_0(1-p_0/q_{j-1})+1-q_j=3/5
+\]
+for all three choices of $j$. The reverse triangle inequality for
+the weighted norm gives
+$T\ge(1-2\cdot10^{-4})(\sqrt{3/5}-0.0051)^2>0.59$.
+
+\emph{Why no fixed number suffices.}
+For $H\ge1$ put $X_0=1$, $X_j=H+b-b/X_{j-1}$ and
+$D_m=\max_{H\ge1}(1-H/X_{m-1})$ for $m\ge3$.
+With $H=(1-D(s))/s_0\ge s_1/s_0$, \eqref{steps} gives
+$s_j/s_0\le H+b-b/(s_{j-1}/s_0)$, hence $1/s_0\le X_N$.
+It follows that $D(s)\le1-H/X_N$. For $H>1$ the $X_j$ increase
+strictly in $j$. The objective for $D_m$ is positive there, zero at
+$1$, and tends to zero at infinity since $H\le X_j\le H+b$ for $j\ge1$.
+Consequently $D_{m+1}>D_m$ and $V_{K,m}\le D_m$.
+
+For fixed $m=N+1$ choose a maximizing $H$ and use cumulative weights
+$q_j=X_j/X_N$. Take $x_0=0$ and $Kx_i=K^{i/(N+1)}$ for $i\ge1$
+and $K>1$. The optimal amplitudes stay bounded because $p_0=q_0>0$
+and the rival $e^{-x}$ gives bounded loss. From any sequence $K\to\infty$
+pass to a subsequence along which $A$ converges and each $\lambda Kx_i$
+has a limit in $[0,\infty]$. Consecutive positive locations have ratios
+tending to infinity. Thus some $j\in\{1,\ldots,N\}$ separates limits
+zero before $j$ from infinite limits after $j$. Dropping term $j$,
+the limiting target is $1+a$ at zero and one elsewhere, and the
+prediction tends to the limiting amplitude before $j$ and zero after
+$j$. Minimizing this remaining quadratic gives the lower bound
+\[
+ bq_0(1-q_0/q_{j-1})+1-q_j=1-H/X_N=D_m.
+\]
+This proves $V_{K,m}\to D_m$. Since $D_{m+1}>D_m$, every fixed budget
+eventually loses to the next larger one.
+
+For $H>1$, $X_j$ increases to the larger root $F$ of
+$z^2-(H+b)z+b=0$. Indeed $1$ lies between the roots and the
+increasing iteration fixes $F$, so the sequence is bounded above by $F$. As $H$ varies, $F$ ranges over
+$(\max(1,b),\infty)$. Since all optimal designs have finite support,
+$V_K\le\sup_m D_m$ and $\liminf_{K\to\infty}V_K\ge D_m$ for each $m$.
+Taking the supremum over $m$ and $H$ in either order gives
+\[
+ \lim_{K\to\infty}V_K=\sup_m D_m=
+ \sup_{F>\max(1,b)}\frac{b(F-1)}{F^2}
+ =\begin{cases}b/4 & b\le2,\\ 1-1/b & b>2.\end{cases}
+\]
+
+Finally a single residual $y-g$ has at most two stationary points on
+the positive half-line. Its derivative is a nonzero sum of at most
+three exponentials, so dividing by one exponential and using Rolle's
+theorem proves the count. Four points of maximum absolute error on
+$[0,1]$ would require two interior stationary points and both endpoints.
+The right endpoint would either be stationary or the absolute error
+would increase just beyond it, forcing another stationary point before
+decay to zero. Thus equality with the uniform value would confine
+every optimum to at most three settings by Lemma~\ref{dual}. This
+proves strictness in the stated cases.
+\end{proof}
+
+There is a consequence for local parameter estimation. At four distinct
+settings the two amplitudes and two rates of the true curve have a
+full-rank matrix of derivatives. A linear combination of its columns,
+multiplied by $e^x$, is $P_1(x)+P_2(x)e^{-Kx}$ for affine $P_1,P_2$.
+Four zeros would force at least two zeros of its second derivative,
+which is an affine polynomial times $e^{-Kx}$. It must vanish
+identically, forcing $P_2=P_1=0$. Full rank alone gives no assurance
+of numerical stability at widely separated rates.
+
+\section{Exactly what a finite setting budget costs}
+
+Continuous games with an analytic payoff and a unique diffuse optimal
+strategy are classical \cite{GG,Rag}. We now calculate the loss from
+restricting the number of settings, allowing the weights to vary
+freely. For $0<a<1$, $x=\cos s$ and $u=\cos t$ in $[-1,1]$, take
+\begin{align}
+ P_a(v)&=\frac{1-a^2}{1+a^2-2a\cos v},\nonumber\\
+ L(x,u)&=\tfrac12\{P_a(s-t)+P_a(s+t)\}\nonumber\\
+ &=\frac{(1-a^2)(1+a^2-2axu)}
+ {(1+a^2-2axu)^2-4a^2(1-x^2)(1-u^2)}.\label{circle}
+\end{align}
+The denominator is a product of two factors at least $(1-a)^2$, so
+\eqref{embed} applies. Here $P_a$ is the Poisson kernel of the disk.
+As $a$ increases towards one, each local peak in angle becomes narrower.
+
+\begin{theorem}\label{budget}
+For \eqref{circle} the unique optimum is the arcsine distribution
+$dx/(\pi\sqrt{1-x^2})$ and $V=1$. The best uniform fit is $0$, with
+$U=(1+a^2)/(1-a^2)$. For any integer $m\ge1$,
+\[
+ V_m=\max_{|\supp\xi|\le m}T(\xi)=\frac{1-a^{2m}}{1+a^{2m}}.
+\]
+The unique maximizing design puts equal mass at the $m$ settings
+$\cos((2j-1)\pi/(2m))$, $1\le j\le m$.
+\end{theorem}
+\begin{proof}
+Write $C_j(\cos t)=\cos(jt)$. The geometric series gives the uniformly
+convergent expansion $L=1+2\sum_{j\ge1}a^j C_j(x)C_j(u)$.
+Integration in either variable against the arcsine law gives one.
+At any optimum $H_\xi$ must be identically one by continuity and full
+support of this law. Cosine orthogonality then gives
+$\int C_j\,d\xi=0$ for all $j\ge1$, determining the law by polynomial
+density. For the uniform problem, evaluating at $x=u$ gives
+\[
+ \max_xL(x,u)\ge\tfrac12(P_a(0)+P_a(2t))\ge(1+a^2)/(1-a^2).
+\]
+The second inequality is strict unless $u=0$, when \eqref{circle}
+is maximized at $x=0$.
+
+For the finite budget, split each setting $\cos s$ equally between
+$e^{is}$ and $e^{-is}$, coalescing repeated points. The resulting
+$n\le2m$ distinct unit complex numbers $\zeta_j$ have positive
+weights $p_j$ summing to one. Set
+\[
+ F(z)=\sum_{j=1}^n p_j\frac{\zeta_j+z}{\zeta_j-z}
+     =\frac{A(z)}{D(z)},\qquad D(z)=\prod_{j=1}^n(1-z/\zeta_j).
+\]
+The real part of $F(ae^{it})$ is $H_\xi(\cos t)$. We show for
+arbitrary such points and weights that
+\begin{equation}\label{polar}
+ \min_{|z|=a}\Re F(z)\le c=\frac{1-a^n}{1+a^n},
+\end{equation}
+with equality exactly for a regular polygon with equal weights,
+including a single point when $n=1$. The convex angular kernels
+of \cite[Theorem 1]{HKS} do not cover $P_a$, which has negative
+second derivative at zero.
+
+Use coefficient subscripts, so $A_0=D_0=1$, $D_n=\sigma$, $A_n=-\sigma$ and
+$|\sigma|=1$. The product of the root moduli of $A-cD$ equals
+$(1-c)/(1+c)=a^n$. At least one root lies in the closed disk of
+radius $a$. The harmonic minimum principle gives \eqref{polar}.
+For a regular polygon with equal weights, summing the geometric
+series gives $F=(1-\sigma z^n)/(1+\sigma z^n)$, which attains equality.
+
+Suppose equality holds. As $F$ has poles with nonzero residues, it is
+nonconstant. The strict minimum principle forces all the roots onto
+$|z|=a$. They are simple. At a multiple root the leading Taylor term
+of $F-c$ has degree at least two and has negative real part along
+some inward direction, which is impossible.
+
+To recover the weights as well as the locations, write
+$D_a(w)=D(aw)$, $Q(w)=A(aw)-cD_a(w)$ and
+$G^*(w)=w^n\overline{G(1/\bar w)}$. On the unit circle the nonnegative
+trigonometric polynomial $\Re(Q\overline{D_a})$ vanishes to order
+at least two at each of the $n$ distinct roots of $Q$. It is not
+identically zero by the minimum principle. Multiplication by $w^n$
+turns it into a polynomial of degree at most $2n$, so it is a positive
+constant times $w^n|Q|^2$ after multiplication. Thus, for $K>0$,
+\[
+ QD_a^*+Q^*D_a=2KQQ^*.
+\]
+Since $Q$ has all its roots on the circle, $Q^*=-\bar \sigma Q$ by
+comparison of the end coefficients. Substitution and the constant
+term give
+\[
+ Q=\gamma(D_a-\sigma D_a^*),\qquad
+ \gamma=(2K)^{-1}=(1-c)/(1-a^n).
+\]
+On the original circle $D^*=\bar \sigma D$, and $A^*=-\bar \sigma A$ since
+$F$ is purely imaginary there except at its poles. Comparing the
+coefficients of $w^j$ now gives
+\[
+ A_j=[c+\gamma(1-a^{n-2j})]D_j.
+\]
+If $0<j<n$ and $D_j\ne0$, the relation at $n-j$ forces
+\[
+ 0=2c+\gamma(2-a^{n-2j}-a^{2j-n})
+  =\gamma(a^n+a^{-n}-a^{n-2j}-a^{2j-n})>0,
+\]
+where the strict inequality follows from $|n-2j|<n$.
+Hence $D=1+\sigma z^n$ and $A=1-\sigma z^n$. The poles form a regular polygon
+and their residues $-2\zeta_j/n$ force all $p_j=1/n$.
+
+Finally $c$ in \eqref{polar} increases strictly with $n$. To attain
+its value at $2m$ we need a conjugation-invariant regular $2m$-gon
+without real vertices. Its vertices are exactly the roots of
+$z^{2m}=-1$. Folding back gives the stated feasible design and proves
+uniqueness.
+\end{proof}
+
+For $a=1/2$ the first three budgets give $3/5$, $15/17$ and $63/65$.
+Thus three settings retain at least $95\%$ of the unrestricted value
+where two cannot. More generally to retain $1-\epsilon$ of $V$,
+$0<\epsilon<1$, the smallest budget is
+\[
+ \left\lceil\frac{\log((2-\epsilon)/\epsilon)}{2\log(1/a)}\right\rceil.
+\]
+It diverges as the peak narrows, even for fixed accuracy.
+
+\section{Checking a proposed design}
+
+For any proposed design $\xi$ and any parameter distribution
+$\pi$, the interval $[\min_\Theta H_\xi,\max_X G_\pi]$ contains $V$.
+Neither endpoint needs a derivative. A useful check when refining
+finite grids is the following. Let $X_n\subset X$ be finite and
+nonempty. Choose $x_n$ with $G_{\pi_n}(x_n)\ge\max_XG_{\pi_n}-\beta_n$
+and retain all old settings along with $x_n$ in $X_{n+1}$. Write
+$\omega(s)=\sup_{d(x,y)\le s,\,u\in\Theta}|L(x,u)-L(y,u)|$.
+For a design $\xi_n$ on $X_n$,
+\[
+ 0\le V-T(\xi_n)\le
+ \max_{X_n}G_{\pi_n}-T(\xi_n)+\beta_n+\omega(d(x_n,X_n)).
+\]
+Indeed compare $x_n$ with its nearest old setting.
+The distances tend to zero because points added farther than any
+fixed positive distance from the old grid are mutually separated in
+a compact space. This check requires a verified global fit and a bound on the
+maximization error. For exact refinement on both sides,
+see Adam et al.\ \cite[Theorem 3.1]{Adam}. Proposition~\ref{strict} shows
+why averaging \emph{losses} over several rival fits can be necessary
+even for an exact certificate, and Theorem~\ref{budget} quantifies
+what can be lost by fixing the number of settings in advance.
+
+\par\medskip\noindent\makebox[\linewidth]{\parbox{.81\linewidth}{\centering\small\hyphenpenalty=10000\relax AI disclosure. Codex assisted with lean 4 computation checks, literature searches and manuscript Paraphrasing.}}\par
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{2pt}
+\setlength{\parsep}{0pt}
+\bibitem{Adam}
+L. Adam, R. Hor\v{c}\'{\i}k, T. Kasl and T. Kroupa (2021).
+Double oracle algorithm for computing equilibria in continuous games.
+\emph{Proc. AAAI} \textbf{35}, 5070--5077.
+\dref{10.1609/aaai.v35i6.16641}.
+
+\bibitem{AF}
+A. C. Atkinson and V. V. Fedorov (1975).
+The design of experiments for discriminating between two rival models.
+\emph{Biometrika} \textbf{62}, 57--70. \dref{10.1093/biomet/62.1.57}.
+
+\bibitem{BKS}
+H. F. Bohnenblust, S. Karlin and L. S. Shapley (1951).
+Games with continuous, convex pay-off.
+In \emph{Contributions to the Theory of Games}, Vol.~I, 181--192.
+Princeton University Press. \dref{10.1515/9781400881727-016}.
+
+\bibitem{BD07}
+D. Braess and H. Dette (2007).
+On the number of support points of maximin and Bayesian optimal designs.
+\emph{Ann. Statist.} \textbf{35}, 772--792.
+\dref{10.1214/009053606000001307}.
+
+\bibitem{BD}
+D. Braess and H. Dette (2013).
+Optimal discriminating designs for several competing regression models.
+\emph{Ann. Statist.} \textbf{41}, 897--922. \dref{10.1214/13-AOS1103}.
+
+\bibitem{DMG}
+H. Dette, V. B. Melas and R. Guchenko (2015).
+Bayesian $T$-optimal discriminating designs.
+\emph{Ann. Statist.} \textbf{43}, 1959--1985. \dref{10.1214/15-AOS1333}.
+See also \href{https://arxiv.org/abs/1412.2548}{arXiv:1412.2548}.
+
+\bibitem{DT}
+H. Dette and S. Titoff (2009).
+Optimal discrimination designs.
+\emph{Ann. Statist.} \textbf{37}, 2056--2082. \dref{10.1214/08-AOS635}.
+
+\bibitem{GG}
+I. Glicksberg and O. Gross (1953).
+\href{https://www.jstor.org/stable/j.ctt1b9x1zv.14}{Notes on games over the square}.
+In \emph{Contributions to the Theory of Games}, Vol.~II, 173--182.
+Princeton University Press.
+
+\bibitem{HKS}
+D. P. Hardin, A. P. Kendall and E. B. Saff (2013).
+Polarization optimality of equally spaced points on the circle for
+discrete potentials. \emph{Discrete Comput. Geom.} \textbf{50}, 236--243.
+\dref{10.1007/s00454-013-9502-4}.
+
+\bibitem{K}
+B. Kuczewski (2006).
+\href{https://zbc.uz.zgora.pl/repozytorium/Content/10408/HTML/bookBK.pdf}{\emph{Computational Aspects of Discrimination between Models of Dynamic Systems}}.
+University of Zielona G\'ora Press.
+
+\bibitem{M}
+D. Mogalle, P. Seufert, J. Schwientek, M. Bortz and K.-H. K\"ufer (2024).
+Computing $T$-optimal designs via nested semi-infinite programming
+and twofold adaptive discretization.
+\emph{Comput. Statist.} \textbf{39}, 2451--2478.
+\dref{10.1007/s00180-023-01370-4}.
+
+\bibitem{Rag}
+T. E. S. Raghavan (1994).
+Zero-sum two-person games. In \emph{Handbook of Game Theory with
+Economic Applications}, Vol.~2, Ch.~20, especially 754--757.
+\dref{10.1016/S1574-0005(05)80052-9}.
+
+\bibitem{SOP}
+N. D. Stein, A. Ozdaglar and P. A. Parrilo (2008).
+Separable and low-rank continuous games.
+\emph{Int. J. Game Theory} \textbf{37}, 475--504.
+\dref{10.1007/s00182-008-0129-2}.
+\end{thebibliography}
+\end{document}

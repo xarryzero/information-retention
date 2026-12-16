@@ -1,0 +1,748 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=23.5mm,right=23.5mm,top=22mm,bottom=23.5mm]{geometry}
+\ifdefined\XeTeXversion\else\usepackage[T1]{fontenc}\usepackage{lmodern}\fi
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Pois}{\mathrm{Pois}}
+
+\definecolor{NoteInk}{RGB}{21,52,80}
+\definecolor{NoteLink}{RGB}{15,74,108}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NoteLink,citecolor=NoteLink,urlcolor=NoteLink,
+  pdfauthor={Kaizhe Zhang and Mingkang Zhao},pdftitle={How one more filter setting saves a logarithmic factor in exposure A two-band Poisson test with one public draw and one count},pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{2.7em}
+\setlength{\parindent}{1.35em}
+\setlength{\footskip}{26pt}
+\clubpenalty=7500
+\widowpenalty=7500
+\displaywidowpenalty=5000
+\raggedbottom
+\AddToHook{env/thebibliography/begin}{\small\raggedright}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.85ex \@plus -.7ex \@minus -.2ex}{1.25ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{NoteInk}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2.3ex \@plus -.55ex \@minus -.2ex}{.9ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries\color{NoteInk}}}
+\renewcommand{\@maketitle}{%
+  \newpage\begingroup\centering
+  {\fontsize{17.4}{21.4}\selectfont\bfseries\color{NoteInk}\@title\par}
+  \vspace{10pt}\@author\par
+  \vspace{6pt}{\color{NoteInk}\hrule height .5pt}\endgroup}
+\makeatother
+\renewenvironment{abstract}{\par\vspace{10pt}\begingroup\small\noindent
+  \textbf{\textcolor{NoteInk}{Abstract.}}\enspace\ignorespaces}%
+  {\par\endgroup\vspace{3pt}}
+\newcommand{\NoteAuthor}{%
+  {\large Kaizhe Zhang\textsuperscript{1,*}\quad and\quad
+   Mingkang Zhao\textsuperscript{2}\par}
+  \vspace{5pt}
+  {\fontsize{9}{11.3}\selectfont
+  \textsuperscript{1}School of Energy and Environment, City University of Hong Kong,\\
+  Tat Chee Avenue, Kowloon, Hong~Kong~SAR,~China\par
+  \vspace{2pt}
+  \textsuperscript{2}School of Physics and Astronomy, Sun Yat-sen University,\\
+  2 Daxue Road, Zhuhai 519082, Guangdong,~China\par
+  \vspace{4pt}
+  \textsuperscript{*}Correspondence \href{mailto:kaizzhang9-c@my.cityu.edu.hk}{kaizzhang9-c@my.cityu.edu.hk} (K.Z.)\qquad
+  \href{mailto:zhaomk5@mail3.sysu.edu.cn}{zhaomk5@mail3.sysu.edu.cn} (M.Z.)\par
+  K.Z. \href{https://orcid.org/0009-0007-5676-122X}{ORCID 0009-0007-5676-122X}\qquad
+  M.Z. \href{https://orcid.org/0009-0003-4485-8092}{ORCID 0009-0003-4485-8092}\par}}
+
+\title{How one more filter setting\\saves a logarithmic factor in exposure\\[3pt]
+\large A two-band Poisson test with one public draw and one count}
+\author{\NoteAuthor}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A detector draws one acceptance table for an entire exposure and
+reports the table index and the total number of photons accepted.
+Can a larger choice of tables shorten the exposure even though the
+detector still uses just one? For two interchanged spectra with
+brightness in a known finite interval, we give an example in which
+thirteen settings are necessary and sufficient to attain $5\%$ false
+alarms and $80\%$ power. At log contrast $\delta$ above a critical
+value in normalized units, thirteen settings require exposure of order
+$\delta^{-2}\log(1/\delta)$. Fourteen attain order $\delta^{-2}$,
+the best possible even with unrestricted public randomization.
+The extra factor arises because the smaller menu forces a rejection
+probability to rise from at most $O(\delta)$ to a fixed positive
+level across a log brightness interval of length $O(\delta)$.
+\end{abstract}
+
+\section{A filter chosen once}
+
+An instrument sees photons in two energy bands but has room to
+accumulate just one count. A filter specifies what fraction of the
+photons to accept in each band. If the instrument can store several
+settings, it can draw one at the beginning and tell the observer
+which one was used. This gives a different design problem from
+measuring through several filters in succession.
+
+Consider two proposed spectra that place opposite fractions of their
+flux in the two bands. A bright source seen through a poorly matched
+filter can give the same count law as a fainter source seen through a
+well matched one. The brightness that causes this ambiguity may be
+different for each filter. If an independent observation bounds the
+brightness, one can ask whether a single source can still cause large
+errors after averaging over the public draw.
+
+Filter design for photon-counting classification is well established.
+Wilcox et al.~\cite{wilcox} used several binary optical filters with
+a single-channel detector. Wang et al.~\cite{wang} designed projections
+of Poisson rate vectors using mutual information. Controlled sensing
+\cite{nav} studies the selection of observations, including a binary
+error exponent for simple hypotheses. In distributed testing, the
+number of shared random bits can change the required sample size
+\cite{acharya}. For a finite menu we count the distinct settings in its support and allow arbitrary draw probabilities.
+All accepted photons from one exposure contribute to a single count. The question is how the minimum feasible number of settings
+compares with the number needed for the best exposure order.
+
+\subsection{Model and result}
+
+Fix $c>0$. Let $0\le\delta\le1/8$ and put
+\[
+ D=e^{(13+\delta)c},\qquad
+ C=\frac{(D,1)}{1+D},\qquad H=\frac{(1,D)}{1+D}.
+\]
+At exposure $t>0$ the two incident counts are independent Poisson
+variables. Their mean vector is $t e^{cx}C$ under the null, called
+cold, and $t e^{cy}H$ under the alternative, called hot. Both $x$
+and $y$ range over $[0,14]$. They need not be equal. Thus each
+brightness can range from one to $e^{14c}$. These are two synthetic
+spectra. The terms cold and hot only label the hypotheses.
+
+A table $g=(g_1,g_2)\in[0,1]^2$ accepts a photon in band $i$ with
+probability $g_i$, independently across photons. The design specifies
+a distribution $\pi$ on tables. The state, including its brightness,
+is fixed before an independent draw from $\pi$. The same table is
+used throughout. The observer sees the table and the accepted
+total $N$, with no incident total, discarded count, band labels or
+arrival times. The probability $\phi_g(N)\in[0,1]$ of deciding hot
+may use private randomization. For unrestricted menus we assume
+joint measurability. Repeated copies of an identical table can
+be merged by averaging their rules conditionally on that table.
+
+Write $f_g(x)$ for the conditional probability of deciding hot under
+$C$ and $h_g(y)$ for that of deciding cold under $H$, given the table.
+We require
+\begin{equation}\label{eq:risk}
+ \sup_x\int f_g(x)\,\pi(dg)\le\frac1{20},\qquad
+ \sup_y\int h_g(y)\,\pi(dg)\le\frac15 .
+\end{equation}
+Thus the errors average over the draw before the worst brightness is
+taken. The power guaranteed over the hot class is one minus the
+second supremum. Denote by $t_m(\delta)$ the infimum of feasible exposures
+with at most $m$ distinct tables, taking $+\infty$ for infeasibility.
+Write $t_\infty$ for arbitrary public draws, including continuous laws.
+The design and decision may depend on $t,c,\delta$.
+
+\begin{theorem}\label{th:main}
+For $0<\delta\le1/8$, thirteen is the smallest number of tables
+for which some finite exposure satisfies \eqref{eq:risk}. As
+$\delta\downarrow0$ with $c$ fixed,
+\[
+ \begin{aligned}
+ t_{12}(\delta)&=+\infty,\\
+ t_{13}(\delta)&\asymp\delta^{-2}\log(1/\delta),\\
+ t_{14}(\delta)&\asymp t_\infty(\delta)\asymp\delta^{-2}.
+ \end{aligned}
+\]
+The comparison constants can depend on $c$. At $\delta=0$ no
+finite exposure suffices, even with an unrestricted draw.
+\end{theorem}
+
+For example, take $c=(\log 2)/14$ so that the brightness is known
+within a factor of two. The table accepting only band two gives
+identical laws at hot brightness one and cold brightness $D$.
+Accepting only band one instead gives identical laws at hot
+brightness two and cold brightness $2/D$. Both ambiguities are
+legal, but they involve different sources. The proof exploits
+the constraints on what can go wrong at the \emph{same} brightness
+across the whole menu. Neither menu in the theorem supplies a
+second count.
+
+\section{Matching the mean and bounding the available precision}
+
+Define $b_C(g)=g\cdot C$ and $b_H(g)=g\cdot H$.
+Independent thinning gives means $t b_C(g)e^{cx}$ and
+$t b_H(g)e^{cy}$. For a nonzero table set
+$r=c^{-1}\log(b_H(g)/b_C(g))$. For the zero table set $r=0$.
+All tables satisfy $|r|\le13+\delta$ since the ratio of the
+two rates is between $1/D$ and $D$ when defined. Conversely,
+$g=(1-u,u)$ with $0\le u\le1$ realizes the entire range of shifts
+by continuity. Both base rates on this segment are at least
+$1/(1+D)$.
+
+Whenever $y$ and $y+r$ lie in $[0,14]$, the two count laws agree,
+so
+\begin{equation}\label{eq:match}
+                  f_g(y+r)+h_g(y)=1 .
+\end{equation}
+This includes the zero table. It already rules out simultaneous
+control of both errors for each individual table. If the source could choose brightness
+after the draw, the same matching would make the two targets
+impossible together.
+
+\subsection{Why twelve settings cannot suffice}
+
+Let a finite feasible menu have probabilities $p_j>0$ for
+$j=1,\ldots,m$. Write $r_j$ for the shifts, and use subscripts
+$j$ for the corresponding errors. Set $y_j=0$ when $r_j\ge0$
+and $y_j=14$ otherwise. By \eqref{eq:match},
+\[
+     p_j=p_j f_j(y_j+r_j)+p_j h_j(y_j)
+               \le 1/20+p_j h_j(y_j).
+\]
+The first term uses only the fact that a single weighted contribution
+cannot exceed the entire cold error at its matching point.
+Summing the hot contributions at the two fixed endpoints gives
+$1\le m/20+2/5$. Equality would force every table to have zero
+miss probability at its unused hot endpoint. All nonzero tables
+give positive probability to every nonnegative integer at any finite
+exposure. Hence their decisions would always be hot. The zero table
+has the same sole outcome in either state, with the same consequence.
+This would violate the cold constraint. Thus $1<m/20+2/5$ and
+$m\ge13$.
+
+\subsection{A common lower bound for all public draws}
+
+We first force a positive probability of shifts away from the
+extremes. For $r\ge12.5$, integrate \eqref{eq:match} over
+$0\le y\le1/2$. The matching cold interval lies in
+$[12.5,13.5+\delta]$. Enlarge to this common interval and integrate
+over all tables for each nonnegative error term. By \eqref{eq:risk},
+\[
+   \tfrac12\pi\{r\ge12.5\}
+       \le \tfrac12\cdot\tfrac15+(1+\delta)\cdot\tfrac1{20}.
+\]
+Reflection of both brightness coordinates about seven gives the same
+bound for $r\le-12.5$. Consequently
+\begin{equation}\label{eq:middle}
+         \pi\{|r|<12.5\}\ge0.4-0.2\delta\ge3/8 .
+\end{equation}
+
+We next average the risks with weights fixed before the draw.
+The use of weighted alternatives in composite testing is classical
+\cite{rk}. Here we need only explicit inequalities. Put
+$I_l(x)=\ind_{\{0\le x\le l\}}$ and
+$J_l(x)=I_l(x)+I_l(14-x)$. On $[0,14]$ use densities
+\[
+       a(x)=\tfrac12+\tfrac12 J_1(x),\qquad
+       b(y)=\tfrac12 J_1(y)+\tfrac12 J_2(y)
+\]
+and extend them by zero. Their masses are eight and three.
+Thus \eqref{eq:risk} gives
+\[
+      \int R_g\,\pi(dg)\le 8/20+3/5=1,\qquad
+      R_g=\int a f_g+\int b h_g .
+\]
+For any table the matched part alone contributes at least
+$O(r)=\int\min\{a(y+r),b(y)\}\,dy$. Indeed the two conditional
+errors at a match add to one. Subtract the common density from
+both sides before assessing any remaining errors.
+
+By symmetry consider $r\ge0$ and write $d=14-r$.
+On $y\in[0,2]$ the overlap is at least
+\[
+  \tfrac12\min(d,2)+\tfrac12 (1-|d-1|)_+
+                  =\min(d,1).
+\]
+The second term counts the intersection of $[0,1]$ with $[d-1,d]$.
+Thus $O(r)\ge1-\delta$ for every table. It is at least one if
+$|r|\le12.5$. For $0\le r\le1.5$, the interval $[12,12.5]$
+contributes another $1/4$.
+
+For $1.5\le r\le12.5$ we need the extra overlap caused by
+counting noise. For $0<s<1/4$ the cold coordinate $r-s$ has
+unmatched density $1/2$. At $r+s$ the hot coordinate $s$ has
+density $1/2$ left after removal of the common density.
+The square roots of the two Poisson means differ by at most
+$c\sqrt{tM}\,s$, where $M=e^{14c}$, by the derivative bound
+for $\sqrt{t b_C(g)e^{cx}}$. For negative shifts reflect both
+coordinates. The absolute derivative bound is unchanged.
+
+For Poisson means $\mu,\nu$ the sum of the square roots of the
+products of corresponding masses is
+$\exp[-(\sqrt\mu-\sqrt\nu)^2/2]$, by the exponential series.
+Applying Cauchy--Schwarz to the difference and sum of square
+roots of the masses gives total variation at most
+$\sqrt{1-\exp[-(\sqrt\mu-\sqrt\nu)^2]}\le|\sqrt\mu-\sqrt\nu|$.
+Thus for
+\[
+   0<s<s_*=\frac{\min\{1/4,1/(2c\sqrt M)\}}{\sqrt{1+t}}
+\]
+the sum of the two error probabilities is at least $1/2$.
+Integration of the remaining half-densities gives an extra
+$s_*/4$. The same bound follows from the earlier $1/4$ for
+small shifts. Combining with \eqref{eq:middle} yields
+\[
+          1\ge \int R_g\,\pi(dg)\ge 1-\delta+\tfrac38\,s_*/4 .
+\]
+This excludes $\delta=0$ at finite exposure and proves the
+inverse-square lower bound as $\delta\downarrow0$.
+
+\section{Why thirteen settings cost a logarithm}
+
+Take a feasible menu with at most thirteen tables. It has exactly
+thirteen by the preceding argument. Scale the probabilities by 20,
+writing
+\[
+ w_j=20p_j,\quad F_j(x)=w_j f_j(x),\quad G_j(y)=w_j h_j(y).
+\]
+The error budgets become $\sum_jF_j(x)\le1$ and
+$\sum_jG_j(y)\le4$. At a match,
+$F_j(y+r_j)+G_j(y)=w_j$. Group tables by nonnegative and negative
+shifts. It would be convenient if each group had half the weight,
+but the design can be asymmetric. Two different choices of risk
+weights will force near balance.
+
+\subsection{Controlling the weight of each group}
+
+For the nonnegative group set $z=14-x$ so that a match is
+$z+y=d_j=14-r_j$. Use each of the following rows of weights on
+the cold and hot errors respectively. All integrals in the table
+are over $[0,14]$.
+\[
+\begin{array}{@{}cllc@{}}
+\toprule
+q&A(z)&B(y)&\int A+4\int B\\
+\midrule
+0.5 &0.5 I_1&0.5 I_1+0.5 I_2&6.5\\
+0.4 &0.1 I_2+0.2 I_{1.5}+0.3 I_1&0.4 I_{2.5}+0.6 I_1&7.2\\
+\bottomrule
+\end{array}
+\]
+The cold weight has an additional constant part $q$.
+For each row and each table of this group we claim
+\begin{equation}\label{eq:row}
+ \int_0^{14} (q+A(14-x))F_j(x)\,dx+\int_0^{14} B(y)G_j(y)\,dy
+ \ge (1-\delta)w_j+q\int_0^{r_j} F_j(x)\,dx .
+\end{equation}
+On the matched interval $0\le y\le d_j$, take the lesser of the
+two weights. The unmatched cold segment $x<r_j$ is then still
+available. The first row gives the overlap $\min(d_j,1)$
+calculated above. For the second, put $d=d_j$ and write
+\[
+     l_s(d)=\min(d,s)+\min(d,1)-\min(d,s+1).
+\]
+This is the length in $[0,d]$ where $y\le1$ and $d-y\le s$.
+The common base weight $0.4$ extends to $y=2.5$, and the
+three additional cold layers can be matched only up to $y=1$.
+The overlap is therefore
+\[
+ 0.4\min(d,2.5)+0.1l_2(d)+0.2l_{1.5}(d)+0.3l_1(d).
+\]
+For $d\le1$ it equals $d$. At $1,1.5,2,2.5,3$ the values are
+$1,1.05,1,1.05,1$, with linear interpolation, and the value
+is one thereafter. This proves \eqref{eq:row} since $d_j\ge1-\delta$.
+Use the same argument after reflecting $x,y$ for the negative group.
+
+Let $W_\pm$ be the two groups' total weights, $Z_\pm$ their integrated
+cold errors $\sum_{j\in\pm}\int_0^{14} F_j(x)\,dx$, and $H_\pm$
+their integrated cold errors restricted to the unmatched segments
+of the individual tables. For $r_j<0$ that segment is $x>14+r_j$.
+Summing \eqref{eq:row} within a group and using the pointwise budgets
+on the $A,B$ terms gives
+\begin{equation}\label{eq:groups}
+         (1-\delta)W_\pm+qH_\pm
+                     \le qZ_\pm+10-7q .
+\end{equation}
+Since $W_++W_-=20$ and $Z_++Z_-\le14$, adding the two signs gives
+\begin{equation}\label{eq:slack}
+ q(14-Z_+-Z_-+H_++H_-)\le20\delta .
+\end{equation}
+For either sign the quantity $qZ_\pm+10-7q-(1-\delta)W_\pm$
+is nonnegative by \eqref{eq:groups}. The sum over the signs is at
+most $20\delta$, so each is in $[0,20\delta]$.
+Subtracting the two rows for a given sign gives
+$|Z_\pm-7|\le200\delta$. Inserting this in the $q=0.4$ row yields
+$W_\pm\le(10+80\delta)/(1-\delta)$. As the weights sum to 20,
+\begin{equation}\label{eq:balance}
+                   |W_\pm-10|\le120\delta .
+\end{equation}
+
+\subsection{A rapid change of rejection probability is unavoidable}
+
+Suppose $0<\delta\le1/1000$. If there are $m_+$ nonnegative
+shifts, the same $y\in[0,1-\delta]$ has a match for each of them.
+Consequently
+\[
+ \sum_{j\in+}\bigl(1-F_j(y+r_j)\bigr)
+      =m_+-W_++\sum_{j\in+}G_j(y)\le m_+-W_++4 .
+\]
+Each summand is nonnegative, and the reflected statement holds
+for the other group. By \eqref{eq:balance} each group has at
+least six tables. One has exactly six. Reflect if necessary so
+that this group has positive direction, allowing zero shifts.
+The same inequality then implies for each of these six tables
+\[
+     F_j(x)\ge1-120\delta
+                \qquad (r_j\le x\le r_j+1-\delta).
+\]
+These intervals are disjoint or the cold budget would be exceeded.
+In particular, some left endpoint $r=r_j$ is at least $1/2$.
+
+Write $U(x)=\sum_{i\ne j}F_i(x)$ for the other tables' scaled
+cold error. Thus $U(x)/20$ is the probability of both drawing a table
+other than $j$ and rejecting the cold hypothesis at $x$.
+We have $U(r)\le120\delta$. Just to the left of $r$ the selected
+table has no matching hot coordinate. Thus the integral of $F_j$
+there is charged to $H_++H_-$. Using \eqref{eq:slack} with $q=0.5$
+gives
+\[
+  \int_{r-100\delta}^r(1-U(x))\,dx
+       \le14-Z_+-Z_-+H_++H_-\le40\delta .
+\]
+Some $x_1$ in this interval satisfies $U(x_1)\ge1/2$.
+We have compared two legal cold brightnesses for the same decision,
+without asking the source to change after the draw.
+
+For each remaining table, write $\mu_0,\mu_1$ for its cold means
+at $r,x_1$ in these coordinates. They are both zero or
+$\mu_1/\mu_0=\exp(\pm c(x_1-r))$, with the sign allowing for
+reflection. Since $\mu_0\le tM$ and $|x_1-r|\le100\delta\le1$,
+\[
+ \frac{(\mu_1-\mu_0)^2}{\mu_0}
+       \le Kt\delta^2,\qquad K=10^4Mc^2 e^{2c}
+\]
+in the nonzero case. The likelihood ratio of $\Pois(\mu_1)$ to
+$\Pois(\mu_0)$ at count $n$ is
+$e^{\mu_0-\mu_1}(\mu_1/\mu_0)^n$.
+Its second moment under the latter law is
+$\exp((\mu_1-\mu_0)^2/\mu_0)$ by the Poisson generating function.
+Cauchy--Schwarz and $\phi_i^2\le\phi_i$ now give
+$F_i(x_1)^2\le w_i e^{Kt\delta^2}F_i(r)$, also true for a
+zero table. Summing the square roots and using Cauchy--Schwarz
+again gives
+\[
+     \tfrac14\le U(x_1)^2\le20 e^{Kt\delta^2} U(r)
+                 \le2400\delta e^{Kt\delta^2}.
+\]
+For $\delta\le9600^{-2}$ this implies
+$t\delta^2\ge\log(1/\delta)/(2K)$. The logarithm arises because
+the required rise over a short interval starts at a probability
+that must itself vanish. A rise between two fixed probabilities
+would yield only a constant on the right of this last bound.
+
+\section{Constructing the two menus}
+
+We first design rules as if the accepted rate were known exactly.
+We will then implement them from a single Poisson count.
+The goal is to keep the errors below budget throughout a slightly
+larger brightness interval than the true one. At fourteen settings
+we can also reserve a fixed amount of unused budget near either edge.
+That reserve will pay for counting noise.
+
+\subsection{Allowing room at the ends}
+
+For $0<\delta\le1/8$ put
+\[
+ c'=c(1+\delta/26),\qquad
+ \eta=\frac{13\delta}{26+\delta},\qquad
+ a=\frac{7\eta}{13},\qquad \epsilon=\frac{\eta}{64}.
+\]
+Thus $0<\eta<1/16$ and $a>\eta/2$.
+Use brightness coordinates $v=a+cx/c'$ and $v=a+cy/c'$ for
+cold and hot respectively. Both run through $[a,14-a]$.
+For a table with accepted rate $\lambda$ per unit exposure define
+the ideal reading
+\[
+              W=a+\frac{1}{c'}\log\frac{\lambda}{b_C(g)}.
+\]
+It is $v$ under cold and $v+r'$ under hot, with
+$r'=\log(b_H(g)/b_C(g))/c'$. The available interval of $r'$ is
+$[-13-\eta,13+\eta]$. All the tables below can be chosen on the
+segment $(1-u,u)$, so their base rates have a positive lower bound
+depending only on $c$.
+
+Use two groups of shifts $r'=\pm(14-d)$.
+In the positive group apply a row rule to $s=W-(14-d)$.
+In the negative group apply it to $s=14-W-(14-d)$.
+A row of weight $w_d$ has decision probability $A_d(s)/w_d$ for
+hot. In every row take $A_d(s)=0$ for $s<0$ and $A_d(s)=w_d$ for
+$s>d$. The interval $[0,d]$ is where the two ideal readings
+overlap when the brightness coordinate is allowed to fill $[0,14]$.
+Values at the finitely many jumps can be either one-sided limit.
+All the bounds on ideal readings below exclude these points.
+The count construction will remove this restriction.
+
+\subsection{Splitting the outermost setting}
+
+For the fourteen-table menu use the following seven rows in
+\emph{each} group. The draw probability of a row is $w_d/20$.
+The two leading rows share weight five. Moving one of them
+outwards by $\eta$ allows the cold and hot errors to be reduced
+near opposite ends. Put $g_0(s)=(1-2s)/8$.
+\[
+\begin{array}{@{}ccl@{}}
+\toprule
+ d&w_d&A_d(s)\quad(0<s<d)\\
+\midrule
+ 1&5/2 &\tfrac12+g_0(s)+\tfrac18\ind_{\{s<\eta/2\}}
+                           -\tfrac18\ind_{\{s>1-\eta/2\}}\\
+ 1-\eta&5/2&\tfrac12-g_0(s)+\eta/8\\
+ 2&1&(1-\epsilon)\ind_{\{s<1\}}+2\epsilon\ind_{\{s>1\}}\\
+ 3&1&(1-\epsilon)\ind_{\{s<1\}}+\epsilon\ind_{\{s>2\}}\\
+ 4&1&(1-\epsilon)\ind_{\{s<1\}}\\
+ 5&1&(1-\epsilon)\ind_{\{s<1\}}\\
+ 7&1&(1-\epsilon)\ind_{\{s<2\}}\\
+\bottomrule
+\end{array}
+\]
+Every $A_d$ lies between zero and its weight. Each group has
+weight ten. To verify the design, keep the factor 20 in the
+errors. For the positive group the cold error at distance $z=14-v$
+from the right endpoint is $\sum_d A_d(d-z)$. The hot miss
+at distance $s=v$ from the left endpoint is
+$\sum_d(w_d-A_d(s))$. Both vanish for distances greater than
+seven within the interval. The negative group gives the same
+bounds at the reflected positions. Thus at each interior point
+away from the jumps only one group can contribute to each error.
+
+For $0<z<1-\eta$ the first two cold contributions add to
+\[
+    1-\eta/8-\tfrac18\ind_{\{z<\eta/2\}}
+\]
+because $g_0(1-z)-g_0(1-\eta-z)=-\eta/4$.
+For $1-\eta<z<1$ their sum is at most $3/4$.
+The remaining rows contribute $3\epsilon$ throughout $0<z<1$.
+For $1<z<7$ exactly one row contributes $1-\epsilon$ on each of
+$(1,2),(2,3),(3,4),(4,5),(5,7)$.
+
+On the hot side, for $0<s<1-\eta$ the first two rows assign
+total hot decision weight
+$1+\eta/8+\tfrac18\ind_{\{s<\eta/2\}}$.
+For $1-\eta<s<1$ the second alone assigns $5/2$.
+The other five rows miss with total weight $5\epsilon$ on $(0,1)$.
+On $(1,2)$ the miss weight is
+$1-2\epsilon+3+\epsilon=4-\epsilon$. On $(2,3)$ it is
+$1-\epsilon+3=4-\epsilon$, and thereafter at most three.
+
+Let $R_C(v),R_H(v)$ now denote the actual draw-averaged error
+probabilities in this ideal experiment, dividing the preceding
+sums by 20. Write $\alpha_C=1/20$ and $\alpha_H=1/5$.
+For $i=C,H$ and almost every $v\in(0,14)$ we have
+\begin{equation}\label{eq:reserve}
+ R_i(v)\le\alpha_i-\epsilon/20
+      -\tfrac1{160}\ind_{\{\min(v,14-v)<\eta/2\}} .
+\end{equation}
+
+\subsection{Saving one setting}
+
+Keep the seven positive rows and replace the negative group by
+six rows, with the same conventions outside the overlap interval.
+\[
+\begin{array}{@{}ccl@{}}
+\toprule
+ d&w_d&A_d(s)\quad(0<s<d)\\
+\midrule
+ 1&5&1\\
+ 2,3,4,5&1\text{ each}&\ind_{\{s<1\}}\\
+ 7&1&\ind_{\{s<2\}}\\
+\bottomrule
+\end{array}
+\]
+With these six rows, the cold error of weight one is supplied
+successively on $(0,1),\allowbreak(1,2),\allowbreak(2,3),\allowbreak(3,4),\allowbreak(4,5),\allowbreak(5,7)$ measured
+from the reflected endpoint. The miss weight on the first unit
+interval is four. On $(1,2)$ it is four from rows $2,3,4,5$.
+On $(2,3)$ it is four from rows $3,4,5,7$, then at most three.
+Each group still has weight ten.
+
+Now multiply the seven positive weights by $1+\xi$ and the six
+negative weights by $1-\xi$, with $\xi=\epsilon/8$, leaving
+their conditional decision probabilities unchanged.
+This keeps total weight 20. The seven-row group's bounds are at most
+$(1+\xi)(1-\epsilon)$ and $(1+\xi)(4-\epsilon)$, each leaving
+at least $\epsilon/2$ of its respective budget. The six-row
+group leaves at least $\xi$ of each budget. As the two groups
+contribute on disjoint half intervals for each error, the resulting
+ideal errors satisfy
+\begin{equation}\label{eq:small}
+       R_i(v)\le\alpha_i-\xi/20
+                 \quad\text{for almost every }v\in(0,14).
+\end{equation}
+The reserve near both endpoints in \eqref{eq:reserve} is no
+longer assured.
+
+\section{Implementing the rules from the accepted total}
+
+A direct plug-in estimate of the log rate would have a different
+noise distribution for each filter. The preceding calculation
+adds up errors at a common brightness. To keep that advantage
+we give all the decisions the same noise distribution, using
+only the observed count and private randomization.
+
+\subsection{An exact common noise distribution}
+
+Fix a positive integer $p$ for all tables. Given $N\sim\Pois(t\lambda)$,
+set $U=1$ if $N<p$. Otherwise generate $U$ from the
+$\mathrm{Beta}(p,N+1-p)$ distribution, the law of the $p$th
+smallest of $N$ independent uniforms on $[0,1]$. The classical
+Poisson order statistic identity \cite{gallager} gives
+\[
+ U\ \stackrel{\rm law}{=}\ \min\{G_p/(t\lambda),1\},
+       \qquad G_p\sim\mathrm{Gamma}(p,\text{rate }1).
+\]
+For completeness, on $0<u<1$ the mixture density with $r=t\lambda$ is
+\[
+ \sum_{j\ge0}e^{-r}\frac{r^{p+j}}{(p+j)!}
+       \frac{(p+j)!}{(p-1)!\,j!}u^{p-1}(1-u)^j
+     =\frac{r^p}{(p-1)!}u^{p-1}e^{-ru}.
+\]
+The remaining mass in each representation is at one.
+
+Use the following reading in the row decision,
+\[
+ \widehat W_g=a+\frac1{c'}\log\frac{p}{t b_C(g)U}.
+\]
+Its law is that of $\max\{w_{0,g},W+Z\}$, where
+\[
+ w_{0,g}=a+\frac1{c'}\log\frac{p}{t b_C(g)},\qquad
+ Z=\frac1{c'}\log\frac p{G_p}.
+\]
+For every row the decision is constant at $W<0$. Indeed in the
+positive group $s<0$ there, and in the negative group $s>d$.
+Choose $\kappa>0$ smaller than all $b_C(g)e^{-c'a}$ in these
+menus, uniformly for $0<\delta\le1/8$. For instance
+$\kappa=e^{-c}/(2(1+e^{14c}))$ works since $c'a=7c\delta/26$.
+With $p=\lfloor t\kappa\rfloor\ge1$ all $w_{0,g}<0$.
+The truncation therefore leaves the decisions unchanged.
+We have obtained equality of decision probabilities with those
+from $W+Z$ for these rules. This argument does not require
+recovering the uncensored coordinate from the count.
+
+Under either hypothesis the added noise shifts the underlying
+brightness coordinate $v$ to $v+Z$ before the row rule is evaluated.
+This also holds in the reflected group, where the row variable
+itself changes by $-Z$. The law of $Z$ is the same for every
+table. We may therefore average the table decisions first and
+then integrate $R_i(v+Z)$ over $Z$. Its continuous density removes
+all the exceptional jump points. All private randomization can
+equivalently be integrated into a single probability $\phi_g(N)$.
+
+\subsection{Paying for excursions beyond the brightness interval}
+
+Set $w=\eta/2$. The true coordinate satisfies $v\in[a,14-a]$,
+with $a>w$. By a change of variable the density of $Z$ is
+proportional to
+\[
+                 f(z)=\exp\{-p(e^{-c'z}+c'z-1)\}.
+\]
+For sufficiently small $\delta$ we have $0<c'w\le2$.
+For $x\ge w$ and either sign,
+\[
+ \frac{f(\pm x)}{f(\pm(x-w))}
+ \le\exp\left[-p\frac{c'w}{2}(1-e^{-c'w/2})\right]
+ \le q_*=\exp[-p(c'w)^2/8].
+\]
+Indeed the outward derivative of the negative log density
+at distance $u\ge0$ is at least $pc'(1-e^{-c'u})$ on both
+sides. Integrate just over $[x-w/2,x]$, and use
+$1-e^{-s}\ge s/2$ for $0\le s\le1$. Integrating the ratio bound
+from $h\ge w$ to infinity and moving the repeated tail term to
+the left gives
+\begin{equation}\label{eq:tails}
+ \Pr(\pm Z>h)\le\frac{q_*}{1-q_*}\Pr(h-w<\pm Z<h).
+\end{equation}
+Take $h=v$ for the lower endpoint and $h=14-v$ for the upper.
+Each probability of landing outside $[0,14]$ is compared to the
+probability of landing in the adjacent strip of width $w$ inside.
+
+With fourteen settings take $p(c'\eta)^2\ge32\log(321)$.
+Then $q_* /(1-q_*)\le1/320$.
+For either hypothesis the expected error relative to $\alpha_i$
+is bounded above by
+\[
+ \Pr(v+Z\notin[0,14])
+    -\frac1{160}\Pr(v+Z\in(0,w)\cup(14-w,14))
+    -\frac{\epsilon}{20}\Pr(v+Z\in(0,14)).
+\]
+This uses only \eqref{eq:reserve} and the trivial error bound one
+outside the interval. Equation~\eqref{eq:tails} makes the expression
+negative. Since $c'\eta=c\delta/2$, exposure $O_c(\delta^{-2})$
+suffices.
+
+With thirteen settings take
+$p(c'\eta)^2\ge32\log(1+80/\xi)$.
+Now $q_* /(1-q_*)\le\xi/80$. The two adjacent strips are
+disjoint, so the total outside probability is at most $\xi/80$
+times the probability of being inside. This is covered by the
+inside reserve $\xi/20$ in \eqref{eq:small}. Since $\xi=\eta/512$
+is of order $\delta$, the required exposure is
+$O_c(\delta^{-2}\log(1/\delta))$.
+For any fixed $\delta$ with $c'w>2$, the first exponential bound
+in the density ratio still tends to zero as $p$ increases.
+Both constructions thus work at finite exposure throughout
+$0<\delta\le1/8$. This completes the proof of Theorem~\ref{th:main}.
+
+\section{What the extra setting buys}
+
+On the scale $t=B(c)/\delta^2$ for a sufficiently large fixed
+$B(c)$, fourteen settings suffice and thirteen eventually fail.
+With the larger menu, splitting the outermost setting at each
+end creates a fixed saving on a strip of width proportional to
+$\delta$. Only a constant ratio of outside to adjacent inside
+probability is needed. With thirteen, the lower bound forces a
+steep change in the combined rejection probability of the remaining
+tables. No alternative menu of that size can remove its cost.
+
+The comparison concerns the number of available settings under
+one specified protocol. It does not give a numerical exposure
+recommendation for a detector. An additional report of the
+incident total, a change of filter within an exposure, a hidden
+draw or a source that can adapt to the draw would change the
+experiment. The finite independent brightness range is essential
+to the construction.
+
+\par\medskip\noindent\makebox[\linewidth]{\parbox{.81\linewidth}{\centering\small\hyphenpenalty=10000\relax AI disclosure. Codex assisted with lean 4 computation checks, literature searches and manuscript Paraphrasing.}}\par
+\begin{thebibliography}{9}
+\bibitem{wilcox}
+D. S. Wilcox, G. T. Buzzard, B. J. Lucier, P. Wang and D. Ben-Amotz.
+\href{https://doi.org/10.1016/j.aca.2012.10.005}{Photon level
+chemical classification using digital compressive detection}.
+\emph{Analytica Chimica Acta} 755 (2012), 17--27.
+
+\bibitem{wang}
+L. Wang, D. Carlson, M. D. Rodrigues, D. Wilcox, R. Calderbank
+and L. Carin.
+\href{https://proceedings.neurips.cc/paper_files/paper/2013/file/b2f627fff19fda463cb386442eac2b3d-Paper.pdf}{Designed
+measurements for vector count data}.
+\emph{Advances in Neural Information Processing Systems} 26 (2013),
+1142--1150.
+
+\bibitem{nav}
+S. Nitinawarat, G. K. Atia and V. V. Veeravalli.
+\href{https://doi.org/10.1109/TAC.2013.2261188}{Controlled sensing
+for multihypothesis testing}.
+\emph{IEEE Transactions on Automatic Control} 58 (2013), 2451--2464.
+
+\bibitem{acharya}
+J. Acharya, C. L. Canonne, Y. Han, Z. Sun and H. Tyagi.
+\href{https://proceedings.mlr.press/v125/acharya20a/acharya20a.pdf}{Domain
+compression and its application to randomness-optimal distributed
+goodness-of-fit}.
+\emph{Proceedings of Machine Learning Research} 125 (2020), 3--40.
+
+\bibitem{rk}
+B. Rudloff and I. Karatzas.
+\href{https://doi.org/10.3150/10-BEJ249}{Testing composite hypotheses
+via convex duality}.
+\emph{Bernoulli} 16 (2010), 1224--1239.
+
+\bibitem{gallager}
+R. G. Gallager.
+\href{https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/3a19ce0e02d0008877351bfa24f3716a_MIT6_262S11_chap02.pdf}{Poisson
+processes}, Chapter 2 of \emph{Discrete Stochastic Processes}.
+MIT OpenCourseWare, 6.262, Spring 2011, especially Theorem 2.5.1.
+\end{thebibliography}
+\end{document}

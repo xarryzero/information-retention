@@ -1,0 +1,655 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=23.5mm,right=23.5mm,top=22mm,bottom=23.5mm]{geometry}
+\ifdefined\XeTeXversion\else\usepackage[T1]{fontenc}\usepackage{lmodern}\fi
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\M}{\mathcal M}
+\newcommand{\poly}{\mathcal P_2}
+\newcommand{\E}{\mathbb E}
+\DeclareMathOperator{\cone}{cone}
+
+\definecolor{NoteInk}{RGB}{21,52,80}
+\definecolor{NoteLink}{RGB}{15,74,108}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NoteLink,citecolor=NoteLink,urlcolor=NoteLink,
+  pdfauthor={Kaizhe Zhang and Mingkang Zhao},pdftitle={Four contacts and sharp bounds on point masses from planar moments},pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{2.7em}
+\setlength{\parindent}{1.35em}
+\setlength{\footskip}{26pt}
+\clubpenalty=7500
+\widowpenalty=7500
+\displaywidowpenalty=5000
+\raggedbottom
+\AddToHook{env/thebibliography/begin}{\small\raggedright}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.85ex \@plus -.7ex \@minus -.2ex}{1.25ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{NoteInk}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2.3ex \@plus -.55ex \@minus -.2ex}{.9ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries\color{NoteInk}}}
+\renewcommand{\@maketitle}{%
+  \newpage\begingroup\centering
+  {\fontsize{17.4}{21.4}\selectfont\bfseries\color{NoteInk}\@title\par}
+  \vspace{10pt}\@author\par
+  \vspace{6pt}{\color{NoteInk}\hrule height .5pt}\endgroup}
+\makeatother
+\renewenvironment{abstract}{\par\vspace{10pt}\begingroup\small\noindent
+  \textbf{\textcolor{NoteInk}{Abstract.}}\enspace\ignorespaces}%
+  {\par\endgroup\vspace{3pt}}
+\newcommand{\NoteAuthor}{%
+  {\large Kaizhe Zhang\textsuperscript{1,*}\quad and\quad
+   Mingkang Zhao\textsuperscript{2}\par}
+  \vspace{5pt}
+  {\fontsize{9}{11.3}\selectfont
+  \textsuperscript{1}School of Energy and Environment, City University of Hong Kong,\\
+  Tat Chee Avenue, Kowloon, Hong~Kong~SAR,~China\par
+  \vspace{2pt}
+  \textsuperscript{2}School of Physics and Astronomy, Sun Yat-sen University,\\
+  2 Daxue Road, Zhuhai 519082, Guangdong,~China\par
+  \vspace{4pt}
+  \textsuperscript{*}Correspondence \href{mailto:kaizzhang9-c@my.cityu.edu.hk}{kaizzhang9-c@my.cityu.edu.hk} (K.Z.)\qquad
+  \href{mailto:zhaomk5@mail3.sysu.edu.cn}{zhaomk5@mail3.sysu.edu.cn} (M.Z.)\par
+  K.Z. \href{https://orcid.org/0009-0007-5676-122X}{ORCID 0009-0007-5676-122X}\qquad
+  M.Z. \href{https://orcid.org/0009-0003-4485-8092}{ORCID 0009-0003-4485-8092}\par}}
+
+\title{Four contacts and sharp bounds\\on point masses from planar moments}
+\author{\NoteAuthor}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Given a planar distribution's moments through degree two, how much mass
+can it put at a prescribed point? The best upper bound obtained by
+integrating a nonnegative quadratic is exact, but a minimizing quadratic
+can fail to exist even when the distribution is unique. For a compact
+strictly convex body with \(C^1\) boundary, we show that such a failure
+occurs for some data exactly when a nondegenerate conic touches the
+boundary at four or more distinct points, its defining quadratic has
+one sign throughout the body, and the conic misses part of the boundary.
+For a family of perturbations of the disk we also compute the largest
+point mass under bounded errors in five specified readings. Even with
+positive curvature and a smooth boundary, the bound can approach its
+exact value arbitrarily slowly along a sequence of error levels.
+\end{abstract}
+
+\section{How much of a source can lie at one point?}
+
+Suppose we have retained the total flux, centroid and second moments
+of a source in a known planar region \(K\). Its brightness may include
+both diffuse emission and point sources. To bound the flux at a
+specified location \(t\), choose a quadratic weight equal to one at
+\(t\) and nonnegative everywhere in \(K\). The weighted flux is
+computable from the retained data. Every contribution away from \(t\)
+can only increase it. Can we choose a single weight that gives the
+sharp upper bound?
+
+Write \(z=(x,y)\), \(p(z)=(1,x,y,x^2,xy,y^2)\) and let \(\poly\) denote
+the real polynomials of degree at most two. For a finite nonnegative
+Borel measure \(\mu\) on \(K\), let \(b=\int p\,d\mu\). All measures
+with these moments \emph{represent} \(b\), and they give the same value
+\(L_b(g)=\int g\,d\mu\) for each \(g\in\poly\).
+The set of representable \(b\) is the moment cone \(\M(K)\).
+For compact \(K\) and \(t\in K\) we have
+\begin{equation}\label{duality}
+ \rho_b(t)
+ =\max_{\mu\ \mathrm{representing}\ b}\mu(\{t\})
+ =\inf_{\substack{g\in\poly,\ g\ge0\ \mathrm{on}\ K\\g(t)=1}}L_b(g).
+\end{equation}
+A minimizing \(g\), when it exists, is a \emph{sharp certificate}.
+Section~\ref{faces} proves \eqref{duality} and explains the distinction
+between the maximum and the infimum.
+
+\begin{theorem}[Four contacts]\label{geometry}
+Let \(K\subset\R^2\) be compact and strictly convex with nonempty
+interior and \(C^1\) boundary. A sharp certificate exists for every
+\(b\in\M(K)\) and every \(t\in K\) if and only if there is no
+\(Q\in\poly\) satisfying all three conditions below.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item \(Q\ge0\) on \(K\).
+\item \(Q=0\) is a nondegenerate real conic.
+\item At least four distinct points of \(\partial K\) lie on this conic,
+and at least one point of \(\partial K\) lies off it.
+\end{enumerate}
+Whenever these conditions hold for some \(Q\), failure occurs even for
+a strictly positive maximum in \eqref{duality}.
+\end{theorem}
+
+Nondegeneracy means that the symmetric matrix of the homogenized
+quadratic in three variables is nonsingular. At any common point with
+the boundary, condition (i) forces tangency. Thus intersections where
+a conic crosses the boundary do not give this obstruction. The last
+clause of (iii) matters for a disk, where a circle can meet the boundary
+everywhere.
+
+Schm\"udgen \cite{mass} studied maximal masses for truncated moments.
+In work on the possible locations of atoms, di Dio and Schm\"udgen
+\cite{atoms} gave a quadratic example on an unbounded union of two
+lines and three points. There, a point excluded by the data cannot be
+excluded by any nonnegative quadratic of zero integral. The same authors
+\cite{moment} characterized attainment using the moment vector left
+after removing the largest possible atom. They also identified a gap
+in the general attainment claim of \cite[Theorem~24]{mass} and gave a
+counterexample using a polynomial of degree ten on the projective plane.
+
+We recall the moment cone criterion in Section~\ref{faces}. For complete
+quadratic data, Theorem~\ref{geometry} turns this criterion into a
+condition on the original planar region, independent of the measured
+moments and the target location. Section~\ref{errors} then computes the
+effect of measurement errors on the example below.
+
+\section{A unique distribution without a sharp certificate}\label{model}
+
+Start with a disk and move its boundary slightly inward, leaving the
+four ends of its coordinate diameters fixed. More precisely, put
+\begin{equation}\label{region}
+ K_q=\{(x,y)\in\R^2\mid |x|\le1,\,
+           y^2\le(1-x^2)(1-q(|x|))\}.
+\end{equation}
+A concrete choice is \(q(r)=r^2/10\). Throughout, allow any strictly
+increasing convex \(q\colon[0,1]\to[0,1)\) with \(q(0)=0\), whose even
+extension is \(C^2\) on \([-1,1]\) and satisfies
+\[
+ \left|\frac{d^2}{dx^2}\bigl((1-x^2)q(|x|)\bigr)\right|<2.
+\]
+The function \(F=x^2+y^2+(1-x^2)q(|x|)-1\) has positive definite
+Hessian on the strip. It is negative at the origin. Its gradient on
+\(F=0\) has nonzero \(y\)-component except at the two ends \(x=\pm1\),
+where \(F_x=\pm2(1-q(1))\). Near either end we may extend \(q\) a
+little past 1 with \(q<1\), so \(F\le0\) itself enforces the strip
+constraint there. Consequently \(K_q\) is strictly convex with regular
+\(C^2\) boundary of positive curvature. Indeed, the curvature is the
+Hessian of \(F\) evaluated on a unit tangent, divided by
+\(\|\nabla F\|\).
+
+The four points
+\[
+ A=(1,0),\qquad B=(-1,0),\qquad C=(0,1),\qquad D=(0,-1)
+\]
+are exactly the zeros in \(K_q\) of
+\begin{equation}\label{slack}
+ w=1-x^2-y^2\ \ge\ (1-x^2)q(|x|)\ \ge\ 0.
+\end{equation}
+The quadratic moments of any measure supported on these four points
+determine it uniquely. Indeed, \(L_b(w)=0\) forces every representation
+onto those points. The \(x^2\) moment gives the total mass at \(A,B\).
+The total mass then gives the mass at \(C,D\), and the first moments
+give the two differences.
+
+Take the uniform probability on \(A,B,C,D\). Its maximum mass at \(A\)
+is \(1/4\). Equality in the bound from a weight \(g\) with \(g(A)=1\)
+would force \(g(B)=g(C)=g(D)=0\). Write
+\[
+ g=u x^2+vxy+h y^2+d x+e y+f.
+\]
+At \(C,D\) the boundary tangents are horizontal. Since the restriction
+of \(g\) to the boundary has minima there, \(v+d=-v+d=0\). This gives
+\(g(A)=g(B)\), a contradiction.
+
+We can approach the bound explicitly. For \(\delta>0\), set
+\[
+ g_\delta=\frac{x^2+x}{2}+\delta(1-x)+M_\delta w.
+\]
+The first two terms together are strictly positive near all four zeros
+of \(w\), with values \(1,2\delta,\delta,\delta\) at the zeros.
+On the remaining compact set \(w\) has a positive minimum,
+so a finite \(M_\delta\ge0\) makes \(g_\delta\) nonnegative throughout
+\(K_q\). Then \(g_\delta(A)=1\) and \(L_b(g_\delta)=1/4+\delta\).
+The four values of these weights approach \((1,0,0,0)\), a vector
+outside the image of the cone of nonnegative quadratics under evaluation
+at the four points.
+
+Removing \(A\) gives another way to see the difficulty. For the uniform
+law on \(B,C,D\), no representing measure has \(A\) in its support.
+Yet every nonnegative quadratic with zero integral vanishes at \(A\).
+Thus the common zero set strictly contains the union of supports and
+includes a point of zero maximal mass. This gives a compact planar
+counterexample to \cite[Proposition~8 and Corollary~25]{mass}.
+
+\section{From the optimal bound to faces of the moment cone}\label{faces}
+
+We give the compact finite-dimensional argument behind the attainment
+criterion of di Dio and Schm\"udgen \cite{moment} and its relation
+to exposed faces \cite{atoms}. The cone
+\(\M(K)=\cone p(K)\) consists of finite nonnegative combinations of
+moment vectors of points. Indeed, any set of more than
+seven vectors in \(\R^6\) is affinely dependent.
+In a convex combination with positive weights, varying them along
+that dependence until one vanishes reduces the number of terms.
+Hence the convex hull of \(p(K)\) is compact,
+as the image of \(K^7\) times the simplex of weights. It contains
+every probability average by separation. Its first coordinate is one,
+so its cone is closed.
+
+For \(a\ge0\), some representation of \(b\) has mass at least \(a\)
+at \(t\) exactly when \(b-a p(t)\in\M(K)\). The set of such \(a\) is
+closed and bounded by the total mass, giving the maximum in
+\eqref{duality}. If \(a>\rho_b(t)\), separation of \(b-a p(t)\) from
+the cone gives a \(g\in\poly\) with \(g\ge0\) on \(K\) and
+\(0\le L_b(g)<a g(t)\). Dividing by \(g(t)>0\) gives a certificate
+with value below \(a\). This proves \eqref{duality}.
+
+For any representable \(b\), define
+\begin{align*}
+ W(b)&=\{t\in K\mid \rho_b(t)>0\},\\
+ V(b)&=\{t\in K\mid g(t)=0\ \text{for all }g\in\poly
+                 \text{ with }g\ge0\text{ on }K,\ L_b(g)=0\}.
+\end{align*}
+Always \(W(b)\subseteq V(b)\). A \emph{face} of a cone is a nonempty
+subcone such that whenever a sum of two elements of the cone belongs to
+the face, so do both summands. A face is \emph{exposed} if it is the
+zero set in the cone of a linear functional nonnegative on the cone.
+We allow the zero functional for the entire cone.
+
+\begin{lemma}\label{criterion}
+Universal attainment in \eqref{duality}, equality \(W(b)=V(b)\) for
+every \(b\), and exposedness of every face of \(\M(K)\) are equivalent.
+\end{lemma}
+\begin{proof}
+For given \(b,t\), set \(b_0=b-\rho_b(t)p(t)\). Then
+\(t\notin W(b_0)\) by maximality. A sharp certificate exists exactly
+when some \(g\in\poly\) nonnegative on \(K\) has zero integral at
+\(b_0\) and positive value at \(t\), since we can normalize that value.
+Equivalently, \(t\notin V(b_0)\).
+Conversely, if \(t\in V(b_0)\setminus W(b_0)\),
+then \(b=b_0+c p(t)\) has maximum mass \(c\) at \(t\) for every
+\(c>0\), with no sharp certificate.
+
+The smallest face containing \(b\) is
+\[
+ F_b=\{v\in\M(K)\mid b-\epsilon v\in\M(K)
+                        \text{ for some }\epsilon>0\}.
+\]
+It is closed under addition by averaging the two subtraction relations
+with a common smaller \(\epsilon\). It is closed under nonnegative
+scaling and has the face property by adding back a summand. Every face
+containing \(b\) must contain \(F_b\). Thus \(p(t)\in F_b\) exactly
+when \(t\in W(b)\). The smallest exposed face containing \(b\) cuts
+out \(V(b)\) on the generators. To see that a single functional suffices,
+choose a basis from the nonnegative quadratics of zero integral for
+their linear span and sum those basis elements.
+
+Every face is generated by the point vectors it contains, by applying the
+face property to finite sums. Also, any face is \(F_b\) for a point
+\(b\) in its relative interior, since a small multiple of any vector in
+the face can then be subtracted within the face. Consequently the two
+smallest faces agree for every \(b\) precisely when all faces are exposed.
+\end{proof}
+
+For comparison with matrix formulations, put \(u=(1,x,y)^\top\).
+The six entries on and above the diagonal of \(uu^\top\) are the six
+coordinates of \(p(z)\). When \(K\) is convex, every nonzero vector
+in the cone generated by these \(u\)'s is a positive multiple of one
+of them. Thus \(\M(K)\) is linearly isomorphic to the cone of sums of
+\(vv^\top\) with \(v\) in that vector cone. For the unit disk centered
+at zero the vector cone is the second-order cone.
+Exposedness of all faces of its
+completely positive cone is known \cite{lorentz}. The proof below also
+covers regions with no such symmetry.
+
+\section{Why four contacts are decisive}
+
+\subsection{Counting zeros on a conic}
+
+A nondegenerate real conic with a real point has a convenient
+parametrization. Its homogenized form is nonsingular and indefinite.
+After a real linear change of the three homogeneous coordinates and an
+overall rescaling, the equation is \(XZ-Y^2=0\), by diagonalization.
+The map
+\[
+ [s:t]\longmapsto [s^2:st:t^2]
+\]
+parametrizes this projective conic once. In the charts \(X\ne0\) and
+\(Z\ne0\), the ratios \(Y/X\) and \(Y/Z\) give local parameters.
+A polynomial of degree at most \(m\), homogenized to degree \(m\),
+therefore restricts to a binary form of degree \(2m\). A zero with
+vanishing tangential derivative gives at least a double root, since
+a change of affine chart only multiplies the local expression by a
+smooth nonzero factor. This counts roots in both parameter charts,
+including the point at infinity.
+
+If the restriction vanishes identically, the homogeneous polynomial
+is divisible by the conic equation. Indeed, reducing modulo \(Y^2-XZ\)
+leaves \(U(X,Z)+Y V(X,Z)\). Substitution gives disjoint parities of
+the powers of \(s\) in the two terms, so both \(U\) and \(V\) must vanish.
+
+\subsection{A gap in the contact set}
+
+Suppose \(Q\) satisfies (i)--(iii) of Theorem~\ref{geometry}. Write
+\(Z=K\cap\{Q=0\}\). At each zero the affine gradient of \(Q\) is
+nonzero, since otherwise the homogenized form would be singular.
+Hence \(Z\subset\partial K\), and the conic and the boundary have the
+same tangent at every point of \(Z\).
+
+Choose a component of the open set \(\partial K\setminus Z\). Its two
+endpoints \(a,b\) are distinct contacts. Choose two further contacts
+\(c,d\). The line through \(a,b\) separates the two open boundary arcs
+between them. In fact strict convexity puts the open chord in the
+interior and prevents a third boundary point on its line. We can
+therefore choose an affine equation \(\ell\) of this line such that
+\(\ell>0\) on \(Z\setminus\{a,b\}\). Let \(h_c\) be an affine function
+nonnegative on \(K\) defining a supporting line at \(c\). Strict
+convexity gives \(K\cap\{h_c=0\}=\{c\}\).
+
+Now take \(\beta=p(a)+p(b)+p(c)\). All representations of \(\beta\)
+are supported on \(Z\) because \(L_\beta(Q)=0\). On this smaller set,
+\(\ell h_c\) is nonnegative, with zeros exactly \(a,b,c\). Its zero
+integral forces every representation onto these three points. This
+step uses the sign of \(\ell h_c\) only on \(Z\). In particular
+\(d\notin W(\beta)\).
+
+Every quadratic nonnegative on all of \(K\) with zero
+integral at \(\beta\) vanishes at \(a,b,c\) and has zero tangential
+derivative there. Its restriction to the conic has three double roots.
+A binary quartic with that many roots counted with multiplicity must
+vanish identically. Thus \(d\in V(\beta)\). Lemma~\ref{criterion}
+gives failure of attainment with a positive maximum.
+The argument also works when \(Z\) contains infinitely many points.
+
+\subsection{All other contact sets}
+
+Assume now that no \(Q\) satisfies (i)--(iii). We prove \(W(b)=V(b)\).
+For \(b=0\), the constant one excludes every point. For an interior
+moment vector we can subtract a small multiple of any \(p(t)\), so
+\(W(b)=K\). The moment cone has full dimension, since a polynomial
+vanishing on the interior of \(K\) vanishes identically.
+
+For any nonzero \(b\) on the boundary of the moment cone, the
+supporting hyperplane theorem gives a nonzero \(Q\in\poly\) with
+\(Q\ge0\) on \(K\) and \(L_b(Q)=0\).
+Then
+\[
+ \varnothing\ne W(b)\subseteq V(b)\subseteq Z=K\cap\{Q=0\}.
+\]
+Every representation is supported on \(Z\). We will use two simple
+facts. First, if \(b\) is in the relative interior of \(\M(Z)\), then
+\(W(b)=Z\) by subtraction. Otherwise a supporting functional within
+the span of \(\M(Z)\), extended linearly to the ambient space, gives
+a quadratic nonnegative on \(Z\), nonzero somewhere on \(Z\), with
+zero integral at \(b\). Second, if \(W(b)\) is a singleton, the squared
+distance to its point cuts out exactly \(W(b)\) on \(K\). If \(W(b)\)
+consists of two boundary points, the product of their nonnegative
+supporting affine functions does the same. In each case the cutting
+polynomial has zero integral at \(b\) by using a finite atomic
+representation. It follows that \(V(b)=W(b)\).
+
+\paragraph{A singular zero in the body.}
+If \(Q(z_0)=0\) and \(\nabla Q(z_0)=0\), translation to \(z_0\)
+leaves a homogeneous quadratic. It is nonnegative in all directions
+for an interior point. At a boundary point it is nonnegative on the
+open inward half-plane of directions, since the boundary is \(C^1\).
+Evenness and continuity then give nonnegativity in all directions.
+Thus \(Z\) is a point or the intersection of \(K\) with a line.
+On a nontrivial segment, if a further supporting quadratic is needed,
+its restriction is a nonzero univariate polynomial of degree at most
+two nonnegative on the segment. Its zeros consist of at most one point
+or the two endpoints, since an interior zero is double. The endpoints
+lie on \(\partial K\), so the preceding facts apply.
+
+\paragraph{Only regular zeros and a proper contact set.}
+If \(Q\) is affine or its conic is degenerate, its regular real zeros
+lie on at most two lines. Indeed, a singular homogeneous quadratic of
+rank at most two either factors over the reals or has only singular
+real zeros, by diagonalization. Each line meeting \(K\) at a regular
+zero is tangent there and hence supporting. It contributes at most one
+point by strict convexity. For a nondegenerate conic with
+\(Z\ne\partial K\), the hypothesis gives at most three contacts.
+In either case all points of \(Z\) are on the boundary. Either
+\(W(b)=Z\), or \(W(b)\) has at most two points and the same argument
+applies.
+
+\paragraph{The entire boundary.}
+A nondegenerate conic containing a simple closed curve must be an
+ellipse, and that curve must be the whole ellipse. Indeed, the
+components of a parabola or hyperbola are homeomorphic to a line, as
+is an ellipse with a point removed. If \(b\) is on the relative
+boundary of \(\M(Z)\), take the further supporting quadratic on the
+ellipse described above. Its restriction is nonzero and nonnegative.
+Every zero is at least double, so the quartic count gives at most two
+points. This completes the proof of Theorem~\ref{geometry} by
+Lemma~\ref{criterion}.
+
+\subsection{Examples on both sides of the criterion}
+
+A disk permits sharp certificates for all data. A conic with four
+contacts would contain the whole boundary by restricting its equation
+to the circle and counting double roots. Yet \(q(r)=\epsilon r^2\)
+in \eqref{region} gives a failure for every sufficiently small
+\(\epsilon>0\). The boundaries converge to the unit circle in every
+fixed \(C^k\) norm on radial graphs, by the implicit function theorem
+at radius one. Positive curvature persists throughout.
+
+There are also nonelliptic examples with universal attainment. For
+\(0<\epsilon<1/6\) take
+\[
+ K=\{(x,y)\mid |x|\le2,\quad x^2+y^2+\epsilon x^3\le1\}.
+\]
+The defining cubic has positive definite Hessian on the strip, its
+only critical point there is the origin, and the level one misses the
+strip edges. The boundary is smooth and strictly convex. Restrict the
+boundary equation to any candidate conic. Four tangencies give four
+double roots of a binary sextic, forcing divisibility of the cubic by
+the conic equation. This is impossible because the monic polynomial
+\(y^2-(1-x^2-\epsilon x^3)\) is irreducible over \(\R[x,y]\). A
+factorization would make the odd-degree polynomial in parentheses a
+square in \(\R[x]\).
+
+The dimension and degree in the example of Section~\ref{model} are
+both minimal among complete ordinary moment systems on such bodies.
+With only affine data a proper supporting hyperplane of a strictly
+convex body meets it at one point. On a compact interval the conclusion
+at any finite degree is known \cite{atoms}. Indeed, a nonzero nonnegative
+supporting polynomial has finitely many zeros. Each interior zero
+costs at least two degrees and each endpoint at least one.
+To cut out any nonempty subset of these zeros,
+multiply squared factors for the selected interior points and inward
+linear factors for the selected endpoints. The degree stays within
+the original limit. Hence \(W=V\) by taking the subset \(W\) and using
+a finite representation. The argument for Lemma~\ref{criterion} uses
+only finite dimensionality, compactness, continuity and the constant
+reading, so it applies here as well. Constant data alone give the
+total mass as the sharp bound.
+
+\section{The exact cost of errors in five readings}\label{errors}
+
+Return to \(K_q\) and the four-point uniform probability of
+Section~\ref{model}. Keep the total mass equal to one. For \(\eta\ge0\)
+let \(T(\eta)\) be the largest mass at \(A\) among probabilities
+\(\nu\) on \(K_q\) satisfying
+\begin{equation}\label{box}
+ \max\bigl\{|\E_\nu x|,\ |\E_\nu y|,\,
+       |\E_\nu x^2-1/2|,\ |\E_\nu(xy)|,\ |\E_\nu w|\bigr\}\le\eta.
+\end{equation}
+Here \(w=1-x^2-y^2\). These readings give the complete quadratic
+moments at zero error. For \(0<\eta<1\), replacing \(w\) by \(y^2\) at the same tolerance changes the feasible set.
+Indeed, form \(\nu\) by replacing a fraction \(\alpha=\min\{2\eta,1\}\) of the reference law by a point mass at the origin. The means of \(x^2\) and \(y^2\) each change by \(\alpha/2\le\eta\),
+while the other three readings \(x,y,xy\) are unchanged and \(\E_\nu w=\alpha>\eta\). For \(\eta\ge1\) both boxes allow every probability on \(K_q\).
+
+A sharp weight at zero error would give an immediate linear bound on
+the increase in allowable mass. Indeed, write it as a constant plus a
+linear combination of the five readings. Under \eqref{box} its integral
+increases by at most \(\eta\) times the sum of the absolute values of
+the five coefficients. For our example we must estimate the increase
+directly.
+
+\begin{theorem}\label{cost}
+For \(0\le\eta<1/2\), put
+\[
+ s=\tfrac12+\eta,\qquad d=\eta,\qquad
+ a=\min\left\{\frac{s-d}{1-d},\,
+ q^{-1}\!\left(\min\left\{q(1),\frac{\eta}{1-s}\right\}\right)\right\}.
+\]
+Then
+\begin{equation}\label{formula}
+ T(\eta)=\frac{s+d}{2}+\frac{1-s}{2}\frac{a}{1+a}.
+\end{equation}
+For \(\eta\ge1/2\) we have \(T(\eta)=(1+\min\{1,\eta\})/2\).
+All these maxima are attained.
+\end{theorem}
+
+For instance, with \(q(r)=r^2/10\) and \(\eta=10^{-4}\), the bound
+rises from \(0.25\) to about \(0.26080\). To see where the increase
+comes from, recall that the quadratic \((x^2+x)/2\) gives the correct
+values of the indicator of \(A\) at all four contacts. It falls below
+zero for \(-1<x<0\). Moving the top and bottom atoms a little to the
+left can exploit this deficit. The \(w\) reading limits the move, and
+the mass still available at \(B\) imposes a second limit.
+
+\begin{proof}
+Suppose first that \(\eta<1/2\). Write \(s'=\E_\nu x^2\le s<1\)
+and \(d'=\E_\nu x\le d\). For \(H(r)=r/(1+r)\), we have on \(K_q\)
+\[
+ \mathbf 1_{\{A\}}-\frac{x^2+x}{2}
+     \le\frac{1-x^2}{2} H(|x|).
+\]
+This is equality for \(-1\le x\le0\) and at \(A\). For \(0<x<1\)
+the left side is negative. Reweight \(\nu\) by \((1-x^2)/(1-s')\)
+to obtain a probability \(\widetilde\nu\). By \eqref{slack},
+\[
+ \E_{\widetilde\nu} q(|x|)\le\frac{\eta}{1-s'}.
+\]
+Convexity of \(q\) bounds the mean of \(|x|\) under this probability
+by \(q^{-1}(\min\{q(1),\eta/(1-s')\})\). Concavity and monotonicity
+of \(H\) thus give
+\[
+ \nu(\{A\})\le\frac{s'+d'}2+
+ \frac{1-s'}2\varphi\!\left(\frac{\eta}{1-s'}\right),\qquad
+ \varphi(u)=H\bigl(q^{-1}(\min\{q(1),u\})\bigr).
+\]
+This bound is nondecreasing in \(s'\) and \(d'\). Indeed, twice
+the bound is \(1+d'-(1-s')[1-\varphi(\eta/(1-s'))]\), and both
+factors in the product are nonnegative and nonincreasing in \(s'\).
+We may use \(s,d\) in place of \(s',d'\).
+
+For the other bound integrate \((x-b)^2\ge(1-b)^2\mathbf 1_{\{A\}}\)
+with \(b=(d'-s')/(1-d')\). The denominator is positive since
+\(d'\le d<1/2\), and \(b<1\) since \(\E_\nu(1-x)^2>0\).
+We obtain
+\[
+ \nu(\{A\})\le\frac{s'-(d')^2}{1+s'-2d'}
+ \le\frac{s-d^2}{1+s-2d}.
+\]
+For the last step the derivative in \(s'\) has numerator
+\((1-d')^2\) over a squared denominator. After replacing \(s'\) by
+\(s\), the derivative in \(d'\) has numerator \(2(1-d')(s-d')>0\).
+The last fraction equals the right side of \eqref{formula} at
+\(a=(s-d)/(1-d)\). Taking the smaller bound proves the upper estimate.
+
+To attain it, use the value \(a\) in the theorem, which lies in
+\([0,1)\). Split total mass \(m=(1-s)/(1-a^2)\) equally between
+\[
+ \left(-a,\ \pm\sqrt{(1-a^2)(1-q(a))}\right)
+\]
+and assign the remaining mass to \(A,B\) in amounts
+\[
+ \frac{1-m+d+am}{2},\qquad \frac{1-m-d-am}{2},
+\]
+respectively. The second amount is nonnegative precisely when
+\(a\le(s-d)/(1-d)\), and the first is at least the second. These
+weights give first and second \(x\) moments \(d,s\), zero \(y\) and
+\(xy\) moments, and \(\E_\nu w=(1-s)q(a)\le\eta\). The mass at \(A\)
+is exactly \eqref{formula}.
+
+Finally, \(x\ge 2\mathbf 1_{\{A\}}-1\) gives the stated bound for
+\(\eta\ge1/2\). A distribution on \(A,B\) with mean \(x\) coordinate
+\(\min\{1,\eta\}\) realizes it, since the second moment discrepancy
+is then \(1/2\).
+\end{proof}
+
+\subsection{Rates set by the shape of the boundary}
+
+For each fixed \(q\), the inverse of \(q\) determines \(a\) for small
+\(\eta\), since the other term tends to \(1/2\). In particular
+\[
+ T(\eta)-\tfrac14=\eta+\frac{1/2-\eta}{2}\frac{a}{1+a},
+ \qquad a=q^{-1}\!\left(\frac{\eta}{1/2-\eta}\right)
+ \quad\text{for small }\eta.
+\]
+In the examples below take \(\kappa>0\) sufficiently small to ensure
+the range and curvature conditions of Section~\ref{model}.
+
+For \(q(r)=\kappa r^{2m}\) with integer \(m\ge1\), the boundary is
+real analytic with positive curvature and
+\[
+ T(\eta)-\tfrac14\sim \tfrac14(2\eta/\kappa)^{1/(2m)}
+ \qquad(\eta\downarrow0).
+\]
+The order of contact with the circle at \(C,D\) can increase while the
+degree of the moments stays fixed. For a smooth example put
+\(q(0)=0\) and \(q(r)=\kappa\exp(2-2/r^2)\) for \(r>0\).
+This function is flat at zero and
+\(q''(r)=q(r)(16-12r^2)/r^6>0\) on \((0,1]\). Inverting it gives
+\[
+ T(\eta)-\tfrac14\sim \tfrac14\sqrt{\frac{2}{\log(1/\eta)}}.
+\]
+Thus even one fixed smooth body can fail to admit any positive
+H\"older exponent for this bound at zero.
+
+In fact, given any positive function \(\ell(\eta)\to0\), one can
+choose a single smooth \(K_q\) and a sequence \(\eta_j\downarrow0\)
+such that
+\[
+ \frac{T(\eta_j)-1/4}{\ell(\eta_j)}\longrightarrow\infty.
+\]
+To see this, let \(r_j=2^{-j}\) for \(j\ge1\) and choose the levels
+so that \(\ell(\eta_j)\le r_j^2\). On each \((r_{j+1},r_j)\) take a
+smooth bump positive throughout that interval and flat at both ends,
+extended by zero elsewhere. Multiplying it by a sufficiently small
+positive constant makes its integral at most \(2^{-j}\eta_j\) and the
+supremum norms of its derivatives of orders \(0,\ldots,j\) at most
+\(2^{-j}\). Add one such bump on \((1/2,1)\). Take the sum as \(q''\)
+and integrate twice with \(q(0)=q'(0)=0\). For each derivative order
+the tail converges uniformly, so the sum is smooth and flat at zero.
+Thus \(q\) has a smooth even extension and is strictly increasing and
+convex. Also,
+\[
+ q(r_j)\le r_j\sum_{i\ge j}2^{-i}\eta_i\le\eta_j.
+\]
+Scaling \(q\) down if necessary preserves this bound and ensures
+positive curvature. Both terms defining \(a\) at \(\eta_j\) are then
+at least \(r_j\) for all large \(j\), and \eqref{formula} gives an
+increase at least a fixed positive multiple of \(r_j\), as required.
+
+The last construction concerns a sequence of error levels. The exact
+curve in Theorem~\ref{cost} uses the region \eqref{region}, the stated
+reference probability and the error box \eqref{box}. Adding known
+constants to the readings makes all five weights strictly positive
+on \(K_q\) without altering the discrepancies, since the mass is
+fixed. More general invertible changes of readings require the
+corresponding change of the error set.
+
+\par\medskip\noindent\makebox[\linewidth]{\parbox{.81\linewidth}{\centering\small\hyphenpenalty=10000\relax AI disclosure. Codex assisted with lean 4 computation checks, literature searches and manuscript Paraphrasing.}}\par
+\begin{thebibliography}{9}
+
+\bibitem{mass}
+K.~Schm\"udgen,
+\href{https://mfat.imath.kiev.ua/article/?id=783}{The multi-dimensional
+truncated moment problem: maximal masses},
+\emph{Methods Funct. Anal. Topology} \textbf{21} (2015), 266--281.
+
+\bibitem{atoms}
+P.~J.~di Dio and K.~Schm\"udgen,
+\href{https://doi.org/10.1016/j.jfa.2017.11.013}{The multidimensional
+truncated moment problem: Atoms, determinacy, and core variety},
+\emph{J. Funct. Anal.} \textbf{274} (2018), 3124--3148.
+
+\bibitem{moment}
+P.~J.~di Dio and K.~Schm\"udgen,
+\href{https://doi.org/10.1016/j.jmaa.2022.126066}{The multidimensional
+truncated moment problem: The moment cone},
+\emph{J. Math. Anal. Appl.} \textbf{511} (2022), 126066.
+
+\bibitem{lorentz}
+M.~Nishijima and B.~F.~Louren\c{c}o,
+\href{https://doi.org/10.1016/j.laa.2026.04.019}{Facial structure of
+copositive and completely positive cones over a second-order cone},
+\emph{Linear Algebra Appl.} \textbf{743} (2026), 211--249.
+
+\end{thebibliography}
+\end{document}

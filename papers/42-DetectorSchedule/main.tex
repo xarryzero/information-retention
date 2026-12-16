@@ -1,0 +1,574 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=21.0mm,right=21.0mm,top=22mm,bottom=21.0mm]{geometry}
+\ifdefined\XeTeXversion\else\usepackage[T1]{fontenc}\usepackage{lmodern}\fi
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\DeclareMathOperator{\diag}{diag}
+
+\definecolor{NoteInk}{RGB}{21,52,80}
+\definecolor{NoteLink}{RGB}{15,74,108}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NoteLink,citecolor=NoteLink,urlcolor=NoteLink,
+  pdfauthor={Kaizhe Zhang and Mingkang Zhao},pdftitle={When should two gravitational-wave detectors observe? Protecting the weakest response with eight site visits},pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{2.7em}
+\setlength{\parindent}{1.35em}
+\setlength{\footskip}{26pt}
+\clubpenalty=7500
+\widowpenalty=7500
+\displaywidowpenalty=5000
+\raggedbottom
+\AddToHook{env/thebibliography/begin}{\small\raggedright}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.85ex \@plus -.7ex \@minus -.2ex}{1.25ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{NoteInk}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2.3ex \@plus -.55ex \@minus -.2ex}{.9ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries\color{NoteInk}}}
+\renewcommand{\@maketitle}{%
+  \newpage\begingroup\centering
+  {\fontsize{17.4}{21.4}\selectfont\bfseries\color{NoteInk}\@title\par}
+  \vspace{10pt}\@author\par
+  \vspace{6pt}{\color{NoteInk}\hrule height .5pt}\endgroup}
+\makeatother
+\renewenvironment{abstract}{\par\vspace{10pt}\begingroup\small\noindent
+  \textbf{\textcolor{NoteInk}{Abstract.}}\enspace\ignorespaces}%
+  {\par\endgroup\vspace{3pt}}
+\newcommand{\NoteAuthor}{%
+  {\large Kaizhe Zhang\textsuperscript{1,*}\quad and\quad
+   Mingkang Zhao\textsuperscript{2}\par}
+  \vspace{5pt}
+  {\fontsize{9}{11.3}\selectfont
+  \textsuperscript{1}School of Energy and Environment, City University of Hong Kong,\\
+  Tat Chee Avenue, Kowloon, Hong~Kong~SAR,~China\par
+  \vspace{2pt}
+  \textsuperscript{2}School of Physics and Astronomy, Sun Yat-sen University,\\
+  2 Daxue Road, Zhuhai 519082, Guangdong,~China\par
+  \vspace{4pt}
+  \textsuperscript{*}Correspondence \href{mailto:kaizzhang9-c@my.cityu.edu.hk}{kaizzhang9-c@my.cityu.edu.hk} (K.Z.)\qquad
+  \href{mailto:zhaomk5@mail3.sysu.edu.cn}{zhaomk5@mail3.sysu.edu.cn} (M.Z.)\par
+  K.Z. \href{https://orcid.org/0009-0007-5676-122X}{ORCID 0009-0007-5676-122X}\qquad
+  M.Z. \href{https://orcid.org/0009-0003-4485-8092}{ORCID 0009-0003-4485-8092}\par}}
+
+\title{When should two gravitational-wave\\detectors observe?\\[3pt]
+\large Protecting the weakest response with eight site visits}
+\author{\NoteAuthor}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How should two interferometers divide their exposure over a sidereal
+day if the direction and polarization of a persistent plane wave are
+unknown? We maximize the smallest weighted mean of the individual
+squared antenna responses. At fixed site shares, averaging over
+rotation reduces the minimum to three numbers, attained at the poles
+or the equator. For the Hanford and Livingston arm directions, the
+optimum assigns about \(29.18\%\) of the weight to Hanford. If both
+sites use the same distribution of observing angles, five angles and
+ten site visits are necessary and sufficient. Allowing different
+distributions lowers the minimum to eight visits. A three-angle
+schedule at Hanford leaves a third harmonic that five visits at
+Livingston cancel exactly. The calculation concerns geometry alone.
+\end{abstract}
+
+\section{What a visit measures}
+
+As the Earth turns, a fixed wave can move from a strong part of
+an interferometer's antenna pattern into a weak one. Suppose we can
+choose a small number of observing times and assign them positive
+weights. We want a schedule that protects even the least visible
+wave. How many visits does that require if the sites share a
+schedule? Can separate schedules use fewer visits?
+
+In their analysis of continuous waves, Jaranowski, Kr\'olak and
+Schutz give the sidereal harmonics of the antenna patterns and
+compare the average response at different declinations
+\cite[eqs.~(10)--(13) and Fig.~4]{jks}. Network performance
+can be assessed by sky coverage \cite{schutz} or by the time-dependent
+response to known targets \cite{targets}. Boyle constructed isotropic arrays
+of two-arm detectors, including a five-detector array, using equally
+spaced rotations of a chosen geometry \cite[eqs.~(18)--(20)]{boyle}. Here we fix both
+arm geometries and optimize the observing
+times over a sidereal day. We take a minimum over the whole sky and
+over polarizations. Our question about the number of visits requires
+knowing which features of uniform exposure \emph{every} optimal
+schedule must reproduce.
+
+\paragraph{Waves and responses.}
+Use orthonormal Cartesian axes with the third axis along the Earth's
+rotation axis. In the long-wavelength approximation, an interferometer
+with arm directions \(u,v\) has response tensor
+\[
+             D=(uu^{\mathsf T}-vv^{\mathsf T})/2 .
+\]
+For a wave tensor \(T\), write \(D:T=\sum_{k,l}D_{kl}T_{kl}\).
+The wave is fixed in celestial coordinates throughout the schedule.
+For a real unit propagation direction \(n\), choose orthonormal real
+vectors \(p,q\) spanning \(n^\perp\). A normalized transverse,
+trace-free plane wave has the form
+\begin{equation}
+ T=h_+(pp^{\mathsf T}-qq^{\mathsf T})
+   +h_\times(pq^{\mathsf T}+qp^{\mathsf T}),\qquad
+ |h_+|^2+|h_\times|^2=1 ,
+ \label{eq:wave}
+\end{equation}
+with complex amplitudes. The squared response is \(|D:T|^2\).
+A propagation phase common to both polarization components at a
+given site drops out of this quantity.
+
+Let \(t\) denote the Earth's rotation angle modulo \(2\pi\), measured
+from a common reference orientation. Site \(j\) has weight \(w_j\geq0\),
+with \(\sum_j w_j=1\), and a probability distribution \(\mu_j\) of
+angles. Its tensor \(D_j(t)\) is obtained by rotating the two arms about
+the third axis through \(t\). For the set \(\mathcal W\) of waves
+in \eqref{eq:wave}, the quantity to maximize is
+\begin{equation}
+ \Gamma=\min_{T\in\mathcal W}
+   \sum_j w_j\int |D_j(t):T|^2\,d\mu_j(t),
+ \label{eq:objective}
+\end{equation}
+where the minimum includes \(n\). One and the same wave is used in
+all terms. The sum contains no cross terms between instruments.
+
+For a discrete schedule, a \emph{site visit} means one positive weight
+at one site and one angle. Repeats at the same site and angle can be
+combined. Simultaneous measurements at two sites count twice.
+A common schedule means identical distributions \(\mu_j\), including
+the relative weights within each site. Site totals may differ.
+Weights can be chosen freely. A visit represents exposure at a single
+orientation. The model places no constraints on duration, availability
+or duty cycle.
+
+\paragraph{Five coordinates.}
+Write the symmetric trace-free tensor as
+\[
+ T(z)=
+ \begin{pmatrix}
+ -z_0/\sqrt3+z_3&z_4&z_1\\
+ z_4&-z_0/\sqrt3-z_3&z_2\\
+ z_1&z_2&2z_0/\sqrt3
+ \end{pmatrix}.
+\]
+Its squared Frobenius norm is \(2\|z\|^2\). Thus \eqref{eq:wave}
+corresponds precisely to unit \(z\in\C^5\) with \(T(z)n=0\) for
+some real unit \(n\). Indeed in the frame \(p,q,n\) the only
+remaining block is a symmetric trace-free two by two matrix.
+
+At angle zero put
+\begin{equation}
+ a=\frac{2D_{33}-D_{11}-D_{22}}{\sqrt3},\qquad
+ b=2D_{13}+\ii\,2D_{23},\qquad
+ c=D_{11}-D_{22}+\ii\,2D_{12}.
+ \label{eq:row}
+\end{equation}
+The complex numbers \(b,c\) each encode two real coordinates.
+Under rotation the pair of entries involving the third axis rotates
+through \(t\), and the trace-free part in the first two axes rotates
+through \(2t\). Explicitly, \(D(t):T(z)=d(t)^{\mathsf T}z\), where
+\[
+ d(t)=\big(a,\Re(be^{\ii t}),\Im(be^{\ii t}),
+                 \Re(ce^{2\ii t}),\Im(ce^{2\ii t})\big)^{\mathsf T}.
+\]
+Define the real symmetric matrix
+\[
+ M=\sum_j w_j\int d_j(t)d_j(t)^{\mathsf T}\,d\mu_j(t).
+\]
+The expression minimized in \eqref{eq:objective} is \(z^*Mz\).
+
+It suffices to consider real waves. For \(z=x+\ii y\), both \(T(x)\)
+and \(T(y)\) are transverse to the same \(n\). The value \(z^*Mz\)
+is the weighted average of the responses of the normalized nonzero
+parts, with weights \(\|x\|^2,\|y\|^2\). A real wave therefore attains
+the minimum. The transverse condition still matters. For instance,
+\(z=(1,0,0,0,0)\) gives a nonsingular tensor and cannot be a plane wave.
+
+\section{The best response at fixed site shares}
+
+For any finite collection of sites define
+\begin{equation}
+ A=\sum_j w_j a_j^2,\quad
+ B=\tfrac12\sum_j w_j|b_j|^2,\quad
+ C=\tfrac12\sum_j w_j|c_j|^2,\quad P=(3A+C)/4.
+ \label{eq:modes}
+\end{equation}
+
+\begin{theorem}\label{th:floor}
+For fixed site shares the largest possible value of \(\Gamma\) is
+\(\min\{P,B,C\}\). Uniform exposure at each site attains this value,
+as do five equally spaced angles of equal weight at each site.
+\end{theorem}
+
+\begin{proof}
+The minimum over waves of the linear forms \(M\mapsto z^*Mz\)
+is concave. A common shift of all angles preserves the minimum
+because it simply rotates the set of waves. Averaging these shifts
+cannot decrease the minimum. This gives uniform angles at each site
+and hence the matrix
+\[
+             \overline M=\diag(A,B,B,C,C).
+\]
+Every entry of \(d_j(t)d_j(t)^{\mathsf T}\) has trigonometric degree
+at most four. The five equally spaced angles have zero moments
+of orders one through four, so they produce exactly this matrix.
+
+By axial symmetry and the freedom to reverse \(n\), set
+\[
+ n=(\sqrt{1-x},0,\sqrt{x}),\quad
+ p=(\sqrt{x},0,-\sqrt{1-x}),\quad q=(0,1,0),\qquad 0\le x\le1 .
+\]
+The plus wave has coordinates
+\(\big(\sqrt3(1-x)/2,-\sqrt{x(1-x)},0,(1+x)/2,0\big)\)
+and the cross wave has coordinates
+\(\big(0,0,-\sqrt{1-x},0,\sqrt{x}\big)\).
+Their mixed term vanishes for \(\overline M\), so at each \(x\) the
+smaller of their two responses is attainable and minimal. They are
+\begin{align*}
+ f_+(x)&=\tfrac34 A(1-x)^2+Bx(1-x)+\tfrac14 C(1+x)^2\\
+       &=P(1-x)^2+Bx(1-x)+Cx,\\
+ f_\times(x)&=B(1-x)+Cx.
+\end{align*}
+These are convex combinations of \(P,B,C\). The equator gives \(P\)
+and \(B\), and the poles give \(C\).
+\end{proof}
+
+The constant component \(A\) enters the minimum through \(P\).
+Replacing the physical waves by the full five-dimensional unit
+sphere would give \(\min\{A,B,C\}\) instead. For example, at
+Hanford alone these two minima are about \(0.07842\) and \(0.01603\),
+respectively, using the data below.
+
+\section{What equality requires at Hanford and Livingston}
+
+Let \(H\) and \(L\) denote the two LIGO sites. We use the Earth-centered
+arm components in Table~\ref{tab:arms} as exact decimal inputs,
+without further normalization. Let \(w=w_H\) and \(w_L=1-w\).
+
+\begin{table}[ht]
+\centering
+\caption{Arm directions at angle zero from LALSuite \cite{arms}.
+The same origin of rotation is used for both sites.}
+\label{tab:arms}
+\small
+\begin{tabular}{@{}ccrrr@{}}
+\toprule
+Site & Arm & First component & Second component & Third component\\
+\midrule
+\(H\)& \(u\)& \(-0.22389266154\)& \(0.79983062746\)& \(0.55690487831\)\\
+     & \(v\)& \(-0.91397818574\)& \(0.02609403989\)& \(-0.40492342125\)\\
+\(L\)& \(u\)& \(-0.95457412153\)& \(-0.14158077340\)& \(-0.26218911324\)\\
+     & \(v\)& \(0.29774156894\)& \(-0.48791033647\)& \(-0.82054461286\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A subscript \(H\) or \(L\) on any of \(A,B,C,P\) means that all
+weight is at that site. The four functions are affine in \(w\).
+Substitution in \eqref{eq:row} and \eqref{eq:modes} gives the following
+values, each rounded down with error less than \(10^{-8}\).
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Shares & \(A\)& \(B\)& \(C\)& \(P\)\\
+\midrule
+Hanford only &0.01602645&0.22636870&0.26561806&0.07842436\\
+Livingston only &0.27411082&0.18827770&0.17466688&0.24924984\\
+Equal shares &0.14506864&0.20732320&0.22014247&0.16383710\\
+At \(w_*\) &0.19878907&0.19939453&0.20121092&0.19939453\\
+\bottomrule
+\end{tabular}
+\end{center}
+As \(w\) increases, \(P\) decreases strictly and \(B\) increases
+strictly. Their intersection occurs at
+\begin{equation}
+ w_*=\frac{P_L-B_L}{P_L-B_L+B_H-P_H}
+        \simeq 0.2918493407 .
+ \label{eq:share}
+\end{equation}
+Here \(P=B<C\). Below \(w_*\) the value of \(B\) is too low, and
+above \(w_*\) the value of \(P\) is too low. Thus \(w_*\) uniquely
+maximizes the bound in Theorem~\ref{th:floor}, giving
+\(\Gamma_*\simeq0.1993945370\).
+
+To count the visits needed to attain this bound, write
+\[
+              m_{j,k}=\int e^{\ii kt}\,d\mu_j(t).
+\]
+We will see why the first two moments must vanish separately
+at each site, even though higher harmonics can cancel between sites.
+
+\begin{theorem}\label{th:equality}
+For Table~\ref{tab:arms}, a schedule attains the global optimum
+if and only if \(w=w_*\) and
+\begin{align}
+ m_{H,1}=m_{L,1}=m_{H,2}=m_{L,2}&=0, \label{eq:low}\\
+ \sum_{j\in\{H,L\}} w_j b_j c_j m_{j,3}
+       =\sum_{j\in\{H,L\}} w_j c_j^2 m_{j,4}&=0 . \label{eq:high}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+The weight has already been determined. Split \(M\) into blocks
+indexed by \(0,1,2\) of sizes \(1,2,2\), as in the response row.
+For every schedule, \(M_{00}=A\), \(\operatorname{tr} M_{11}=2B\)
+and \(\operatorname{tr} M_{22}=2C\).
+
+Let \(e_3\) be the polar axis, let
+\(n_\phi=(\cos\phi,\sin\phi,0)\) and let
+\(q_\phi=(-\sin\phi,\cos\phi,0)\).
+Equatorial plus waves \(e_3 e_3^{\mathsf T}-q_\phi q_\phi^{\mathsf T}\)
+have coordinates
+\[
+       z_\phi=(\sqrt3/2,0,0,\cos(2\phi)/2,\sin(2\phi)/2)^{\mathsf T}.
+\]
+Averaging \(z_\phi^{\mathsf T}Mz_\phi\) over \(\phi\) gives \(P\).
+At the optimum every term is at least \(P\), so continuity forces
+equality at every \(\phi\). The second harmonic of this constant
+function gives \(M_{02}=0\), and the fourth gives \(M_{22}=CI_2\).
+
+We also need the cross terms with the first harmonic. Each \(z_\phi\)
+is a minimum under all spatial rotations of its tensor. Rotate \(e_3\)
+toward \(n_\phi\) with \(q_\phi\) fixed. The derivative of the tensor
+at zero angle is \(e_3n_\phi^{\mathsf T}+n_\phi e_3^{\mathsf T}\).
+Rotating \(e_3\) toward \(q_\phi\) while fixing \(n_\phi\) gives
+\(2(e_3q_\phi^{\mathsf T}+q_\phi e_3^{\mathsf T})\).
+Their coordinates span block \(1\). Since the derivative of the
+quadratic response vanishes in both directions, the block \(1\)
+component of \(Mz_\phi\) is zero for all \(\phi\). Its constant and
+second harmonics give \(M_{10}=0\) and \(M_{12}=0\).
+
+The equatorial cross waves have coordinates filling the unit circle
+of block \(1\). Their mean response is \(B=P\), so every one attains
+\(B\), and \(M_{11}=BI_2\). Thus \(M=\overline M\). The converse
+follows from Theorem~\ref{th:floor}.
+
+It remains to express \(M=\overline M\) in moments. For real pairs
+represented by complex numbers \(s,t\), the two products \(st\) and
+\(\overline{s}t\) determine all four entries of their outer product.
+For a single pair \(s\), the real and imaginary parts of \(s^2\)
+give the difference of diagonal entries and twice the off-diagonal
+entry. Applying these identities to the row \(d_j(t)\) gives
+\eqref{eq:high} together with
+\[
+ \begin{pmatrix}a_H b_H&a_L b_L\\ c_H\overline b_H&c_L\overline b_L\end{pmatrix}
+ \binom{w_Hm_{H,1}}{w_Lm_{L,1}}=0,\qquad
+ \begin{pmatrix}a_H c_H&a_L c_L\\ b_H^2&b_L^2\end{pmatrix}
+ \binom{w_Hm_{H,2}}{w_Lm_{L,2}}=0 .
+\]
+The determinant moduli lie in \((0.1267,0.1268)\) and
+\((0.1054,0.1055)\), respectively. Both site weights are positive,
+so these two systems give exactly \eqref{eq:low}.
+\end{proof}
+
+\section{Five common angles or eight site visits}
+
+Put
+\begin{equation}
+ \zeta=-\frac{w_* b_H c_H}{(1-w_*) b_L c_L},\qquad
+ \rho=|\zeta|,\qquad
+ \eta=\frac{w_*|c_H|^2}{(1-w_*)|c_L|^2}.
+ \label{eq:ratio}
+\end{equation}
+Equation~\eqref{eq:high} gives \(m_{L,3}=\zeta m_{H,3}\) and
+\(|m_{L,4}|=\eta |m_{H,4}|\). The arm data give
+\[
+             0.5572<\rho<0.5573,\qquad 0.6267<\eta<0.6268.
+\]
+
+\paragraph{Checking the numerical inequalities.}
+All strict comparisons above can be made with integers.
+For example, write the arm vectors as \(u=U/10^{11}\),
+\(v=V/10^{11}\) and put \(F=UU^{\mathsf T}-VV^{\mathsf T}\),
+\(s=2\cdot10^{22}\). Then
+\[
+ s\sqrt3\,a=2F_{33}-F_{11}-F_{22},\quad
+ sb=2(F_{13}+\ii F_{23}),\quad
+ sc=F_{11}-F_{22}+2\ii F_{12}.
+\]
+In particular \(A,B,C,P,w_*\) are rational. Multiplying either
+determinant by \(\sqrt3\,s^4\) gives integer real and imaginary
+parts. For the remaining comparisons use
+\[
+ \rho^2=\frac{w_*^2 B_H C_H}{(1-w_*)^2 B_L C_L},
+ \qquad \eta=\frac{w_*C_H}{(1-w_*)C_L}.
+\]
+Thus neither a sky grid nor a rounded optimal weight is needed to
+decide the strict inequalities.
+
+\begin{lemma}\label{lem:circle}
+For an integer \(r\ge2\), a probability distribution on the circle whose first \(r\) moments
+vanish needs at least \(r+1\) support points. With exactly \(r+1\)
+points it is uniform on the vertices of a regular polygon.
+\end{lemma}
+
+\begin{proof}
+The Gram matrix of \(1,e^{\ii t},\ldots,e^{\ii rt}\) is the identity.
+For \(N\) angles \(t_l\) of weights \(p_l>0\) it is \(V^*V\), with
+\(V_{lk}=\sqrt{p_l}e^{\ii kt_l}\), \(0\le k\le r\). Thus \(N\ge r+1\).
+At equality \(V\) is unitary, so every row norm gives
+\(p_l=1/(r+1)\). Orthogonality of distinct rows makes the geometric
+sum of the powers of \(e^{\ii(t_l-t_m)}\) vanish. All differences
+are therefore multiples of \(2\pi/(r+1)\).
+\end{proof}
+
+\begin{theorem}\label{th:visits}
+For the two arm geometries in Table~\ref{tab:arms}, the minimum
+number of site visits attaining \(\Gamma_*\) is ten with a common
+schedule and eight if the schedules may differ. In the common
+case the five angles at the minimum form a regular pentagon with
+equal weights within each site.
+\end{theorem}
+
+\begin{proof}
+For a common schedule the two sites have identical angular moments.
+Since \(\rho,\eta<1\), both third and fourth moments vanish.
+Together with \eqref{eq:low}, Lemma~\ref{lem:circle} then gives the
+five-angle requirement. Theorem~\ref{th:floor} gives attainment.
+
+Now allow distinct schedules. Each site needs at least three visits
+by \eqref{eq:low}. With exactly three it must use a regular triangle
+of equal weights, whose third moment has modulus one and fourth
+moment is zero. Livingston cannot do this, since
+\(|m_{L,3}|\le\rho<1\). If Hanford uses three visits, Livingston
+must have \(|m_{L,3}|=\rho\) and \(m_{L,4}=0\). Its Gram matrix on
+\(1,e^{\ii t},\ldots,e^{4\ii t}\) has unit diagonal and only entries
+at distance three from the diagonal can be nonzero off it. Each row
+has at most one such entry, of modulus \(\rho<1\). The matrix is
+positive definite by strict diagonal dominance, so Livingston needs
+at least five visits. If neither site uses three, each needs at least
+four. This proves the lower bound of eight.
+
+For the construction use angles \(0,2\pi/3,4\pi/3\) with equal
+weights at Hanford. We first build a reflection-symmetric
+distribution at Livingston whose first four moments are
+\((0,0,\rho,0)\). For \(X=\cos t\) this amounts to
+\[
+    \mathbb E X=0,\qquad \mathbb E X^2=\tfrac12,\qquad
+    \mathbb E X^3=\rho/4,\qquad \mathbb E X^4=\tfrac38 ,
+\]
+by the multiple-angle formulas. One angle at zero and two reflected
+pairs will suffice. Use the three cosine values
+\[
+ x_0=1,\qquad x_\pm=\frac{-1\pm\sqrt{5-4\rho}}4,
+ \qquad p_i=\frac{1/2+x_jx_k}{(x_i-x_j)(x_i-x_k)},
+ \quad \{i,j,k\}=\{0,+,-\}.
+\]
+Here \(p_i\) is the mass at cosine \(x_i\). The weights are positive
+because \(-1<x_-<-1/2\), \(0<x_+<1/2\) and
+\(x_+x_-=(\rho-1)/4\). Applying the desired moments \(1,0,1/2\)
+to the three quadratic Lagrange basis polynomials gives exactly
+these weights. They therefore sum to one and match the first two
+moments. At all three nodes
+\[
+                (X-1)(4X^2+2X-1+\rho)=0 .
+\]
+Taking expectations of this identity and of its product with \(X\)
+gives the required third and fourth moments.
+
+Place \(p_0\) at angle zero. For each \(i\in\{+,-\}\), split \(p_i\)
+equally between the two angles \(\pm\arccos x_i\).
+Reflection cancels the sine moments. Finally add \(\arg(\zeta)/3\)
+to each Livingston angle. This sends its third moment to \(\zeta\)
+while preserving the three zeros. Multiplying the within-site
+weights by \(w_*\) and \(1-w_*\), respectively, now gives all the
+conditions of Theorem~\ref{th:equality}.
+\end{proof}
+
+A count of distinct angles across the network asks a different
+question. Even with separate schedules, the union of their supports
+must contain at least five angles. Otherwise the signed difference
+of the distributions has at most four support points and zero
+moments from \(-2\) to \(2\) by \eqref{eq:low} and equal total mass.
+Multiplying the coefficient at each angle by \(e^{-2\ii t}\) gives
+a Vandermonde system on the distinct \(e^{\ii t}\) with full column
+rank. The two distributions would coincide, contradicting the
+common-schedule bound.
+
+\section{An example in fractions of a turn}
+
+The table illustrates Theorem~\ref{th:visits} using the share in
+\eqref{eq:share} and \(\arg(\zeta)\in[0,2\pi)\) in \eqref{eq:ratio}. Angles are
+fractions of a turn from the common reference orientation and each
+weight is a fraction of the \emph{total} exposure. The values are
+rounded for display. The preceding formulas specify the exact design.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Site & Angles in turns & Weight per visit & Visits\\
+\midrule
+Hanford & \(0,\ 1/3,\ 2/3\) & 0.0972831 & 3\\
+Livingston & 0.1459286 & 0.1984394 & 1\\
+Livingston & \(0.3693614,\ 0.9224957\) & 0.0847681 & 2\\
+Livingston & \(0.5119585,\ 0.7798986\) & 0.1700875 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The triangle at Hanford samples each third harmonic at exactly the
+same phase. Livingston compensates for this residual while keeping
+its first, second and fourth moments zero. This explains why equal
+spacing at each site separately can spend more visits than needed.
+The use of positive trigonometric quadrature is classical
+\cite{quadrature}. The constraint tying the two quadratures together
+comes from equality for the least responsive physical waves.
+
+With equal site shares, even the best choice of angles gives only
+\(0.16384\) to five decimal places. Letting the shares vary raises
+the geometric minimum to \(0.19939\). At these optimal shares, the
+eight-visit schedule and continuous uniform sampling give the same
+mean squared response for every wave, since both produce \(\overline M\).
+This comparison holds for a wave with fixed
+polarization in celestial coordinates and for the sum of individual
+squared responses. Detector noise, calibration, available observing
+windows and the detection statistic would all enter a prediction
+of detection probability or an amplitude limit.
+
+\par\medskip\noindent\makebox[\linewidth]{\parbox{.81\linewidth}{\centering\small\hyphenpenalty=10000\relax AI disclosure. Codex assisted with lean 4 computation checks, literature searches and manuscript Paraphrasing.}}\par
+\begin{thebibliography}{9}
+
+\bibitem{jks}
+P.~Jaranowski, A.~Kr\'olak and B.~F.~Schutz,
+\href{https://doi.org/10.1103/PhysRevD.58.063001}{Data analysis of
+gravitational-wave signals from spinning neutron stars. I. The signal
+and its detection},
+\emph{Phys.\ Rev.\ D} \textbf{58} (1998), 063001.
+
+\bibitem{schutz}
+B.~F.~Schutz,
+\href{https://doi.org/10.1088/0264-9381/28/12/125023}{Networks of
+gravitational wave detectors and three figures of merit},
+\emph{Class.\ Quantum Grav.} \textbf{28} (2011), 125023.
+
+\bibitem{targets}
+\'A.~Sz\"olgy\'en, G.~D\'alya, L.~Gond\'an and P.~Raffai,
+\href{https://doi.org/10.1088/1361-6382/aa6354}{Target-based
+optimization of advanced gravitational-wave detector network
+operations},
+\emph{Class.\ Quantum Grav.} \textbf{34} (2017), 075011.
+
+\bibitem{boyle}
+L.~Boyle, Perfect porcupines: ideal networks for low frequency
+gravitational wave astronomy,
+\href{https://arxiv.org/abs/1003.4946}{arXiv:1003.4946} (2010).
+
+\bibitem{arms}
+LIGO Scientific Collaboration,
+\href{https://git.ligo.org/lscsoft/lalsuite/-/raw/lalsuite-v7.26/lal/lib/tools/LALDetectors.h}{LALSuite
+v7.26, \texttt{LALDetectors.h}}, arm direction constants for
+\texttt{LHO\_4K} and \texttt{LLO\_4K}, lines 506--511 and 535--540.
+
+\bibitem{quadrature}
+F.~Peherstorfer,
+\href{https://doi.org/10.1090/S0025-5718-2011-02414-2}{Positive
+trigonometric quadrature formulas and quadrature on the unit circle},
+\emph{Math.\ Comp.} \textbf{80} (2011), 1685--1701.
+
+\end{thebibliography}
+\end{document}

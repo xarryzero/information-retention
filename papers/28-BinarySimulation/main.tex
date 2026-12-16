@@ -1,0 +1,941 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=20.5mm,right=20.5mm,top=22mm,bottom=20.5mm]{geometry}
+\ifdefined\XeTeXversion\else\usepackage[T1]{fontenc}\usepackage{lmodern}\fi
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\IfFileExists{mathtools.sty}{\usepackage{mathtools}}{}
+
+\definecolor{NoteInk}{RGB}{21,52,80}
+\definecolor{NoteLink}{RGB}{15,74,108}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NoteLink,citecolor=NoteLink,urlcolor=NoteLink,
+  pdfauthor={Kaizhe Zhang and Mingkang Zhao},pdftitle={Exact simulation of repeated binary experiments with bounded log likelihood ratios},pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{2.7em}
+\setlength{\parindent}{1.35em}
+\setlength{\footskip}{26pt}
+\clubpenalty=7500
+\widowpenalty=7500
+\displaywidowpenalty=5000
+\raggedbottom
+\AddToHook{env/thebibliography/begin}{\small\raggedright}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.85ex \@plus -.7ex \@minus -.2ex}{1.25ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{NoteInk}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2.3ex \@plus -.55ex \@minus -.2ex}{.9ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries\color{NoteInk}}}
+\renewcommand{\@maketitle}{%
+  \newpage\begingroup\centering
+  {\fontsize{17.4}{21.4}\selectfont\bfseries\color{NoteInk}\@title\par}
+  \vspace{10pt}\@author\par
+  \vspace{6pt}{\color{NoteInk}\hrule height .5pt}\endgroup}
+\makeatother
+\renewenvironment{abstract}{\par\vspace{10pt}\begingroup\small\noindent
+  \textbf{\textcolor{NoteInk}{Abstract.}}\enspace\ignorespaces}%
+  {\par\endgroup\vspace{3pt}}
+\newcommand{\NoteAuthor}{%
+  {\large Kaizhe Zhang\textsuperscript{1,*}\quad and\quad
+   Mingkang Zhao\textsuperscript{2}\par}
+  \vspace{5pt}
+  {\fontsize{9}{11.3}\selectfont
+  \textsuperscript{1}School of Energy and Environment, City University of Hong Kong,\\
+  Tat Chee Avenue, Kowloon, Hong~Kong~SAR,~China\par
+  \vspace{2pt}
+  \textsuperscript{2}School of Physics and Astronomy, Sun Yat-sen University,\\
+  2 Daxue Road, Zhuhai 519082, Guangdong,~China\par
+  \vspace{4pt}
+  \textsuperscript{*}Correspondence \href{mailto:kaizzhang9-c@my.cityu.edu.hk}{kaizzhang9-c@my.cityu.edu.hk} (K.Z.)\qquad
+  \href{mailto:zhaomk5@mail3.sysu.edu.cn}{zhaomk5@mail3.sysu.edu.cn} (M.Z.)\par
+  K.Z. \href{https://orcid.org/0009-0007-5676-122X}{ORCID 0009-0007-5676-122X}\qquad
+  M.Z. \href{https://orcid.org/0009-0003-4485-8092}{ORCID 0009-0003-4485-8092}\par}}
+
+\title{Exact simulation of repeated binary experiments\\
+with bounded log likelihood ratios}
+\author{\NoteAuthor}
+\date{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\phibar}{\overline\Phi}
+\newcommand{\Ren}{R\'enyi}
+\newcommand{\MPST}{MPST}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\esssup}{\operatorname{ess\,sup}}
+\allowdisplaybreaks[1]
+\raggedbottom
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How many observations from one experiment suffice to simulate another
+exactly under either of two possible states? Let \(B\) bound the range
+length of each individual log likelihood ratio. For two collections
+of independent observations we prove that a gap of \(26B\) in total
+\Ren{} divergence at all finite orders \(r\ge1/2\), in both directions,
+suffices. This gives a bounded additive error in the sample cost
+and an inverse-linear worst-case bound in the separation parameter of
+Mu, Pomatto, Strack and Tamuz. When the strongest signals tie, even
+strict inequalities at every finite order can fail to give dominance.
+For finitely many likelihood ratios we characterize exactly which ties
+allow it. A finite test of translations of a single-observation payoff
+curve completes the divergence comparisons.
+\end{abstract}
+
+\section{One randomization for both states}
+
+Suppose a spectrometer must distinguish two specified spectra.
+Given a fixed photon count, each channel label may be modelled as an independent
+draw from one of two known positive probability vectors. Can a set of
+labels from one detector reproduce the entire data law of another?
+The simulation must work without knowing which spectrum generated the
+data. Success would transfer every subsequent statistical decision.
+
+Write \(P=(P_0,P_1)\) for the two laws of a record, possibly a whole
+batch, on a standard Borel space. Throughout they are mutually
+absolutely continuous and \(S_P=\log(dP_1/dP_0)\) is bounded.
+Use the same conventions for \(Q\). Write \(P\succeq Q\) if a single
+randomized transformation sends \(P_i\) to \(Q_i\) for \(i=0,1\).
+This is Blackwell dominance \cite{blackwell}. Mutual dominance is
+equivalence. A record is informative if \(P_0\ne P_1\).
+Repetitions are independent conditional on the state.
+A product need not have identical factors. Write \(P^n\) for \(n\)
+independent repetitions of \(P\).
+
+For \(r>0\) put
+\[
+ D_r(A\Vert B')=\frac{\log\E_A[(dA/dB')^{r-1}]}{r-1},
+ \qquad D_1(A\Vert B')=\E_A\log(dA/dB'),
+\]
+using the second formula at \(r=1\). Let \(D_r^i(P)=D_r(P_i\Vert P_{1-i})\).
+Our main numerical quantity is
+\[
+ \Delta(P,Q)=\inf_{i=0,1,\ 1/2\le r<\infty}
+                \bigl(D_r^i(P)-D_r^i(Q)\bigr).
+\]
+These divergences add over independent factors. Orders below one half
+can be recovered by interchanging states, since for \(0<r<1\),
+\(D_r^i(P)=rD_{1-r}^{1-i}(P)/(1-r)\).
+
+\begin{theorem}[Finite products]\label{thm:finite}
+Suppose each of \(P,Q\) is a finite product of independent
+observations. In both products each individual log likelihood ratio
+lies almost surely in an interval of length at most \(B\). Then
+\begin{equation}\label{eq:main}
+ \Delta(P,Q)\ge 26B\quad\Longrightarrow\quad
+ P\succeq Q\quad\Longrightarrow\quad \Delta(P,Q)\ge0 .
+\end{equation}
+In particular, for single experiments with \(\Delta(P,Q)>0\),
+\(P^n\succeq Q^n\) whenever \(n\Delta(P,Q)\ge26B\).
+\end{theorem}
+
+For fixed informative \(P,Q\), let \(B\) bound both single-observation
+range lengths. Let \(k(m)\) be the fewest independent \(P\) observations
+needed to simulate \(Q^m\). Put
+\[
+ T=\sup_{i=0,1,\ 1/2\le r<\infty}\frac{D_r^i(Q)}{D_r^i(P)},
+ \qquad J=D_{1/2}^1(P).
+\]
+Convexity of the log moment generating function makes the divergence
+nondecreasing in its order by the secant-slope formula. Thus
+\(D_r^i(P)\ge J>0\) for these orders and \(T<\infty\).
+Theorem~\ref{thm:finite} gives
+\begin{equation}\label{eq:cost}
+ \lceil mT\rceil\le k(m)\le\lceil mT+26B/J\rceil .
+\end{equation}
+Indeed, the upper choice makes every total gap at least
+\((k-mT)J\), and the lower bound is necessary by data processing.
+
+\paragraph{Existing results and the two questions.}
+Mu, Pomatto, Strack and Tamuz (\MPST{}) \cite[Theorem~1]{mpst}
+characterized eventual equal-length dominance for bounded experiments
+whose extreme log likelihood ratios differ at both ends. They also
+identified the reciprocal of \(T\) as the dominance ratio
+\cite[Proposition~3]{mpst}. Farooq, Fritz, Haapasalo and Tomamichel
+\cite{matrix} obtained large-sample comparisons for multiple states,
+with strict inequalities including limiting orders in their binary
+sufficient condition. Here \eqref{eq:cost} controls the integer cost
+at every target size. Proposition~\ref{prop:sharp} in Section~\ref{sec:eta} compares sample bounds
+using \MPST{}'s original separation parameter. The constants in our
+upper bounds are sufficient and have not been optimized.
+
+The proof compares full error curves. Exponential tilting places each
+tail near the centre of a new distribution. A quantile error bounded
+by a fixed multiple of one observation's range then controls even the
+smallest test errors. A single likelihood threshold handles the
+interval where the two one-sided comparisons might leave a gap.
+
+The other question arises when the best signal for either state has
+the same likelihood ratio in both experiments. The uniform gap can
+then vanish. The example in \MPST{}'s online Appendix~I shows why
+strict comparison at finite orders alone is insufficient. For finite
+likelihood-ratio supports, Theorem~\ref{thm:edge} in
+Section~\ref{sec:boundary} gives an additional
+test at tied endpoints. It also equates dominance at some common
+sample size with dominance at every sufficiently large size.
+
+\subsection{Two ways to compare the experiments}
+
+For a randomized test \(0\le f\le1\) write \(\alpha=P_0 f\) for its
+false alarm probability and \(\beta=P_1(1-f)\) for its miss
+probability. The price \(\gamma\) charges one false alarm at the value
+of \(\gamma\) detections. Define
+\[
+ A_P(b)=\min\{\alpha:\beta\le b\},\qquad
+ E_\gamma(P)=\sup_f(P_1 f-\gamma P_0 f)
+          =\E_{P_0}(e^{S_P}-\gamma)_+,\quad \gamma\ge0 .
+\]
+If \(q_P\) is the quantile of \(S_P\) under \(P_1\), taking the
+largest likelihood ratios first, with randomized ties, gives
+\begin{equation}\label{eq:roc}
+ A_P(b)=\int_b^1 e^{-q_P(v)}\,dv .
+\end{equation}
+Indeed, each unit of power bought at score \(s\) costs \(e^{-s}\)
+units of false alarm probability. Fractions of an atom have this same
+unit cost.
+
+Simulation transfers every test. Conversely, matching every attainable
+pair of error bounds implies \(E_\gamma(P)\ge E_\gamma(Q)\) for all
+\(\gamma\), which suffices for simulation. To recall the argument,
+let \(\mu,\nu\) be the laws of \(e^{S_P},e^{S_Q}\) in state zero.
+Both have mean one on a common compact interval \(I\subset(0,\infty)\).
+The payoff inequalities imply \(\int h\,d\mu\ge\int h\,d\nu\) for
+continuous convex \(h\), by approximation with piecewise linear
+functions built from affine functions and \((x-\gamma)_+\).
+
+There is a joint law of \(X\sim\mu,Y\sim\nu\) with
+\(\E(X\mid Y)=Y\). Indeed, as \(\pi\) ranges over probabilities on
+\(I^2\), its marginals and the signed measure
+\(F\mapsto\int_{I\times F}(x-y)\,d\pi\) form a compact convex set
+in the weak topology. If this set missed \((\mu,\nu,0)\), separation
+and adjustment by a constant would give continuous \(a,b,c\) with
+\[
+ a(x)+b(y)+(x-y)c(y)\ge0,\qquad \int a\,d\mu+\int b\,d\nu<0.
+\]
+But \(h(x)=\sup_{y\in I}[-b(y)-(x-y)c(y)]\) is continuous convex
+with \(a\ge h\ge-b\), a contradiction.
+Given the source ratio, draw \(Y\) from this coupling and then a
+target observation conditional on its ratio in state zero.
+Regular conditional laws exist on the stated spaces. In state one
+the joint law is weighted by \(X\), so the law of \(Y\) is weighted
+by \(Y\), as required. This also proves the necessity in
+\eqref{eq:main}, by conditional Jensen for powers and \(x\log x\)
+in either direction.
+
+\section{Controlling all quantiles of an independent sum}\label{sec:quant}
+
+The comparison of rare errors requires more than an absolute error
+in a normal approximation. We instead allow a fixed displacement on
+the scale of the sum. Related normal bounds for binomial tails go
+back to Alfers and Dinges \cite{alfers} and are given in an explicit
+one-step form by Zubkov and Serov \cite{zubkov}. We allow unrelated
+bounded summands, atoms and arbitrary gaps in their supports.
+
+For a sum \(W\) of independent variables with individual range lengths
+at most \(B\), set
+\[
+ K(r)=\log\E e^{rW},\quad \mu=K'(0),\quad
+ I(x)=\sup_r\{rx-K(r)\}.
+\]
+The function \(I\) gives an exponential bound on each tail.
+Let \(H(z)\) be the right endpoint of \(\{I\le z^2/2\}\) for \(z>0\),
+its left endpoint for \(z<0\), and \(H(0)=\mu\). Equivalently,
+\begin{equation}\label{eq:inverse}
+ H(z)=
+ \begin{cases}
+  \inf_{r>0}(K(r)+z^2/2)/r & z>0,\\
+  \sup_{r<0}(K(r)+z^2/2)/r & z<0 .
+ \end{cases}
+\end{equation}
+This follows from the defining inequalities for \(I\), since negative
+parameters impose no restriction to the right of the mean, and
+conversely. If \(W\) is nonconstant, \(K''>0\) and \(K'\) runs over
+the open interval between its essential extremes. For example, tilting
+by \(e^{rW}\) concentrates at the upper extreme as \(r\to\infty\).
+At \(m=K'(r)\), \(I(m)=rm-K(r)\) and
+\(H(\sgn(r)\sqrt{2I(m)})=m\).
+At the upper extreme \(u\), \(I(u)=-\log\Prob(W=u)\), by letting
+\(r\to\infty\) in \(\E e^{r(W-u)}\). The analogous lower formula
+holds. Thus \(H\) is continuous, with a constant part at each endpoint
+carrying mass. Here and below \(-\log0=+\infty\).
+
+\begin{lemma}\label{lem:q}
+Let \(\Phi,\varphi\) be the standard normal distribution function
+and density and let \(\phibar=1-\Phi\). For the left quantile \(q\)
+of \(W\),
+\[
+ |q(\Phi(z))-H(z)|\le10B\qquad(z\in\R).
+\]
+More precisely, for \(z\ge0\), \(m=H(z)\),
+\begin{equation}\label{eq:tails}
+ \Prob(W\ge m+5B)\le\phibar(z),\qquad
+ \Prob(W>m-10B)\ge\phibar(z)
+\end{equation}
+when \(B>0\). The reflected inequalities apply to \(-W\).
+\end{lemma}
+
+\begin{proof}
+Constant sums are immediate. First take \(r\ge0\) finite,
+\(m=K'(r)\), \(\sigma^2=K''(r)\), \(t=r\sigma\) and
+\(z=\sqrt{2I(m)}\). Under the tilted law of density \(e^{rW-K(r)}\)
+the summands stay independent. Changing the tilt from \(r\) to \(s\)
+changes each summand's density relative to its previous law by a
+factor between \(e^{-B|r-s|}\) and \(e^{B|r-s|}\). Minimize the
+second moment about an arbitrary centre and sum to obtain
+\begin{equation}\label{eq:var}
+ e^{-B|r-s|}\le K''(s)/K''(r)\le e^{B|r-s|}.
+\end{equation}
+Since \(I(m)=\int_0^r sK''(s)\,ds\),
+\[
+ t/(1+Br/2)\le z\le e^{Br/2}t .
+\]
+For the lower bound, \(z^2/t^2\) for \(t>0\) is at least
+\(2\int_0^1 v e^{-Br(1-v)}\,dv\). The two factors increase together,
+so this is at least \((1-e^{-Br})/(Br)\ge (1+Br)^{-1}\).
+
+Write \(c_0=\varphi(0)\) and
+\(L(a)=\int_0^\infty e^{-av}\varphi(v)\,dv=e^{a^2/2}\phibar(a)\)
+for \(a\ge0\). Then \(L\) decreases, \(aL(a)\) increases by
+substitution, and \(L(a)\ge c_0/(1+a)\). The last bound follows
+by differentiating \(e^{-a^2/2}(L(a)-c_0/(1+a))\), which decreases
+to zero. Therefore
+\begin{equation}\label{eq:mills}
+ L(z)\ge e^{-Br/2}L(t),\qquad
+ |L(z)-L(t)|\le c_0B/(2\sigma)< B/(5\sigma).
+\end{equation}
+Indeed, integrating the difference of the exponentials against
+\(c_0\) gives \(c_0|1/z-1/t|\) for positive arguments. Use the
+bounds on \(z\), or equality at zero.
+
+Under the tilt let \(U=(W-m)/\sigma\). The independent-summand
+Berry--Esseen inequality \cite{shev} bounds its distribution function
+error by \(0.56B/\sigma\), since each centred third absolute moment
+is at most \(B\) times its variance. For functions taking values in
+\([0,1]\) with interval upper level sets the expectation error is at
+most \(1.12B/\sigma\), by integrating the level probabilities.
+We use \(\int_0^d\varphi(v)\,dv\ge0.28d\) for \(0\le d\le3/2\).
+The average density decreases, and at \(3/2\) integration of
+\(c_0(1-v^2/2+v^4/8-v^6/48)\) suffices.
+
+Put \(d=5B/\sigma\). The first probability in \eqref{eq:tails}
+multiplied by \(e^{I(m)}\) is
+\(\E_r[\ind_{\{U\ge d\}}e^{-tU}]\).
+If \(d\le3/2\), multiplying further by \(e^{td}\) bounds it above by
+\[
+ \int_0^\infty e^{-tv}\varphi(v+d)\,dv+1.12B/\sigma .
+\]
+By \eqref{eq:mills},
+\[
+ e^{td}L(z)\ge e^{0.9td}L(t)
+   =\int_{-0.9d}^\infty e^{-tv}\varphi(v+0.9d)\,dv .
+\]
+The integrand on the positive half-line is larger, and the negative
+part of the integration range contributes at least
+\(0.28(0.9d)=1.26B/\sigma\).
+If \(d>3/2\), the one-sided variance bound instead gives
+\[
+ \E_r[\ind_{\{U\ge d\}}e^{-tU}]
+ \le e^{-td}/(1+d^2)\le c_0 e^{-td}
+ \le e^{-Br/2}L(t)\le L(z),
+\]
+using \(Br=td/5\) and \(1+t\le e^{0.9td}\). This proves the upper tail.
+
+For the other side, whenever \(d\le3/2\) clipping the exponential
+at one gives
+\[
+ e^{I(m)}\Prob(W>m-5B)
+ \ge \E_r[\ind_{\{U>-d\}}\min(1,e^{-tU})]
+ \ge L(t)+0.28d-1.12B/\sigma>L(z).
+\]
+For any \(m\) as above, repeat at \(m'=\max(\mu,m-5B)=K'(r')\).
+If \(d'=5B/\sqrt{K''(r')}\le3/2\), this last bound suffices because
+\(m'-5B\ge m-10B\) and \(I(m')\le I(m)\).
+Otherwise the tilted probability of \(|W-m'|<5B\) exceeds one half
+by Chebyshev's inequality. Returning to the original law gives
+\[
+ \Prob(W>m-10B)>\tfrac12 e^{-I(m')-5Br'}
+ \ge\tfrac12 e^{-I(m)}\ge\phibar(z).
+\]
+Here \(r'=0\) or the supporting line at \(m'\) yields the middle
+inequality.
+
+When \(H\) is flat at the upper endpoint the upper tail is zero
+and the endpoint mass alone suffices for the lower bound. Apply the
+same argument to \(-W\). To handle quantiles exactly at jumps or
+flat portions of the distribution function, use the bounds at
+\(z\pm\epsilon\) and continuity of \(H\), then let \(\epsilon\)
+decrease to zero.
+\end{proof}
+
+\section{From quantiles to an exact simulation}
+
+Fix an informative product \(Q\), and abbreviate \(S=S_Q\). Put
+\[
+ C(s)=\log\E_{Q_0} e^{sS},\quad C(0)=C(1)=0,\quad m(s)=C'(s).
+\]
+For \(i=0,1\), the cumulant function of \(S\) in state \(i\) is
+\(K_i(t)=C(i+t)\). Denote the corresponding functions of
+Section~\ref{sec:quant} by \(I_i,H_i\), and define
+\[
+ z_i(s)=\sgn(s-i)\sqrt{2[(s-i)m(s)-C(s)]}.
+\]
+Both coordinates increase strictly, \(H_i(z_i(s))=m(s)\), and
+\(z_0(s)^2-z_1(s)^2=2m(s)\).
+
+\begin{lemma}[A multiplicative error bound]\label{lem:roc}
+For all finite real \(s\),
+\begin{equation}\label{eq:mult}
+ e^{-10.5B}\phibar(z_0(s))
+ \le A_Q(\Phi(z_1(s)))\le e^{10.5B}\phibar(z_0(s)).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In \eqref{eq:roc} substitute \(v=\Phi(x)\) and replace
+\(q_Q(\Phi(x))\) by \(H_1(x)\). By Lemma~\ref{lem:q} this changes the
+integral by a factor between \(e^{-10B}\) and \(e^{10B}\).
+Put \(x=z_1(r),w=z_0(r)\). We have
+\(e^{-H_1(x)}\varphi(x)=\varphi(w)\). Further,
+\[
+ \frac{dx}{dw}=\frac{z_0(r)/r}{z_1(r)/(r-1)},\qquad
+ \left(\frac{z_i(r)}{r-i}\right)^2
+       =2\int_0^1 v C''(i+(r-i)v)\,dv .
+\]
+These follow by differentiation and integration, with continuous
+limits at \(0,1\). The two tilt parameters in the integrals differ
+by \(1-v\). Thus \eqref{eq:var} gives
+\(e^{-B/2}\le dx/dw\le e^{B/2}\) throughout.
+
+If the upper endpoint \(u\) carries no mass, both coordinates tend to
+infinity and the change of variables is complete. Otherwise the
+limiting coordinates are
+\(x_+=\sqrt{-2\log Q_1(S=u)}\) and
+\(w_+=\sqrt{-2\log Q_0(S=u)}\).
+The remaining integral is
+\[
+ e^{-u}\phibar(x_+)=\phibar(w_+)\frac{L(x_+)}{L(w_+)} .
+\]
+The ratio lies between \(1\) and \(w_+/x_+\) in either order by
+monotonicity of \(L(a)\) and \(aL(a)\). The derivative formula in
+the limit bounds \(w_+/x_+\) between \(e^{-B/2}\) and \(e^{B/2}\)
+as well. Combining the factors proves \eqref{eq:mult}.
+\end{proof}
+
+Outside the range parametrized by \(s\), an endpoint atom gives the
+exact linear piece. With essential extremes \(l,u\),
+\(A_Q(b)=e^{-u}(1-b)\) if \(1-b\le Q_1(S=u)\), and
+\(A_Q(b)=1-e^{-l}b\) if \(b\le Q_1(S=l)\). These ranges cover the
+missing portions since \(\phibar(a)\le e^{-a^2/2}\) for \(a\ge0\).
+
+\begin{proof}[Proof of the sufficient condition in Theorem~\ref{thm:finite}]
+If \(Q_0=Q_1\), generate the target without using the source.
+Otherwise \(B>0\), \(P\) is informative, and we write
+\(d=\Delta(P,Q)\ge26B\).
+Using the preceding notation for \(Q\), set
+\[
+ h=m(1/2),\quad R_i=I_i(h),\quad
+ g(a)=\phibar(\sqrt{2a}),\quad \alpha_*=g(R_0),\quad \beta_*=g(R_1).
+\]
+These two numbers divide the comparison into regions. They need
+not be errors of one and the same test.
+
+First suppose a miss bound \(\beta\ge\beta_*\) is specified.
+We compare the functions \(H_{P,1}(v)\) and \(H_{Q,1}(v)\)
+for \(v\ge z_1(1/2)\).
+For \(v>0\), every objective in the infimum \eqref{eq:inverse}
+for \(P\) exceeds its counterpart for \(Q\) by at least \(d\), since
+\[
+ \frac{K_{P,1}(t)-K_{Q,1}(t)}{t}
+       =D_{1+t}^1(P)-D_{1+t}^1(Q)\qquad(t>0).
+\]
+For \(z_1(1/2)\le v<0\), use the parameter attaining the supremum
+for \(Q\). It is \(t=s-1\) where \(v=z_1(s)\) and \(1/2\le s<1\).
+The same identity again gives a gain of at least \(d\).
+Continuity covers zero. The true state-one quantile of \(P\) is
+therefore at least the corresponding quantile of \(Q\) plus
+\(d-20B\), by Lemma~\ref{lem:q}. Integrating \eqref{eq:roc} gives
+\(A_P(\beta)\le A_Q(\beta)\).
+Interchanging the states replaces \(S\) by \(-S\) and exchanges the
+two half-tilt rates. Hence at any false alarm bound
+\(\alpha\ge\alpha_*\) the minimum miss probability for \(P\) is
+at most that for \(Q\).
+
+It remains to cover a pair \((\alpha,\beta)\) attainable by \(Q\)
+with \(\alpha<\alpha_*\) and \(\beta<\beta_*\).
+Apply Lemma~\ref{lem:roc} at \(s=1/2\) and again with the states
+interchanged. Monotonicity gives
+\begin{equation}\label{eq:gap}
+ \alpha\ge e^{-10.5B}\alpha_*,
+ \qquad \beta\ge e^{-10.5B}\beta_* .
+\end{equation}
+Use a single test for \(P\) with threshold \(h\) on \(S_P\).
+Since \(C_P(1/2)\le C(1/2)-d/2\), evaluating the two rate functions
+at tilts \(1/2\) and \(-1/2\) respectively gives
+\[
+ I_{P,0}(h-5B)\ge R_0+(d-5B)/2,\qquad
+ I_{P,1}(h+5B)\ge R_1+(d-5B)/2 .
+\]
+The positive lower bounds from these signed tilts put the first
+argument above the state-zero mean and the second below the state-one
+mean. If either argument reaches or passes the relevant extreme, the
+corresponding error is zero. Otherwise \eqref{eq:tails} and its
+reflection bound the two errors by \(g(R_i+(d-5B)/2)\), even counting
+ties against the test on each side. Since \(L\) decreases,
+\(g(a+c)\le e^{-c}g(a)\) for \(a,c\ge0\).
+Now \((d-5B)/2\ge10.5B\), so both error bounds in \eqref{eq:gap}
+are met. This covers every target test and proves dominance.
+\end{proof}
+
+\section{How the sample bound depends on separation}\label{sec:eta}
+
+We compare directly with the parameter in \MPST{}
+\cite[Lemma~2 and Theorem~4]{mpst}. For each state \(i\) let
+\[
+ X=\log(dP_i/dP_{1-i})\ \text{under }P_i,\qquad
+ Y=\log(dQ_i/dQ_{1-i})\ \text{under }Q_i.
+\]
+Use \(K_W,I_W,\mu_W\) as in Section~\ref{sec:quant} and
+\(u_W=\esssup W\). Assume \(|X|,|Y|\le b\), \(b>0\).
+For a common \(0<\eta<1\), the separation inequalities in both states
+are
+\begin{equation}\label{eq:eta}
+\begin{aligned}
+ I_Y(a)&>I_X(a+\eta)+\eta &&(\mu_X-\eta\le a\le u_Y),\\
+ I_X(a)&>I_Y(a-\eta)+\eta &&(0\le a\le\mu_Y+\eta).
+\end{aligned}
+\end{equation}
+For the separated pairs of their theorem, \MPST{} gave
+\(n\ge8b^2/\eta^3\) as sufficient.
+
+\begin{proposition}\label{prop:sharp}
+Under \eqref{eq:eta}, \(n\eta\ge52b\) suffices for \(P^n\succeq Q^n\).
+For every fixed \(b>0\) there is \(c_b>0\) such that for each
+sufficiently small \(\eta>0\) some pair satisfying \eqref{eq:eta}
+fails dominance at a size \(n\ge c_b/\eta\). Five possible reports
+suffice for this lower bound.
+\end{proposition}
+
+\begin{proof}
+First, \(\mu_X>\mu_Y+\eta\), since otherwise the second inequality
+fails at \(\mu_X\).
+For \(r=1+\lambda>1\) put \(a=K_Y'(\lambda)\).
+If \(a<\mu_X-\eta\), convexity gives
+\(K_Y(\lambda)\le\lambda a\) and \(K_X(\lambda)\ge\lambda\mu_X\).
+Otherwise evaluate the first line of \eqref{eq:eta} using the optimal
+tilt \(\lambda\) on the left and the same trial tilt on the right.
+In either case \(K_X(\lambda)-K_Y(\lambda)\ge\lambda\eta\).
+
+For \(r=1-\lambda\in(0,1)\) let \(a=K_X'(-\lambda)\).
+When \(a\ge0\), use either \(a>\mu_Y+\eta\) and convexity as above,
+or the second line of \eqref{eq:eta} with tilt \(-\lambda\).
+This gives \(K_Y(-\lambda)-K_X(-\lambda)\ge\lambda\eta\).
+If \(a<0\), interchange the states at order \(1-r\). The tilted
+law for the source is unchanged and the score is negated, so the
+previous case applies. The original divergence gap is then at least
+\(r\eta/(1-r)\), which is at least \(\eta\) for \(r\ge1/2\).
+Together with the mean gap this proves \(\Delta(P,Q)\ge\eta\).
+Use \(B=2b\) in Theorem~\ref{thm:finite}.
+
+\paragraph{A pair that needs several informative reports.}
+Choose \(v>1/2\) close enough to \(1/2\) that
+\(3\log(v/(1-v))<b\). Let \(p,q\) be the probability vectors of
+\(\operatorname{Bin}(3,1-v)\) and \(\operatorname{Bin}(3,v)\),
+respectively. Put
+\[
+ w=(1-v)^3(-1,3,-3,1),\qquad
+ P=(p,q+\epsilon w),\qquad Q=(p,q)
+\]
+for fixed sufficiently small \(\epsilon>0\).
+The log likelihood ratios remain within the bound and both extreme
+values move strictly outwards.
+For every real \(s\) the function of \(z\)
+\[
+ \frac{\sum_{j=0}^3 p_j^{1-s}(q_j+zw_j)^s-1}{s(s-1)}
+\]
+is strictly convex wherever all entries are positive, including by
+limits at \(s=0,1\). Its second derivative is
+\(\sum_j p_j^{1-s}(q_j+zw_j)^{s-2}w_j^2>0\).
+Its derivative at zero is nonnegative since, with \(a=v/(1-v)>1\),
+it equals \((1-v)^3a^{-3(s-1)}(a^{2(s-1)}-1)^3/(s-1)\) by
+continuity. Taking \(s=r\) or \(s=1-r\) proves strict divergence
+order in both directions for all finite \(r>0\).
+Yet at price \(\gamma=1\) both tests select the last two cells, so
+\(E_1(P)-E_1(Q)=-g\) with \(g=2\epsilon(1-v)^3>0\).
+
+\paragraph{Blank reports.}
+In both experiments independently replace each report by a distinct
+blank with probability \(1-t\), \(0<t\le1\), in either state.
+We show that \eqref{eq:eta} holds with \(\eta=ct\) for a constant
+\(c>0\) independent of \(t\). For any original score \(W\) put
+\(M_W(r)=\E e^{rW}\) and
+\(K_{W,t}(r)=\log(1-t+tM_W(r))\), with rate function \(I_{W,t}\).
+For each direction take \((U,V)=(X,Y)\) in the first line and
+\((U,V)=(-Y,-X)\) in the second, reversing the argument in the
+second line. We need
+\[
+ I_{V,t}(h)>I_{U,t}(h+ct)+ct .
+\]
+Here \(h=a\) in the first line and \(h=-a\) in the second.
+In both cases \(h+ct\ge t\mu_U\) and \(\mu_U>\mu_V\).
+In the first case \(h\le u_Y\), so \(c<u_X-u_Y\) guarantees a finite
+\(\lambda\ge0\) with \(K'_{U,t}(\lambda)=h+ct\).
+In the second case \(h\le0\) and the same holds with
+\(\lambda\le r_1<1\). Indeed \(M'_U(1)>0\) and
+\(M_U(r)\le1\) on \([0,1]\), so we can fix \(r_1\) close to one
+with \(K'_{U,t}(r_1)\ge tM'_U(r_1)>ct\).
+
+Choose \(r_0>0\) small, below \(r_1\) when relevant, with
+\(d_0=r_0\mu_U-M_V(r_0)+1>0\). For \(\lambda\le r_0\), use
+\(r_0\) as a trial tilt for \(V\),
+\(K_{V,t}(r_0)\le t(M_V(r_0)-1)\) and
+\(K_{U,t}(\lambda)\ge\lambda t\mu_U\). The rate difference is at least
+\[
+ t(d_0-r_0c)+(r_0-\lambda)(h+ct-t\mu_U).
+\]
+For \(\lambda\ge r_0\), the cumulant gap is at least
+\(d_1t(1+\lambda)\) for some fixed \(d_1>0\).
+In the first case \(M_U>M_V\ge1\), so concavity in \(t\) of the
+log ratio gives a lower bound \(t\log(M_U/M_V)\). Divided by
+\(t(1+\lambda)\) this has positive limit \(u_X-u_Y\) at infinity
+and is positive continuous elsewhere on this range.
+In the second case \(M_V<M_U\le1\) on \([r_0,r_1]\), so the gap is
+at least \(t(M_U-M_V)\), and compactness suffices. These strict
+moment comparisons follow from the orders just proved. Using
+\(\lambda\) as trial tilt for \(V\) now bounds the rate difference
+below by \(t[d_1(1+\lambda)-c\lambda]\).
+Choose \(c\) smaller than all the positive bounds used above, including
+\(1,d_0/(1+r_0),d_1\), for both states and both cases.
+
+The number \(N\) of nonblank reports has law
+\(\operatorname{Bin}(n,t)\), and their positions are observed.
+Conditioning on these positions, the total price-one payoff difference
+is at most
+\[
+ -g\Prob(N=1)+\Prob(N\ge2)
+ \le -gnt(1-nt)+(nt)^2/2<0\qquad(0<nt\le g/4).
+\]
+Take \(t=\eta/c\) and \(n=\lfloor g/(4t)\rfloor\).
+For small \(\eta\) we may use \(c_b=gc/8\). This lower bound counts opportunities
+to observe, including blanks. Conditioning on a fixed number of
+nonblank reports would remove \(t\) from the experiment.
+\end{proof}
+
+\section{When the extreme likelihood ratios agree}\label{sec:boundary}
+
+Assume now that the single-observation likelihood ratios take finitely
+many values. The signal spaces themselves can be infinite. Equal
+ratios can be merged, since the conditional law within such a cell is
+the same under both states. Use \(X,Y\) as in Section~\ref{sec:eta},
+separately for each choice of numerator state \(i\). Write
+\(p_X=\Prob(X=u_X)\) and \(p_Y=\Prob(Y=u_Y)\).
+
+The next argument isolates sequences with nearly all their reports at
+the strongest signal. Differences in the probabilities of such
+sequences can persist at every finite sample size, even if their
+total probability tends rapidly to zero.
+
+An extra check is required in a direction only when
+\(u_X=u_Y=u\) and \(p_X=p_Y=p\). In that case let
+\[
+ A=\Law(u-X),\qquad D=\Law(u-Y),\qquad
+ f(y)=(1-e^{-y})_+,\qquad
+ s(y)=\int f(y-d)\,(A-D)(dd).
+\]
+Thus \(s(y)\) is the difference of single-observation payoffs at
+price \(e^{u-y}\) in direction \(i\), with that state receiving the
+positive payoff. A positive argument \(y\) measures distance in log
+price below the strongest possible signal.
+
+Let \(\mathcal D=(\supp A\cup\supp D)\setminus\{0\}\),
+\(L=\max\mathcal D\), \(\delta=\min\mathcal D\).
+An empty \(\mathcal D\) means both experiments are uninformative.
+Let \(\mathcal M\) consist of the strictly positive sums of elements
+of \(\mathcal D\), allowing repetitions, that are at most \(L\).
+The check is
+\begin{equation}\label{eq:check}
+ s(y)<0\quad\Longrightarrow\quad
+ s(y-d)>0\ \text{for some }d\in\mathcal M.
+\end{equation}
+In words, every loss at a price must have a strict gain at some
+higher price reachable using actual gaps in the two experiments.
+
+\begin{theorem}[Finite likelihood-ratio supports]\label{thm:edge}
+For inequivalent experiments the following are equivalent.
+\begin{enumerate}
+\item \(P^k\succeq Q^k\) for some integer \(k\ge1\).
+\item \(P^n\succeq Q^n\) for every sufficiently large integer \(n\).
+\item \(D_r^i(P)>D_r^i(Q)\) for \(i=0,1\) and every finite \(r>0\),
+and \eqref{eq:check} holds in each direction where both the extreme
+value and its probability agree.
+\end{enumerate}
+Equivalent experiments remain equivalent at every size.
+\end{theorem}
+
+Only the added endpoint check is finite. Indeed, \(s(y)=0\) for
+\(y\le0\) and \(y\ge L\), since the laws have equal mass and both
+exponential moments at one equal \(e^u\). At most
+\(J_0=\lfloor L/\delta\rfloor\) gaps enter a sum in \(\mathcal M\).
+In the variable \(t=e^{-y}\), the function \(s\) and all the
+translations in \eqref{eq:check} are continuous piecewise affine.
+On \([e^{-L},1]\) list their breakpoints and isolated zeros on the
+affine pieces. Test the endpoints and one interior point per resulting
+interval. With rational signal probabilities the required exponentials
+of gaps are rational ratios, so this check can use exact arithmetic.
+The divergence comparisons still involve a continuum of orders.
+
+\subsection{What any successful repetition forces}
+
+Suppose \(P^k\succeq Q^k\). Under a simulation the output likelihood
+ratio is the conditional expectation of the input ratio given the
+output, under the denominator state. Equality at any finite positive
+order in data processing forces equality of these ratios almost surely,
+by strict convexity or strict concavity, using \(x\log x\) at one.
+Hence the two product log likelihood ratios have the same law.
+Their moment generating functions are positive \(k\)-th powers, so the
+single-observation moment generating functions coincide. With finite
+support this identifies the laws by extracting the largest exponential
+successively. This would imply equivalence. Therefore every finite
+order is strict for inequivalent experiments, by additivity.
+The strict divergence comparisons alone give \(u_X\ge u_Y\)
+by letting \(r\) increase to infinity.
+If equal, comparison of the leading coefficients of
+\(\E e^{(r-1)X}\) and \(\E e^{(r-1)Y}\) gives \(p_X\ge p_Y\).
+
+In a tied direction write convolution as
+\((h*M)(y)=\int h(y-d)\,M(dd)\), with zeroth convolution power
+\(\delta_0\). The payoff difference at price \(e^{nu-y}\) is
+\begin{equation}\label{eq:telescope}
+ G_n(y)= f*(A^{*n}-D^{*n})(y)
+       =s*\sum_{i=0}^{n-1}A^{*i}*D^{*(n-1-i)}(y).
+\end{equation}
+A failing \(y\) in \eqref{eq:check} lies in \((0,L)\).
+Every positive shift in this sum then gives a nonpositive term,
+and the total mass at zero gives
+\[
+ G_n(y)\le n p^{n-1}s(y)<0
+ \quad\text{for every } n\ge1.
+\]
+Thus even a discrepancy that vanishes exponentially can prevent exact
+simulation at every size.
+
+\subsection{From the finite check to a whole interval of prices}
+
+Assume the conditions in item 3. At a tied endpoint set
+\(A_+=A-p\delta_0,\ D_+=D-p\delta_0\) and define
+\[
+ H_j=\sum_{i=0}^j A_+^{*i}*D_+^{*(j-i)},\qquad
+ h_{n,j}=\binom{n}{j+1}p^{n-1-j}\quad(0\le j<n).
+\]
+Expanding the two powers in \eqref{eq:telescope} and factoring
+\(A_+-D_+=A-D\) gives
+\begin{equation}\label{eq:expand}
+ G_n(y)=\sum_{j=0}^{n-1}h_{n,j}(s*H_j)(y),\qquad
+ H_j*H_l\le(l+1)H_{j+l}.
+\end{equation}
+The measure inequality counts the at most \(l+1\) ways to allocate
+a given total number of \(A_+\) factors between the two convolutions.
+
+Write \(s_\pm=\max(\pm s,0)\). There is a finite \(C\ge0\) such that
+\begin{equation}\label{eq:pay}
+ s_-(y)\le C\sum_{l=1}^{J_0}(s_+*H_l)(y).
+\end{equation}
+Every allowed shift is an atom of some \(H_l\) in this sum.
+Thus where the left side is positive the sum is positive.
+On \([0,L]\) both sides are piecewise affine in \(e^{-y}\).
+At each endpoint of a common subdivision take the ratio where
+the sum is positive. Where it is zero the numerator is zero.
+The maximum of the ratios and zero works by linear interpolation.
+This argument permits a loss arbitrarily near a zero of the gain.
+
+Choose \(0<\rho<1/2\) so that
+\(C\sum_{l=1}^{J_0}(l+1)(2p\rho)^l<1/2\), and set
+\(c=\rho\delta/2\). For \(y\le cn\), a nonzero
+\((s_+*H_k)(y)\) requires \(k\le\rho n/2\) by support.
+Uniformly for \(0\le j<k\le\rho n/2\) and large \(n\),
+\[
+ h_{n,j}/h_{n,j+1}=p(j+2)/(n-j-1)\le 2p\rho .
+\]
+Convolve \eqref{eq:pay} with \(H_j\), use \eqref{eq:expand}, then
+set \(k=j+l\) to obtain
+\[
+ \begin{aligned}
+ \sum_{j<n}h_{n,j}(s_-*H_j)(y)
+ &\le C\sum_{j<n}\sum_{l=1}^{J_0}(l+1)h_{n,j}
+                         (s_+*H_{j+l})(y)\\
+ &\le \tfrac12 \sum_{k<n}h_{n,k}(s_+*H_k)(y).
+ \end{aligned}
+\]
+Terms with \(j+l\ge n\) vanish by the support bound.
+Consequently \(G_n(y)\ge0\) uniformly for \(y\le cn\).
+This linear width is important because the price may move with \(n\).
+
+If \(u_X=u_Y=u\) but \(p_X>p_Y\), instead choose \(r>0\) large
+and then \(c>0\) small so that
+\(e^{rc}\E e^{-r(u-Y)}<p_X\), possible since the expectation
+tends to \(p_Y\). At \(0<y\le cn\), the source's all-top event
+contributes \(p_X^n f(y)\). The target payoff is at most
+\[
+ f(y)\Prob\Bigl(\sum_{j=1}^n(u-Y_j)\le cn\Bigr)
+ \le f(y)\bigl(e^{rc}\E e^{-r(u-Y)}\bigr)^n .
+\]
+Both payoffs vanish at \(y\le0\). This covers a full interval in
+this case as well.
+
+\subsection{The remaining prices}
+
+For \(W=X,Y\) in a fixed direction define, with independent copies,
+\[
+ R_{W,n}(a)=\E(1-e^{na-\sum_{j=1}^n W_j})_+,
+ \qquad J_W^\pm(a)=\sup_{r\in T_\pm}\{ra-K_W(r)\},
+\]
+where \(T_+=[0,\infty)\) and \(T_-=[-1,0]\). We can assume \(Q\)
+informative, since otherwise simulation is immediate. Then both
+variables are nonconstant,
+\(K_W(0)=K_W(-1)=0\) and \(K'_W(-1)<0<\mu_W\).
+If \(a_n\to a\ge0\), then
+\begin{align}
+ \limsup_n n^{-1}\log R_{W,n}(a_n)&\le-J_W^+(a)
+       \quad\text{(limit and equality for }a<u_W\text{)},\label{eq:ldplus}\\
+ \lim_n n^{-1}\log(1-R_{W,n}(a_n))&=-J_W^-(a).\label{eq:ldminus}
+\end{align}
+For \eqref{eq:ldplus} the upper bound is Chernoff's inequality at
+each fixed nonnegative tilt. Below the mean the payoff tends to one.
+For \(\mu_W\le a<u_W\), choose \(x\in(a,u_W)\), tilt to mean \(x\)
+with parameter \(r>0\) and restrict the sample mean to
+\((x-\epsilon,x+\epsilon)\), \(3\epsilon<x-a\). The tilted probability
+tends to one, the payoff there tends uniformly to one and the density
+for returning to the original law is at least
+\(e^{-n(I_W(x)+r\epsilon)}\). Let \(\epsilon\downarrow0\) and then
+\(x\downarrow a\).
+
+For \eqref{eq:ldminus}, put \(z=\sum W_j-na_n\). The integrand
+\(\min(1,e^{-z})\) is at most \(e^{rz}\) for \(-1\le r\le0\).
+If \(a\le\mu_W\), tilt to mean \(a\) using \(r\in(-1,0]\).
+Within \(\epsilon\) of this mean the integrand is at least
+\(e^{-2n\epsilon}\) for all large \(n\) and the return density is at
+least \(e^{-n(I_W(a)+|r|\epsilon)}\). This gives the matching limit.
+If \(a>\mu_W\) the complement tends to one.
+
+By the strict finite-order comparisons,
+\[
+ \mu_X>\mu_Y,\qquad K_X(r)>K_Y(r)\ (r>0),\qquad
+ K_X(r)<K_Y(r)\ (-1<r<0).
+\]
+For \(0\le a<\mu_Y\) insert the optimizing negative tilt for \(Y\)
+to obtain \(J_X^-(a)>J_Y^-(a)\). This still holds at \(\mu_Y\),
+where only the latter vanishes. For \(\mu_Y<a\le u_Y\) with
+\(a<u_X\), we have \(J_Y^+(a)>J_X^+(a)\), since either the latter
+is zero or we can use the positive optimizing tilt for \(X\).
+The limits \eqref{eq:ldplus}--\eqref{eq:ldminus} therefore give
+\(R_{X,n}(a_n)>R_{Y,n}(a_n)\) eventually in all these cases.
+
+If arbitrarily large sizes failed, choose a violating price at each.
+The identity \(E_\gamma(P)=1-\gamma+\gamma E_{1/\gamma}((P_1,P_0))\)
+permits exchange of states to make the price at least one.
+Along a subsequence fix this direction and write the price as
+\(e^{na_n}\). A violation requires \(0\le a_n<u_Y\), so take a
+further subsequence with \(a_n\to a\).
+The only case left is \(a=u_X=u_Y\). Then \(y=n(u_X-a_n)=o(n)\),
+already covered by the endpoint comparison. This contradiction proves
+item 2 of Theorem~\ref{thm:edge}, and item 2 implies item 1.
+
+\subsection{A shared signal that blocks every repetition}
+
+Consider the example of \MPST{} \cite[online Appendix~I]{mpst}.
+For small positive \(\epsilon\) the two matrices of state probabilities
+are
+\[
+ P=\begin{pmatrix}
+ \epsilon&1/16&1/2&7/16-\epsilon\\
+ 100\epsilon&7/16&1/2&1/16-100\epsilon
+ \end{pmatrix},\qquad
+ Q=\begin{pmatrix}
+ \epsilon&1/4&3/4-\epsilon\\
+ 100\epsilon&3/4&1/4-100\epsilon
+ \end{pmatrix}.
+\]
+For clarity, remove the common first column and normalize the rows.
+At \(\epsilon=0\), the difference between the two power sums
+\(\sum_j P_{1j}^s P_{0j}^{1-s}\) and its \(Q\) counterpart is
+\[
+ \tfrac12+\tfrac{\sqrt7}{8}\cosh((s-\tfrac12)\log7)
+ -\tfrac{\sqrt3}{2}\cosh((s-\tfrac12)\log3).
+\]
+All positive even powers of \(s-1/2\) have positive coefficients,
+since \(7^3>3^5\) gives \((\log7/\log3)^2>25/9>4\sqrt{3/7}\).
+The expression vanishes at zero and one, with nonzero derivatives,
+so all finite positive orders in both directions are strict.
+The two limiting orders are strict as well, with largest ratios
+\(7\) and \(3\) in both directions. For the normalized rows the gaps
+stay positive for small \(\epsilon\) by continuity on
+\([1/2,\infty]\). Continuity at infinity is uniform here since the
+top atom masses are bounded below. Restoring the common column
+multiplies the power-sum differences by the same positive row factors
+in each order, preserving their signs and the strict derivatives at
+zero and one.
+
+For numerator state one, the common top is \(u=\log100\) with mass
+\(100\epsilon\). At \(y=u\) the price is one, and \(s(y)=3/8-1/2=-1/8\).
+The smallest positive gap is \(\delta=\log(100/7)>u/2\).
+Since \(s\) vanishes up to \(\delta\), every allowed translation
+gives \(s(y-d)=0\). The failed check recovers a violating price
+\(100^{n-1}\) at every size. A strict gain in \eqref{eq:check} really
+is required.
+
+The endpoint argument uses a smallest positive gap and a finite
+subdivision of the price axis. The proof does not cover infinitely
+many gaps accumulating at zero. The finite-product bound only needs
+bounded individual scores. In both results the two states must be
+specified. A simulator for each pair of spectra need not work across
+the entire family. A raw Poisson count with two different positive
+rates has an unbounded score and lies outside our assumptions.
+
+\par\medskip\noindent\makebox[\linewidth]{\parbox{.81\linewidth}{\centering\small\hyphenpenalty=10000\relax AI disclosure. Codex assisted with lean 4 computation checks, literature searches and manuscript Paraphrasing.}}\par
+\begin{thebibliography}{9}
+
+\bibitem{blackwell}
+D. Blackwell. Equivalent comparisons of experiments.
+\emph{Ann. Math. Statist.} \textbf{24} (1953), 265--272.
+\href{https://doi.org/10.1214/aoms/1177729032}{doi:10.1214/aoms/1177729032}.
+
+\bibitem{mpst}
+X. Mu, L. Pomatto, P. Strack and O. Tamuz.
+From Blackwell dominance in large samples to R\'enyi divergences
+and back again. \emph{Econometrica} \textbf{89} (2021), 475--506,
+with online supplement.
+\href{https://doi.org/10.3982/ECTA17548}{doi:10.3982/ECTA17548}.
+
+\bibitem{matrix}
+M. U. Farooq, T. Fritz, E. Haapasalo and M. Tomamichel.
+Matrix majorization in large samples.
+\emph{IEEE Trans. Inform. Theory} \textbf{70} (2024), 3118--3144.
+\href{https://doi.org/10.1109/TIT.2024.3352088}{doi:10.1109/TIT.2024.3352088}.
+
+\bibitem{alfers}
+D. Alfers and H. Dinges.
+A normal approximation for beta and gamma tail probabilities.
+\emph{Z. Wahrsch. Verw. Gebiete} \textbf{65} (1984), 399--420.
+\href{https://doi.org/10.1007/BF00533744}{doi:10.1007/BF00533744}.
+
+\bibitem{zubkov}
+A. M. Zubkov and A. A. Serov.
+A complete proof of universal inequalities for the distribution
+function of the binomial law.
+\emph{Theory Probab. Appl.} \textbf{57} (2013), 539--544.
+\href{https://doi.org/10.1137/S0040585X97986138}{doi:10.1137/S0040585X97986138}.
+
+\bibitem{shev}
+I. G. Shevtsova. On the absolute constants in the Berry--Esseen
+inequality and its structural and nonuniform improvements.
+\emph{Inform. Primen.} \textbf{7} (2013), no.~1, 124--125.
+\href{https://www.mathnet.ru/eng/ia252}{Math-Net.Ru, ia252}.
+
+\end{thebibliography}
+\end{document}

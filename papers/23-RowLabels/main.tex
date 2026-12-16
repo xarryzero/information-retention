@@ -1,0 +1,460 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=23.5mm,right=23.5mm,top=22mm,bottom=23.5mm]{geometry}
+\ifdefined\XeTeXversion\else\usepackage[T1]{fontenc}\usepackage{lmodern}\fi
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\Rrow}{R_{\mathrm{row}}}
+\newcommand{\Rcol}{R_{\mathrm{col}}}
+
+\definecolor{NoteInk}{RGB}{21,52,80}
+\definecolor{NoteLink}{RGB}{15,74,108}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NoteLink,citecolor=NoteLink,urlcolor=NoteLink,
+  pdfauthor={Kaizhe Zhang and Mingkang Zhao},pdftitle={Why keep the row labels when one fault can affect several channels?},pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{2.7em}
+\setlength{\parindent}{1.35em}
+\setlength{\footskip}{26pt}
+\clubpenalty=7500
+\widowpenalty=7500
+\displaywidowpenalty=5000
+\raggedbottom
+\AddToHook{env/thebibliography/begin}{\small\raggedright}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.85ex \@plus -.7ex \@minus -.2ex}{1.25ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{NoteInk}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2.3ex \@plus -.55ex \@minus -.2ex}{.9ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries\color{NoteInk}}}
+\renewcommand{\@maketitle}{%
+  \newpage\begingroup\centering
+  {\fontsize{17.4}{21.4}\selectfont\bfseries\color{NoteInk}\@title\par}
+  \vspace{10pt}\@author\par
+  \vspace{6pt}{\color{NoteInk}\hrule height .5pt}\endgroup}
+\makeatother
+\renewenvironment{abstract}{\par\vspace{10pt}\begingroup\small\noindent
+  \textbf{\textcolor{NoteInk}{Abstract.}}\enspace\ignorespaces}%
+  {\par\endgroup\vspace{3pt}}
+\newcommand{\NoteAuthor}{%
+  {\large Kaizhe Zhang\textsuperscript{1,*}\quad and\quad
+   Mingkang Zhao\textsuperscript{2}\par}
+  \vspace{5pt}
+  {\fontsize{9}{11.3}\selectfont
+  \textsuperscript{1}School of Energy and Environment, City University of Hong Kong,\\
+  Tat Chee Avenue, Kowloon, Hong~Kong~SAR,~China\par
+  \vspace{2pt}
+  \textsuperscript{2}School of Physics and Astronomy, Sun Yat-sen University,\\
+  2 Daxue Road, Zhuhai 519082, Guangdong,~China\par
+  \vspace{4pt}
+  \textsuperscript{*}Correspondence \href{mailto:kaizzhang9-c@my.cityu.edu.hk}{kaizzhang9-c@my.cityu.edu.hk} (K.Z.)\qquad
+  \href{mailto:zhaomk5@mail3.sysu.edu.cn}{zhaomk5@mail3.sysu.edu.cn} (M.Z.)\par
+  K.Z. \href{https://orcid.org/0009-0007-5676-122X}{ORCID 0009-0007-5676-122X}\qquad
+  M.Z. \href{https://orcid.org/0009-0003-4485-8092}{ORCID 0009-0003-4485-8092}\par}}
+
+\title{Why keep the row labels\\when one fault can affect several channels?}
+\author{\NoteAuthor}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A single fault may alter several readings made at the same time. Can it help to keep their common time label when the dependence between the measurement streams is completely unknown? We allow the faulty entries to be chosen after inspection. Each clean stream consists of independent draws from its own specified law under each hypothesis. Let $u$ list the single-reading total variation distances and let $\Gamma$ be the convex closure of the number of faults needed to cover a set of columns in one row. The critical number of faults per row is $\Gamma(u)/2$ with the rows intact and $\Gamma(u/2)$ with each column stored as a separate multiset. Suppose the limiting fault budget per row is positive and the two laws in each column have positive common mass. Replacing each distance by the separation of two relative entropy balls then gives the region of jointly attainable positive error exponents. For faults affecting any two columns, we determine which partial tables retain the full threshold when each column is either atomless under both hypotheses or discrete under both. An exact three-column calculation shows how repeated values in a shared column change the decision.
+\end{abstract}
+
+\section{Why keep the rows?}
+
+Three instruments produce one reading per instrument pair at every observation time. A fault in one instrument can spoil both readings involving it. Suppose there is no reliable model of how the three streams fluctuate together. We might then be tempted to store each stream separately. Doing so can hide a constraint on which readings a \emph{single} fault could have changed.
+
+Here is a four-row example. Under one hypothesis all clean rows are $000$ and under the other all are $111$. A fault can change any two bits of one row. Three faults on each side suffice to produce the two lists below.
+\[
+ \begin{array}{c|cccc}
+ \text{clean row}&\multicolumn{4}{c}{\text{reported rows}}\\ \hline
+ 000&000&011&101&110\\
+ 111&111&100&010&001
+ \end{array}
+\]
+Every pair of columns has exactly the same four pairs in both lists. Even storing all three pair histograms loses the distinction. Yet to make the full row records agree requires at least two faults per row across the two sides, eight in total. This difference persists for noisy measurements.
+
+\paragraph{Model.}
+There are $T$ rows and a fixed number $d$ of labelled columns, with $[d]=\{1,\ldots,d\}$. Under hypothesis $h\in\{0,1\}$ the clean sequence of column $i$ has law $P_{hi}^{\otimes T}$ where $P_{hi}$ is a law on a standard Borel reading space for column $i$. Any coupling of these $d$ sequence laws is allowed, separately for each $h$ and $T$. Thus different rows need not be independent as vectors. Except in the last section, the single-reading laws are fixed as $T$ grows.
+
+A finite family $\cF$ of subsets covers $[d]$. One fault chooses one row and a set $F\in\cF$ and can replace any entries in that row whose columns lie in $F$. A total of at most $k=k_T$ faults may be chosen after inspecting the clean table. Several may occur in the same row. Entries may be replaced by arbitrary values in their respective spaces. Row and column labels themselves are fixed. The rule choosing replacements can be different under the two hypotheses. We then store either the full rows or the multiset of each column separately. A multiset records all values with their multiplicities, as in a permutation channel \cite{KV}. Here the clean observations are random and there is no design of transmitted codewords.
+
+A test specifies a probability of deciding 1 on each stored record. Its private draw comes last. Let $\epsilon_{0,T}$ and $\epsilon_{1,T}$ be its worst probabilities of false alarm and miss, each maximized in the sense of a supremum over the allowed clean laws and replacement rules. Consistency means that both tend to zero. We allow measurable randomized replacement rules. Taking the supremum over deterministic ones gives the same errors by conditioning on the independent random seed.
+
+\paragraph{Relation to earlier work.}
+Tondi, Merhav and Barni \cite[Theorems 3 and 4]{TMB} study changes under both hypotheses for a finite-alphabet memoryless source. Their metric formula combines the two distortion budgets. For decisions based on empirical frequencies and Hamming distortion this gives the single-stream entropy and total variation comparison below. Indeed the smallest achievable mismatch probability of two draws with given laws is their total variation distance. Transport formulations of adversarial testing include Pydi and Jog \cite{PJ}. Without a common fault budget, de Oliveira, Ishii and Lin \cite[Theorem 1]{OIL} show the optimality of using a best source in a binary decision problem with unrestricted dependence. Here the costs link the streams even if their joint law is unspecified. The column identities remain known throughout. The lost information concerns which entries were observed together.
+
+\section{A covering cost and two thresholds}
+
+Let $\tau(S)$ be the fewest members of $\cF$ whose union contains $S$, with $\tau(\varnothing)=0$. For $v\in[0,1]^d$ define
+\begin{equation}\label{gamma}
+ \Gamma(v)=\min\{\E\tau(S):\Prb(i\in S)=v_i,\ i\in[d]\},\qquad
+ u_i=\TV(P_{0i},P_{1i})=\sup_E(P_{1i}(E)-P_{0i}(E)).
+\end{equation}
+The minimum is over distributions on subsets, with no independence restriction on the memberships. This is the convex closure of the set function $\tau$ \cite[Definitions 3.1--3.2]{Dughmi}. It is convex by mixing. Randomly removing memberships shows that the constraints can be replaced by $\Prb(i\in S)\ge v_i$. In particular $\Gamma$ is nondecreasing. Adding a membership costs at most one, so $|\Gamma(v)-\Gamma(v')|\le\|v-v'\|_1$.
+
+\begin{theorem}\label{threshold}
+For $k/T\to\rho$, the full and separate records have respective thresholds
+\begin{equation}\label{two}
+ \Rrow(u)=\tfrac12\Gamma(u),\qquad \Rcol(u)=\Gamma(u/2).
+\end{equation}
+For $\rho<R(u)$ both worst errors can decay exponentially. For $\rho>R(u)$ every sequence of tests satisfies $\epsilon_{0,T}+\epsilon_{1,T}\ge1-o(1)$. A single sum of bounded row scores suffices below the full threshold. For the separate records a weighted sum of individual column scores suffices.
+\end{theorem}
+
+Since $\Gamma(0)=0$, convexity gives $\Rcol\le\Rrow$. Their difference can arise from the cost of changing the last unpaired entry in a row. We first prove the formulas for arbitrary $\cF$.
+
+\subsection*{Achievable scores}
+
+Write $w(S)=\sum_{i\in S}w_i$. Finite linear programming duality applied to the lower-bound constraints in \eqref{gamma} gives
+\[
+ H(w)=\max_S\{w(S)-\tau(S)\},\qquad
+ \Gamma(v)=\max_{0\le w_i\le1}\{w\cdot v-H(w)\}.
+\]
+Indeed the membership multipliers are nonnegative and the normalization of the subset probabilities gives the term $-H(w)$. If $w_i>1$, adding $i$ to a set omitting it strictly improves the expression for $H$. At $w_i=1$ there is still a maximizer containing $i$. Reducing the weight to one therefore reduces $H$ by the same amount, without decreasing the dual objective.
+
+Choose $a_i$ as the indicator of the set where the density of $P_{1i}$ exceeds that of $P_{0i}$ relative to their sum. The mean difference is $u_i$. For a row $x$ put
+\[
+ L(x)=\sum_i w_i a_i(x_i),\qquad
+ f_w(x)=\min_{S\subseteq[d]}
+          \left\{\tau(S)+\sum_{i\notin S} w_i a_i(x_i)\right\}.
+\]
+These formulas also work with scores $0\le a_i\le1$. We have
+\begin{equation}\label{lip}
+ L(x)-H(w)\le f_w(x)\le L(x),\qquad
+ |f_w(x)-f_w(y)|\le\tau(\{i:x_i\ne y_i\}).
+\end{equation}
+The first two inequalities follow from the bound on the scores and the empty choice of $S$. For the last, add the differing coordinates to a minimizing set and use subadditivity of $\tau$, then reverse $x,y$.
+
+Let $\ell_h=\sum_i w_i\E_{P_{hi}}a_i$. With probability at least $1-2d e^{-2Tt^2}$, all clean column averages are within $t$ of their means, by Hoeffding's inequality within each column and a union bound. On this event the clean average of $L$ is within $t\|w\|_1$ of $\ell_h$. No concentration inequality for general joint row scores is needed.
+
+With the rows intact, use the average of $f_w$ after the changes. By \eqref{lip} its upper bound under 0 and lower bound under 1 on these events are respectively
+\[
+ \ell_0+t\|w\|_1+k/T,\qquad
+ \ell_1-H(w)-t\|w\|_1-k/T.
+\]
+Maximizing at $v=u$ gives a gap $\Gamma(u)-2k/T-2t\|w\|_1$. With separate records, average $L$ itself. For changed sets $S_j$ in rows $j$, the total score change in absolute value is bounded by
+\[
+ \sum_j w(S_j)\le k+TH(w).
+\]
+Here each side pays $H(w)$, yielding a gap $2\Gamma(u/2)-2k/T-2t\|w\|_1$ with a maximizer at $u/2$. Below the respective thresholds take a small fixed $t>0$ and decide by a cutoff inside the gap.
+
+\subsection*{Matching records under opposite hypotheses}
+
+Couple two clean tables and give each its allowed changes. If the stored records coincide with probability $p$, the sum of the two worst errors is at least $p$, since the two error probabilities at a common input sum to one. Each replacement rule can be implemented by conditioning its own changes on its own clean table. Regular conditional laws exist on the stated spaces. Thus this argument does not give a decision maker or a fault mechanism access to a second experiment.
+
+For each column the two single-reading laws have a common submeasure of mass $1-u_i$, given by their minimum density. With probability $1-u_i$ draw equal readings from its normalization. Otherwise draw from the normalized residual laws, which are mutually singular. Ignore branches of probability zero.
+
+For the full record, choose independent sets $S_j$ of mismatches with an optimal law for $\Gamma(u)$. In each cell use the appropriate branch of the preceding coupling, independently conditional on the sets. Each clean column has its required product law. The cost to pass from one table to the other is $\sum_j\tau(S_j)$. If this is at most $2k$, choose minimum covers and assign each mismatch to one covering fault. Split the list into two parts of at most $k$ faults. Each side copies the opposite readings at its assigned cells. The tables then agree. By the law of large numbers this occurs with probability tending to one for $\rho>\Rrow(u)$.
+
+For separate records, generate $T$ independent coupled pairs in each column. At each mismatch toss a fair coin to choose the side that will copy the other reading. Each side's number of assigned entries in column $i$ is $Tu_i/2+o_{\Prb}(T)$. The remainder divided by $T$ tends to zero in probability. On each side round the subset frequencies of an optimal law for $\Gamma(u/2)$ to a list of $T$ sets, with bounded rounding error. Add or remove memberships column by column to match the assigned counts exactly. Each addition costs at most one and deletions cost nothing extra, giving cost at most $T\Gamma(u/2)+o_{\Prb}(T)$.
+
+Permute each side's list of sets uniformly over the rows. In each column place its assigned entries uniformly in the designated positions and the others uniformly in the remaining positions. Given the initial pairs and assignments this is a uniform permutation of each column separately, because its designated positions form a uniform subset of the prescribed size. Each column thus still has its exact product law. The reordering constructs a possible \emph{clean law} before the changes. Whenever both costs fit the budgets, copying the assigned readings gives identical multisets in every column. On budget failure in either construction make no changes. This proves Theorem~\ref{threshold}.
+
+Even for the full guarantee a common permutation of all rows makes no difference to the score. The useful information is the association within each row.
+
+\section{Which partial tables are enough?}\label{partial}
+
+We now allow one fault to change any two entries in a row, or just one, so $\tau(A)=\ceil{|A|/2}$. Let $d\ge2$. For every member $J$ of a covering family $\cJ$ of nonempty subsets of columns, store the multiset of the $T$ reported tuples restricted to $J$. Each column is of one of two types. In a \emph{diffuse} column both clean laws have no atoms. In a \emph{discrete} column both are supported on a countable set. Reported values may have arbitrary repetitions.
+
+Connect two stored tables if they share a diffuse column. For each connected component take the union $B$ of its columns. Call $S$ visible when it is a subset of at least one such $B$. In particular a shared discrete column does not create an edge in this definition. With $v(S)=\sum_{i\in S}v_i$, put
+\begin{equation}\label{partialprice}
+ 2R_{\cJ}(v)=\max\left\{\frac{v([d])}{2},
+       \max_{\substack{S\ {\rm visible}\\ |S|\ {\rm odd}}}
+       \left(v(S)-\frac{|S|-1}{2}\right)\right\}.
+\end{equation}
+
+\begin{theorem}\label{partthm}
+The strict conclusions of Theorem~\ref{threshold} on the two worst errors hold with threshold $R_{\cJ}(u)$. The full threshold is obtained by making every subset visible. A strict loss occurs exactly when some invisible odd set has indicator vector at $\ell^1$ distance less than one from $u$.
+\end{theorem}
+
+\subsection*{Why odd sets enter}
+
+For odd $S$ let $D_S(v)=\sum_{i\in S}(1-v_i)+\sum_{i\notin S}v_i$. Its term in \eqref{partialprice} is $v([d])/2+(1-D_S(v))/2$. Distinct odd vertices have distance at least two, so at most one such term can beat the first term.
+
+We first verify the full formula. Every law in \eqref{gamma} pays at least $v([d])/2$, and for odd $S$ use $\tau(A)\ge |A\cap S|-(|S|-1)/2$. If all $D_S(v)\ge1$, then $v$ is a mixture of even vertices by the classical parity polytope inequalities \cite{Jer}. To see this, maximize a linear functional $b\cdot v$ on the cube, taking the vertex of positive coefficients. If it is even there is nothing to show. If it is odd the cheapest flip to even costs $\min_i|b_i|$. The distance inequality requires a loss at least this large at $v$. Thus all linear functionals are bounded by their maxima over even vertices, proving the assertion by separation. A mixture of even sets pays exactly $v([d])/2$.
+
+If $D_S(v)<1$, take the law
+\begin{equation}\label{corner}
+ \Prb(A=S)=1-D_S(v),\qquad
+ \Prb(A=S\mathbin{\triangle}\{i\})=|v_i-\ind_{\{i\in S\}}|.
+\end{equation}
+Here $\triangle$ denotes symmetric difference. These probabilities sum to one, have inclusion vector $v$, and charge the extra half unit only on $A=S$. This proves the full formula.
+
+\subsection*{A score that survives deliberate repetitions}
+
+The first term of \eqref{partialprice} uses half the sum of all individual scores, which changes by at most one per fault. For a visible $S$ of size $2s+1$ and binary scores $a_i$, let $M$ be the sum of the \emph{clean} scores in $S$ over all rows. We construct a statistic $F$ from the stored tuples with
+\begin{equation}\label{F}
+ M-sT-k\ \le F\le M+k\qquad\text{almost surely}.
+\end{equation}
+For full rows one could simply sum the ceiling of half the reported score in $S$ in each row. For partial tables an altered value can duplicate another, making the correspondence ambiguous. We count how many changes that ambiguity requires.
+
+Choose a connected family of tables whose union $B$ contains $S$ and let $D$ denote its diffuse columns. Make a second graph with one vertex per tuple occurrence in these tables. Connect vertices that agree on a value in a shared diffuse column, including within the same table. Compare actual reported values before scoring. Every projection of a given underlying row lies in one component of this graph, by connectivity of the chosen family. Thus each component contains $n$ occurrences from every chosen table for some $n$, and we may read any column multiset there from a table containing it. A lone table with no diffuse columns gives singleton components.
+
+For $i\in D$ let $N_i$ count distinct reported values in this component. Then
+\begin{equation}\label{dup}
+ \sum_{i\in D}(n-N_i)\ge n-1 .
+\end{equation}
+Contract all true projections of each underlying row for the proof only. This leaves $n$ connected row vertices. For each column value occurring $m$ times, its equality links can be replaced by a tree with $m-1$ edges. These trees together must still connect all $n$ vertices, proving \eqref{dup}.
+
+For $e=0,1$ let $L_e$ be the sum of the column contributions in this table.
+\[
+\begin{array}{c|l}
+ i\in S\cap D & n-\#\{\text{distinct reported values with score }e\}\\
+ i\in S\setminus D & \#\{\text{reported occurrences with score different from }e\}\\
+ i\in D\setminus S & n-N_i .
+\end{array}
+\]
+Write $m_e$ for the number of clean entries of $S$ in these rows with score different from $e$, and $q$ for faults in the rows. A diffuse value is unchanged in at most one position almost surely, since clean readings in that column are independent and atomless. In every column the contribution is therefore bounded by its clean mismatches to $e$ in $S$ plus its number of changed entries. This gives $L_e\le m_e+2q$. On the other hand
+\[
+ L_0+L_1\ge |S|n+\sum_{i\in D}(n-N_i)\ge (2s+2)n-1 .
+\]
+Thus $\ceil{L_0/2}+\ceil{L_1/2}\ge(s+1)n$, while $\ceil{L_e/2}\le m_e+q$. Since $m_0+m_1=(2s+1)n$, the contribution $\ceil{L_0/2}$ lies between $m_0-sn-q$ and $m_0+q$. Summing gives \eqref{F}.
+
+For scores in $[0,1]$ apply this construction to $\ind_{\{a_i\ge t\}}$ and integrate in $t$ from zero to one. Only finitely many breakpoints occur. The resulting score obeys \eqref{F} with the real clean sum. Finite multisets can be ordered measurably on standard Borel spaces, so the graph and score are measurable. Applying the same column concentration bound as before gives, for the binary scores with gaps $u_i$, a gap of at least $u(S)-s-2k/T-2|S|t$ between the bounds on $F/T$. This proves achievability in Theorem~\ref{partthm}.
+
+\subsection*{How an invisible odd set permits a collision}
+
+If the partial and full thresholds agree, the full-record coupling suffices. Otherwise let $S$ be the exceptional invisible odd set and $m=|S|\ge3$, since all singletons are visible. Draw independent mismatch sets by \eqref{corner} with $v=u$ and use the conditional common and residual draws from Theorem~\ref{threshold}. For an even mismatch set $A$, copy one whole row into the other side, choosing the direction by a fair coin. Each side pays $|A|/4$ in conditional expectation.
+
+Group rows with $A=S$ by the tuple of all candidate pairs of readings in the discrete columns, including those outside $S$. Partition each group into blocks of $2^{m-1}$ rows. The unblocked remainder is $o_{\Prb}(T)$. For any $\eta>0$ a finite set of tuples has conditional probability at least $1-\eta$, and each leaves fewer than one block. By the law of large numbers the proportion outside the set is at most $\eta+o_{\Prb}(1)$. Use full copying on the remainder.
+
+In each block use all even subsets of $S$ as a list on side 0 and all odd subsets as a list on side 1. A listed subset specifies the coordinates that will report the side 1 candidate, with the side 0 candidate elsewhere. Side 0 changes the even subset, side 1 the complement of the odd subset. Each side changes an even number of coordinates per row and pays $m/4$ per row on average, since each coordinate appears in half of either list.
+
+For each component union $B$ the intersection $S\cap B$ is proper in $S$. Flipping a fixed member of $S\setminus B$ matches the even list to the odd list with identical choices on $B$. Keep the original candidate pairs for side 0. On side 1 permute the candidate pairs in every diffuse column of $B$ to follow this matching, including the pairs outside $S$ whose two values agree. Each diffuse column belongs to only one component, and the discrete candidates are constant throughout the block. Hence every stored table has identical reported multisets on the two sides.
+
+This construction of the clean side 1 table is legitimate. Conditional on the mismatch sets and discrete candidates, its permutations are independent of all diffuse candidate values and act within a single mismatch type. Each clean column keeps its product law. Each side therefore spends $|A|/4$ on average for every mismatch type, up to the negligible remainder. By the law of large numbers both costs divided by $T$ converge in probability to $u([d])/4$. As before, cancel all changes on budget failure. This proves the converse.
+
+\paragraph{Consequences.}
+With diffuse columns, storing pairs along any spanning tree retains the full threshold. This protects the decision even when a unique database join \cite{ABU} is impossible. For discrete columns, visibility requires containment in a single stored table. For odd $d\ge3$ take all proper projections and binary columns with probabilities $p$ and $1-p$ of 1, where $0\le p<1/2$. Set $u_*=1-2p$. If $du_*>d-1$, the respective full and partial thresholds are
+\[
+ \frac{du_*-(d-1)/2}{2}\quad\text{and}\quad\frac{du_*}{4}.
+\]
+For $d=3$ and $p=0.05$ these are $0.85$ and $0.675$. One additional count restores the full consistency threshold for this comparison. Count rows with an odd number of reported ones. Together with the column totals it gives $\sum_j\ceil{n_j/2}$, where $n_j$ counts ones in row $j$, by adding the odd-row count to $\sum_j n_j$ and dividing by two.
+
+\section{Reliability and the boundary}
+
+The three thresholds also determine which exponential rates of false alarms and misses can be guaranteed together. For finite $r_0,r_1>0$ let
+\begin{align}
+ \cB_{hi}(r_h)&=\{Q:\KL(Q\Vert P_{hi})\le r_h\},\notag\\
+ v_i(r_0,r_1)&=\inf_{Q_h\in\cB_{hi}(r_h)}\TV(Q_0,Q_1).\label{balls}
+\end{align}
+Relative entropy is $\KL(Q\Vert P)=\int\log(dQ/dP)\,dQ$ for $Q\ll P$, and infinite otherwise. Each column has its own entropy bound. Rare events in different columns can occur together.
+
+\begin{theorem}\label{rates}
+Use $R=\Rrow,\Rcol$ or $R_{\cJ}$ with the corresponding assumptions. Suppose $k/T\to\rho>0$ and each pair $P_{0i},P_{1i}$ has a common submeasure of positive mass. The two targets
+\begin{equation}\label{rateg}
+ \liminf_{T\to\infty}-T^{-1}\log\epsilon_{h,T}\ge r_h
+ \qquad(h=0,1)
+\end{equation}
+are jointly attainable if and only if $\rho\le R(v(r_0,r_1))$. Here $-\log0=+\infty$. Even without the common-mass assumption, $\rho<R(v)$ suffices and $\rho>R(v)$ precludes the targets.
+\end{theorem}
+
+\begin{proof}
+For a single law $P$ and $0\le a\le1$ let $U$ be the largest possible mean in the sense of a supremum over $\KL(Q\Vert P)\le r$. The empirical mean of $T$ independent draws satisfies
+\[
+ \Prb\{\bar a>U\}\le e^{-Tr}.
+\]
+Indeed conditioning on this event, if of probability $p>0$, costs $\log(1/p)$ in relative entropy from $P^{\otimes T}$. By the chain rule and convexity the average of the $T$ conditional marginal laws has entropy at most $\log(1/p)/T$ from $P$, and its mean exceeds $U$. The lower tail at the infimum follows by taking $1-a$.
+
+For any $\eta>0$ there is a measurable $a_i$ in $[0,1]$ with
+\[
+ \inf_{Q\in\cB_{1i}(r_1)}\E_Q a_i-
+ \sup_{Q\in\cB_{0i}(r_0)}\E_Q a_i\ge v_i-\eta .
+\]
+If $v_i\le\eta$, take a constant. Otherwise take densities relative to $P_{0i}+P_{1i}$. The convex set of differences of the two balls, side 1 minus side 0, is disjoint from the open $L^1$ ball of radius $2(v_i-\eta)$ centred at zero. By Hahn--Banach separation there is a norm-one functional represented by $b\in L^\infty$ with value at least $2(v_i-\eta)$ on every difference. With the separating sign we can use $a_i=(1+b)/2$, taking a version in $[0,1]$ everywhere. Each difference has integral zero. Now repeat the score bounds with the upper means for 0 and lower means for 1. Since all linear weights in the gap bounds are in $[0,1]$, the loss from $\eta$ is at most $d\eta$. For $\rho<R(v)$ take $\eta$ small, obtaining worst errors at most $d e^{-Tr_h}$ on side $h$ for large $T$.
+
+Suppose $\rho>R(v)$. Choose $Q_{hi}$ close enough to the infima in \eqref{balls} for the strict inequality to hold with their actual distances. Mixing each slightly with its own $P_{hi}$ makes all entropy inequalities strict, preserving the gap by continuity. In the partial-table case absolute continuity preserves the assigned diffuse or discrete types. The functions in \eqref{two} and \eqref{partialprice} are continuous. Choose
+\[
+ \max_i\KL(Q_{hi}\Vert P_{hi})<b_h<r_h.
+\]
+Use the collision construction under these new column laws. With probability $1-o(1)$ the reports agree and every clean column on side $h$ has likelihood ratio
+$dQ_{hi}^{\otimes T}/dP_{hi}^{\otimes T}\le e^{Tb_h}$.
+This follows by the law of large numbers in each column. The log density has integrable negative part since $z(-\log z)$ is bounded on $[0,1]$, and finite entropy controls the positive part.
+
+Restrict the coupling to that event without normalizing. Project onto each side including its changes and multiply by $e^{-Tb_h}$. Each resulting clean column submeasure is dominated by $P_{hi}^{\otimes T}$. On that side all remaining column measures have the same total mass. Couple their normalizations, restore the remaining mass and make no changes on this part. We have completed each side to an admissible law. The error probabilities on the restricted coupling add to one at every common report, hence
+\begin{equation}\label{embed}
+ e^{Tb_0}\epsilon_{0,T}+e^{Tb_1}\epsilon_{1,T}\ge 1-o(1).
+\end{equation}
+This contradicts the target rates. In particular the embedding uses the largest entropy within a side, without summing the entropies across columns.
+
+Finally suppose $\rho=R(v(r))>0$, writing $r=(r_0,r_1)$. For each $i$ let $C_i$ be its normalized common part. Its density relative to either law is bounded. Fix $0<s<1$. By convexity a sufficiently small fraction $\lambda>0$ of $C_i$ mixed into any law in $\cB_{hi}(sr_h)$ puts it in $\cB_{hi}(r_h)$. A single $\lambda$ works for all columns and both hypotheses. Thus $v(r)\le(1-\lambda)v(sr)$ componentwise. Since $R$ is convex, nondecreasing and zero at zero,
+\[
+ \rho\le(1-\lambda)R(v(sr))<R(v(sr)).
+\]
+Use the strict tests at $sr$ and take $s\uparrow1$ along a sequence, switching tests only at sample sizes beyond which each bound holds.
+\end{proof}
+
+\paragraph{Sublinear budgets.}
+When $k=o(T)$ the two exponents are attainable precisely if for every $0<s<1$ at least one $v_i(sr)$ is positive. Sufficiency uses the same diagonal argument. Some column has positive separation along a sequence $s\uparrow1$ since $d$ is finite. Monotonicity gives positive separation in that column at every smaller rate, so this one column suffices. Conversely, if all distances vanish at a fixed $s<1$, choose in each column two laws from the smaller balls with common mass $a$ arbitrarily close to one. For their normalized common part $C$,
+\[
+ a\KL(C\Vert P_{hi})\le sr_h-a\log a-(1-a)\log(1-a).
+\]
+Indeed, writing each law as $aC+(1-a)D$, its density dominates each weighted component. Integrate the logarithm against these components and drop the nonnegative residual entropy. Use $0\log0=0$ when $a=1$. Choose $a$ close enough that the common laws have entropy strictly below both targets. They give a perfect collision with no changes, so \eqref{embed} applies.
+
+\begin{proposition}\label{window}
+For the full and separate records of Theorem~\ref{threshold}, assume a positive common mass in each column, $R(u)>0$ and $k=TR(u)+o(T)$. Consistency holds exactly when
+\[
+ (TR(u)-k)/\sqrt T\ \longrightarrow+\infty .
+\]
+\end{proposition}
+\begin{proof}
+For sufficiency, take $t$ in the concentration proof proportional to $R(u)-k/T$ with a small constant. Conversely take a subsequence with $k\ge TR(u)-B\sqrt T$ for fixed $B$. Replace each column law by
+\[
+ Q_{hi,T}=(1-A/\sqrt T)P_{hi}+(A/\sqrt T)C_i
+\]
+with a large fixed $A$ and $T>A^2$. This multiplies the distances by $1-A/\sqrt T$ and reduces the threshold by at least $AR(u)/\sqrt T$. In the row coupling the total cost has variance at most $Td^2$. In the separate coupling the $2d$ assignment counts each have variance at most $T$, and rounding the subset list costs $O(1)$ since $d$ is fixed. By Chebyshev's inequality all cost overruns above their respective targets $2TR(v_T)$ or $TR(v_T)$ are at most $C\sqrt T$ with probability at least $3/4$, for a constant $C$ independent of $A$, where $v_T=(1-A/\sqrt T)u$. Taking $AR(u)>B+C$ gives a collision on this event.
+
+The product likelihood ratio in a column has second moment under $P_{hi}^{\otimes T}$ equal to
+\[
+ \left(1+\frac{A^2}{T}\int (dC_i/dP_{hi}-1)^2\,dP_{hi}\right)^T.
+\]
+It is bounded uniformly in $T$. This is the first moment of the ratio under $Q_{hi,T}^{\otimes T}$. By Markov's inequality all ratios are at most some fixed $K\ge1$ except on an event of probability at most $1/4$. Use the completion argument for \eqref{embed} with multiplier $1/K$ on both sides. The sum of errors is at least $1/(2K)$ on the subsequence.
+\end{proof}
+
+Central-limit scales for excess transport costs have a finite-alphabet precedent in Yu \cite[Theorem 6]{Yu}. The common-mass condition above matters. With one column of two distinct deterministic readings, $2k<T$ permits zero errors, even when $T-2k$ stays bounded. We make no square-root boundary assertion for general partial tables with countably many keys.
+
+\section{How precise must a shared column be?}\label{precision}
+
+Consider three columns $A,B,C$, with only the two multisets $AB$ and $BC$ stored. A fault can change any pair in a row. Suppose each column has disjoint measurable sets of full probability under the two hypotheses. Call their classes low and high, extending them to a measurable partition for all possible reported values. The clean values now identify their own hypothesis perfectly. This isolates the cost of using $B$ as a key, a column that connects two tables and can itself be changed. The laws may vary with $T$. For each clean table put
+\[
+ I=\sum_{y:N_y>0}\floor{N_y/2},\qquad N_y=\#\{t:B_t=y\}.
+\]
+This counts disjoint pairs of equal keys. Multiple use of the same occurrence would give a different statistic.
+
+\begin{theorem}\label{keys}
+Take any two clean tables, one entirely low and one entirely high in their respective columns. If their statistics are $i$ and $j$, the smallest common allowance per side that lets them produce identical $AB$ and $BC$ multisets is
+\begin{equation}\label{K}
+ K_T(i,j)=\max\left\{\ceil{3T/4},\,
+ T-\floor{(i+j)/2},\,
+ \ceil{(4T-\min(i,j))/5}\right\}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Group a common report by each received key $y$ of multiplicity $m$. For a low key let $z$ be the number of high entries among its $2m$ outer values in columns $A,C$. Denote faults on the rows of this group by $q_0,q_1$ on the two sides, and let $\ell$ be the number of unchanged middle entries on side 0. Then
+\begin{equation}\label{group}
+ 2q_0\ge z+m-\ell,\qquad q_1\ge m+(m-z)_+ .
+\end{equation}
+Indeed the high side must change every key and at least $(m-z)_+$ rows also have both outer entries low, requiring a second fault each. For a high key interchange the sides and the two classes.
+
+For a low key the saving $x=(2m-q_0-q_1)_+$ satisfies
+\[
+ x\le\floor{\ell/2},\qquad q_0\ge x,\qquad q_1\ge2x.
+\]
+To see this, apply \eqref{group} separately for $z\ge m$ and $z<m$. Both give $2(q_0+q_1)\ge4m-\ell$, $2q_0+q_1\ge2m$ and $q_1\ge m$. Let $x_0,x_1$ be the sums of the savings over low and high keys respectively. We have $x_0\le i$, $x_1\le j$ and $2(x_0+x_1)\le T$. For a budget $k$,
+\[
+ k\ge\max\{T-(x_0+x_1)/2,\ x_0+2x_1,\ 2x_0+x_1\}.
+\]
+Thus $k\ge3T/4$ and $k\ge T-(i+j)/2$. Also $k\ge2(x_0+x_1)-\min(i,j)\ge4(T-k)-\min(i,j)$, giving the last bound in \eqref{K}.
+
+Conversely let $k=K_T(i,j)$ and $z'=2(T-k)$. By symmetry suppose $i\le j$. Put
+\[
+ x_1=\max(z'/2,z'-i),\qquad x_0=z'-x_1 .
+\]
+These are nonnegative integers with $x_0\le i$, $x_1\le j$ since $z'\le i+j$. Also $2z'\le T$ and $z'+x_1\le k$ by the first and third terms of \eqref{K}. Choose $x_0$ disjoint equal-key pairs in the low table and $x_1$ in the high table. Match each chosen pair with two unchosen rows on the opposite side, using each row at most once. There is room because $2z'\le T$.
+
+For a chosen low pair with key $y$, let the first low row have outer entries $a,c$. Write $a'$ for the first matched high row's $A$ entry and $c'$ for the second matched high row's $C$ entry. Produce the rows
+\[
+ \begin{array}{c|cc}
+ \text{low side} &(a,y,c)&(a',y,c')\\
+ \text{high side}&(a',y,c)&(a,y,c')
+ \end{array}
+\]
+at costs $(1,2)$. Both pair multisets agree exactly. A chosen high pair gives costs $(2,1)$. No side has yet spent more than $z'+x_1\le k$. Match the remaining rows arbitrarily across sides. Each match can be made identical at cost $(2,0),(1,1)$ or $(0,2)$ by copying all entries or by using a hybrid. The final total is $3z'+2(T-2z')=2k$. Since each remaining match permits every integer split of two, both budgets can be met exactly.
+\end{proof}
+
+\subsection*{All finite error guarantees}
+
+Let $\pi_h$ be the law of $I$ from the clean middle column on side $h$. Connect $i$ on side 0 to $j$ on side 1 when $K_T(i,j)\le k$. A cover is a pair $D_0,D_1$ of discarded index sets meeting every edge. Then the attainable pairs of upper bounds on the two worst errors are the upward closure in $[0,1]^2$ of
+\begin{equation}\label{cover}
+ \operatorname{conv}\{(\pi_0(D_0),\pi_1(D_1)):(D_0,D_1)
+       \text{ is a cover by upper tails}\}.
+\end{equation}
+Empty and full tails are allowed.
+
+To implement a cover, check each hypothesis for compatibility with a candidate index outside its discarded set. For every key group of that hypothesis's class, try integers $0\le\ell\le m$ subject to the sum of $\floor{\ell/2}$ being at most the candidate index. Require nonnegative integer fault counts totalling at most $k$ and satisfying that side's inequalities in \eqref{group} for every group, with classes interchanged for high keys. A true retained index passes. If both sides passed, their witnesses would give an uncovered edge by the necessity proof of Theorem~\ref{keys}. Decide for the passing side, arbitrarily if neither passes. This finite procedure is measurable. Mixing these tests privately gives the convex hull.
+
+For necessity, fix independent clean columns, which are allowed. Given index $i$ of positive probability on side $h$, let $e_h(i)$ be the supremum of conditional error over replacement rules for the proposed test. The finite number of conditional suprema can be approached simultaneously. On every edge with positive masses,
+$e_0(i)+e_1(j)\ge1$.
+Indeed couple independent tables conditional on these indices and use the explicit construction, breaking choices in index order. For $0<t<1$, discard indices with $e_0(i)\ge t$ and $e_1(j)\ge1-t$ on their respective sides, and discard all zero-mass indices. This covers all edges. Integrating the two discarded masses over $t$ gives the two average conditional errors, each bounded by its worst error. Finally the nonedges are downward closed because $K_T$ is nonincreasing in both arguments. Enlarging each retained set to its downward closure therefore yields upper-tail covers at no greater cost. This proves \eqref{cover}.
+
+\subsection*{A resolution scale}
+
+If $\E_h I/T\to f_h$ on both sides, the strict threshold is
+\begin{equation}\label{keylimit}
+ \max\{3/4,\ 1-(f_0+f_1)/2,\ (4-\min(f_0,f_1))/5\}.
+\end{equation}
+Changing one key changes $I$ by at most one. Bounded differences give exponentially small probabilities for deviations of $I/T$ from its mean by a fixed amount. Below \eqref{keylimit} discard upper tails just above the limits. Above it all pairs of typical indices are edges, so the sum of errors is at least $1-o(1)$. For example, an atomless key on one side and a fixed finite key alphabet on the other have $f_0,f_1$ equal to $0,1/2$ in some order and threshold $4/5$.
+
+With uniform keys on two disjoint alphabets of the same size $M$,
+\[
+ \frac{\E I}{T}=\frac12-\frac{M}{4T}\left[1-(1-2/M)^T\right].
+\]
+Indeed $2I$ is $T$ minus the number of odd occupancies, and each occupancy is binomial with success probability $1/M$. For $M/T\to b\in(0,\infty)$ this gives the threshold
+\[
+ \max\{3/4,\ 1/2+b(1-e^{-2/b})/4\}.
+\]
+For equal limits $f$ the third term in \eqref{keylimit} is dominated by the first two, as seen by splitting at $f=1/4$. For $M=o(T)$ the threshold is $3/4$, while for $M/T\to\infty$ it is one since $\E I\le\binom{T}{2}/M$. The latter conclusion requires only a vanishing \emph{fraction} of paired repeats. It allows the probability of seeing a repeat somewhere to be large.
+
+The common column thus serves two purposes. It records a measurement and constrains how many apparently unrelated entries could have been changed together. Even a partial association can retain all the asymptotic protection of the complete rows, provided the cost of creating ambiguous matches is counted.
+
+\par\medskip\noindent\makebox[\linewidth]{\parbox{.81\linewidth}{\centering\small\hyphenpenalty=10000\relax AI disclosure. Codex assisted with lean 4 computation checks, literature searches and manuscript Paraphrasing.}}\par
+
+\begin{thebibliography}{9}
+
+\bibitem{ABU}
+A. V. Aho, C. Beeri and J. D. Ullman (1979).
+\href{https://doi.org/10.1145/320083.320091}{The theory of joins in relational databases}.
+\emph{ACM Transactions on Database Systems} \textbf{4}, 297--314.
+
+\bibitem{OIL}
+H. de Oliveira, Y. Ishii and X. Lin (2026).
+\href{https://doi.org/10.1093/restud/rdag117}{Robust aggregation of correlated information}.
+\emph{Review of Economic Studies}, rdag117.
+
+\bibitem{Dughmi}
+S. Dughmi (2009).
+\href{https://theory.stanford.edu/~shaddin/papers/submodular_survey.pdf}{Submodular functions: Extensions, distributions, and algorithms. A survey}.
+Stanford University.
+
+\bibitem{Jer}
+R. G. Jeroslow (1975).
+\href{https://doi.org/10.1016/0012-365X(75)90003-5}{On defining sets of vertices of the hypercube by linear inequalities}.
+\emph{Discrete Mathematics} \textbf{11}, 119--124.
+
+\bibitem{KV}
+M. Kova\v{c}evi\'c and D. Vukobratovi\'c (2013).
+\href{https://arxiv.org/abs/1301.7564}{Multiset codes for permutation channels}.
+arXiv 1301.7564.
+
+\bibitem{PJ}
+M. S. Pydi and V. Jog (2020).
+\href{https://proceedings.mlr.press/v119/pydi20a.html}{Adversarial risk via optimal transport and optimal couplings}.
+\emph{Proceedings of Machine Learning Research} \textbf{119}, 7814--7823.
+
+\bibitem{TMB}
+B. Tondi, N. Merhav and M. Barni (2019).
+\href{https://doi.org/10.3390/e21010023}{Detection games under fully active adversaries}.
+\emph{Entropy} \textbf{21}, 23.
+
+\bibitem{Yu}
+L. Yu (2022).
+\href{https://arxiv.org/abs/1912.02051v4}{Asymptotics for Strassen's optimal transport problem}.
+arXiv 1912.02051v4.
+
+\end{thebibliography}
+\end{document}

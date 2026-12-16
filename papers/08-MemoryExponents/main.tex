@@ -1,0 +1,638 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=22.0mm,right=22.0mm,top=22mm,bottom=22.0mm]{geometry}
+\ifdefined\XeTeXversion\else\usepackage[T1]{fontenc}\usepackage{lmodern}\fi
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\newtheorem{theorem}{Theorem}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Var}{Var}
+\IfFileExists{mathtools.sty}{\usepackage{mathtools}}{}
+
+\definecolor{NoteInk}{RGB}{21,52,80}
+\definecolor{NoteLink}{RGB}{15,74,108}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NoteLink,citecolor=NoteLink,urlcolor=NoteLink,
+  pdfauthor={Kaizhe Zhang and Mingkang Zhao},pdftitle={How much private memory preserves the Chernoff exponent with one message per observation?},pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{2.7em}
+\setlength{\parindent}{1.35em}
+\setlength{\footskip}{26pt}
+\clubpenalty=7500
+\widowpenalty=7500
+\displaywidowpenalty=5000
+\raggedbottom
+\AddToHook{env/thebibliography/begin}{\small\raggedright}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.85ex \@plus -.7ex \@minus -.2ex}{1.25ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{NoteInk}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2.3ex \@plus -.55ex \@minus -.2ex}{.9ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries\color{NoteInk}}}
+\renewcommand{\@maketitle}{%
+  \newpage\begingroup\centering
+  {\fontsize{17.4}{21.4}\selectfont\bfseries\color{NoteInk}\@title\par}
+  \vspace{10pt}\@author\par
+  \vspace{6pt}{\color{NoteInk}\hrule height .5pt}\endgroup}
+\makeatother
+\renewenvironment{abstract}{\par\vspace{10pt}\begingroup\small\noindent
+  \textbf{\textcolor{NoteInk}{Abstract.}}\enspace\ignorespaces}%
+  {\par\endgroup\vspace{3pt}}
+\newcommand{\NoteAuthor}{%
+  {\large Kaizhe Zhang\textsuperscript{1,*}\quad and\quad
+   Mingkang Zhao\textsuperscript{2}\par}
+  \vspace{5pt}
+  {\fontsize{9}{11.3}\selectfont
+  \textsuperscript{1}School of Energy and Environment, City University of Hong Kong,\\
+  Tat Chee Avenue, Kowloon, Hong~Kong~SAR,~China\par
+  \vspace{2pt}
+  \textsuperscript{2}School of Physics and Astronomy, Sun Yat-sen University,\\
+  2 Daxue Road, Zhuhai 519082, Guangdong,~China\par
+  \vspace{4pt}
+  \textsuperscript{*}Correspondence \href{mailto:kaizzhang9-c@my.cityu.edu.hk}{kaizzhang9-c@my.cityu.edu.hk} (K.Z.)\qquad
+  \href{mailto:zhaomk5@mail3.sysu.edu.cn}{zhaomk5@mail3.sysu.edu.cn} (M.Z.)\par
+  K.Z. \href{https://orcid.org/0009-0007-5676-122X}{ORCID 0009-0007-5676-122X}\qquad
+  M.Z. \href{https://orcid.org/0009-0003-4485-8092}{ORCID 0009-0003-4485-8092}\par}}
+
+\title{How much private memory preserves the\\Chernoff exponent 
+       with one message per observation?}
+\author{\NoteAuthor}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+A sensor must send one of \(q\) symbols immediately after each independent
+measurement. It can consult its past messages and carry one of \(s\) private
+states. We ask when the receiver can distinguish two positive laws on a
+finite alphabet as efficiently, in error exponent, as with the raw data.
+For fixed alphabet sizes and \(s\), preservation holds exactly when the
+log likelihood vector lies in a computable finite union of rational linear
+subspaces. A finite recursion finds them by tracking which sums a single
+message history can still represent. On sets of laws bounded away from
+zero, the exponent loss is comparable to the squared distance to this union.
+For three distinct scores and one bit per measurement, the minimum is two,
+three or four private states, according to the ratio of the two score gaps.
+An explicit four-state encoder works for every triple.
+\end{abstract}
+
+\section{An instrument with a fixed message rate}
+
+Suppose a detector assigns each photon to one of three energy bands and
+must immediately send one bit. Given the number of photons, take the
+band labels to be independent draws from one of two specified spectra.
+Can retaining a single bit inside the detector compensate for having
+only one bit on the link?
+
+Consider a flat spectrum \(Q=(1,1,1)/3\) and the three choices of \(P\)
+below. A score is the logarithm of the relative probability of a band
+under \(P\) and \(Q\). The scores are displayed after subtracting the
+first score and changing the logarithm base to two.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Spectrum \(P\) & Scores & Minimum number of private states\\
+\midrule
+\((1,2,4)/7\)   & \(0,1,2\) & 2\\
+\((1,2,8)/11\)  & \(0,1,3\) & 3\\
+\((1,2,16)/19\) & \(0,1,4\) & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+The criterion here is preservation of the exponential decay rate of the
+best worst-case error. For the first spectrum, add the new score to a
+stored remainder, send the quotient on division by two and keep the new
+remainder. The sum of the transmitted bits, doubled, differs from the
+running score by at most one. The last spectrum will require a different
+construction that counts two kinds of photons simultaneously.
+
+\paragraph{Experiment.}
+Write \([m]=\{1,\ldots,m\}\). The raw data \(X_1,\ldots,X_n\) are i.i.d.\
+from \(P\) or \(Q\) on \([d]\), with \(P_i,Q_i>0\). At time \(t\) the encoder
+uses a rule of the form
+\[
+ (Y_t,S_t)=f_{t,n}(X_t,S_{t-1},Y_1,\ldots,Y_{t-1},U),
+ \qquad Y_t\in[q],\quad S_t\in[s].
+\]
+Here \(q\ge2\), \(s\ge1\) and the starting state is known. The seed \(U\)
+is independent of the hypothesis and inputs. It may include private and
+shared random coins. Only \(S_t\) can carry private information about
+past measurements. Both parties have access to the whole transmitted
+history. Thus \(s\) measures private storage and places no bound on the
+computation required to reread that history. Time and the planned end
+\(n\) are available. Each time slot carries exactly one symbol, with no
+extra information in timing. The receiver decides between \(P,Q\) from
+the messages and any shared randomness, without reading \(S_n\).
+
+Let \(e_n\) be the infimum over these schemes of the larger of the two
+error probabilities. We use natural logarithms and write
+\[
+ L_i=\log(P_i/Q_i),\qquad
+ C(a)=-\log\sum_i P_i^a Q_i^{1-a},\qquad
+ C=C(P,Q)=\max_{0\le a\le1} C(a).
+\]
+The raw-data error exponent is the Chernoff information
+\(C\) \cite{chernoff,hayashi}. The same exponent applies with a fixed
+strictly positive prior, since the average and maximum errors differ by
+at most a fixed factor. This comparison also holds after encoding.
+
+\paragraph{Where the memory enters.}
+With \(s=1\), this is the one-message sequential feedback model of
+Tay \cite[Theorem~5, part~1]{tay}. Access to past messages alone leaves
+the best Bayesian exponent at its value for parallel quantization.
+In finite-memory decision machines such as those of Berg, Ordentlich and
+Shayevitz \cite{berg}, the decision uses the terminal state. Here the
+receiver keeps the entire message stream, and the state stays at the
+sensor. For a binary experiment chosen adaptively from a menu, the best
+fixed-sample exponent is the largest Chernoff information on the menu
+\cite[Corollary~2]{hayashi}, \cite[Proposition~1]{nav}. Our first step
+makes that result applicable by temporarily disclosing the private state
+at block boundaries. We then have to decide whether a bounded number of
+states can prevent different running likelihoods from merging.
+
+\section{When is a collision costly?}
+
+For a deterministic encoder run for \(b\) steps from a known state, define
+its \emph{augmented record} to be \(F=(Y_1,\ldots,Y_b,S_b)\). Let \(P_F,Q_F\)
+be the resulting laws, with empty cells omitted, and put
+\[
+ C_b=\max_F C(P_F,Q_F),\qquad h=\lceil\log_q s\rceil .
+\]
+The maximum is over a finite set of causal rules. For an arbitrary score
+vector \(v\in\R^d\), say that \(F\) \emph{preserves the sum} if the record
+determines \(\sum_{t=1}^b v_{X_t}\) exactly for every input word. If two
+prefixes share their messages and private state, any identical continuation
+gives the same final record. Consequently sum preservation at length \(b\)
+implies sum preservation at every earlier length, given the state there.
+
+\begin{theorem}\label{th:block}
+The limit \(E=\lim_{n\to\infty}-n^{-1}\log e_n\) exists. For every \(b\ge1\),
+\begin{equation}\label{eq:block}
+ \frac{C_b}{b+h}\ \le\ E\ \le\ \frac{C_b}{b}\ \le\ C .
+\end{equation}
+Equality \(E=C\) holds precisely when for every \(b\) some augmented
+record preserves the sum of \(L\).
+\end{theorem}
+
+\begin{proof}
+For the first bound, repeat an optimal \(b\)-step rule. Use the next \(h\)
+slots to transmit the end state in base \(q\), ignoring those new inputs,
+then reset. With \(s=1\) the reset is automatic. The receiver recovers
+\(m=\lfloor n/(b+h)\rfloor\) independent augmented records. The likelihood
+test has sum of errors at most \(\exp(-mC_b)\), by
+\(\min(u,v)\le u^a v^{1-a}\) for positive masses. This bounds the lower
+limit of the exponent.
+
+For any deterministic grouping of a block of length \(j\) the likelihood
+ratio on a cell is the conditional mean under \(Q^{\otimes j}\) of the
+original ratio \(Z\). For \(0<a<1\), concavity gives
+\[
+ \E_{Q^{\otimes j}}\big[(\E[Z\mid F])^a\big]
+ \ \ge\ \E_{Q^{\otimes j}}[Z^a]=e^{-jC(a)} .
+\]
+This proves \(C_b\le bC\), and also bounds the information in any shorter
+block. Strict concavity gives equality at an interior \(a\) exactly when
+the likelihood ratio is constant within each cell.
+
+For the converse, give the receiver the seed and the end state of every
+successive block of length \(b\), including the last partial block.
+Given this enlarged past, the next block starts from the same known
+state under both hypotheses. Its input is fresh. The conditional output
+laws \(A,B\) therefore come from a deterministic block rule selected using
+the past. We give the finite-alphabet change of measure for this controlled
+experiment, following the binary converse in \cite{nav}.
+
+Write \(D=\max_i |L_i|\). Each block has
+\(\lvert\log(A/B)\rvert\le bD\) on its common support. At each history,
+choose \(a\) minimizing \(\sum A^aB^{1-a}\) and use the conditional law
+\[
+ T(z)=e^{C(A,B)}A(z)^aB(z)^{1-a}.
+\]
+For distinct laws the minimizer is interior, since the sum equals one at
+the endpoints and is smaller inside. Differentiation yields
+\(\E_T\log(A/B)=0\). For equal laws take \(T=A=B\). Thus both
+\(\log(T/A)\) and \(\log(T/B)\) have conditional mean \(C(A,B)\), and
+their centered versions have magnitude at most \(bD\).
+
+Concatenate these conditional laws with the original seed distribution
+to obtain \(T_*\). Write \(P_*,Q_*\) for the two enlarged original laws.
+For each of the two full log density ratios, subtracting the sum of the
+conditional means leaves a sum of martingale differences. Its second
+moment is at most \(\lceil n/b\rceil b^2 D^2\), by orthogonality.
+Chebyshev's inequality gives, with \(T_*\)-probability \(1-o(1)\),
+\[
+ \max\left\{\log\frac{dT_*}{dP_*},\log\frac{dT_*}{dQ_*}\right\}
+ \ \le\ \lfloor n/b\rfloor C_b+bC+n^{2/3}=:K_n.
+\]
+For fixed \(b\) the bound is uniform over encoders. On this event each
+original law dominates \(e^{-K_n}T_*\). Integrating the two complementary
+decision probabilities shows that the sum of errors is at least
+\((1-o(1))e^{-K_n}\). This proves the upper limit bound even with the
+extra disclosures.
+
+The bounds on the upper and lower limits differ by at most \(hC/(b+h)\),
+which tends to zero. For \(P\ne Q\), equality \(C_b=bC>0\) requires
+attainment at an interior power and hence exact preservation of the sum
+of \(L\) by the strict concavity argument. The reverse is immediate.
+Apply \eqref{eq:block} for every \(b\). For \(P=Q\) all scores vanish.
+\end{proof}
+
+\section{A finite test for exact preservation}
+
+Let \(\W=\W(d,q,s)\) consist of all real score vectors for which the sum
+can be preserved at every finite length, with the current private state
+included in the record. By Theorem~\ref{th:block}, we need to decide
+whether \(L\in\W\). Simply searching longer and longer words will detect
+failure but gives no stopping rule for success.
+
+\begin{theorem}\label{th:finite}
+For each \(d,q,s\) there is a computable integer \(b_*\ge1\) such that
+preserving the sum at length \(b_*\) suffices for all lengths. The set
+\(\W\) is a computable finite union of rational linear subspaces of
+\(\R^d\). For each \(v\in\W\) one deterministic encoder tree preserves
+the sum at every prefix, given the state at that prefix.
+\end{theorem}
+
+\begin{proof}
+Fix a public message history. In a scheme that preserves sums, each
+possible private state at this history specifies one current sum.
+If \(k\) states are possible, list their sums as \(z_1,\ldots,z_k\).
+Two states are allowed to carry equal sums. This convention lets us
+describe feasibility using equalities alone.
+
+For \(1\le k\le s\) let \(W_k^j\subseteq\R^{d+k}\) be the set of pairs
+\((v,z)\) from which one can preserve the accumulated sum for \(j\)
+more steps, starting from any of these \(k\) states with its associated
+sum. The rule has to work for all these initial states together.
+Start with \(W_k^0=\R^{d+k}\).
+
+One step assigns each pair \((i,\ell)\in[k]\times[d]\) a symbol and a
+new state by a map \(f\) into \([q]\times[s]\). The updated sum in that
+cell is \(z_i+v_\ell\). Write \(H_f\) for the subspace defined by
+\[
+ z_i+v_\ell=z_{i'}+v_{\ell'}
+ \quad\text{whenever}\quad f(i,\ell)=f(i',\ell').
+\]
+For a used symbol \(y\), list the \(k_y\) states that occur with \(y\).
+Choose a representative cell for each one and let \(T_{f,y}(v,z)\)
+be the pair consisting of \(v\) and this list of updated sums. The map
+is rational linear. On \(H_f\) the representatives give unambiguous
+values. Thus the exact recursion is
+\begin{equation}\label{eq:rec}
+ W_k^{j+1}
+  =\bigcup_f\left(H_f\cap
+       \bigcap_{y\ {\rm used}} T_{f,y}^{-1}(W_{k_y}^j)\right).
+\end{equation}
+Indeed, a collision of unequal sums in the same symbol and state is
+irreversible. Conversely, after a valid assignment, different symbols
+give different public histories, so each can have its own continuation.
+The relabeling of the states at that history is known from \(f\) and
+the transmitted symbol.
+
+Each set in \eqref{eq:rec} is a finite union of rational linear
+subspaces, and \(W_k^{j+1}\subseteq W_k^j\) by truncation. We explain
+both why these chains stop and how to recognize that they have stopped.
+A descending chain of finite unions of subspaces stabilizes in finite
+dimension. To see this, intersect the chain with each component \(V\)
+of its first member. Either \(V\) survives forever, or at the first
+strict reduction its intersection becomes a finite union of proper
+subspaces of \(V\). Apply induction on dimension to the subsequent
+intersections with each of those subspaces. The zero-dimensional case
+is immediate.
+
+A subspace lies in a finite union of subspaces exactly when it lies
+in at least one component. Otherwise it would be a union of finitely
+many proper subspaces. A product of nonzero linear forms, each
+vanishing on one of these proper subspaces, would be a nonzero
+polynomial vanishing everywhere on a real vector space. This is
+impossible. Hence rational elimination tests equality of two such
+unions by inclusion in both directions.
+
+Iterate \eqref{eq:rec} for all \(k\) in parallel. Stop at an index
+\(b_*\ge1\) when \(W_k^{b_*+1}=W_k^{b_*}\) for \emph{every} \(k\).
+The recursion then remains unchanged and
+\[
+ \W=\{v:(v,0)\in W_1^{b_*}\}.
+\]
+At each feasible node choose a map \(f\) in the stabilized recursion
+whose children remain feasible. Continuing down the tree proves the
+last assertion.
+\end{proof}
+
+There is a useful interpretation of the equations computed here. For an
+input word \(x\), let \(N(x)\in\mathbb Z^d\) be its vector of symbol counts.
+For each length-\(b_*\) augmented record map \(F\), let \(M_F\) have
+rows \(N(x)-N(x')\) over all pairs with \(F(x)=F(x')\). Then
+\begin{equation}\label{eq:union}
+ \W=\bigcup_F\ker M_F.
+\end{equation}
+Every row \(m\) sums to zero. Membership for \(L\) therefore reduces
+to a finite disjunction of systems of multiplicative identities
+\(\prod_i(P_i/Q_i)^{m_i}=1\). For rational or algebraic probabilities
+these can be decided exactly. Rounded probabilities alone cannot in
+general certify equality. The construction is finite and may entail
+many more operations than a numerical approximation to \(E\).
+
+\paragraph{Searching for the minimum.}
+A finite upper bound on the state count works for every score vector.
+Choose \(m\) with \(K=\binom{m+d-1}{d-1}\le q^m\), possible because
+\(K\) grows polynomially in \(m\) for fixed \(d\). A completed block of
+\(m\) letters has only \(K\) possible count vectors. During each block
+send a fixed \(m\)-symbol codeword for the previous block's counts,
+using a fixed dummy word in the first block. Keep the previous counts
+and the counts so far in the current block. The latter have at most
+\(K\) possibilities at any given time, so \(K^2\) states suffice.
+At each prefix the transmitted words recover all older blocks' counts,
+and the state supplies the most recent counts. At a block boundary the
+counts just transmitted can be discarded. This gives a finite range
+of \(s\) to check using Theorem~\ref{th:finite}.
+
+\paragraph{A specified decision at a known time.}
+If \(L\in\W\), run the preserving tree for \(n-1\) steps. At the final
+step the encoder knows the previous sum from its state and the public
+history. Adding \(L_{X_n}\), it can carry out any prespecified likelihood
+threshold test, including randomization at a tie, and transmit the
+binary decision itself. This attains the raw-data power at any prescribed
+false-alarm level. Indeed, sorting words by \(P^{\otimes n}/Q^{\otimes n}\)
+and accepting \(P\) in decreasing order spends a fixed \(Q\)-probability
+budget at the largest available gain per unit cost. This use of the
+last message depends on the chosen test. It gives no guarantee that one
+archived stream will support all subsequent changes of threshold.
+
+\section{How much does a small score error cost?}
+
+\begin{theorem}\label{th:distance}
+Put \(r=\dist_2(L,\W)\). If \(P_i,Q_i\ge\kappa>0\), there is a constant
+\(c>0\) depending only on \(d,q,s,\kappa\) such that
+\begin{equation}\label{eq:loss}
+ c r^2\ \le\ C-E\ \le\ \tfrac12 r^2 .
+\end{equation}
+The upper bound is uniform over all strictly positive pairs.
+\end{theorem}
+
+\begin{proof}
+It suffices to treat \(r>0\). First choose a nearest \(v\in\W\), which
+exists by \eqref{eq:union}, and put \(R=v-L\). Choose a maximizing
+\(a\in(0,1)\) for \(C(a)\) and let
+\(V_i=e^C P_i^aQ_i^{1-a}\), \(\bar R=\sum_i V_iR_i\).
+Use the preceding final-message construction with score \(v\), deciding
+for \(P\) when \(\sum_{t=1}^n v_{X_t}\ge n\bar R\). Exponential Markov
+bounds under \(Q\) and \(P\), respectively, give
+\[
+ \left[e^{-C}\E_V e^{a(R-\bar R)}\right]^n,\qquad
+ \left[e^{-C}\E_V e^{-(1-a)(R-\bar R)}\right]^n
+\]
+as upper bounds on the two errors. The function
+\(u\mapsto\log\E_V e^{u(R-\bar R)}\) and its derivative vanish at
+zero. Its second derivative is a variance of \(R\) under reweighting,
+at most \(\|R\|_\infty^2\le r^2\). This proves the upper bound.
+
+For the lower bound, fix \(b=b_*\). For every \(F\) there is a pair of
+words with the same record and
+\[
+ |(N(x)-N(x'))\cdot L|\ge c_1 r
+\]
+for some uniform \(c_1>0\). Indeed,
+\(\|M_F L\|_\infty\) is bounded below by a positive multiple of the
+distance to \(\ker M_F\), by minimizing on the unit sphere orthogonal
+to that kernel. Each kernel is contained in \(\W\), and there are
+finitely many maps. A zero matrix would imply \(r=0\).
+
+Under \(Q^{\otimes b}\) each of these words has probability at least
+\(\kappa^b\), and their likelihood ratios \(Z(x),Z(x')\) lie in
+\([\kappa^b,\kappa^{-b}]\). The mean value theorem gives
+\(\lvert Z(x)-Z(x')\rvert\ge \kappa^b c_1r\).
+Consequently
+\(\E[\Var(Z\mid F)]\ge c_2r^2\) with \(c_2>0\).
+In fact the contribution of the pair is the product of its two
+probabilities times the squared difference, divided by the probability
+of their common cell.
+
+Write \(C_F(a)=-\log \sum_y P_F(y)^aQ_F(y)^{1-a}\).
+On the preceding compact interval the negative second derivative
+of \(z^a\) is at least \(c_3a(1-a)\), uniformly in \(a\in[0,1]\).
+Taylor expansion at each cell mean and the variance bound give
+\[
+ e^{-C_F(a)}-e^{-bC(a)}
+ \ \ge\ \tfrac12 c_2c_3 a(1-a)r^2 .
+\]
+Both exponential terms are at most one, so taking logarithms yields
+\begin{equation}\label{eq:jensen}
+ bC(a)-C_F(a)\ \ge\ \tfrac12 c_2c_3 a(1-a)r^2 .
+\end{equation}
+
+It remains to handle powers near the endpoints. Set
+\(L^\circ=L-d^{-1}(\sum_i L_i)\one\). The tilted law proportional to
+\(P_i^aQ_i^{1-a}\) gives each coordinate mass at least \(\kappa\).
+Since \(-C''(a)\) is the variance of \(L\) under this law, minimizing
+the mean squared deviation from a constant gives
+\[
+ \kappa\|L^\circ\|_2^2\le -C''(a)\le \|L^\circ\|_2^2.
+\]
+Both endpoint values of \(C(a)\) vanish. Comparison with the quadratics
+having the two constant second derivatives gives
+\[
+ \tfrac{\kappa}{2}a(1-a)\|L^\circ\|_2^2
+ \ \le\ C(a)\ \le\ \tfrac12 a(1-a)\|L^\circ\|_2^2 .
+\]
+For \(a(1-a)\le\kappa/8\), comparison with \(C(1/2)\) gives
+\(C-C(a)\ge\kappa\|L^\circ\|_2^2/16\ge\kappa r^2/16\), since all
+constant scores belong to \(\W\). For the other powers use
+\eqref{eq:jensen}. Thus \(C-C_F(a)/b\ge c r^2\) uniformly in \(F,a\).
+Maximizing \(C_F(a)\) and applying \eqref{eq:block} proves the claim.
+\end{proof}
+
+\section{Three scores sent one bit at a time}
+
+The finite recursion allows arbitrary alphabets. With three scores and
+\(q=2\) one can solve it by hand. Repeated scores may be merged, since
+a scheme for the merged alphabet works on the original one. Conversely,
+restrict any sum-preserving scheme to a single representative of each
+score. Adding a common constant to the scores or multiplying them all by
+a nonzero factor also leaves sum preservation unchanged, as the length is known.
+
+\begin{theorem}\label{th:three}
+Let the three distinct scores in increasing order have successive gaps
+\(a,b>0\). With one transmitted bit per input, the least number of private
+states for \(E=C\) is
+\[
+ s_{\min}=
+ \begin{cases}
+ 2 & a=b,\\
+ 3 & a=2b\ \text{or}\ b=2a,\\
+ 4 & \text{otherwise}.
+ \end{cases}
+\]
+In each case a single encoder at this minimum also permits estimation
+of the sum from messages alone at every time, with a deterministic
+error bound independent of time and of the input word.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{th:finite} it suffices to study a tree preserving sums
+at every prefix with the current state given. At any public history,
+let \(A\) be the set of possible accumulated sums and \(S\) the set of
+single scores. The two child sets must cover
+\(A+S=\{x+y:x\in A,\ y\in S\}\), and each child has size at most \(s\).
+A single state cannot cover the three scores at the first step.
+
+\paragraph{Remainders for two or three states.}
+If the scores can be put in \(\{0,1,\ldots,s\}\) by an affine change,
+keep a remainder \(r\in\{0,\ldots,s-1\}\), initially zero. On input \(x\)
+send \(y=\lfloor(r+x)/s\rfloor\) and store \(r'=r+x-sy\).
+This is a bit, and the accumulated score in the changed units is
+\(s\sum_t y_t\) plus the current remainder. This is a discrete version
+of first-order sigma--delta error feedback \cite{sigma}. It gives the
+asserted constructions for equal gaps and for a gap ratio of two.
+
+\paragraph{Why unequal gaps rule out two states.}
+For \(a\ne b\), the three positive pairwise differences of \(S\) are
+all distinct. Two different translates of \(S\) therefore meet in at
+most one point. Some first-bit history has at least two possible sums,
+so at its next step the two children must cover at least five sums.
+This is impossible for two states.
+
+\paragraph{Why three states usually fail.}
+Translate and, if necessary, reflect the scores to obtain
+\(S=\{0,a,c\}\), where \(c=a+b\) and \(a<b\). Suppose \(b\ne2a\)
+and three states suffice. The five-sum bound just proved forces some
+history to have a set \(A\) of three possible sums.
+
+For such a history to admit another step, \(|A+S|\le6\).
+The three translates \(x+S\), \(x\in A\), start with nine entries
+counting multiplicities. Each pair intersects in at most one point.
+Thus all three pairs must meet and there can be no triple intersection.
+In particular every positive difference in \(A\) belongs to
+\(\{a,b,c\}\). The two successive differences of \(A\) add up to the
+largest difference. The only possible sum in this set is \(a+b=c\),
+since \(a<b\) and \(b\ne2a\). Hence \(A\) is a translate of \(S\) or of
+\(-S\). In the latter case the three translates \(x+S\) have a common
+point, which was excluded.
+
+Consequently \(A\) is a translate of \(S\) and \(|A+S|=6\).
+Both children must have three sums, disjoint from each other. For
+each child to admit a further step it too must be a translate of \(S\).
+After translating back to \(A=S\), the child covering \(0\) must be
+\(S\) and the child covering \(2c\) must be \(c+S\), by their extreme
+points. These children share \(c\), a contradiction.
+
+\paragraph{Four states for arbitrary scores.}
+It suffices to track the counts of two of the three letters. Their
+possible increments are
+\(D=\{(0,0),(0,1),(1,0)\}\). Represent the count vector by \(v+x\),
+where the public history determines \(v\in\mathbb Z^2\) and a row
+\(i\) of Table~\ref{tab:rows}. The private state is the index of
+\(x\) among the four points of \(A_i\).
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}clcc@{}}
+\toprule
+\(i\)&\(A_i\)&\((i_0,d_0)\) for bit 0&\((i_1,d_1)\) for bit 1\\
+\midrule
+1&\((0,0),(0,1),(0,2),(1,0)\)&\((2,(0,1))\)&\((6,(0,0))\)\\
+2&\((0,0),(0,1),(0,2),(1,1)\)&\((1,(0,0))\)&\((5,(0,3))\)\\
+3&\((0,0),(0,1),(1,-1),(1,0)\)&\((2,(0,0))\)&\((4,(1,-1))\)\\
+4&\((0,0),(0,1),(1,0),(1,1)\)&\((1,(0,0))\)&\((3,(1,1))\)\\
+5&\((0,0),(1,-2),(1,-1),(2,-2)\)&\((3,(0,0))\)&\((6,(1,-2))\)\\
+6&\((0,0),(1,0),(1,1),(2,0)\)&\((4,(0,0))\)&\((5,(1,2))\)\\
+\bottomrule
+\end{tabular}
+\caption{The two possible updates of the public row and offset.
+Only the position within the current row is private.}
+\label{tab:rows}
+\end{table}
+
+Direct addition of the three increments in \(D\) to the four points
+in each row gives the disjoint union
+\begin{equation}\label{eq:table}
+ A_i+D=(d_0+A_{i_0})\ \dot\cup\ (d_1+A_{i_1}).
+\end{equation}
+\rightskip=0pt plus 4em\relax For example, the first row gives
+\(\{(0,1),(0,2),(0,3),(1,2)\}\) on the left branch and
+\(\{(0,0),(1,0),(1,1),(2,0)\}\) on the right.
+Initialize \(i=1\) and \(v=x=(0,0)\). On increment \(u\in D\), send
+the unique bit \(j\) for which \(x+u\in d_j+A_{i_j}\).
+Replace \(v\) by \(v+d_j\), \(i\) by \(i_j\), and store the index of
+\(x+u-d_j\) in that new row. Equation~\eqref{eq:table} proves the
+representation by induction. Without the state, \(v\) estimates each
+count to within two. The length supplies the remaining count from
+the other two, so the score error is bounded for any fixed triple.
+\end{proof}
+
+\paragraph{Sensitivity to calibration.}
+Keep \(Q=(1,1,1)/3\) and let
+\[
+ P_\epsilon=\frac{(1,2,4e^\epsilon)}{3+4e^\epsilon}.
+\]
+At \(\epsilon=0\) two states suffice. A small nonzero change requires
+four for exact preservation. How much is lost if the instrument keeps
+its original two-state capacity and the encoder can be redesigned?
+For \(d=3,q=s=2\), the feasible scores are those with two entries equal
+or with one entry the midpoint of the other two. Near the unperturbed
+scores only the plane \(L_1-2L_2+L_3=0\) passes through the limiting
+point. Its distance from the perturbed scores is
+\(\lvert\epsilon\rvert/\sqrt{6}\). Theorem~\ref{th:distance} therefore
+gives a loss of order \(\epsilon^2\), at most \(\epsilon^2/12\) for all
+sufficiently small \(\epsilon\). The discontinuity in the required
+memory is compatible with a small loss in the error exponent.
+
+The example concerns two specified distributions and a fixed sample
+size. A detector facing an unknown spectral family may need one rule
+that works for several score vectors at once. The pairwise minima
+above do not by themselves settle that design problem.
+
+\par\medskip\noindent\makebox[\linewidth]{\parbox{.81\linewidth}{\centering\small\hyphenpenalty=10000\relax AI disclosure. Codex assisted with lean 4 computation checks, literature searches and manuscript Paraphrasing.}}\par
+\begin{thebibliography}{9}
+\bibitem{chernoff}
+H.~Chernoff.
+\href{https://doi.org/10.1214/aoms/1177729330}{A measure of asymptotic
+efficiency for tests of a hypothesis based on the sum of observations}.
+\emph{Annals of Mathematical Statistics} \textbf{23} (1952), 493--507.
+
+\bibitem{hayashi}
+M.~Hayashi.
+\href{https://doi.org/10.1109/TIT.2009.2023726}{Discrimination of two
+channels by adaptive methods and its application to quantum system}.
+\emph{IEEE Transactions on Information Theory} \textbf{55} (2009),
+3807--3820.
+\href{https://arxiv.org/pdf/0804.0686\#page=7}{Preprint, Corollary~2}.
+
+\bibitem{tay}
+W.~P.~Tay.
+\href{https://doi.org/10.1109/TIT.2012.2211331}{The value of feedback
+in decentralized detection}.
+\emph{IEEE Transactions on Information Theory} \textbf{58} (2012),
+7226--7239.
+\href{https://arxiv.org/pdf/1108.6121\#page=22}{Preprint, Theorem~5}.
+
+\bibitem{berg}
+T.~Berg, O.~Ordentlich and O.~Shayevitz.
+\href{https://doi.org/10.1109/ISIT44484.2020.9174505}{Binary hypothesis
+testing with deterministic finite-memory decision rules}.
+\emph{IEEE International Symposium on Information Theory} (2020),
+1259--1264.
+\href{https://arxiv.org/pdf/2005.07445}{Preprint, equations (1)--(2)}.
+
+\bibitem{nav}
+S.~Nitinawarat, G.~K.~Atia and V.~V.~Veeravalli.
+\href{https://doi.org/10.1109/TAC.2013.2261188}{Controlled sensing for
+multihypothesis testing}.
+\emph{IEEE Transactions on Automatic Control} \textbf{58} (2013),
+2451--2464.
+\href{https://arxiv.org/pdf/1205.0858\#page=4}{Preprint, Proposition~1}.
+
+\bibitem{sigma}
+C.~S.~G\"unt\"urk, M.~Lammers, A.~M.~Powell, R.~Saab and
+\"O.~Y{\i}lmaz.
+\href{https://doi.org/10.1007/s10208-012-9140-x}{Sobolev duals for random
+frames and \(\Sigma\Delta\) quantization of compressed sensing measurements}.
+\emph{Foundations of Computational Mathematics} \textbf{13} (2013), 1--36.
+\href{https://personal.math.ubc.ca/~oyilmaz/preprints/GLPSY_final.pdf\#page=4}{Author manuscript, equations (5)--(6)}.
+\end{thebibliography}
+\end{document}

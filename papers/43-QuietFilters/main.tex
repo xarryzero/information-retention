@@ -1,0 +1,662 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=20.5mm,right=20.5mm,top=22mm,bottom=20.5mm]{geometry}
+\ifdefined\XeTeXversion\else\usepackage[T1]{fontenc}\usepackage{lmodern}\fi
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\IfFileExists{mathtools.sty}{\usepackage{mathtools}}{}
+
+\definecolor{NoteInk}{RGB}{21,52,80}
+\definecolor{NoteLink}{RGB}{15,74,108}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NoteLink,citecolor=NoteLink,urlcolor=NoteLink,
+  pdfauthor={Kaizhe Zhang and Mingkang Zhao},pdftitle={Selecting the quietest of nearly identical filters under a common background},pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{2.7em}
+\setlength{\parindent}{1.35em}
+\setlength{\footskip}{26pt}
+\clubpenalty=7500
+\widowpenalty=7500
+\displaywidowpenalty=5000
+\raggedbottom
+\AddToHook{env/thebibliography/begin}{\small\raggedright}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.85ex \@plus -.7ex \@minus -.2ex}{1.25ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{NoteInk}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2.3ex \@plus -.55ex \@minus -.2ex}{.9ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries\color{NoteInk}}}
+\renewcommand{\@maketitle}{%
+  \newpage\begingroup\centering
+  {\fontsize{17.4}{21.4}\selectfont\bfseries\color{NoteInk}\@title\par}
+  \vspace{10pt}\@author\par
+  \vspace{6pt}{\color{NoteInk}\hrule height .5pt}\endgroup}
+\makeatother
+\renewenvironment{abstract}{\par\vspace{10pt}\begingroup\small\noindent
+  \textbf{\textcolor{NoteInk}{Abstract.}}\enspace\ignorespaces}%
+  {\par\endgroup\vspace{3pt}}
+\newcommand{\NoteAuthor}{%
+  {\large Kaizhe Zhang\textsuperscript{1,*}\quad and\quad
+   Mingkang Zhao\textsuperscript{2}\par}
+  \vspace{5pt}
+  {\fontsize{9}{11.3}\selectfont
+  \textsuperscript{1}School of Energy and Environment, City University of Hong Kong,\\
+  Tat Chee Avenue, Kowloon, Hong~Kong~SAR,~China\par
+  \vspace{2pt}
+  \textsuperscript{2}School of Physics and Astronomy, Sun Yat-sen University,\\
+  2 Daxue Road, Zhuhai 519082, Guangdong,~China\par
+  \vspace{4pt}
+  \textsuperscript{*}Correspondence \href{mailto:kaizzhang9-c@my.cityu.edu.hk}{kaizzhang9-c@my.cityu.edu.hk} (K.Z.)\qquad
+  \href{mailto:zhaomk5@mail3.sysu.edu.cn}{zhaomk5@mail3.sysu.edu.cn} (M.Z.)\par
+  K.Z. \href{https://orcid.org/0009-0007-5676-122X}{ORCID 0009-0007-5676-122X}\qquad
+  M.Z. \href{https://orcid.org/0009-0003-4485-8092}{ORCID 0009-0003-4485-8092}\par}}
+
+\title{Selecting the quietest of nearly identical filters\\under a common background}
+\author{\NoteAuthor}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A record with a specified Gaussian component can be used to rule out a
+strong random signal when a projection is unusually small. If several
+filters interrogate the same record, how much does choosing the smallest
+absolute reading cost? We let their spacing shrink while the norm bound
+on a common unknown background grows. At each critical scale the worst
+false exclusion probability converges to the Gaussian mass of an optimal
+union of intervals whose centers lie on a polynomial. The least degree
+needed to tile a centered interval determines when the full error is
+reached. For equal widths this degree is one on a regular grid and
+generically one less than the number of filters. In a finite example
+with four filters, an irregular grid roughly halves the error at a
+fixed threshold. At a common error limit of five percent it delivers
+less than half the guaranteed power of the regular grid against a
+specified family of weak signals.
+\end{abstract}
+
+\section{One record and many chances to exclude a signal}
+
+Consider two complex Fourier amplitudes. A change of trial phase changes
+how their four real quadratures are combined into a real reading.
+If even one combination is unusually quiet, it may be tempting to
+exclude a proposed source intensity. Many nearby phases can look like
+one trial when simulated with the source alone. But a large background
+in the same record can move the means of those readings apart. The
+question is how far apart they can move \emph{together}.
+
+Work in a finite-dimensional real Euclidean space. Whiten by the
+specified Gaussian source covariance and measure amplitudes in units
+of its standard deviation. Under the strong signal being tested the
+record is
+\[
+                 X=G+m,\qquad G\sim N(0,I),\qquad \norm{m}\le M_h .
+\]
+The background may also be random, independent of \(G\) and supported
+in this ball. Conditioning gives the same worst error as for
+deterministic backgrounds, since point masses are allowed. A background
+chosen after observing \(G\) would define a different problem.
+
+Let \(u(s)\) be a unit vector varying smoothly near \(s=0\). Fix
+\(n\ge2\) distinct real offsets \(x_i\) and positive half widths \(t_i\).
+Use \(u_i=u(hx_i)\) with spacing parameter \(h>0\). Exclude the strong
+signal if any \(\abs{\ip{u_i}{X}}\le t_i\). When all \(t_i=t\) this
+amounts to thresholding the smallest absolute reading. The worst
+false exclusion probability, or size of the rule, is
+\begin{equation}\label{eq:size}
+ H_h(M_h)=\sup_{\norm{m}\le M_h}
+  \Prob\big\{\abs{\ip{u_i}{G+m}}\le t_i\ \text{for some }i\big\}.
+\end{equation}
+Write \(\varphi,\Phi\) for the standard normal density and distribution
+function, \(p(a)=2\Phi(a)-1\) for \(a\ge0\), and \(T=\sum_i t_i\).
+For one filter the worst error is \(p(t_i)\). For all filters with
+\(m=0\), the probability tends to \(p(\max_i t_i)\) as \(h\downarrow0\).
+
+There is a useful upper bound \(p(T)\), even if each filter could
+have its own arbitrary mean. Indeed, a quiet reading constrains \(G\)
+to a slab, also called a plank, of width \(2t_i\). By Bakaev and
+Polyanskii \cite[Theorem~10]{BP}, the volume covered in each ball
+centered at zero is at most that of one centered slab of width \(2T\)
+in the same ball. For radii at most \(T\) this is immediate. Integrating
+over Gaussian density levels gives the bound. Appendix~\ref{app:slabs}
+gives a direct Gaussian proof for use at positive spacing.
+
+The inverse powers of spacing that arise in resolving a cluster of
+samples are familiar from the singular values of Fourier and
+Vandermonde matrices \cite{Fourier,Spectrum}. Our target is specific.
+A common shift only has to place intervals so as to capture as much
+normal probability as possible. A shift capable of producing every
+vector of means may cost far more than one that achieves this goal.
+
+\section{The limit at each background scale}
+
+For an integer \(r\) with \(1\le r\le n-1\), suppose \(u\) is \(C^r\)
+near zero and its first \(r+1\) Taylor vectors are linearly independent.
+Set
+\[
+ v_j=\frac{u^{(j)}(0)}{j!},\qquad
+ q_j=\operatorname{dist}\bigl(v_j,\operatorname{span}(v_0,\ldots,v_{j-1})\bigr),
+ \qquad q_0=1 .
+\]
+Thus \(q_j\) measures the part of the order \(j\) response that cannot
+be produced by earlier orders. For \(Z\sim N(0,1)\), define
+\begin{align*}
+ A(P)&=\Prob\!\left\{Z\in\bigcup_{i=1}^n
+                 [P(x_i)-t_i,P(x_i)+t_i]\right\},\\
+ V_r(b)&=\sup\{A(P)\mid P\in\R[x],\ \deg P\le r,\
+                       \abs{[x^r]P}\le b\}.
+\end{align*}
+Here \([x^r]P\) is a coefficient. We allow the zero polynomial, and
+\(b=\infty\) means no coefficient constraint.
+
+\begin{theorem}\label{th:limit}
+If \(M_h h^{r-1}\to\infty\) and \(M_h h^r\to\tau\in[0,\infty)\)
+as \(h\downarrow0\), then
+\begin{equation}\label{eq:limit}
+                  H_h(M_h)\ \longrightarrow\ V_r(q_r\tau).
+\end{equation}
+The supremum on the right is attained. In particular, when
+\(\tau=0\) this is the unrestricted problem of degree at most \(r-1\).
+If \(hM_h\to0\), even for bounded budgets, \(C^1\) regularity alone
+gives the limit \(p(\max_i t_i)\).
+\end{theorem}
+
+\begin{proof}
+\emph{One random coordinate.}
+Put \(Z=\ip{u(0)}{G}\). By symmetry we can use
+\(\mu_i=\ip{u_i}{m}\) as the centers of the intervals for
+\(\ip{u_i}{G}\) in \eqref{eq:size}. Replacing all these Gaussian
+coordinates by \(Z\) changes the probability by \(o(1)\) uniformly
+in the centers. In fact, each difference has second moment
+\(\norm{u_i-u(0)}^2=O(h^2)\). For the decision to change, some
+difference must exceed \(\delta\) in magnitude or \(Z\) must be within
+\(\delta\) of one of \(2n\) deterministic endpoints. The probability
+is \(O(h^2/\delta^2+\delta)\), which tends to zero for
+\(\delta=\sqrt h\). This argument also permits unbounded sequences of
+centers. If \(hM_h\to0\), all the means differ from
+\(\ip{u(0)}{m}\) by \(o(1)\) uniformly. The resulting single interval
+has largest probability at zero, attained in the limit by \(m=0\).
+
+\emph{Feasible limiting centers.}
+For bounded \(M_h h^r\), Taylor's formula gives uniformly in admissible
+\(m\)
+\[
+  \mu_i=P_h(x_i)+o(1),\qquad
+  P_h(x)=\sum_{j=0}^r a_{jh}x^j,\qquad a_{jh}=h^j\ip{v_j}{m}.
+\]
+Indeed, the vector remainder \(o(h^r)\) is multiplied by at most
+\(M_h\). The normal density is bounded, so the resulting endpoint
+errors change the probability by \(o(1)\).
+
+Choose a sequence approaching the upper limit of the worst errors and
+backgrounds within \(o(1)\) of those errors. Pass to a subsequence on
+which every \(P_h(x_i)\) has a limit in the extended real line. If at
+least \(r+1\) limits are finite, interpolation at those distinct nodes
+gives convergence of every coefficient. For \(j<r\),
+\(\ip{v_j}{h^r m}=h^{r-j}a_{jh}\to0\), so the projection of \(h^r m\)
+on the earlier span tends to zero. Its norm is bounded by \(h^rM_h\).
+Taking the component of \(v_r\) perpendicular to that span therefore
+gives \(\lim\abs{a_{rh}}\le q_r\tau\).
+
+If at most \(r\) limits are finite, a polynomial of degree at most
+\(r-1\) interpolates them all. Use zero if there are none. The
+escaping intervals have probability tending to zero, and adding the
+interpolant's remaining intervals only increases coverage. This
+proves the upper bound in both cases. The same finite-node argument
+applied to a maximizing sequence for \(V_r(b)\) gives attainment.
+With \(r+1\) finite limits the bound on the leading coefficient is
+then preserved by convergence.
+
+\emph{Realizing a polynomial.}
+Take \(P(x)=\sum_{j=0}^r a_jx^j\). In the span of the Taylor vectors
+let \(d_j\) be the dual vectors satisfying
+\(\ip{v_i}{d_j}=\mathbf 1_{\{i=j\}}\).
+The vector \(d_r\) is the orthogonal remainder of \(v_r\) divided by
+its squared length, so \(\norm{d_r}=1/q_r\). Choose
+\begin{equation}\label{eq:dual}
+        m_h=\sum_{j=0}^r h^{-j}a_jd_j,\qquad
+        \norm{m_h}\le h^{-r}\abs{a_r}/q_r+O(h^{1-r}).
+\end{equation}
+The means converge to \(P(x_i)\). For \(\tau>0\) the budget suffices
+eventually whenever \(\abs{a_r}<q_r\tau\), and continuity in the
+centers gives the boundary by approximation. For \(\tau=0\) one has
+\(a_r=0\), and the lower-order terms fit since \(M_hh^{r-1}\to\infty\).
+This proves the reverse bound.
+\end{proof}
+
+\section{Which backgrounds can incur the full error?}
+
+Any union in \(A(P)\) has length at most \(2T\). Among all such
+sets, \([-T,T]\) has maximum normal probability. Moving any positive
+length from inside this interval to outside it strictly reduces the
+integral, since \(\varphi\) decreases strictly with distance from
+zero. Thus equality with \(p(T)\) requires a tiling of \([-T,T]\),
+with no gaps or overlaps of positive length.
+
+For a left-to-right permutation \(\pi\), the required centers are
+\[
+      c_{\pi(j)}^\pi=-T+2\sum_{k<j}t_{\pi(k)}+t_{\pi(j)} .
+\]
+Let \(P_\pi\) be the polynomial of degree at most \(n-1\) interpolating
+\(P_\pi(x_i)=c_i^\pi\), and put
+\begin{equation}\label{eq:cost}
+      r_*=\min_\pi\deg P_\pi,\qquad
+      \tau_*=\frac{1}{q_{r_*}}
+        \min_{\deg P_\pi=r_*}\abs{[x^{r_*}]P_\pi}.
+\end{equation}
+The centers are distinct, so \(1\le r_*\le n-1\) and \(\tau_*>0\)
+when the Taylor vectors are independent through order \(r_*\).
+
+\begin{corollary}\label{cor:tiling}
+Assume the smoothness and independence conditions of
+Theorem~\ref{th:limit} through \(r_*\).
+If \(M_hh^{r_*}\to\tau\in(0,\infty)\), the limiting size is
+\(p(T)\) exactly when \(\tau\ge\tau_*\).
+If the product tends to zero, the upper limit is strictly below
+\(p(T)\). If it tends to infinity, the size tends to \(p(T)\).
+\end{corollary}
+
+\begin{proof}
+At a positive finite limit, Theorem~\ref{th:limit} applies at \(r_*\).
+Attainment and the tiling criterion give \eqref{eq:cost}. For a zero
+limit, enlarge the radius to at least \(h^{1/2-r_*}\) by taking the
+maximum with this quantity. The enlarged budget satisfies the theorem
+with \(\tau=0\), and degree \(r_*-1\) cannot tile. For a divergent
+product use \eqref{eq:dual} with one minimum-degree tiling. Its cost
+is \(O(h^{-r_*})\), so the Taylor remainder still tends to zero for
+this particular shift. The upper bound \(p(T)\) completes the proof.
+\end{proof}
+
+For equal \(t_i=t\) on a regular grid of step \(\Delta>0\), a line
+of slope \(2t/\Delta\) maps the sorted offsets to the sorted tiling
+centers. A nonconstant line preserves or reverses order. Hence
+\(r_*=1\), \(\tau_*=2t/(\Delta q_1)\), and equal widths allow a
+linear tiling only on a regular grid.
+
+By contrast, for any fixed positive widths, \(r_*=n-1\) for Lebesgue
+almost every offset vector. The leading coefficient for each order is
+\begin{equation}\label{eq:leading}
+              [x^{n-1}]P_\pi=
+             \sum_i \frac{c_i^\pi}{\prod_{j\ne i}(x_i-x_j)} .
+\end{equation}
+As \(x_1\to x_2\) with the other nodes fixed, the residue of the simple
+pole is \((c_1^\pi-c_2^\pi)/\prod_{j>2}(x_2-x_j)\ne0\).
+Clearing denominators therefore gives a nonzero polynomial. Its zero
+set has measure zero by univariate root counting and induction using
+Fubini. There are only finitely many orders. This distinction concerns
+fixed patterns as \(h\) shrinks. At a particular spacing the coefficient
+and the finite errors also matter.
+
+\section{Four readings at finite spacing}
+
+Take two complex amplitudes with independent standard normal real
+quadratures for the strong component. Combine their phases in the
+ratio \(1:3\), giving the real unit vector
+\[
+ u(s)=2^{-1/2}(\cos s,\sin s,\cos 3s,\sin 3s).
+\]
+Fix \(h=10^{-4}\) radians, \(M=1000\), and use
+two layouts, each with \(x_i=z_i-1/2\), where the lists of \(z_i\) are
+\[
+ \mathcal R=(0,1/3,2/3,1),\qquad
+ \mathcal I=(0,1/200,1/80,1).
+\]
+The second layout crowds three readings near one end of the same
+span. Orthogonalizing the Taylor vectors in the cosine and sine
+planes gives \(q_1=\sqrt5,\ q_2=2,\ q_3=2/\sqrt5\).
+For common half width \(t\), the regular layout needs degree one.
+For the other layout, the weights in \eqref{eq:leading} are
+\[
+    -16000,\quad 16000000/597,\quad -2560000/237,\quad 16000/15721 .
+\]
+Take their dot product with permutations of \((-3,-1,1,3)\).
+Up to simultaneous sign, the first entry can be fixed at \(-3\) or
+\(-1\). The six permutations of the remaining entries give respective
+minimum absolute products \(490528000/47163\) and \(490144000/47163\).
+Thus every tiling has degree three, with minimum absolute cubic
+coefficient \(490144000t/47163\).
+
+\subsection{The alternative and the comparison}
+
+Use level \(\alpha=0.05\) and set
+\[
+ q=\Phi^{-1}(0.525),\qquad v=3q/2,\qquad
+ b=0.025,\quad \sigma=0.019,\quad u_0=u(0),\quad
+ m^*=\frac{v}{5h}u'(0).
+\]
+Here \(q\) is a normal quantile, distinct from the derivative lengths
+\(q_j\). Under the specified weak alternatives the record is
+\begin{equation}\label{eq:weak}
+ X=m^*+(\beta+\sigma Z)u_0+G_\perp,\qquad \abs{\beta}\le b,
+\end{equation}
+where \(Z\sim N(0,1)\) and \(G_\perp\) is an independent standard
+Gaussian on \(u_0^\perp\). Relative to the strong law with \(m=m^*\),
+only the central coordinate changes. It has a smaller variance and
+an uncertain mean. The common tangential shift \(m^*\) produces
+projected means close to \(v x_i\) when \(\beta=0\).
+The weak family is specified separately from the ball of backgrounds
+permitted under the strong law.
+
+A test may be any measurable rejection probability in \([0,1]\).
+It is valid if the worst strong rejection probability is at most
+\(\alpha\). Its guaranteed power is the infimum of the weak rejection
+probabilities over \(\abs{\beta}\le b\). For a common threshold \(t\),
+write \(H_{\mathcal R}(t),H_{\mathcal I}(t)\) for \eqref{eq:size}
+in the two layouts.
+
+\begin{theorem}\label{th:example}
+The following bounds hold at the stated finite \(h,M\).
+\begin{center}\normalfont\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & Regular & Irregular\\
+\midrule
+Size at \(t=0.03\) & \((0.09520,0.09552)\) & \((0.04767,0.04913)\)\\
+One valid threshold & \(q/4\) & \(0.03\)\\
+Guaranteed power & \(>0.9664\) at \(q/4\) & \(<0.4808\) at every valid \(t\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+With all four signed readings retained exactly, either layout has
+optimal guaranteed power
+\begin{equation}\label{eq:best}
+ \Omega=\Phi((q-b)/\sigma)+\Phi((q+b)/\sigma)-1
+       \ \in\ (0.9764017,0.9764018).
+\end{equation}
+\end{theorem}
+
+To see why the ranking changes, first ignore the small differences
+between the Gaussian projections. The regular grid spreads four
+intervals across the center of the weak distribution. The irregular
+grid leaves a gap around zero even at a larger threshold. Clustering
+the intervals helps avoid false exclusions under the strong model,
+but in this example the gap is exactly where many weak readings fall.
+
+\subsection{A uniform bound on the error of replacing the projections}
+
+The following estimate will control the approximation on both sides.
+Use arbitrary offsets \(w_i\), and write \(U_i=u(hw_i)\),
+\(d_i=\ip{U_i}{u_0}\) and \(\eta_i=\ip{U_i}{G_\perp}\).
+For the nodes used below,
+\[
+ D_i=\tfrac52 h^2 w_i^2,\qquad
+ 1-d_i=\tfrac12\norm{U_i-u_0}^2\le D_i<1,\qquad
+ \E\abs{\eta_i}\le K\sqrt5 h\abs{w_i},\qquad K=\sqrt{2/\pi},
+\]
+since \(\norm{u'(s)}=\sqrt5\) and
+\(\operatorname{Var}(\eta_i)=1-d_i^2\le 2D_i\).
+Let \(Y\) be independent of \(G_\perp\), with density at most
+\(\varphi(0)/s_0\). Compare the events that some reading has absolute
+value at most \(t\) for the actual readings \(d_iY+g_i+\eta_i\)
+and the ideal readings \(Y+a_i\), with deterministic \(g_i,a_i\).
+If \(\abs{g_i}\le L_i\) and \(\abs{g_i-a_i}\le E_i\), the difference
+in probabilities is bounded by
+\begin{equation}\label{eq:allow}
+ \mathcal E=\frac{K}{s_0}\sum_i
+       \left(E_i+\frac{(L_i+t)D_i+K\sqrt5h\abs{w_i}}{1-D_i}\right).
+\end{equation}
+Indeed, conditional on \(G_\perp\), the two intervals for \(Y\)
+have respective endpoints \((-g_i-\eta_i\pm t)/d_i\) and
+\(-a_i\pm t\). The length of their symmetric difference is bounded by
+the sum of the two endpoint displacements. Sum over \(i\), multiply
+by the density bound and average. This uses no independence among
+the \(\eta_i\).
+
+A convenient way to realize \(a_i=A+B w_i\) is to use a shift
+\(m(A,B)=A u_0+B u'(0)/(5h)\). Direct projection gives
+\begin{align}
+ g_i&=\ip{U_i}{m(A,B)}
+   =A d_i+\frac{B}{10h}\big(\sin(hw_i)+3\sin(3hw_i)\big),\notag\\
+ \abs{g_i-a_i}&\le \abs A D_i+\tfrac{41}{30}\abs B h^2\abs{w_i}^3
+                  =:E_i(A,B). \label{eq:affine}
+\end{align}
+The second line uses \(\abs{\sin y-y}\le\abs y^3/6\).
+
+\subsection{Proof of Theorem~\ref{th:example}}
+
+\paragraph{Strong error.}
+Here we can use the nodes \(w_i=z_i\) starting at zero. Translating
+all offsets rotates the two coordinate planes and preserves both the
+isotropic Gaussian law and the ball of means. This rotation will
+\emph{not} be used for the fixed weak family.
+
+The slab bound gives \(H_{\mathcal R}(t)\le p(4t)\), in particular
+validity at \(q/4\). For \(\mathcal I\), the first three projected
+means for any \(\norm m\le M\) span at most \(\sqrt5 Mh/80\).
+The union of their three scalar intervals and the fourth has length
+at most \(4t+\sqrt5 Mh/80\). Apply \eqref{eq:allow} with \(Y\) standard
+normal, \(s_0=1,\ L_i=M\) and \(a_i=g_i=\ip{U_i}{m}\).
+Writing \(\mathcal E_0\) for this allowance gives
+\[
+       H_{\mathcal I}(t)\le p(2t+\sqrt5 Mh/160)+\mathcal E_0.
+\]
+
+For lower bounds take \((A,B)=(-3t,6t)\) on \(\mathcal R\), and
+\((-t,2t)\) using just the two end readings on \(\mathcal I\).
+The shifts have squared norm \(A^2+B^2/(5h^2)<M^2\) at the values
+in Table~\ref{tab:sizes}. The ideal intervals tile \([-4t,4t]\)
+and \([-2t,2t]\), respectively. Subtract \eqref{eq:allow} using
+\(E_i(A,B)\) from \eqref{eq:affine}. For convenience take
+\(\mathcal E_0\) over all four nodes even for the two-endpoint
+bound and add \(K\sum_i E_i(A,B)\) over the nodes used. Call this
+total \(\mathcal E_1\).
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Grid, \(t\) & Ideal lower term & \(\mathcal E_1\) below &
+  Lower bound & Upper bound\\
+\midrule
+\(\mathcal R,\ 0.030\) & \(p(0.120)\) & \(0.000315741\) & \(0.09520\) & \(0.09552\)\\
+\(\mathcal I,\ 0.030\) & \(p(0.060)\) & \(0.000164800\) & \(0.04767\) & \(0.04913\)\\
+\(\mathcal I,\ 0.032\) & \(p(0.064)\) & \(0.000164800\) & \(0.05086\) & \(0.05231\)\\
+\bottomrule
+\end{tabular}
+\caption{Strict bounds on the worst strong error. Subtract the
+allowance from the ideal term for the lower bound. The upper bounds
+use the slab or length estimate in the text.}\label{tab:sizes}
+\end{table}
+
+In particular \(0.03\) is valid on \(\mathcal I\), while \(0.032\)
+already fails. The rejection events increase with \(t\), so all valid
+common thresholds there are smaller than \(0.032\).
+
+\paragraph{The best use of the whole record.}
+The strong comparator \(m=m^*\) is admissible since
+\(\norm{m^*}=v/(\sqrt5h)<421\). Compare its law to the equal mixture
+of the two weak endpoints \(\beta=\pm b\). The orthogonal components
+cancel in the likelihood ratio. For \(y=\ip{u_0}{X}\) its logarithm
+up to an additive constant is
+\[
+       f(y)=\log\cosh(by/\sigma^2)
+                    -\frac{(1-\sigma^2)y^2}{2\sigma^2}.
+\]
+On the positive half-line \(f'(y)/y\) decreases to a negative
+constant, since \(\tanh z/z\) is the average of the decreasing
+function \(1/\cosh^2 z\) on \([0,z]\). Thus \(f\) either decreases
+or increases and then decreases there. Also \(f(q)<f(0)\) by
+\(\log\cosh z\le\abs z\) and \(2b<(1-\sigma^2)q\).
+Consequently \([-q,q]\) is a likelihood ratio upper level set of
+comparator probability \(\alpha\).
+
+For completeness, write \(L\) for the ratio and \(k\) for its value
+at \(q\). For any valid test \(\psi\), one has pointwise
+\[
+       \big(\psi(X)-\mathbf 1_{\{\abs y\le q\}}\big)(L-k)\le0.
+\]
+Integrating against the
+comparator and using the size constraint proves that its average
+endpoint power is at most that of this interval. The worst power of \(\psi\)
+cannot exceed its endpoint average. The interval itself is valid for every
+strong shift, since normal mass on a centered interval is greatest at
+zero mean and decreases with the absolute mean, as follows by
+differentiation. Its least weak power is attained at either endpoint,
+giving \eqref{eq:best}.
+
+\paragraph{Thresholding the minimum.}
+Return to the centered offsets \(w_i=x_i\).
+Use \(Y=\beta+\sigma Z\), \(s_0=\sigma\), \(A=0\), \(B=v\) in
+\eqref{eq:affine}. Then \(a_i=v x_i\), and we can use
+\(L_i=v\abs{x_i}\) by \(\abs{\sin y}\le\abs y\). The density bound
+is uniform in \(\beta\). On \(\mathcal R\) at \(t=q/4\), the ideal
+centers \(-v x_i\) are \(\pm q/4,\pm3q/4\). The intervals tile
+\([-q,q]\). Equation~\eqref{eq:allow} gives
+\(\mathcal E<0.009990\), hence power at least
+\(\Omega-\mathcal E>0.9664\).
+
+On \(\mathcal I\), even at \(t=0.032\), the closest ideal center
+is at distance \(39v/80>t\) from zero. Take just the one admissible
+weak mean \(\beta=0\). Here \(\mathcal E<0.014854\), so for every
+valid \(t\) the guaranteed power is bounded above by
+\[
+      2\Phi\big(-(39v/80-0.032)/\sigma\big)+0.014854<0.4808 .
+\]
+Indeed the whole ideal union misses the open interval of radius
+\(39v/80-0.032\) around zero.
+
+\paragraph{Retaining the signed readings.}
+Let \(R(s)=\ip{u(s)}{X}\). Multiplying by \(e^{3\mathrm i s}\)
+turns \(R(s)\) into a polynomial of degree at most three in
+\(e^{2\mathrm i s}\), since the four frequencies are \(-3,-1,1,3\).
+The coefficients recover the four real quadratures by taking the
+sums and differences of the paired coefficients. The four nodes are
+distinct because the phases are distinct and span less than \(\pi\).
+Interpolation therefore recovers \(X\) from either exact vector of
+signed readings, proving the last assertion. \hfill\(\square\)
+
+\paragraph{Reproducing the decimal bounds.}
+All comparisons can be made with rational arithmetic. Use
+\[
+ \begin{gathered}
+ 0.797884560802865<K<0.797884560802866,\qquad
+ \sqrt5<2.236067977499790,\\
+ 0.062706777<q<0.062706778.
+ \end{gathered}
+\]
+For the first enclosure use
+\(\pi=16\arctan(1/5)-4\arctan(1/239)\) with the alternating
+series through powers \(25\) and \(27\). The second follows by
+squaring. To check the third and all normal probabilities, set
+\[
+   S_N(a)=\sum_{k=0}^N\frac{(-1)^k a^{2k+1}}{2^k k!(2k+1)}.
+\]
+For \(a\ge0\), \(K S_{71}(a)\le p(a)\le K S_{70}(a)\) by
+integrating Taylor's formula with signed remainder for
+\(\exp(-y^2/2)\). At the two proposed endpoints for \(q\) these
+bounds give \(p<0.0499999993\) and \(p>0.05000000004\),
+respectively. In \eqref{eq:best} use the average of
+\(p((q-b)/\sigma)\) and \(p((q+b)/\sigma)\).
+Use the upper endpoint for \(q\) in the two allowances
+\eqref{eq:allow} under the weak model and the lower endpoint in
+the gap \(39v/80-0.032\). The ideal probability outside this gap
+is below \(0.465895\).
+
+The example concerns common deterministic thresholds on the minimum
+absolute reading. It makes no optimality assertion for other functions
+of that minimum or for arbitrary weak backgrounds. Exact interpolation
+also gives no guarantee about precision when the phases nearly agree.
+For design purposes, it matters both which weak records must be
+recognized and which information will remain available for that
+decision.
+
+\appendix
+\section{The Gaussian slab bound}\label{app:slabs}
+
+Here is a direct proof of the Gaussian consequence of
+\cite[Theorem~10]{BP}. It uses the piecewise translations of
+Bang's argument as presented in \cite[Section~2.1]{BP}, followed by
+Gaussian covariance differentiation \cite{Price}.
+
+\begin{lemma}
+For arbitrary unit vectors \(u_i\) and real numbers \(b_i\),
+\[
+ \Prob\{\abs{\ip{u_i}{G}-b_i}\le t_i\ \text{for some }i\}\le p(T).
+\]
+\end{lemma}
+\begin{proof}
+Write \(v_s=\sum_i s_i t_i u_i\) for a sign vector \(s\).
+For each \(x\) choose the first maximizer \(s(x)\) of
+\(\norm{x+v_s}^2-2\sum_i s_i t_i b_i\) in a fixed ordering.
+Comparison with the single flip of sign \(i\) gives, for \(y=x+v_s\),
+\[
+             s_i(\ip{u_i}{y}-b_i)\ge t_i .
+\]
+Thus pieces with different signs have disjoint translated images,
+and all images avoid the open slabs. Boundaries have Gaussian
+probability zero. Integrating the Gaussian density over these images
+gives a lower bound on the complement probability,
+\[
+ \E\exp\bigl(-\ip{G}{v_{s(G)}}-\norm{v_{s(G)}}^2/2\bigr)
+ \ \ge\ e^{-R^2/2}\E\exp\Bigl(-\sum_i t_i\abs{\ip{u_i}{G}}\Bigr),
+ \qquad R=\max_s\norm{v_s}.
+\]
+Reverse some \(u_i,b_i\) together so the maximum defining \(R\)
+occurs at all positive signs. Let \(C\) be the resulting Gram matrix,
+\(C_z=(1-z)\mathbf 1\mathbf 1^{\mathsf T}+zC\) for \(0\le z\le1\),
+and \(Y_z\sim N(0,C_z)\). With \(t=(t_i)\), define
+\[
+       B(z)=e^{-t^{\mathsf T} C_z t/2}
+              \E\exp\Bigl(-\sum_i t_i\abs{Y_{z,i}}\Bigr).
+\]
+The last complement bound is \(B(1)\). To show \(B(1)\ge B(0)\),
+first replace \(C_z\) throughout by \(C_z+\epsilon I\), and replace
+the absolute value by \(a(y)=\sqrt{y^2+\epsilon^2}\).
+For the resulting smooth positive definite problem the Gaussian
+density \(f_z\) satisfies
+\[
+       \partial_z f_z=\sum_{i<j}(C_{ij}-1)\partial_i\partial_j f_z .
+\]
+This follows by differentiating its Fourier transform, using that
+the diagonal is constant. Two integrations by parts give the derivative
+of the regularized \(B\) as its positive exponential prefactor times
+\[
+ \sum_{i<j}t_it_j(1-C_{ij})\,
+ \E\!\left[e^{-\sum_\ell t_\ell a(Y_\ell)}
+             (1-a'(Y_i)a'(Y_j))\right]\ge0,
+ \quad Y\sim N(0,C_z+\epsilon I).
+\]
+The Gaussian tails justify the integrations, and \(\abs{a'}\le1\).
+Let \(\epsilon\downarrow0\) at the endpoints using bounded convergence
+after adding an independent \(\sqrt\epsilon G'\) to \(Y_z\).
+Finally, all coordinates at \(z=0\) equal one standard normal \(Z\).
+Completing the square gives \(B(0)=e^{-T^2/2}\E e^{-T\abs Z}
+=2\Phi(-T)\), as required.
+\end{proof}
+
+\par\medskip\noindent\makebox[\linewidth]{\parbox{.81\linewidth}{\centering\small\hyphenpenalty=10000\relax AI disclosure. Codex assisted with lean 4 computation checks, literature searches and manuscript Paraphrasing.}}\par
+\begin{thebibliography}{9}
+
+\bibitem{BP}
+E.~Bakaev and A.~Polyanskii.
+\emph{Optimal partial plank coverings}.
+\href{https://arxiv.org/abs/2607.27483}{arXiv:2607.27483} (2026).
+
+\bibitem{Fourier}
+D.~Batenkov, L.~Demanet, G.~Goldman and Y.~Yomdin.
+\href{https://doi.org/10.1137/18M1212197}{Conditioning of partial
+nonuniform Fourier matrices with clustered nodes}.
+\emph{SIAM J. Matrix Anal. Appl.} \textbf{41} (2020), 199--220.
+
+\bibitem{Spectrum}
+D.~Batenkov, B.~Diederichs, G.~Goldman and Y.~Yomdin.
+\href{https://doi.org/10.1016/j.laa.2020.08.034}{The spectral properties
+of Vandermonde matrices with clustered nodes}.
+\emph{Linear Algebra Appl.} \textbf{609} (2021), 37--72.
+
+\bibitem{Price}
+F.~Voigtlaender.
+\href{https://doi.org/10.1007/s10959-020-01017-w}{A general version of
+Price's theorem}.
+\emph{J. Theoret. Probab.} \textbf{34} (2021), 1474--1485.
+
+\end{thebibliography}
+\end{document}

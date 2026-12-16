@@ -1,0 +1,559 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=23.5mm,right=23.5mm,top=22mm,bottom=23.5mm]{geometry}
+\ifdefined\XeTeXversion\else\usepackage[T1]{fontenc}\usepackage{lmodern}\fi
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm}
+\IfFileExists{mathtools.sty}{\usepackage{mathtools}}{}
+
+\definecolor{NoteInk}{RGB}{21,52,80}
+\definecolor{NoteLink}{RGB}{15,74,108}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NoteLink,citecolor=NoteLink,urlcolor=NoteLink,
+  pdfauthor={Kaizhe Zhang and Mingkang Zhao},pdftitle={How many records can a modular filter change?},pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{2.7em}
+\setlength{\parindent}{1.35em}
+\setlength{\footskip}{26pt}
+\clubpenalty=7500
+\widowpenalty=7500
+\displaywidowpenalty=5000
+\raggedbottom
+\AddToHook{env/thebibliography/begin}{\small\raggedright}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.85ex \@plus -.7ex \@minus -.2ex}{1.25ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{NoteInk}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2.3ex \@plus -.55ex \@minus -.2ex}{.9ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries\color{NoteInk}}}
+\renewcommand{\@maketitle}{%
+  \newpage\begingroup\centering
+  {\fontsize{17.4}{21.4}\selectfont\bfseries\color{NoteInk}\@title\par}
+  \vspace{10pt}\@author\par
+  \vspace{6pt}{\color{NoteInk}\hrule height .5pt}\endgroup}
+\makeatother
+\renewenvironment{abstract}{\par\vspace{10pt}\begingroup\small\noindent
+  \textbf{\textcolor{NoteInk}{Abstract.}}\enspace\ignorespaces}%
+  {\par\endgroup\vspace{3pt}}
+\newcommand{\NoteAuthor}{%
+  {\large Kaizhe Zhang\textsuperscript{1,*}\quad and\quad
+   Mingkang Zhao\textsuperscript{2}\par}
+  \vspace{5pt}
+  {\fontsize{9}{11.3}\selectfont
+  \textsuperscript{1}School of Energy and Environment, City University of Hong Kong,\\
+  Tat Chee Avenue, Kowloon, Hong~Kong~SAR,~China\par
+  \vspace{2pt}
+  \textsuperscript{2}School of Physics and Astronomy, Sun Yat-sen University,\\
+  2 Daxue Road, Zhuhai 519082, Guangdong,~China\par
+  \vspace{4pt}
+  \textsuperscript{*}Correspondence \href{mailto:kaizzhang9-c@my.cityu.edu.hk}{kaizzhang9-c@my.cityu.edu.hk} (K.Z.)\qquad
+  \href{mailto:zhaomk5@mail3.sysu.edu.cn}{zhaomk5@mail3.sysu.edu.cn} (M.Z.)\par
+  K.Z. \href{https://orcid.org/0009-0007-5676-122X}{ORCID 0009-0007-5676-122X}\qquad
+  M.Z. \href{https://orcid.org/0009-0003-4485-8092}{ORCID 0009-0003-4485-8092}\par}}
+
+\title{How many records can a modular filter change?}
+\author{\NoteAuthor}
+\date{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Ham}{d_{\mathrm H}}
+\newcommand{\bits}{\{0,1\}^n}
+\newcommand{\Pois}{\operatorname{Pois}}
+\allowdisplaybreaks[1]
+\raggedbottom
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose independent records carry integer labels and a filter selects a
+batch according to the sum of its labels modulo \(M\). Two filters may
+select disjoint events, one of arbitrarily small probability. Yet their
+output laws admit a coupling in which at most \(M-1\) records differ,
+and this bound is sharp. The filters may assign arbitrary nonnegative
+weights to the residues. The proof uses two copies of the batch and
+reverses closed segments of a walk on the residues. For independent
+Poisson counts it gives the same bound on the sum of the absolute
+changes across all channels. We also obtain a sharp bound for several
+simultaneous checks whose moduli are powers of one prime.
+\end{abstract}
+
+\section{Comparing two selections}
+
+Suppose a detector assigns each event an integer score. Two analysts
+select exposures according to different remainders of the total score
+upon division by \(M\). An analyst who knows the remainder can tell
+the two selections apart perfectly. How much must the individual event
+records differ if the two samples are paired as closely as possible?
+
+A pairing here means a \emph{coupling}, a joint law with the specified
+marginal laws. We ask for a bound that holds almost surely under one
+coupling of the complete batches. A collection of separate couplings
+for individual coordinates would give no such guarantee.
+
+Let \(P=\bigotimes_{i=1}^n P_i\) be the law of \(n\) independent
+records, with each record taking values in a standard Borel space
+\(\mathcal X_i\). Discrete records and real vectors are examples.
+Fix measurable labels \(a_i:\mathcal X_i\to G\), where \(G\) is a
+finite abelian group written additively. The main case is
+\(G=\Z/M\Z\). Define
+\[
+ R(u)=\sum_{i=1}^n a_i(u_i),\qquad
+ P_w(du)=\frac{w(R(u))}{Z_w}\,P(du),\qquad
+ Z_w=\E_P w(R).
+\]
+Here \(w:G\to[0,\infty)\) has \(0<Z_w<\infty\).
+An indicator weight gives ordinary conditioning, and \(w=1\) gives
+the original law. The Hamming distance
+\(\Ham(u,v)=\#\{i:u_i\ne v_i\}\) counts changed records, even if
+the labels of some changed records agree.
+
+\begin{theorem}[Sharp modular bound]\label{thm:main}
+For \(G=\Z/M\Z\), \(M\ge 1\), and any two weights \(w_0,w_1\),
+there is a coupling \(U\sim P_{w_0}\), \(V\sim P_{w_1}\) with
+\begin{equation}\label{eq:main}
+ \Ham(U,V)\le \min\{n,M-1\}\quad\text{almost surely}.
+\end{equation}
+For each \(n,M\) this is the smallest uniform bound, even when one
+weight is identically one.
+
+For general \(G\), the upper bound holds with \(M\) replaced by
+\(|H|\) whenever \(H\le G\) is a subgroup such that each \(a_i\)
+lies almost surely in a single coset of \(H\). The coset may depend
+on \(i\). In particular one can take \(H=G\).
+\end{theorem}
+
+The same labels and the same product law underlie both filters. The
+records need not be identically distributed. Independence before
+selection matters. For example, if an odd number \(n\) of bits are all
+copies of one fair bit, conditioning their sum on even and odd parity
+forces distance \(n\).
+
+As one consequence, suppose replacing a single record changes a
+statistic \(T\) by at most \(b\). Under the coupling in
+\eqref{eq:main}, \(|T(U)-T(V)|\le b\min\{n,M-1\}\) by changing the
+differing positions one at a time. This applies simultaneously to all
+such statistics of the batch.
+
+\paragraph{Related results.}
+For a binomial count conditioned on parity, Petrov gave a two-copy
+construction using one swap, and Pinelis gave a proof using
+log-concavity \cite{parity}. A separate classical result couples
+binary vectors at adjacent exact success counts by adding one success
+\cite[Theorem~4.19]{bbl}, \cite[Proposition~2.3]{pp}.
+We explain below how this also handles ordinary success counts modulo
+\(M\). With general labels, two binary vectors of the same size can
+have different residues. Our construction works directly with those
+labels. It uses the standard decomposition of a path by chronological
+loop erasure \cite[Section~3]{lawler}, keeping track of the original
+record at each step.
+
+\section{Two batches and a walk on the residues}
+
+\subsection{Reducing the probability problem to a finite pairing}
+
+For \(b=(b_1,\ldots,b_n)\in G^n\) and \(c\in G\), put
+\[
+ A_c(b)=\left\{x\in\bits:\sum_i x_i b_i=c\right\}.
+\]
+Write \(\bar x=\mathbf 1-x\) for the bitwise complement.
+We will pair two uniform points of \(A_c(b)\) that \emph{agree}
+in very few positions.
+
+\begin{lemma}\label{lem:lift}
+Suppose that for every \(b\in H^n\) and every nonempty \(A_c(b)\)
+there are two uniform points \(X,X'\) of \(A_c(b)\), coupled so that
+\(\#\{i:X_i=X'_i\}\le d\) almost surely. Under the coset hypothesis
+of Theorem~\ref{thm:main}, the two filtered laws admit a coupling
+with \(\Ham(U,V)\le d\).
+\end{lemma}
+
+\begin{proof}
+Start with independent \(u,v\) of law \(P\) and an independent
+uniform mask \(x\in\bits\). Let \(W(x)_i=u_i\) if \(x_i=0\) and
+\(W(x)_i=v_i\) if \(x_i=1\). For any fixed mask, \(W(x)\) and
+\(W(\bar x)\) are independent with law \(P\), since the two entries
+at each position can be exchanged independently of the other positions.
+
+Change the joint law of \((u,v,x)\) by the density
+\begin{equation}\label{eq:weight}
+ \frac{w_0(R(W(x)))\,w_1(R(W(\bar x)))}{Z_{w_0}Z_{w_1}}.
+\end{equation}
+The ordered pair \((W(x),W(\bar x))\) now has law
+\(P_{w_0}\otimes P_{w_1}\).
+For fixed \(u,v\), put \(b_i=a_i(v_i)-a_i(u_i)\in H\) and
+\(c=\sum_i x_i b_i\). Then
+\[
+ R(W(x))=R(u)+c,\qquad R(W(\bar x))=R(v)-c.
+\]
+Thus the density is constant over all masks in \(A_c(b)\).
+Under the changed law the conditional distribution of the mask is
+therefore uniform on that set for almost every realized \((u,v,c)\).
+
+Keep the marginal law of \(u,v,c\) and draw the coupled masks
+\(X,X'\) in the hypothesis. Only finitely many pairs \(b,c\) can
+occur, so we can fix one coupling for each with no measurable
+selection issue. Set
+\[
+ U=W(X),\qquad V=W(\overline{X'}).
+\]
+Each mask has the required conditional law, hence the two marginals
+are correct. Whenever \(X_i\ne X'_i\), the two outputs use exactly the
+same record at \(i\). This proves the bound.
+\end{proof}
+
+\subsection{Why reversing an entire loop preserves the law}
+
+\begin{lemma}\label{lem:loop}
+For \(b\in H^n\), the uniform law on every nonempty \(A_c(b)\)
+can be coupled to itself with at most \(|H|-1\) agreements.
+\end{lemma}
+
+\begin{proof}
+Choose \(x\) uniformly in \(A_c(b)\) and an independent uniform
+permutation \(\rho=(\rho_1,\ldots,\rho_n)\) of the record indices.
+Take the walk
+\[
+ z_0=0,\qquad z_j=z_{j-1}+(2x_{\rho_j}-1)b_{\rho_j},
+ \qquad 1\le j\le n.
+\]
+Steps with equal increments still carry distinct indices.
+
+Starting at time \(s=0\), let \(t=\max\{j\ge s:z_j=z_s\}\).
+The steps \(s+1,\ldots,t\) form a closed block, possibly empty.
+If \(t=n\), stop. Otherwise retain step \(t+1\) by itself, set
+\(s=t+1\), and repeat. The successive starting vertices are
+distinct, since each retained step leaves a vertex for the last time.
+There is one more starting vertex than retained steps. Thus at most
+\(|H|-1\) steps are retained.
+
+In every closed block reverse the order of the indices and flip
+the bit of each of those indices. Keep both the index and the bit of
+each retained step. Call the result \((x',\rho')\).
+For the set \(I\) of indices in a closed block the change in the
+selected sum is
+\[
+ \sum_{i\in I}(x'_i-x_i)b_i
+ =-\sum_{i\in I}(2x_i-1)b_i=0.
+\]
+In particular \(x'\in A_c(b)\), even when \(H\) has elements of order
+two. This computation requires no division by two.
+
+The new walk traverses each closed block backwards. Its endpoints and
+set of visited vertices are unchanged. For every block the walk still
+ends the block at its starting vertex, and no later block or retained
+step introduces a later visit to that vertex. The last-visit rule
+therefore gives exactly the same boundaries on the second pass.
+The operation is an involution on \(A_c(b)\times\mathfrak S_n\), so it
+preserves the uniform law there. On forgetting the permutation, \(x'\)
+is uniform in \(A_c(b)\). In the original coordinate order the only
+agreements between \(x\) and \(x'\) are the retained indices.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The lemmas give the upper bounds, since distance never exceeds \(n\).
+For sharpness let \(k=\min\{n,M-1\}\). Use \(k\) independent fair bits
+labelled by their own values and, if needed, \(n-k\) constant zero
+records. Residue zero forces all bits to be zero. The unfiltered law
+gives the all-one bit string positive probability, so every coupling
+with that law incurs distance \(k\) with positive probability.
+Conditioning the other side on residue \(k\) forces distance \(k\)
+with probability one.
+\end{proof}
+
+\paragraph{A walk modulo five.}
+Let \(b=(1,1,2,2,1,2,2,1)\), \(x=11111101\) and take the indices in
+their natural order. The walk decomposes as
+\[
+ 0\longrightarrow
+ \underbrace{1\to2\to4\to1}_{\text{closed}}
+ \longrightarrow
+ \underbrace{2\to4\to2}_{\text{closed}}
+ \longrightarrow 3 .
+\]
+The retained indices are \(1,5,8\). Reversal gives order
+\((1,4,3,2,5,7,6,8)\) and \(x'=10001011\) in the original indices.
+Both masks have selected sum zero modulo five. The masks actually used
+for the two outputs, \(x\) and \(\overline{x'}=01110100\), differ only
+at \(1,5,8\). Flipping the signs without reversing the order would
+send the first block along \(1\to0\to3\to1\). That extra visit to zero
+would change the very first cut.
+
+\subsection{What the construction requires}
+
+Given a draw from the first filter and an independent draw from the
+second, one can implement the construction by picking a fresh fair
+mask and undoing its swaps to obtain \(u,v\). Indeed, before the
+weighting in \eqref{eq:weight} the mask is independent of the ordered
+output pair, and the density depends only on that pair. The mask
+remains independent and fair. Apply Lemma~\ref{lem:loop} to it with a
+fresh random order, keep the first draw and form the new second draw.
+
+Access to the second law is a genuine qualification. Let \(n=M\ge2\)
+and take independent Bernoulli bits of common unknown success
+probability \(p\in(0,1)\). Given residue one, the batch is uniform over
+the \(M\) possible positions of a single success, independently of
+\(p\). Given residue zero, the probability of all successes is
+\[
+ \frac{p^M}{p^M+(1-p)^M}.
+\]
+No rule using only the first batch and randomness independent of
+\(p\) can produce the second law for every \(p\), even with unrestricted
+edits. The coupling bound concerns each fixed underlying law.
+
+\section{Consequences for count data}
+
+\subsection{An entire table of independent Poisson counts}
+
+\begin{corollary}\label{cor:counts}
+Let \(Z_j\sim\Pois(\lambda_j)\), \(1\le j\le m\), be independent,
+with finite nonnegative means and integer scores \(k_j\).
+Set \(S=\sum_j k_j Z_j\), and weight the table by either of two
+nonnegative functions of \(S\bmod M\) with positive normalizers.
+With \(h=\gcd(M,k_1,\ldots,k_m)\), the two table laws admit a coupling
+satisfying
+\begin{equation}\label{eq:poisson}
+ \sum_{j=1}^m |Z_j-Z'_j|\le M/h-1
+ \quad\text{almost surely}.
+\end{equation}
+The bound is sharp uniformly over tables with this \(M,h\).
+\end{corollary}
+
+A direct application to the \(m\) counts as records would bound the
+number of channels whose counts changed. Equation~\eqref{eq:poisson}
+counts every unit of change within a channel.
+
+\begin{proof}
+For a sufficiently large integer \(L\), replace each \(Z_j\) by a sum
+of \(L\) independent Bernoulli variables of mean \(\lambda_j/L\),
+using independent variables across channels. A bit in channel \(j\)
+has labels \(0,k_j\) modulo \(M\). They lie in the subgroup of
+multiples of \(h\), of order \(M/h\). Couple the two weighted bit
+arrays by Theorem~\ref{thm:main} and sum within channels. Each differing
+bit contributes at most one to the left side of \eqref{eq:poisson}.
+
+For completeness, each binomial mass at a fixed integer \(a\ge0\)
+converges to \(e^{-\lambda_j}\lambda_j^a/a!\) by the binomial formula.
+On a countable space, pointwise convergence of masses to a probability
+law implies convergence in total variation, by first restricting to a
+finite set of limiting mass arbitrarily close to one. This applies to
+the product tables. The weights are bounded on the finite residue set,
+so their normalizers converge to positive limits and the reweighted
+tables also converge in total variation. In particular they are defined
+for all sufficiently large \(L\). Both sequences of marginals are
+tight, so the joint laws are tight by the union bound. A diagonal
+subsequence converges at every pair of tables, and tightness prevents
+loss of mass. Its limit has the desired marginals and still gives zero
+mass to every pair violating \eqref{eq:poisson}.
+
+To see sharpness put \(q=M/h\). For \(q>1\) take one channel of score
+\(h\) and mean \(\lambda>0\). Select residues \(0\) and \(h(q-1)\)
+modulo \(M\), respectively. As \(\lambda\downarrow0\), the two
+conditional counts concentrate on \(0\) and \(q-1\), since these are
+the smallest admissible counts. For small enough positive \(\lambda\)
+the two indicated marginal masses sum to more than one. Every coupling
+then gives their pair positive probability. The case \(q=1\) is
+immediate.
+\end{proof}
+
+For example, if the channel scores are \(2,4,10\) and the selection
+uses the total modulo six, every residue belongs to \(\{0,2,4\}\).
+Two selections of positive probability can be paired with at most two
+unit changes across the table, regardless of the means.
+More generally let \(B=(M/h-1)\max_j|k_j|\). If \(F\) is the
+unfiltered distribution function of \(S\) and \(F_w\) is the filtered
+one, then
+\[
+ F(t-B)\le F_w(t)\le F(t+B).
+\]
+Indeed \eqref{eq:poisson} gives \(|S-S'|\le B\) when one filter has
+weight one. The accuracy of reusing a threshold probability is thus
+controlled by unfiltered mass near that threshold. No lower bound on
+the selected fraction enters the comparison.
+
+\subsection{The special case of counting successes}
+
+There is an alternative explanation for unit labels on independent
+bits. Let \(p_k\) be the mass function of the number of successes,
+extended by zero off its support. It is log-concave with interval
+support. This follows by adding Bernoulli variables one at a time.
+For \(q_k=a p_k+b p_{k-1}\) with \(a,b\ge0\), the expansion of
+\(q_k^2-q_{k-1}q_{k+1}\) has two nonnegative square-coefficient terms
+by log-concavity, and cross term
+\(ab(p_k p_{k-1}-p_{k-2}p_{k+1})\ge0\) by decreasing successive ratios.
+
+For an attainable residue \(r\) let \(J_r\) have masses proportional
+to \(p_{r+jM}\) at integers \(j\). For \(0\le r<s<M\) both attainable,
+\[
+ J_r-1\ \le_{\mathrm{st}}\ J_s\ \le_{\mathrm{st}}\ J_r,
+\]
+where stochastic order means order of all upper-tail probabilities.
+Indeed, for integers \(a<b\) and \(i<j\), log-concavity gives
+\[
+ p_{a+iM}p_{b+jM}\le p_{b+iM}p_{a+jM}.
+\]
+Sum over \(i\le t<j\) and normalize to see that the law with offset
+\(b\) is stochastically smaller. Use offsets \(r,s,r+M\) in that order.
+Coupling by a common uniform quantile makes the two counts
+\(r+MJ_r,s+MJ_s\) differ by at most \(M-1\).
+
+For independent bits the adjacent-count covering result
+\cite[Proposition~2.3]{pp} has an elementary proof. Take independent
+vectors conditioned on \(k\) and \(k+1\) successes, respectively, and
+reveal the unordered pair of bits at each position. If \(2l+1\) pairs
+differ, the first vector has \(l\) successes among those pairs and the
+second has \(l+1\). Each allocation of the first \(l\) successes is
+equally likely, since either orientation of a differing pair has the
+same original probability. To couple the two conditional marginals,
+keep the first subset and add one uniformly chosen unused position.
+The enlarged subset is uniform among subsets of size \(l+1\), as
+required for the second vector. The revealed equal pairs stay fixed.
+
+Conditional on the paired counts, compose these nested couplings
+between successive counts. The vectors then differ in exactly the
+absolute count difference. Mixing over residue pairs gives the result
+for ordinary success counts. The walk proof requires neither ordering
+by count nor log-concavity of a weighted score.
+
+\section{Several checks at the same prime}
+
+For \(r\) parity checks at once the walk gives \(2^r-1\), while the
+sharp uniform bound is \(r\). The improvement comes from a matching
+for the nonzero set of a polynomial on the Boolean cube.
+
+\begin{lemma}[Matching to the reflected support]\label{lem:match}
+Let \(f\) be a polynomial of total degree at most \(d\) over any field
+\(K\), and \(A=\{x\in\bits:f(x)\ne0\}\).
+There is a bijection \(\pi:A\to\bar A=\{\bar x:x\in A\}\) with
+\(\Ham(x,\pi(x))\le d\) for all \(x\in A\).
+\end{lemma}
+
+\begin{proof}
+The empty case is immediate. Work over the rational function field
+\(K(z)\), and index matrices by bit strings. Set
+\[
+ T=\begin{pmatrix}1&z\\ z&1\end{pmatrix}^{\otimes n},
+ \qquad D=\operatorname{diag}(f(x):x\in\bits).
+\]
+Since \(T(0)=I\), \(T\) is invertible. On the cube one can replace
+positive powers of a variable by its first power. Each resulting
+monomial gives a diagonal matrix that is a tensor product of identities
+and at most \(d\) factors \(\operatorname{diag}(0,1)\). Conjugating
+by \(T\) leaves each identity factor unchanged. Consequently
+\((TDT^{-1})_{y,x}=0\) if \(\Ham(y,x)>d\).
+
+The submatrix on rows \(\bar A\) and columns \(A\) is
+\[
+ T_{\bar A,A}\,D_{A,A}\,(T^{-1})_{A,A}.
+\]
+The middle factor is invertible by definition, and the last specializes
+to the identity at \(z=0\). The first has entries \(z^{\Ham(y,x)}\).
+In its determinant the term of degree \(n|A|\) comes only from
+\(x\mapsto\bar x\), with coefficient \(1\) or \(-1\), nonzero in
+every characteristic. Thus the displayed product is invertible.
+A nonzero permutation term in its determinant gives the required
+bijection by the vanishing property.
+\end{proof}
+
+\begin{theorem}\label{thm:prime}
+For \(G=\bigoplus_{\nu=1}^r\Z/p^{a_\nu}\Z\), where \(p\) is prime
+and \(a_\nu\ge1\), the sharp uniform bound for the two filtered laws
+on \(n\) records is
+\[
+ \min\{n,d_G\},\qquad d_G=\sum_{\nu=1}^r(p^{a_\nu}-1).
+\]
+\end{theorem}
+
+\begin{proof}
+We recall the group algebra argument of Olson \cite[Theorem~1]{olson}.
+The zero-sum indicator in this form is also given by Pop, Rad and
+\c{T}urca\c{s} \cite[Lemma~3.1]{pop}. In the group algebra
+\(\F_p[G]\) write \(e_g\) for its basis indexed by \(G\), with
+\(e_g e_h=e_{g+h}\) and \(1=e_0\). For the generator \(g_\nu\) of
+each cyclic factor put \(t_\nu=e_{g_\nu}-1\). In characteristic \(p\),
+\[
+ t_\nu^{p^{a_\nu}}=e_{p^{a_\nu}g_\nu}-1=0.
+\]
+Every \(e_g-1\) is a polynomial in the \(t_\nu\) with zero constant
+term, by expressing \(g\) in the generators. Any product of more than
+\(d_G\) such differences vanishes, since every expanded monomial has
+some exponent at least \(p^{a_\nu}\).
+
+For \(b_i,c\in G\), extract the coefficient of \(e_c\) in
+\[
+ \prod_{i=1}^n\bigl(1+x_i(e_{b_i}-1)\bigr).
+\]
+This is a polynomial over \(\F_p\) of degree at most \(d_G\).
+At a Boolean input the product equals \(e_{\sum_i x_i b_i}\), so
+the extracted polynomial is exactly the indicator of \(A_c(b)\).
+Apply Lemma~\ref{lem:match} and let \(X\) be uniform on a nonempty
+\(A_c(b)\). Then \(X'=\overline{\pi(X)}\) is uniform there too, and
+the number of agreements is \(\Ham(X,\pi(X))\le d_G\).
+Lemma~\ref{lem:lift} completes the upper bound.
+
+For each \(\nu\) take \(p^{a_\nu}-1\) fair independent bits whose
+labels are their values times \(g_\nu\). Use any \(n\) of these bits
+if \(n<d_G\), or pad with constant zeros if \(n>d_G\).
+The zero total forces every bit to be zero, and the total of the
+all-one bit string forces every bit to be one. This gives equality.
+\end{proof}
+
+For perspective, let \(D(G)\) denote the least length forcing a
+nonempty zero-sum subsequence in every sequence over \(G\).
+If \(B(G)\) is the best uniform edit bound over all batch sizes, then
+\[
+ D(G)-1\le B(G)\le |G|-1.
+\]
+Indeed, take \(D(G)-1\) labels with no nonempty zero-sum subsequence
+and include each independently with probability one half. Zero forces
+the empty selection, and the total of all labels forces the full
+selection since otherwise the omitted labels would sum to zero.
+The upper bound is Theorem~\ref{thm:main}. The walk alone rules out
+zero sums only on consecutive segments of the retained path. It does
+not decide the sharp bound for all noncyclic groups whose orders have
+several prime factors.
+
+\par\medskip\noindent\makebox[\linewidth]{\parbox{.81\linewidth}{\centering\small\hyphenpenalty=10000\relax AI disclosure. Codex assisted with lean 4 computation checks, literature searches and manuscript Paraphrasing.}}\par
+\begin{thebibliography}{9}
+
+\bibitem{parity}
+F. Petrov and I. Pinelis.
+Separate answers to \emph{Coupling a binomial -- parity conditioning}.
+MathOverflow, 16 December 2020.
+\href{https://mathoverflow.net/questions/379062/coupling-a-binomial-parity-conditioning}{Question 379062}.
+
+\bibitem{bbl}
+J. Borcea, P. Br\"and\'en and T. M. Liggett.
+Negative dependence and the geometry of polynomials.
+\emph{J. Amer. Math. Soc.} \textbf{22} (2009), 521--567.
+\href{https://doi.org/10.1090/S0894-0347-08-00618-8}{doi:10.1090/S0894-0347-08-00618-8}.
+
+\bibitem{pp}
+R. Pemantle and Y. Peres.
+Concentration of Lipschitz functionals of determinantal and other
+strong Rayleigh measures.
+\emph{Combin. Probab. Comput.} \textbf{23} (2014), 140--160.
+\href{https://doi.org/10.1017/S0963548313000345}{doi:10.1017/S0963548313000345}.
+
+\bibitem{lawler}
+G. F. Lawler.
+Topics in loop measures and the loop-erased walk.
+\emph{Probab. Surv.} \textbf{15} (2018), 28--101.
+\href{https://doi.org/10.1214/17-PS293}{doi:10.1214/17-PS293}.
+
+\bibitem{olson}
+J. E. Olson.
+A combinatorial problem on finite Abelian groups, I.
+\emph{J. Number Theory} \textbf{1} (1969), 8--10.
+\href{https://doi.org/10.1016/0022-314X(69)90021-3}{doi:10.1016/0022-314X(69)90021-3}.
+
+\bibitem{pop}
+C. G. Pop, G. C. Rad and G. C. \c{T}urca\c{s}.
+Integral zero-sum incidence identities and Davenport constants in rank
+three. Preprint, 2026.
+\href{https://arxiv.org/abs/2611.20197v1}{arXiv:2611.20197v1}.
+
+\end{thebibliography}
+\end{document}

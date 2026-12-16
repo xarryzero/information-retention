@@ -1,0 +1,772 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=23.5mm,right=23.5mm,top=22mm,bottom=23.5mm]{geometry}
+\ifdefined\XeTeXversion\else\usepackage[T1]{fontenc}\usepackage{lmodern}\fi
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pa}{\mathcal A}
+\newcommand{\pc}{\mathcal C}
+
+\definecolor{NoteInk}{RGB}{21,52,80}
+\definecolor{NoteLink}{RGB}{15,74,108}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NoteLink,citecolor=NoteLink,urlcolor=NoteLink,
+  pdfauthor={Kaizhe Zhang and Mingkang Zhao},pdftitle={One Switch or One Public Draw? A Three-Channel Test with One Bit per Photon},pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{2.7em}
+\setlength{\parindent}{1.35em}
+\setlength{\footskip}{26pt}
+\clubpenalty=7500
+\widowpenalty=7500
+\displaywidowpenalty=5000
+\raggedbottom
+\AddToHook{env/thebibliography/begin}{\small\raggedright}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.85ex \@plus -.7ex \@minus -.2ex}{1.25ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{NoteInk}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2.3ex \@plus -.55ex \@minus -.2ex}{.9ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries\color{NoteInk}}}
+\renewcommand{\@maketitle}{%
+  \newpage\begingroup\centering
+  {\fontsize{17.4}{21.4}\selectfont\bfseries\color{NoteInk}\@title\par}
+  \vspace{10pt}\@author\par
+  \vspace{6pt}{\color{NoteInk}\hrule height .5pt}\endgroup}
+\makeatother
+\renewenvironment{abstract}{\par\vspace{10pt}\begingroup\small\noindent
+  \textbf{\textcolor{NoteInk}{Abstract.}}\enspace\ignorespaces}%
+  {\par\endgroup\vspace{3pt}}
+\newcommand{\NoteAuthor}{%
+  {\large Kaizhe Zhang\textsuperscript{1,*}\quad and\quad
+   Mingkang Zhao\textsuperscript{2}\par}
+  \vspace{5pt}
+  {\fontsize{9}{11.3}\selectfont
+  \textsuperscript{1}School of Energy and Environment, City University of Hong Kong,\\
+  Tat Chee Avenue, Kowloon, Hong~Kong~SAR,~China\par
+  \vspace{2pt}
+  \textsuperscript{2}School of Physics and Astronomy, Sun Yat-sen University,\\
+  2 Daxue Road, Zhuhai 519082, Guangdong,~China\par
+  \vspace{4pt}
+  \textsuperscript{*}Correspondence \href{mailto:kaizzhang9-c@my.cityu.edu.hk}{kaizzhang9-c@my.cityu.edu.hk} (K.Z.)\qquad
+  \href{mailto:zhaomk5@mail3.sysu.edu.cn}{zhaomk5@mail3.sysu.edu.cn} (M.Z.)\par
+  K.Z. \href{https://orcid.org/0009-0007-5676-122X}{ORCID 0009-0007-5676-122X}\qquad
+  M.Z. \href{https://orcid.org/0009-0003-4485-8092}{ORCID 0009-0003-4485-8092}\par}}
+
+\title{One Switch or One Public Draw?\\A Three-Channel Test with One Bit per Photon}
+\author{\NoteAuthor}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A detector can send one bit for each photon. Should it ask one
+randomly chosen question throughout an observation, or ask a different
+question in the second half? We construct a strictly positive
+three-channel response for which one scheduled change gives guaranteed
+power above \(93.14\%\) at a \(5\%\) false-alarm limit. Drawing one
+encoding table for the whole sample gives power below \(79\%\) in the
+worst case, even with any distribution over stochastic tables, a
+receiver who knows the draw, and false-alarm control only on average.
+The spectrum is fixed before the draw. For power targets \(1/2\),
+\(2/3\), and \(3/4\), the smallest numbers of tables needed for such a
+draw are exactly two, three, and four. These are finite-sample bounds
+for one constructed response. We give the tests, the probability
+inequalities, and the interval calculations used to certify them.
+\end{abstract}
+
+\section{Two uses of the same questions}
+
+Consider a detector with a central channel and two outer channels.
+One bit can say whether a photon reached the left channel. It could
+equally well refer to the right channel. Toss a fair coin to choose
+one of these questions for the whole observation. Alternatively,
+ask one question for the first half and the other for the second
+half, using the coin to decide their order. Every photon faces the
+same marginal distribution of questions under both plans. Only the
+second plan ensures that the observer measures both sides of the
+spectrum in the same observation.
+
+Can an ingenious choice of a \emph{single} random question compensate
+for this difference? We allow three arbitrary probabilities of sending
+a one, one for each input channel. The receiver knows the probabilities
+drawn for the batch and may use every bit of the record. We compare
+these designs for detecting a specified spectral component against a
+known reference, with arbitrary remaining emission under the alternative.
+
+\paragraph{Earlier work.}
+Different sensors can benefit from using different quantizers.
+Tsitsiklis \cite[Appendix]{tsitsiklis} gave a two-sensor example and
+also proved an asymptotic grouping result for the Bayes error exponent
+under finitely many simple hypotheses \cite[Theorem~1]{tsitsiklis}.
+Nguyen, Wainwright and Jordan \cite[pp.~3288--3289]{nwj} exhibited
+a change of quantizer after the first observation in a sequential
+problem with sampling costs. For communication-constrained robust
+testing, Pensia, Jog and Loh \cite[Section~4.3 of the open version]{pjl}
+studied total variation neighborhoods of two given distributions.
+
+Shared random partitions and their repetition on separate groups
+are established tools for distributed identity testing
+\cite[Theorem~6.1 and proof of Corollary~6.4]{act}.
+Acharya et al.\ \cite[Figure~1 and Theorem~1]{ach}
+study sample complexity as a function of shared random bits.
+Their protocols can assign different encoders to different users.
+Here we fix the sample size and ask what is possible if the public
+draw must choose one table to repeat. We count distinct tables and
+allow arbitrary probabilities for the draw. Our comparison concerns
+the power of the best terminal decision under that restriction.
+
+\section{A positive response and a fixed sample}
+
+Let \(x\in[-1/4,5/4]\) be a dimensionless spectral position and set
+\[
+ a=1/100,\qquad \epsilon=23/1000,\qquad W(x)=x^2(1-x)^2,
+ \qquad r=(a,1-2a,a).
+\]
+The three channel probabilities for a photon at \(x\) are
+\begin{equation}\label{response}
+ f(x)=r+\epsilon\{x(1,-2,1)+W(x)(-1,0,1)\}.
+\end{equation}
+They sum to one. Since \(|x(1-x)|\le5/16\), either outer
+probability is at least \(a-\epsilon(1/4+(5/16)^2)>0.002\),
+and the central probability exceeds \(0.9\).
+We use this analytic response to isolate a statistical question.
+It is not a calibration of a telescope.
+
+A spectrum \(\nu\) is a probability measure on the position interval.
+The \(n=10^6\) photons are independent, each with channel law
+\(p_\nu=\int f(x)\,d\nu(x)\). We test
+\[
+ H_0:\ \nu=\delta_0,\qquad
+ H_1:\ \nu\{1\}\ge1/8.
+\]
+Here \(\delta_x\) is unit mass at \(x\). The fraction in \(H_1\)
+refers to incident photons. Write \(X=\int x\,d\nu\) and
+\(Y=\int W(x)\,d\nu\). The outer probabilities differ from their
+reference values by \(\epsilon(X-Y)\) and \(\epsilon(X+Y)\).
+Thus the sum of the two changes measures \(X\), while their
+difference measures \(Y\). For example, for
+\[
+ \nu_y=(\delta_1+7\delta_{-y})/8,\qquad 0\le y\le1/4,
+\]
+taking \(y=1/7\) gives \(X=0\) and \(Y=8/343\).
+The total outer-channel probability then agrees exactly with the
+reference even though the two channels have shifted in opposite
+directions. In a sample of half a million photons, the change
+amounts to about \(268\) expected counts in each outer channel,
+one down and one up.
+
+A table \(q=(q_1,q_2,q_3)\in[0,1]^3\) sends a one with probability
+\(q_j\) on input \(j\). Given the table and inputs, the coins are
+independent and private. A deterministic table has all entries in
+\(\{0,1\}\). No previous inputs or bits enter the next
+encoding. The receiver gets the ordered bits and may randomize.
+
+In a \emph{batch draw}, the design specifies a Borel probability law
+\(G\) for \(q\) and measurable terminal rules. We call a finite list
+of possible tables a menu. The spectrum is fixed
+after the design has been specified and before a single independent
+draw \(q\sim G\). The receiver learns \(q\). Write \(a_q\) and
+\(b_q(\nu)\) for the conditional false-alarm probability and power.
+The constraint and guarantee are
+\begin{equation}\label{risk}
+ \int a_q\,dG(q)\le\alpha=1/20,\qquad
+ B=\inf_{\nu\in H_1}\int b_q(\nu)\,dG(q).
+\end{equation}
+Let \(B_s\) be the supremum of \(B\) over laws supported on at most
+\(s\) tables and their rules. Write \(B_\infty\) for arbitrary \(G\),
+including continuous distributions. In a \emph{scheduled switch},
+the two tables and the change at the midpoint are fixed in advance.
+The receiver knows the boundary. Neither design uses feedback, event
+times, or a stopping rule.
+
+\begin{theorem}\label{main}
+For \eqref{response} at the stated sample size and level, a scheduled
+switch between two deterministic tables has false-alarm probability
+below \(0.0453\) and guaranteed power above \(0.9314\).
+For batch draws the following bounds hold.
+\[
+\begin{array}{c|ccccc}
+s&1&2&3&4&\infty\\ \hline
+\text{lower bound on }B_s&0.05&0.5246&0.6827&0.7530&0.7660\\
+\text{strict upper bound on }B_s&0.457&0.65&0.72&0.79&0.79
+\end{array}
+\]
+All lower bounds except the first are strict. Eight tables realize
+the last lower bound. If every table has entries in \(\{0,1\}\),
+a single fixed table gives optimal guarantee \(\alpha\), and any
+batch draw gives at most \(41/60\).
+The minimum support sizes for guarantees \(1/2,2/3,3/4\) are
+\(2,3,4\), respectively, even if the false-alarm limit applies separately
+for every table. The power guarantees still average over the draw. No batch draw
+attains \(4/5\).
+\end{theorem}
+
+We first prove the switch guarantee and the single-table bound by
+elementary inequalities. The bounds for public draws use two finite
+priors and certified binomial sums. Section~\ref{cert} specifies the
+finite computations, including how to cover the continua of tables
+and spectra.
+
+\section{One change of question}
+
+For the first \(n/2\) photons ask whether the channel is 1.
+For the remaining photons ask whether it is 3. Let \(Z_i\) be
+the reported bit and \(s_i\) be \(-1\) in the first half and
+\(1\) in the second. Put
+\[
+ b=1/7,\quad \eta=2b(1+b)(1+2b)=144/343,\quad
+ T=\frac1n\sum_{i=1}^n(s_i+\eta)(Z_i-a).
+\]
+Reject when \(T\ge t_0=27/100000\).
+Two counts, one per half, suffice. The signs measure the change
+between outer channels and the common weight \(\eta\) retains some
+information about their total.
+
+The mean of \(T\) is \(m=\epsilon(Y+\eta X)\). To choose the weight,
+observe that a mass \(1/8\) at \(1\) with the rest at \(-b\) cancels
+the first moment. We take the negative slope of \(W\) at \(-b\).
+For any \(b\ge0\), with \(\eta_b=2b(1+b)(1+2b)\), expansion gives
+\begin{equation}\label{square}
+ W(x)+\eta_b x-W(-b)+\eta_b b
+ =(x+b)^2\{(x-1-b)^2+2b(1+b)\}\ge0 .
+\end{equation}
+Every alternative has the form \(\delta_1/8+7\zeta/8\) for a
+probability measure \(\zeta\). Apply \eqref{square} to this remaining
+mass. For our \(b\) the terms linear in \(\eta\) cancel, giving
+\[
+ m\ge m_0=\epsilon\{\eta/8+7(W(-b)-\eta b)/8\}
+ =\epsilon\,8/343=23/42875>t_0.
+\]
+Under the null \(m=0\), and the average variance of the summands
+before division by \(n\) is \(V_0=a(1-a)(1+\eta^2)\).
+Under an alternative this average variance is at most the average
+second moment, equal to
+\[
+ V_0+(1-2a)\epsilon\{(1+\eta^2)X+2\eta Y\}
+ \le V_0+c m,\qquad c=(1-2a)(1+\eta^2)/\eta .
+\]
+Indeed \(Y\ge0\) and \(2\eta\le(1+\eta^2)/\eta\).
+Each summand centered at its own mean has absolute value at most
+\(M=1+\eta\).
+
+For independent centered variables bounded by \(M\) in absolute
+value with average variance at most \(V\), Bernstein's inequality
+bounds the probability that their average deviates in a given direction
+by at least \(z>0\) by \(\exp\{-nz^2/[2(V+Mz/3)]\}\).
+For completeness, expand the exponential and use
+\(k!\ge2\cdot3^{k-2}\) for \(k\ge2\).
+At \(0<\theta<3/M\) the log moment generating function of their sum
+is at most \(nV\theta^2/[2(1-M\theta/3)]\). Use
+\(\theta=z/(V+Mz/3)\) and apply the same argument to the negatives.
+
+The resulting bounds on the false-alarm and miss probabilities are
+\[
+ \exp\!\left\{-\frac{nt_0^2}{2(V_0+Mt_0/3)}\right\}<0.0453,\qquad
+ \exp\!\left\{-\frac{n(m_0-t_0)^2}
+ {2(V_0+c m_0+M(m_0-t_0)/3)}\right\}<0.0686 .
+\]
+For the second bound, \(z^2/(V_0+c t_0+(c+M/3)z)\) increases for
+\(z=m-t_0>0\). The absolute values of the two exponents are
+\(15882615/5129797\) and \(289112265/107870948\).
+Summing the first 37 terms of the exponential series at each
+positive argument suffices for the two comparisons.
+
+\section{What one fixed table can hide}\label{fixed}
+
+Write \(p=q\cdot r\), \(u=q_1-2q_2+q_3\), \(v=q_3-q_1\), and
+\(\beta=1-2a\). Complement all bits if needed to make \(u\ge0\).
+Under a spectrum the probability of a one changes by
+\(\epsilon(uX+vY)\). Call a table \emph{matched} if some alternative
+gives it exactly the null law. If \(u=0\), take the pure line
+\(\delta_1\). If \(u>0\), this pure line gives a positive change,
+while \(\nu_y\) gives
+\[
+ g_y=\frac{\epsilon}{8}\{(1-7y)u+7v y^2(1+y)^2\}.
+\]
+Any \(g_y\le0\) permits exact matching by mixing these two
+alternatives. Conditional independence gives equality for the entire
+bit string.
+
+In particular, taking \(y=1/4\) shows that all tables outside
+\begin{equation}\label{exception}
+ \pc=\{q:0<u<(175/192)v\}
+\end{equation}
+are matched. Denote the complement by \(\pa\), with the same
+orientation convention. We make no assertion about matching every
+table in \(\pc\). For a deterministic table a positive \(u\) is
+at least one and \(v\le1\). All such tables are therefore matched.
+A constant test of rejection probability \(\alpha\) attains
+the resulting upper bound for a fixed deterministic table.
+
+For the remaining fixed tables put \(\tau=u/v\in(0,1)\).
+We may assume that all four \(g_y\) below are positive. Since
+\(q_1\ge0\) and \(q_3\le1\),
+\[
+ p=q_1+v(1-\beta\tau)/2,\qquad
+ 1-p=1-q_3+v(1+\beta\tau)/2 .
+\]
+Choose \(y\) by the following interval containing \(\tau\), with
+either choice at a common endpoint.
+\[
+\begin{array}{c|cccc}
+ \tau &[0,9/20]&[9/20,3/5]&[3/5,3/4]&[3/4,1]\\ \hline
+ y&1/7&1/6&1/5&1/4
+\end{array}
+\]
+For \(G_y(\tau)=g_y/v\), substitution at the two endpoints of
+each interval gives
+\[
+ 4n[G_y(\tau)]_+^2+\tfrac32\beta^2\tau^2<\tfrac32 .
+\]
+The left side is convex since \(G_y\) is affine, so the bound holds
+throughout. Hence \(ng_y^2/[p(1-p)]<3/2\).
+The likelihood ratio \(L\) of the full string for this alternative
+against the null has
+\[
+ \E_0 L^2=\{1+g_y^2/[p(1-p)]\}^n<e^{3/2}.
+\]
+Any test taking values in \([0,1]\) with null mean at most \(\alpha\)
+has variance at most \(\alpha(1-\alpha)\).
+Bounding its covariance with \(L\) gives
+\[
+ B_1\le \alpha+\sqrt{\alpha(1-\alpha)(e^{3/2}-1)}<0.457 .
+\]
+For the numerical comparison, truncate \(\exp(3/2)\) after degree 36
+and bound the remainder by the degree-37 term divided by
+\(1-(3/2)/38\).
+This argument chooses a spectrum using the table. Applying it
+separately after a public draw would reverse the order in \eqref{risk}.
+
+\section{A bound valid before the public draw}\label{upper}
+
+An alternative that matches just one table can still constrain the
+whole design. Suppose a set \(E\) of tables shares a matching
+alternative. That alternative has power at most
+\[
+ 1-\int_E(1-a_q)\,dG(q),
+ \qquad\text{so}\qquad
+ \int_E(1-a_q)\,dG(q)\le 1-B .
+\]
+If \(m\) such sets cover all tables used, summing gives
+\(B\le1-(1-\alpha)/m\). Up to complementation, a nonconstant
+deterministic table singles out one of three input channels.
+A matching alternative for it also matches its complement and
+both constant tables. Thus \(m=3\) proves the bound \(41/60\)
+for any public draw of deterministic tables.
+
+\subsection{One prior for all tables}
+
+Given \(q\), all strings with a fixed number of ones are equiprobable
+under each spectrum. Averaging a test over permutations preserves
+all its risks. Let \(P_0^q\) be the binomial count law under the null,
+\(P_j^q\) the law under alternative \(j\), and choose probabilities
+\(\pi_j\) on finitely many alternatives before drawing the table.
+For a price \(\lambda\ge0\) define
+\[
+ D_q(\lambda)=1-\sum_{k=0}^n\min\left\{\lambda P_0^q(k),
+                                    \sum_j\pi_jP_j^q(k)\right\}.
+\]
+This is the sum of the positive parts of
+\(\sum_j\pi_jP_j^q(k)-\lambda P_0^q(k)\).
+Bounding the test by one on the positive entries and by zero from
+below elsewhere gives
+\begin{equation}\label{dual}
+ \sum_j\pi_j b_q(\nu_j)\le D_q(\lambda)+\lambda a_q,\qquad
+ B\le\sup_q D_q(\lambda)+\lambda\alpha .
+\end{equation}
+The last inequality averages over the draw and uses that an infimum
+is bounded by the prior average. The prior mixes \emph{batch laws}.
+It chooses a single spectrum for the entire observation.
+
+There is an additional restriction on small menus. Suppose, using
+one prior, that \(0\le c_1\le\lambda\) and
+\begin{equation}\label{twoprices}
+ D_q(\lambda-c_1)-c_1\le d_1\quad(q\in\pa),\qquad
+ D_q(\lambda)\le d_1\quad(q\in\pc).
+\end{equation}
+On \(\pa\), the first bound adds \(c_1(1-a_q)\) to
+\(d_1+\lambda a_q\) in \eqref{dual}. Each atom in \(\pa\)
+has a matching spectrum. If there are at most \(m\) such atoms
+and they exhaust the mass in \(\pa\), then
+\begin{equation}\label{limited}
+ B\le d_1+\lambda\alpha+c_1\int_{\pa}(1-a_q)\,dG(q)
+ \le d_1+\lambda\alpha+c_1m(1-B).
+\end{equation}
+This charges only the probability of drawing the matched table
+and accepting under the null. We have used the false-alarm
+allowance once across the entire draw.
+
+\subsection{Reducing the continuum of tables to four edges}
+
+Normalize any nonconstant table by subtracting its smallest entry
+and dividing by the range. From the normalized bit one can generate
+the original bit by sending a one with probability \(\min q_j\) on
+a zero and \(\max q_j\) on a one. This simulation works for every
+spectrum. The maximum of power averaged under the prior minus price
+times size, namely \(D_q\), cannot increase in the simulation.
+Constants can be generated from any table.
+Normalization preserves the ratio of \(u\) to \(v\) when defined.
+With \(e_i\) the coordinate vectors, normalization and a possible
+bit complement reduce the calculation to four edges.
+\[
+\begin{array}{c|cccc}
+ \text{edge}&1&2&3&4\\ \hline
+ q(t)&e_1+t e_3&e_3+t e_1&e_1+t e_2&e_3+t e_2\\
+ \text{upper limit on }t&1&1&1/2&1/2
+\end{array}
+\]
+Here \(t\ge0\). If the middle entry is an extreme we can set it to zero.
+Otherwise we can put that entry in \([0,1/2]\). All four
+orientations have \(u\ge0\). Only edge 4 with
+\(17/384<t<1/2\) can belong to \(\pc\).
+
+Here are the two priors. Each entry in the first row of a pair is
+\(10^5y\) for \(\nu_y\), and the second is \(10^6\pi_j\).
+The two parts of prior I form a single probability vector.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+I &12500&13125&13750&14375&15000&15625&16250\\
+Weights &232194&30790&130963&99118&67494&73378&54634\\
+\addlinespace
+I continued &16875&17500&18125&18750&19375&21250&\\
+Weights &49199&38483&44935&19344&50791&108677&\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+II &12500&13750&15000&16250&17500&18750&20000&23750\\
+Weights &210592&169978&139796&75444&81495&44467&48364&229864\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The finite bounds proved in Section~\ref{cert} give, for prior I,
+\[
+ \sup_q\{D_q(0.817)+0.817/20\}\le0.7899997255.
+\]
+This proves \(B_\infty<0.79\) by \eqref{dual}.
+For prior II they give
+\[
+ \sup_q\{D_q(1.164)-0.326\}\le0.4599755402,\qquad
+ \sup_{q\in\pc}D_q(1.49)\le0.4599372054 .
+\]
+Thus \eqref{twoprices} holds with \(d_1=0.46\),
+\(\lambda=1.49\), \(c_1=0.326\).
+If all \(s\) tables are matched, \(B\le1-0.95/s\).
+Otherwise at least one lies in \(\pc\), so \(m\le s-1\).
+For \(s=2,3\), respectively, \eqref{limited} then gives
+\[
+ B\le\frac{1721}{2652}<0.65,\qquad
+ B\le\frac{339}{472}<0.72.
+\]
+The all-matched bounds are smaller in these two cases.
+
+\section{Menus that meet the three targets}\label{lower}
+
+Denote the table \(q=(i,0,j)/8\) by \((i,j)\). In all formulas
+for these two-sided tests, the subscript \(s=i+j\) indexes the null
+probability \(p_0=s/800\), independent of menu size. Reject when the number of ones \(K\) satisfies
+\(|K-np_0|\ge R_s\), where
+\[
+\begin{array}{c|rrrrrr}
+s&8&10&11&12&14&16\\ \hline
+R_s&196&219&229&239&258&276
+\end{array}
+\]
+The draw probabilities are proportional to the integer weights in
+the same row below. The last menu spans two lines.
+\begin{center}
+\small
+\begin{tabular}{@{}cll@{}}
+\toprule
+Tables & Ordered pairs & Weights\\ \midrule
+2 & \((8,0),(0,8)\) & \(1,1\)\\
+3 & \((8,0),(8,8),(0,8)\) & \(1,1,1\)\\
+4 & \((8,0),(8,6),(3,8),(0,8)\) & \(257,239,245,259\)\\
+8 & \((8,0),(8,4),(8,6),(8,8)\) & \(21739,11603,4121,4475\)\\
+  & \((6,8),(4,8),(2,8),(0,8)\) & \(8290,7807,17482,24483\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+To prove a lower bound, checking power at a finite set of spectra
+would leave open the possibility of a worse mixture. The response
+geometry reduces the calculation to one continuous curve, with a
+one-sided bound for points beyond the curve.
+
+\begin{lemma}\label{ray}
+For every alternative there are \(0<c_2\le1\) and \(0\le y\le1/4\)
+such that
+\[
+ (c_2 X,c_2 Y)=\big((1-7y)/8,\ 7W(-y)/8\big).
+\]
+\end{lemma}
+\begin{proof}
+Write \(\nu=\delta_1/8+7\zeta/8\).
+If \(X<1/8\), then \(z=\int x\,d\zeta=(8X-1)/7\in[-1/4,0)\).
+Integrating \eqref{square} with \(b=-z\) gives
+\(Y\ge7W(z)/8\). Set \(c'=1\).
+If \(X\ge1/8\), take \(c'=1/(8X)\), so \(c'Y\ge7W(0)/8=0\).
+In both cases the continuous function
+\[
+ cY-\tfrac78 W((8cX-1)/7)
+\]
+is negative at zero and nonnegative at \(c'\). Its polynomial
+argument remains in \([-1/4,0]\). Choose a zero \(c_2\) there,
+meaning \(0<c_2\le c'\), and put \(y=(1-8c_2X)/7\).
+\end{proof}
+
+For table \((i,j)\), the success probability for the actual
+alternative is \(p_0+g(y)/c_2\), where
+\begin{equation}\label{gap}
+ g(y)=\frac{23}{64000}
+ \{s(1-7y)+7(j-i)y^2(1+y)^2\}.
+\end{equation}
+This is strictly decreasing on \([0,1/4]\), since
+\(2y(1+y)(1+2y)\le15/16\) and \(|j-i|\le s\).
+The same \(c_2,y\) work for every table.
+
+Write \(H_s(p)\) for this table's rejection probability under a
+binomial law with parameter \(p\). Put \(l=np_0-R_s\) and
+\(h=np_0+R_s\). Write \(b_{m,p}(k)\) for the binomial mass.
+Differentiating the two tails and telescoping gives
+\[
+ H_s'(p)=n\{b_{n-1,p}(h-1)-b_{n-1,p}(l)\}.
+\]
+The ratio of these masses increases from zero to infinity.
+The minimum is at the unique \(p_*\) satisfying
+\[
+ \log\frac{p_*}{1-p_*}
+ =\frac{\log\binom{n-1}{l}-\log\binom{n-1}{h-1}}{h-1-l}.
+\]
+Keeping this exact minimizer matters because the two-sided binomial
+tail need not be minimized at the reference probability.
+
+On a closed interval \(y\in[L,U]\) evaluate \(H_s\) at
+\begin{equation}\label{env}
+ p_{\rm test}=
+ \begin{cases}
+ \max(p_*,p_0+g(U)),&g(U)>0,\\
+ \min(p_*,p_0+g(L)),&g(L)<0,\\
+ p_*,&\text{otherwise}.
+ \end{cases}
+\end{equation}
+When \(g(U)>0\), the actual probability is at least \(p_0+g(U)\)
+because \(c_2\le1\). The first line minimizes the tail over this
+larger one-sided range. The second line follows by reversing the
+inequality. The last line uses the global minimum.
+The weighted sum of these evaluations bounds the power from below
+throughout the interval, simultaneously for every allowed extension
+along the ray.
+
+\section{Finite verification of the bounds}\label{cert}
+
+We give the calculation in detail because a search over sampled
+tables or sampled spectra could miss the worst case. All terminating
+decimals specifying the designs and priors are exact. The numerical
+part uses outward enclosures with Arb \cite{arb} at 136 bits for
+upper bounds and 144 bits for lower bounds. The specifications below
+also give a way to repeat the verification with other rigorous
+interval arithmetic.
+
+\subsection{Upper bounds between two adjacent table parameters}
+
+For an edge \(q(t)=e_i+t e_b\), write \(p=q(t)\cdot r\),
+\(f_j=\int f\,d\nu_{y_j}\), and \(p_j=q(t)\cdot f_j\) at the
+left endpoint \(t\). To simulate the null law at \(t+\Delta\),
+flip each zero independently to a one with probability
+\(\Delta r_b/(1-p)\), where \(0\le\Delta\le h\).
+The null probability becomes \(p+\Delta r_b\) exactly.
+Under alternative \(j\) the true and simulated probabilities are
+\[
+ p_j+\Delta d_j,\quad p_j+\Delta e_j',
+ \qquad d_j=f_{j,b},\quad e_j'=(1-p_j)r_b/(1-p).
+\]
+Here \(L_j=p_j\) and \(U_j=p_j+h\max(d_j,e_j')\) enclose both.
+
+For \(0<L\le z,z'\le U<1\), the total variation distance between
+the two binomial laws is at most
+\begin{equation}\label{tv}
+ \frac{\sqrt n\,|z-z'|}{2\sqrt{L(1-U)}} .
+\end{equation}
+Indeed let \(v(z)\) be the vector of square roots of all binary
+word probabilities. Its derivative has squared norm
+\(n/[4z(1-z)]\), since the log likelihood derivative of a word
+with \(k\) ones is \((k-nz)/[z(1-z)]\).
+Cauchy--Schwarz applied to the difference of squares bounds total
+variation by \(\|v(z)-v(z')\|_2\). Integrating the derivative
+proves \eqref{tv}, also after taking the count.
+
+A rule at \(t+\Delta\) can be applied to the simulated bits at
+\(t\). Its null rejection probability is unchanged. By \eqref{tv}
+the change in its prior-averaged power is at most
+\[
+ C(t,h)=\sum_j\pi_j
+ \frac{500h|d_j-e_j'|}{\sqrt{L_j(1-U_j)}}.
+\]
+It follows that \(D_{q(t+\Delta)}(\lambda)\le
+D_{q(t)}(\lambda)+C(t,h)\). This is why the verification only
+needs to charge changes in the alternative laws.
+
+\paragraph{Left endpoints.}
+At \(t\), compute \(p,p_j\) from the rational inputs to
+\eqref{response}. Put
+\(k_0=\lfloor np\rfloor\), \(r_0=1+\lfloor5\sqrt{np(1-p)}\rfloor\).
+For \(k_0-r_0\le k\le k_0+r_0\), sum
+\[
+ b_{n,p}(k)\min\left\{\lambda,\sum_j w_j(k)\right\},
+ \qquad
+ w_j(k)=\pi_j(p_j/p)^k\{(1-p_j)/(1-p)\}^{n-k}.
+\]
+Every omitted overlap term is nonnegative. Hence one minus this
+partial sum, denoted \(D^+\), bounds \(D\) from above.
+Initialize binomial masses by
+\[
+ \log b_{n,p}(k)=\log\Gamma(n+1)-\log\Gamma(k+1)
+ -\log\Gamma(n-k+1)+k\log p+(n-k)\log(1-p).
+\]
+Initialize the positive \(w_j\) using logarithms as well.
+To advance one index multiply the mass by
+\((n-k)p/[(k+1)(1-p)]\) and \(w_j\) by
+\(p_j(1-p)/[p(1-p_j)]\).
+
+\paragraph{A reproducible interval partition.}
+For each row below bound \(D_q(\lambda)+o\) by the target \(g_*\).
+Use integer endpoints in units \(1/65536\). The right endpoint
+comes from the edge length. Start at zero except for the last row,
+where \(2901/65536<17/384\) covers the needed interval from the left.
+At the current left endpoint try the smaller of 16384 steps and
+the remaining length in grid units. Halve the trial number of steps,
+rounding down to an integer, until
+\[
+ h r_b<1-p,\quad 0<L_j\le U_j<1\ \text{for all }j,\qquad
+ D^++o+C(t,h)<g_* .
+\]
+Here \(h\) is the trial step count divided by \(65536\).
+Round each of \(D^++o\) and \(C(t,h)\) up separately to a multiple
+of \(10^{-10}\), adding another \(10^{-10}\) to each.
+Check their sum is still below \(g_*\). Advance by the accepted
+length and repeat. Each step is positive and the final right endpoint
+equals the end of its edge. The table gives the numbers of accepted
+intervals in edge order and the largest rounded sum in each row.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrcr@{}}
+\toprule
+Prior & \(\lambda\)&\(o\)&\(g_*\)& Intervals on edges 1--4 & Upper bound\\
+\midrule
+I &0.817&0.04085&0.79& \(229,937,9,11\)&0.7899997255\\
+II&1.164&\(-0.326\)&0.46& \(90,463,7,7\)&0.4599755402\\
+II&1.49&0&0.46& \(0,0,0,51\)&0.4599372054\\
+\bottomrule
+\end{tabular}
+\end{center}
+All three inequalities used in Section~\ref{upper} follow.
+
+\subsection{Lower bounds for the four menus}
+
+Compute \(H_s(p)\) by subtracting the central sum over
+\(l+1,\ldots,h-1\) from one, using the same mass recurrence.
+For each menu start with the closed interval \([0,1/4]\).
+Form the probability-weighted average of \(H_s(p_{\rm test})\)
+from \eqref{env}. Round its lower endpoint down to a multiple of
+\(10^{-10}\) and subtract another \(10^{-10}\).
+Keep the interval if this number exceeds the target in the table
+below. Otherwise bisect it and check both halves.
+All endpoints are multiples of \(2^{-21}\).
+At the null use \(H_s(p_0)\) and round upwards with the same
+extra unit. The last column gives the maximum over individual
+tables in the menu.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Tables & Target & Intervals & Minimum lower bound & Maximum size bound\\
+\midrule
+2&0.5246&5&0.5247121435&0.0494288758\\
+3&0.6827&14&0.6827472552&0.0494288758\\
+4&0.7530&103&0.7530121727&0.0497381426\\
+8&0.7660&296&0.7660163527&0.0497471040\\
+\bottomrule
+\end{tabular}
+\end{center}
+The intervals cover all possible \(y\), and Lemma~\ref{ray}
+covers all spectra. The reported bounds use binomial probabilities
+throughout. No tail estimate based on a normal approximation enters
+the comparison.
+
+The two-table construction exceeds \(1/2\), which a single table
+cannot reach. Three exceed \(2/3\), beyond the upper bound for
+two, and four exceed \(3/4\), beyond the upper bound for three.
+The upper bounds allow average size control and the constructions
+satisfy it separately at every table. The three-table construction
+uses deterministic tables throughout. This proves all claims of
+Theorem~\ref{main}.
+
+\section{What the comparison measures}
+
+Return to the two questions about the outer channels.
+If a fair coin selects one of them for the whole sample, matching
+just one question already bounds the guarantee by
+\(1-0.95/2=0.525\). Our two-table test attains more than \(0.5246\).
+Using both questions on separate halves gives more than \(0.9314\).
+Randomizing their order and telling the receiver leaves the latter
+bound unchanged by independence and the common photon law. The two
+plans now have exactly the same question probabilities at every
+photon index.
+
+This example separates the cost of offering a question from the
+benefit of actually asking it. Under the first design the observer asks about just one side
+of the spectrum for the entire run. The second measures both sides
+and can combine the two changes with opposite signs. The boundary
+between the halves must be available to the receiver. A single total
+over an unlabeled batch would erase that information.
+The result gives no optimal number of switches and no exact value
+of \(B_\infty\). Its numerical guarantees refer to the specified
+response, sample size, and order of randomization.
+
+\par\medskip\noindent\makebox[\linewidth]{\parbox{.81\linewidth}{\centering\small\hyphenpenalty=10000\relax AI disclosure. Codex assisted with lean 4 computation checks, literature searches and manuscript Paraphrasing.}}\par
+\begin{thebibliography}{9}
+\bibitem{tsitsiklis}
+J.~N. Tsitsiklis.
+\href{https://doi.org/10.1007/BF02551407}{Decentralized detection by a large number of sensors}.
+\emph{Mathematics of Control, Signals, and Systems} \textbf{1}
+(1988), 167--182.
+
+\bibitem{nwj}
+X. Nguyen, M.~J. Wainwright and M.~I. Jordan.
+\href{https://doi.org/10.1109/TIT.2008.924647}{On optimal quantization rules for some problems in sequential decentralized detection}.
+\emph{IEEE Transactions on Information Theory} \textbf{54}
+(2008), 3285--3295.
+
+\bibitem{pjl}
+A. Pensia, V. Jog and P.-L. Loh.
+\href{https://doi.org/10.1109/TIT.2023.3334024}{Communication-constrained hypothesis testing: Optimality, robustness, and reverse data processing inequalities}.
+\emph{IEEE Transactions on Information Theory} \textbf{70}
+(2024), 389--414.
+\href{https://arxiv.org/pdf/2206.02765}{Open version}.
+
+\bibitem{act}
+J. Acharya, C.~L. Canonne and H. Tyagi.
+\href{https://proceedings.mlr.press/v97/acharya19a/acharya19a.pdf}{Communication-constrained inference and the role of shared randomness}.
+\emph{Proceedings of Machine Learning Research} \textbf{97}
+(2019), 30--39.
+
+\bibitem{ach}
+J. Acharya, C.~L. Canonne, Y. Han, Z. Sun and H. Tyagi.
+\href{https://proceedings.mlr.press/v125/acharya20a/acharya20a.pdf}{Domain compression and its application to randomness-optimal distributed goodness-of-fit}.
+\emph{Proceedings of Machine Learning Research} \textbf{125}
+(2020), 3--40.
+
+\bibitem{arb}
+F. Johansson.
+\href{https://doi.org/10.1109/TC.2017.2690633}{Arb: Efficient arbitrary-precision midpoint-radius interval arithmetic}.
+\emph{IEEE Transactions on Computers} \textbf{66} (2017), 1281--1292.
+\end{thebibliography}
+\end{document}
